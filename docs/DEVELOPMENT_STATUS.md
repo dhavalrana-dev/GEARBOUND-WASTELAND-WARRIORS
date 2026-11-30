@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/art02-rivet-action-poses`, PR #32 stacked on PR #31 (`codex/art02-rivet-material-callouts`), PR #30 (`codex/art02-rivet-proportions`), then PR #29 (`codex/art02-rivet-expressions`, targeting `main`). PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/art02-rivet-portrait-selection`, PR #33 stacked on PR #32 (`codex/art02-rivet-action-poses`), PR #31 (`codex/art02-rivet-material-callouts`), PR #30 (`codex/art02-rivet-proportions`), then PR #29 (`codex/art02-rivet-expressions`, targeting `main`). PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -39,6 +39,7 @@ The entries below name the branch each item was built on; all of them are merged
 ### 2026-11-30 session 39 (ART-02 Rivet portrait and selection concepts)
 - Generated and visually inspected a square Rivet portrait study (1254×1254) and a portrait-format selection illustration (1024×1536), using only the existing project-owned concept sheets as references.
 - Registered `chr_rivet_portrait` and `chr_rivet_selection_illustration` as `concept`, with actual dimensions, provenance and prompts. Both are P1 exploration art, not runtime/UI assets; identity review and ART-ID-06 remain open.
+- Committed as `071843a` using `dhaval.rana@hotmail.com`, pushed on `codex/art02-rivet-portrait-selection`, and opened as PR #33 stacked on PR #32.
 - ART-02 remains open; phase progress remains 57/126 (45%) because no gated production task was completed.
 
 ### 2026-11-30 session 38 (ART-02 Rivet action-pose concept)
