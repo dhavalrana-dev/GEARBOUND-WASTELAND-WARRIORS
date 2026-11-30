@@ -14,7 +14,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 00 | Repository and simulation foundation | 10/10 | 100% |
 | 01 | Toolchain and build readiness | 7/9 | 77% |
 | 02 | Complete mechanical workshop | 10/13 | 76% |
-| 03 | Combat and multi-wave mission flow | 9/12 | 75% |
+| 03 | Combat and multi-wave mission flow | 10/12 | 83% |
 | 04 | Visual preproduction | 4/12 | 33% |
 | 05 | Production vertical slice | 0/9 | 0% |
 | 06 | Unity and Flutter playable parity | 4/9 | 44% |
@@ -30,7 +30,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **56/126** | **44%** |
+| **All** | | **57/126** | **45%** |
 <!-- progress:end -->
 
 Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditMode 57/57, VM/AOT baseline 55/55; shared checks passed. Session 28 phase progress: 56/126 tasks.
@@ -107,7 +107,8 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Evidence: `heroes.json` `recovery` (300 ticks, 50% health) in schema and both engines with parity tests; revive after exactly `ticks`, intermission revive, checkpoint restart; new trace `hero-knockout-recovery` (down at 248, back at 548, victory at 656) matches in C# and Dart, older 7 hashes unchanged; HUD countdown. Flutter 193/193, Unity EditMode 67/67, baseline 55 checks on VM and AOT (session 25). Current content never knocks the hero out (probe noted in COMBAT_ENGINE.md)
   - [x] 3.9 Evaluate further hero actions: dash, heavy attack, auto-attack (GB-069)
     - Evidence: `docs/HERO_ACTION_EVALUATION.md` compares player value, overlap, input/balance cost and records the slice decision. Keep lane shift + assisted auto-attack + Wrench Quake; defer dash/heavy attack until authored encounter evidence justifies them (session 28).
-  - [ ] 3.10 Critical hits and other random rolls through `SeededRandom`, with new traces
+  - [x] 3.10 Critical hits and other random rolls through `SeededRandom`, with new traces (GB-070)
+    - Evidence: critical chance (10%) and damage multiplier (2×) are shared/schema-validated; each scheduled attack and projectile hit rolls once in target-ID then attacker-ID order, and fortress hits use the same rule. Wave RNG seed derives from the persistent wave ID using UTF-8 FNV-1a + shared `mixSeed32`, then `mixSeed32(masterSeed XOR waveSeed)`. Added seeded critical trace; older traces remain byte-for-byte unchanged. Flutter 198/198, analyze clean, Unity EditMode 72/72, VM/AOT baseline 57 checks, validator/reference/asset sync/trace/workshop/phase checks all pass (session 29).
   - [ ] 3.11 Complete combat feedback HUD (03.4) with final visuals
   - [ ] 3.12 Device check of telegraph timing and turret feel
     - Can start on the emulator; final judgment needs a physical phone

@@ -16,6 +16,7 @@ void main() {
       scenariosJson: read('test-fixtures/combat_scenarios.json'),
       missionJson: read('waves/mission_001.json'),
       enemiesJson: read('enemies/enemies.json'),
+      gearRulesJson: read('configs/gear_rules.json'),
     );
     final expected =
         ((jsonDecode(read('test-fixtures/combat_traces.json'))

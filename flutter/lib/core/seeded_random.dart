@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Shared `xorshift32-v1` generator (shifts 13/17/5). A zero seed is replaced
 /// by [zeroSeedReplacement] and every call consumes exactly one 32-bit draw.
 ///
@@ -47,4 +49,15 @@ int mixSeed32(int seed) {
   h = (h * 0xC2B2AE35) & 0xFFFFFFFF;
   h ^= h >> 16;
   return h;
+}
+/// Stable seed for a persistent ID. UTF-8 bytes are folded with FNV-1a, then
+/// avalanched with the shared `mixSeed32` finalizer. The same ID yields the
+/// same seed in Dart and C# and does not depend on runtime string hash codes.
+int seedFromStableId(String id) {
+  if (id.isEmpty) throw ArgumentError.value(id, 'id', 'ID cannot be empty.');
+  var hash = 0x811C9DC5;
+  for (final byte in utf8.encode(id)) {
+    hash = ((hash ^ byte) * 0x01000193) & 0xFFFFFFFF;
+  }
+  return mixSeed32(hash);
 }

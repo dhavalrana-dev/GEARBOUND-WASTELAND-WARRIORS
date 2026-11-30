@@ -1,6 +1,7 @@
 import '../mechanical/gear_network.dart';
 import '../mechanical/gear_output_system.dart';
 import 'combat_simulation.dart';
+import '../core/seeded_random.dart';
 
 /// Mission phases. `intermission` sits between waves: combat is paused, the
 /// fortress keeps its damage, the hero returns to the fortress line keeping
@@ -137,8 +138,10 @@ class BattleSession {
     this.recovery = HeroRecovery.rivet,
     CombatSimulation? combat,
     GearOutputSystem? outputs,
+    int? combatSeed,
   }) : waves = List.unmodifiable([wave, ...laterWaves]),
        heroId = heroId,
+       _combatSeed = combatSeed ?? seedFromStableId(wave.id),
        combat = combat ?? CombatSimulation(),
        outputs = outputs ?? GearOutputSystem() {
     if (!this.combat.combatants.any((unit) => unit.id == heroId)) {
@@ -170,6 +173,7 @@ class BattleSession {
   final CombatSimulation combat;
   final GearOutputSystem outputs;
   final int heroId;
+  final int _combatSeed;
   final HeroSpecial special;
 
   /// Null means a knocked-out hero stays out for the rest of the wave (the
@@ -272,6 +276,9 @@ class BattleSession {
       return false;
     }
     phase = BattlePhase.combat;
+    combat.resetRandomSeed(
+      mixSeed32(_combatSeed ^ seedFromStableId(currentWave.id)),
+    );
     return true;
   }
 

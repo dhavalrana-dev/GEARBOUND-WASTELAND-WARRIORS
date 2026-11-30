@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 
 namespace Gearbound.Core
 {
@@ -46,6 +47,21 @@ namespace Gearbound.Core
             h *= 0xC2B2AE35u;
             h ^= h >> 16;
             return h;
+        }
+
+        /// <summary>Stable seed for a persistent ID: UTF-8 FNV-1a followed by the shared fmix32 finalizer.</summary>
+        public static uint SeedFromStableId(string id)
+        {
+            if (string.IsNullOrEmpty(id)) throw new ArgumentException("ID is required.", nameof(id));
+            const uint offset = 0x811C9DC5u;
+            const uint prime = 0x01000193u;
+            var hash = offset;
+            foreach (var value in Encoding.UTF8.GetBytes(id))
+            {
+                hash ^= value;
+                hash *= prime;
+            }
+            return MixSeed32(hash);
         }
 
         /// <summary>Multiply-shift mapping into [0, exclusiveMax). One draw, no rejection loop.</summary>

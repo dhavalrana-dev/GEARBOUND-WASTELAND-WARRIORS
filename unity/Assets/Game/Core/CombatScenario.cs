@@ -30,16 +30,18 @@ namespace Gearbound.Core
         private const uint FnvOffset = 2166136261u;
         private const uint FnvPrime = 16777619u;
 
-        public static IReadOnlyList<CombatScenarioResult> RunAll(string scenariosJson, string missionJson, string enemiesJson)
+        public static IReadOnlyList<CombatScenarioResult> RunAll(string scenariosJson, string missionJson, string enemiesJson, string gearRulesJson)
         {
             var root = SharedJson.Obj(SharedJson.Parse(scenariosJson), "scenarios");
             var mission = SharedDataLoader.LoadMission(missionJson);
             var enemies = SharedDataLoader.LoadEnemies(enemiesJson);
+            var combatRules = SharedDataLoader.LoadCombatRules(gearRulesJson);
             var every = SharedJson.Int(root, "checkpointEveryTicks");
-            return SharedJson.Arr(root, "scenarios").Select(s => Run(SharedJson.Obj(s, "scenario"), mission, enemies, every)).ToArray();
+            return SharedJson.Arr(root, "scenarios").Select(s => Run(SharedJson.Obj(s, "scenario"), mission, enemies, combatRules, every)).ToArray();
         }
 
-        private static CombatScenarioResult Run(Dictionary<string, object> s, MissionDefinition mission, IReadOnlyList<EnemyDefinition> enemies, int every)
+        private static CombatScenarioResult Run(Dictionary<string, object> s, MissionDefinition mission, IReadOnlyList<EnemyDefinition> enemies,
+            CombatRules combatRules, int every)
         {
             var waveId = SharedJson.Str(s, "waveId");
             var wave = mission.Waves.FirstOrDefault(w => w.Id == waveId) ?? throw new KeyNotFoundException(waveId);
@@ -63,8 +65,12 @@ namespace Gearbound.Core
 
             // Optional: the hero recovers after a knockout (scenarios recorded before recovery leave it off).
             var heroRecovers = SharedJson.Bool(s, "heroRecovers");
+            var criticalRolls = SharedJson.Bool(s, "criticalRolls");
+            var combatSeed = s.ContainsKey("combatSeed") ? (uint?)checked((uint)SharedJson.Long(s, "combatSeed")) : null;
+            var combat = new CombatSimulation(worldLengthMm: SharedJson.Int(s, "worldLengthMm"),
+                rules: criticalRolls ? combatRules : CombatRules.Disabled);
             var session = new BattleSession(board, GearNetwork.Rebuild(board), WaveDirector.Build(wave, enemies),
-                combat: new CombatSimulation(worldLengthMm: SharedJson.Int(s, "worldLengthMm")), heroRecovers: heroRecovers);
+                combat: combat, heroRecovers: heroRecovers, combatSeed: combatSeed);
             // Optional: the hero starts the wave hurt, as after a checkpoint that carried its health.
             if (s.ContainsKey("heroStartHealth"))
                 session.Combat.Combatants.First(u => u.Id == session.HeroId).Health = SharedJson.Int(s, "heroStartHealth");
@@ -87,6 +93,7 @@ namespace Gearbound.Core
                         .Append(u.Shield).Append(':').Append(u.State.ToString().ToLowerInvariant()).Append(';');
                 if (autoSpecial) line.Append("sp:").Append(session.HeroSp);
                 if (heroRecovers) line.Append("rc:").Append(session.HeroRecoveryRemaining).Append(';');
+                if (criticalRolls) line.Append("rng:").Append(session.Combat.RandomState).Append(':').Append(session.Combat.RandomDraws).Append(';');
                 // Projectiles join the hash only when present, so older scenarios keep their hashes.
                 foreach (var p in session.Combat.Projectiles) line.Append('P').Append(p.Id).Append(':').Append(p.Lane).Append(':').Append(p.PositionMm).Append(';');
                 for (var i = 0; i < line.Length; i++) { hash ^= line[i]; hash *= FnvPrime; }

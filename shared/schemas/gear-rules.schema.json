@@ -47,7 +47,9 @@
       "type": "object",
       "required": [
         "ticksPerSecond",
-        "randomAlgorithm"
+        "randomAlgorithm",
+        "criticalChancePercent",
+        "criticalDamageMultiplier"
       ],
       "properties": {
         "ticksPerSecond": {
@@ -55,6 +57,15 @@
         },
         "randomAlgorithm": {
           "const": "xorshift32-v1"
+        },
+        "criticalChancePercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "criticalDamageMultiplier": {
+          "type": "integer",
+          "minimum": 1
         }
       },
       "additionalProperties": false

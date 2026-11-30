@@ -126,6 +126,13 @@ namespace Gearbound.Core
             return root;
         }
 
+        public static CombatRules LoadCombatRules(string json)
+        {
+            var simulation = SharedJson.Obj(Root(json, "gear rules")["simulation"], "simulation");
+            return new CombatRules(SharedJson.Int(simulation, "criticalChancePercent"),
+                SharedJson.Int(simulation, "criticalDamageMultiplier"));
+        }
+
         public static IReadOnlyList<GearDefinition> LoadGears(string json)
         {
             var list = new List<GearDefinition>();

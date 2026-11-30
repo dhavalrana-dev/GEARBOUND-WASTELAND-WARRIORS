@@ -181,6 +181,7 @@ Updated 2026-11-28.
 - 03.1 done in both engines (GB-025): init, prep, wave, intermission with rewards, victory or defeat, result.
 - 03.2 evaluation complete (session 28): keep lane shift, assisted auto-attack and Wrench Quake; defer dash and heavy attack until authored encounters or balance probes show a need (`HERO_ACTION_EVALUATION.md`).
 - 03.3 partial: armor, shields, wind-up and cleave (GB-058), turret projectiles (GB-037), hero recovery (GB-067), and Wrench Quake stun/knockback (task 3.7). Additional effect types can be authored with future encounters.
+- 03.3 includes seeded critical hits (GB-070): shared 10% chance / 2× multiplier, per-wave stable-ID seed derivation, ordered damage-event draws and matching C#/Dart traces.
 - 03.4 partial: fortress, wave, SP and telegraph feedback with temporary visuals.
 - 03.5 done in Flutter (GB-052, GB-053); not device-tested.
 - Playable builds: the Android debug APK on the emulator and the Windows desktop debug runner. Not yet on a physical phone.

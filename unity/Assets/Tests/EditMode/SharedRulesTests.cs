@@ -130,7 +130,8 @@ namespace Gearbound.Tests
         [Test]
         public void CombatScenariosMatchSharedTraces()
         {
-            var results = CombatScenarioRunner.RunAll(Read("test-fixtures/combat_scenarios.json"), Read("waves/mission_001.json"), Read("enemies/enemies.json"));
+            var results = CombatScenarioRunner.RunAll(Read("test-fixtures/combat_scenarios.json"), Read("waves/mission_001.json"),
+                Read("enemies/enemies.json"), Read("configs/gear_rules.json"));
             var expected = SharedJson.Arr(Fixture("combat_traces.json"), "results").Select(r => SharedJson.Obj(r, "result")).ToArray();
             Assert.AreEqual(expected.Length, results.Count);
             for (var i = 0; i < expected.Length; i++)

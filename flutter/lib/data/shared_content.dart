@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../combat/battle_session.dart';
+import '../combat/combat_simulation.dart';
 import '../features/workshop/workshop_controller.dart';
 import 'shared_rules.dart';
 
@@ -12,6 +13,7 @@ class SharedContent {
   SharedContent._(
     this._routeWaves, {
     required this.workshopRules,
+    required this.combatRules,
     required this.gears,
     required this.enemies,
     required this.shop,
@@ -20,6 +22,7 @@ class SharedContent {
   static const assetRoot = 'assets/shared';
 
   final WorkshopRules workshopRules;
+  final CombatRules combatRules;
   final List<GearDefinition> gears;
   final List<EnemyDefinition> enemies;
   final ShopConfig shop;
@@ -52,11 +55,11 @@ class SharedContent {
           ),
       ];
     }
+    final gearRulesJson = await read('configs/gear_rules.json');
     return SharedContent._(
       routeWaves,
-      workshopRules: WorkshopRules.fromJson(
-        await read('configs/gear_rules.json'),
-      ),
+      workshopRules: WorkshopRules.fromJson(gearRulesJson),
+      combatRules: CombatRules.fromGearRulesJson(gearRulesJson),
       gears: loadGears(await read('gears/starter_gears.json')),
       enemies: loadEnemies(await read('enemies/enemies.json')),
       shop: loadShop(await read('economy/shop.json')),

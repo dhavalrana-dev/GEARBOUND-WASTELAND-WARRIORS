@@ -1,4 +1,40 @@
+import 'dart:convert';
+
+import '../core/seeded_random.dart';
+
 enum CombatFaction { friendly, enemy }
+
+/// Shared combat tuning from `simulation` in `gear_rules.json`.
+class CombatRules {
+  const CombatRules({
+    required this.criticalChancePercent,
+    required this.criticalDamageMultiplier,
+  });
+
+  static const disabled = CombatRules(
+    criticalChancePercent: 0,
+    criticalDamageMultiplier: 1,
+  );
+
+  final int criticalChancePercent;
+  final int criticalDamageMultiplier;
+
+  factory CombatRules.fromGearRulesJson(String source) {
+    final root = jsonDecode(source) as Map<String, Object?>;
+    final simulation = root['simulation'] as Map<String, Object?>;
+    final rules = CombatRules(
+      criticalChancePercent: simulation['criticalChancePercent'] as int,
+      criticalDamageMultiplier:
+          simulation['criticalDamageMultiplier'] as int,
+    );
+    if (rules.criticalChancePercent < 0 ||
+        rules.criticalChancePercent > 100 ||
+        rules.criticalDamageMultiplier < 1) {
+      throw const FormatException('Critical hit tuning is outside its range.');
+    }
+    return rules;
+  }
+}
 
 enum CombatState {
   idle,
@@ -103,8 +139,13 @@ class Projectile {
 }
 
 class CombatSimulation {
-  CombatSimulation({this.fortressHealth = 100, this.worldLengthMm = 20000})
-    : fortressMaxHealth = fortressHealth {
+  CombatSimulation({
+    this.fortressHealth = 100,
+    this.worldLengthMm = 20000,
+    this.rules = CombatRules.disabled,
+    int randomSeed = 1,
+  }) : fortressMaxHealth = fortressHealth,
+       _random = SeededRandom(randomSeed) {
     if (fortressHealth <= 0 || worldLengthMm <= 0) {
       throw ArgumentError(
         'Battle dimensions and fortress health must be positive.',
@@ -118,6 +159,11 @@ class CombatSimulation {
   int fortressHealth;
   final int fortressMaxHealth;
   final int worldLengthMm;
+  final CombatRules rules;
+  SeededRandom _random;
+  int get randomState => _random.state;
+  int get randomDraws => _random.draws;
+  void resetRandomSeed(int seed) => _random = SeededRandom(seed);
   bool get isDefeated => fortressHealth <= 0;
   List<Combatant> get combatants => List.unmodifiable(_combatants);
 
@@ -153,6 +199,9 @@ class CombatSimulation {
   List<({int attackerId, int targetId})> get lastHits =>
       List.unmodifiable(_lastHits);
   final List<({int attackerId, int targetId})> _lastHits = [];
+  List<({int attackerId, int targetId})> get lastCriticalHits =>
+      List.unmodifiable(_lastCriticalHits);
+  final List<({int attackerId, int targetId})> _lastCriticalHits = [];
 
   final List<Projectile> _projectiles = [];
   int _nextProjectileId = 1;
@@ -228,6 +277,7 @@ class CombatSimulation {
     if (isDefeated) return;
     tickIndex++;
     _lastHits.clear();
+    _lastCriticalHits.clear();
     final living = _combatants.where((unit) => unit.isAlive).toList()
       ..sort((a, b) => a.id.compareTo(b.id));
 
@@ -360,15 +410,25 @@ class CombatSimulation {
       return byTarget != 0 ? byTarget : a.attackerId.compareTo(b.attackerId);
     });
     for (final event in events) {
+      final critical = _rollCritical();
+      if (critical) {
+        _lastCriticalHits.add((
+          attackerId: event.attackerId,
+          targetId: event.targetId,
+        ));
+      }
+      final damage = critical
+          ? event.damage * rules.criticalDamageMultiplier
+          : event.damage;
       if (event.targetId == 0) {
-        fortressHealth = (fortressHealth - event.damage)
+        fortressHealth = (fortressHealth - damage)
             .clamp(0, fortressMaxHealth)
             .toInt();
       } else {
         final target = _combatants.firstWhere(
           (unit) => unit.id == event.targetId,
         );
-        _applyDamage(target, event.damage);
+        _applyDamage(target, damage);
         _lastHits.add((attackerId: event.attackerId, targetId: event.targetId));
       }
     }
@@ -452,6 +512,10 @@ class CombatSimulation {
         .clamp(0, target.maxHealth)
         .toInt();
   }
+
+  bool _rollCritical() =>
+      rules.criticalChancePercent > 0 &&
+      _random.nextInt(100) < rules.criticalChancePercent;
 
   void _applyControlEffect(
     Combatant target, {

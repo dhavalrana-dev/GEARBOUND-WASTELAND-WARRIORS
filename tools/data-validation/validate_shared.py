@@ -166,6 +166,12 @@ def main() -> int:
         fail("configs/gear_rules.json", "ticksPerSecond must be 30 per AGENTS.md")
     if rules["simulation"].get("randomAlgorithm") != "xorshift32-v1":
         fail("configs/gear_rules.json", "randomAlgorithm must be xorshift32-v1")
+    critical_chance = rules["simulation"].get("criticalChancePercent")
+    critical_multiplier = rules["simulation"].get("criticalDamageMultiplier")
+    if not isinstance(critical_chance, int) or not 0 <= critical_chance <= 100:
+        fail("configs/gear_rules.json", "criticalChancePercent must be an integer from 0 to 100")
+    if not isinstance(critical_multiplier, int) or critical_multiplier < 1:
+        fail("configs/gear_rules.json", "criticalDamageMultiplier must be a positive integer")
     net = rules["network"]
     if net["boosterBonusPercentCap"] < net["boosterBonusPercentEach"]:
         fail("configs/gear_rules.json", "booster cap is lower than a single booster")

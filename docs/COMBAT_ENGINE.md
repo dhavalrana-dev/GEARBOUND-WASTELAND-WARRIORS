@@ -1,6 +1,6 @@
 # Combat engine (implemented rules)
 
-Updated 2026-11-30. Implemented identically in `unity/Assets/Game/Core/CombatSimulation.cs` + `BattleSession.cs` and `flutter/lib/combat/`. The C# generator and Dart parity test agree on the Wrench Quake control effect in `shared/test-fixtures/combat_traces.json`.
+Updated 2026-11-30. Implemented identically in `unity/Assets/Game/Core/CombatSimulation.cs` + `BattleSession.cs` and `flutter/lib/combat/`. The C# generator and Dart parity test agree on all nine traces in `shared/test-fixtures/combat_traces.json`, including seeded critical hits.
 
 ## Space and time
 - **Space:** lanes 0–2 and integer millimeters. Friendlies start at 0 (the fortress line) and enemies at the world length, approaching from the right.
@@ -23,6 +23,13 @@ Updated 2026-11-30. Implemented identically in `unity/Assets/Game/Core/CombatSim
 
 ## Damage formula
 `max(1, floor((rawDamage - armor) × (100 - reductionPct) / 100))`, where `reductionPct` is limited to 0–80. A shield absorbs damage before health.
+
+## Critical hits and deterministic randomness
+- **Tuning:** `shared/configs/gear_rules.json` sets `criticalChancePercent` (10) and `criticalDamageMultiplier` (2). The shared schema and validator constrain chance to 0–100 and multiplier to at least 1.
+- **Seed:** a wave's persistent ID is UTF-8 encoded, folded with 32-bit FNV-1a and passed through shared `mixSeed32`. The session's master seed defaults to the initial wave's stable-ID seed; each wave starts with `mixSeed32(masterSeed XOR currentWaveSeed)`. An explicit master seed is supported for fixtures and reproducible runs.
+- **Draw order:** after movement and attack scheduling, scheduled unit, projectile and fortress damage events are sorted by target ID, then attacker ID (projectile attacker IDs are negative). Each event consumes exactly one `SeededRandom.nextInt(100)` when chance is greater than zero. A successful roll multiplies raw damage before armor, reduction and shield calculations. Zero chance consumes no draws. This ordered batch makes simultaneous hits independent of container iteration order.
+- **Scope:** Wrench Quake's direct area damage and control effects do not roll criticals; it is a separately validated special command. Critical-hit entities and RNG state/draw count are recorded in the dedicated `boss-wave-seeded-critical-rolls` trace.
+- **Compatibility:** legacy scenarios without criticals keep their previous trace hashes; Dart and C# reproduce all nine shared traces.
 
 ## Hero
 - **Lane commands:** move between lanes.
@@ -47,6 +54,5 @@ Updated 2026-11-30. Implemented identically in `unity/Assets/Game/Core/CombatSim
 - **Hash:** traces append `P{id}:{lane}:{pos};` per live projectile.
 
 ## Not implemented yet
-- Critical hits and other random combat rolls (they must use the shared `SeededRandom`, in a documented order, with new trace scenarios).
 - Additional status-effect types and authored sources beyond Wrench Quake. Arcing or splash projectiles (mortars).
 - Ranged enemy behavior beyond attack range.

@@ -101,6 +101,7 @@ namespace Gearbound.Core
         private int nextSpawnIndex;
         private int waveStartTick;
         private int nextEnemyId = 1000;
+        private readonly uint combatSeed;
         public GearBoard Board { get; }
         public GearNetworkResult Network { get; private set; }
         public CombatSimulation Combat { get; }
@@ -141,13 +142,14 @@ namespace Gearbound.Core
 
         public BattleSession(GearBoard board, GearNetworkResult network, WaveDefinition wave, int heroId = 1,
             CombatSimulation combat = null, GearOutputSystem outputs = null, IEnumerable<WaveDefinition> laterWaves = null,
-            HeroSpecial special = null, bool heroRecovers = true, HeroRecovery recovery = null)
+            HeroSpecial special = null, bool heroRecovers = true, HeroRecovery recovery = null, uint? combatSeed = null)
         {
             Special = special ?? HeroSpecial.Rivet;
             Recovery = heroRecovers ? recovery ?? HeroRecovery.Rivet : null;
             Board = board ?? throw new ArgumentNullException(nameof(board));
             Network = network ?? throw new ArgumentNullException(nameof(network));
             if (wave == null) throw new ArgumentNullException(nameof(wave));
+            this.combatSeed = combatSeed ?? SeededRandom.SeedFromStableId(wave.Id);
             var all = new List<WaveDefinition> { wave };
             if (laterWaves != null) all.AddRange(laterWaves.Select(w => w ?? throw new ArgumentNullException(nameof(laterWaves))));
             waves = all;
@@ -173,6 +175,7 @@ namespace Gearbound.Core
             }
             else if (Phase != BattlePhase.Preparation) return false;
             Phase = BattlePhase.Combat;
+            Combat.ResetRandomSeed(SeededRandom.MixSeed32(combatSeed ^ SeededRandom.SeedFromStableId(CurrentWave.Id)));
             return true;
         }
 
