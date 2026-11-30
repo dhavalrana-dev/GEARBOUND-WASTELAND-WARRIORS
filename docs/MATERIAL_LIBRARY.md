@@ -61,6 +61,8 @@ Each ramp lists base, shadow and highlight hex values, plus an accent where one 
 
 **Painted material sheet concept:** `assets-source/style-bible/style_material_library_v001.png` (1536×1024), generated 2026-11-30. It arranges the 15 materials in five columns and three rows; each card shows a sphere, cube and gear-tooth form with a gameplay-scale thumbnail. `assets-source/style-bible/material_library_sheet_v001.html` gives the row-major material names and palette ramps.
 
+**Review packet:** `assets-source/style-bible/material_library_review_v001.html` gathers the painted sheet, exact ramp legend and open visual checks. It is a review aid only; the individual material sheet remains a `concept` until technical, visual, in-engine and owner review are complete.
+
 This is a review concept, not the final layered PSD or the approved sheet. It still needs visual comparison against the exact ramps and wear rules, a layered source, and review in the actual benchmark scene. Image-generation terms must be confirmed before the asset can move to `approved_concept`.
 
-**Approval:** the sheet is approved at ART-01. After that, the IDs in this table are the vocabulary for manifest notes and prompts.
+**Approval:** once the owner approves the sheet at ART-01, the IDs in this table become the vocabulary for manifest notes and prompts. That individual sheet approval remains open.

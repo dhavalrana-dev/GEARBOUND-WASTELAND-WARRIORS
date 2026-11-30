@@ -123,7 +123,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [x] 4.9 Working visual reference board (GB-040)
     - Evidence: `assets-source/style-bible/reference_board_v001.html` plus `industrial-comic-style-study_v001.png`; manifest records `style_reference_board` and `style_mood_board` at `concept`. The image is an unapproved ART-01 study; it does not complete approval or production gates (sessions 21–22)
   - [ ] 4.10 Painted material library sheet approved (`style_material_library`, `MATERIAL_LIBRARY.md`)
-    - Session 32: generated `style_material_library_v001.png` as a 15-material concept sheet and added a row-major legend. It is not the layered source or an approved asset; visual/ramp review, tool terms and benchmark integration remain open.
+    - Session 32: generated `style_material_library_v001.png` as a 15-material concept sheet and added a row-major legend. Session 52 adds `assets-source/style-bible/material_library_review_v001.html` with palette guardrails and review checks. It is not the layered source or an approved asset; visual/ramp review, tool terms, in-engine benchmark integration and owner approval remain open.
   - [ ] 4.3 ART-01 visual direction approved (GB-040)
     - Owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. The ART-01 package remains incomplete: board and material studies are still concepts, and the portrait/landscape gameplay compositions are unapproved concepts.
   - [ ] 4.4 ART-02 Rivet master approved (GB-041)

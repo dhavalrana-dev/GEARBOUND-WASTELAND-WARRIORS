@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEARBOUND · Material library review</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #172127; --panel: #222f35; --line: #526168;
+      --cream: #f1e2c4; --muted: #b9c3bf; --amber: #e2ad59; --teal: #76b9b3;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 50% -15%, #435158, var(--ink) 65%); color: var(--cream); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+    main { width: min(1400px, 100%); margin: auto; padding: clamp(18px, 4vw, 52px); }
+    .eyebrow { color: var(--teal); font-size: .76rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.05; letter-spacing: -.035em; }
+    h2 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+    p { color: var(--muted); }
+    .notice { margin: 22px 0; padding: 15px 18px; border: 1px solid #a68142; border-left: 5px solid var(--amber); border-radius: 8px; background: #493d2a; color: #fff0cb; }
+    .notice strong { color: #f0ca76; }
+    section { margin: 38px 0; }
+    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .head p { margin: 0; font-size: .9rem; }
+    .art { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; background: #b9b3a7; }
+    .link { display: inline-block; margin-top: 12px; color: #f0c878; }
+    .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+    .checks li { min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); }
+    .checks strong { display: block; margin-bottom: 4px; color: var(--cream); }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 8px; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--amber); background: var(--panel); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+    td { color: var(--muted); background: #202c32; }
+    code { color: #d9e9df; }
+    .decision { padding: 14px 17px; border-left: 4px solid var(--teal); background: var(--panel); }
+    footer { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+    @media(max-width:700px) { main { padding: 18px 14px; } .checks { grid-template-columns: 1fr; } .head { align-items: flex-start; flex-direction: column; gap: 0; } th, td { padding: 9px 7px; font-size: .82rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">GEARBOUND · Phase 04 · ART-01</div>
+    <h1>Material library review</h1>
+    <p>A focused review page for the 15-material concept sheet. The palette values below remain the authored source of truth in <code>docs/MATERIAL_LIBRARY.md</code>; the painted image is an unapproved visual study.</p>
+    <div class="notice"><strong>Status: concept only.</strong> This packet does not approve the painted sheet, its colors, a layered source or any production asset. ART-01 material approval and ART-B integration remain open.</div>
+  </header>
+
+  <section>
+    <div class="head"><h2>Painted concept sheet</h2><p>Five columns × three rows · generated 2026-11-30</p></div>
+    <img class="art" src="style_material_library_v001.png" alt="Fifteen concept material studies showing a sphere, cube, gear tooth and gameplay-scale example">
+    <a class="link" href="material_library_sheet_v001.html">Open the exact-ID and color-ramp legend</a>
+  </section>
+
+  <section>
+    <div class="head"><h2>Review checks</h2><p>Evaluate in the benchmark context before approval</p></div>
+    <ul class="checks">
+      <li><strong>Ramp match</strong>Does each painted base, shadow and highlight correspond to its exact documented hex values? Check highlights as small hard-edged planes and shadows as one cooler cel step.</li>
+      <li><strong>Material distinction</strong>Can copper and rusted machinery be told apart? Are brass and Energy Gold distinct in hue and function?</li>
+      <li><strong>Gameplay scale</strong>Do each material's silhouette marks survive reduction to the in-game size without texture noise or tiny unreadable detail?</li>
+      <li><strong>Actor separation</strong>Do sand and weathered concrete maintain the required 3:1 edge contrast behind actors in each lane?</li>
+      <li><strong>Shape and wear</strong>Are highlights placed on upper-left planes and wear limited to believable edges, corners, handles and joints?</li>
+      <li><strong>Production readiness</strong>A layered source, technical checks, in-engine benchmark integration, tool-term confirmation and owner review are still required.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><h2>Palette guardrails</h2><p>Preserve gameplay meaning and tactile value separation</p></div>
+    <table>
+      <thead><tr><th>Pair or use</th><th>Direction</th><th>Review status</th></tr></thead>
+      <tbody>
+        <tr><td>Copper / rusted machinery</td><td>Copper is more saturated and carries teal patina; rust leans toward brown-orange and old paint.</td><td>Check on the painted sheet and a Copperwash gameplay crop.</td></tr>
+        <tr><td>Brass / Energy Gold</td><td>Brass is a material; Energy Gold is a functional state and may glow.</td><td>Keep color and shape cues distinct.</td></tr>
+        <tr><td>Sand / weathered concrete</td><td>Use pale warm grounds with dark actor outlines and sparse, form-following marks.</td><td>Measure 3:1 edge contrast in the live lanes.</td></tr>
+        <tr><td>Material ramps</td><td>Base, one cooler/darker shadow step and a restrained upper-left highlight.</td><td>Verify against the exact documented values.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="decision">
+    <strong>Owner review needed:</strong> confirm whether this painted-sheet direction is suitable for ART-01 after inspecting the ramp match, material distinctions and gameplay-scale examples. Approval of the overall visual identity alone does not approve this individual sheet.
+  </section>
+
+  <footer>Offline review aid · 2026-11-30 · Source image and exact ramp legend are project-owned concept files under <code>assets-source/style-bible/</code>. See manifest provenance and image-generation terms before changing asset status.</footer>
+</main>
+</body>
+</html>
