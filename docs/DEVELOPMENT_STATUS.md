@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-slagback-bruiser-concept`, based on `main` after PR #36 merged. PR #37's Rivet material callouts and PR #34's five starter-gear icon concepts are merged; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear, Scrap Raider, Rustrunner and Slagback Bruiser concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/phase04-slagback-bruiser-concept`, PR #38 against `main`; PR #36 is merged. PR #37's Rivet material callouts and PR #34's five starter-gear icon concepts are merged; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear, Scrap Raider, Rustrunner and Slagback Bruiser concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -39,6 +39,7 @@ The entries below name the branch each item was built on; all of them are merged
 ### 2026-11-30 session 43 (Phase 04 Slagback Bruiser concept)
 - Generated and visually inspected a provisional front, right-facing three-quarter and right-side view sheet for `raider.bruiser` at 1752×897. The concept has a low, heavy stance, broad slab armor and oversized empty fists; it introduces no weapon or runtime design decision.
 - Registered `chr_raider_bruiser_concept` as `concept` with measured dimensions, provenance and prompt. Owner review, remaining Copperwash enemy/environment/fortress concepts, in-engine validation and ART-B remain open.
+- Committed as `dbe96bf` using `dhaval.rana@hotmail.com`, pushed on `codex/phase04-slagback-bruiser-concept`, and opened as PR #38 against `main`.
 - Phase 04 remains in progress; no approval gate or phase-progress subtask was completed.
 
 ### 2026-11-30 session 42 (Phase 04 Rustrunner concept)
