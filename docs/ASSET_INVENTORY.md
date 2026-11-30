@@ -5,7 +5,7 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 338 records: 315 `planned` and 23 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, the nine Rivet concepts, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies and a provisional Scrapmaw sheet). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 339 records: 315 `planned` and 24 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, the nine Rivet concepts, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, a provisional Scrapmaw sheet and one Copperwash composition study). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
@@ -18,7 +18,7 @@
 | Animations | 50 | Rivet 13 (8 P0, 5 P1), units and enemies 5 each, Scrapmaw 7 |
 | Gears and overlays | 33 + 6 | 5 layers per gear, tier 2/3 wheels for mergeable gears, 6 shared state overlays; five Tier 1 icon concepts now exist |
 | Board UI and screens | 13 + 3 | Frame, slots, overlays, drag preview, purchase card, reroll, sell, undo; benchmark screen compositions for the HUD, gear shop and victory |
-| Environment | 7 layers + 18 props | Copperwash (§16–17) |
+| Environment | 7 layers + 18 props + 1 composition concept | Copperwash (§16–17); composition study is not a production layer |
 | Fortress | 7 | Base plus 6 state overlays |
 | VFX | 15 | §19 list |
 | UI panels, buttons, icons | 5 + 7 + 32 | 6 currency icons, 26 HUD and system icons |

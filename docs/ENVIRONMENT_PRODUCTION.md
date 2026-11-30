@@ -1,6 +1,6 @@
 # Environment production
 
-**Version:** 1.0 (2026-11-28). It replaces art direction v2 §16–18. **Status:** proposed; no environment art exists.
+**Version:** 1.0 (2026-11-28). It replaces art direction v2 §16–18. **Status:** proposed; a provisional Copperwash composition concept exists, but no production environment layers or approved environment scene exist.
 **Order:** **Copperwash Pass first.** Its approved benchmark sets the standard. Ironwood Frontier, The Sunken Yard and later regions are not painted until the Copperwash benchmark is approved.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `MATERIAL_LIBRARY.md`, `RENDERING_ARCHITECTURE.md`, `VISUAL_PERFORMANCE_BUDGET.md`, `ASSET_GENERATION_PROMPTS.md`.
 
@@ -63,6 +63,8 @@ Never export every layer at source resolution. The runtime sizes come from `VISU
 - an enemy entrance on the right (a raider gate built of scrap);
 - the lane strips, with subtle wear marks along them;
 - lane-boundary cues: painted guide stones, never strong lines.
+
+**Concept study status:** `env_copperwash_visual_concept` is a single flattened composition study, not an exportable layer stack. It does not complete the seven-layer environment, settle the provisional `region.copperwash` owner (ART-ID-02), pass production validation, or approve the Copperwash scene. The ART-B benchmark and owner review remain open.
 
 ## 4. Fortress: the Wayfarer
 
