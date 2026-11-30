@@ -209,7 +209,7 @@ Updated 2026-11-28.
 6. Mechanical gear artwork: five Tier 1 icon concepts now exist for the shared starter IDs; all five layered masters, tiers 1–3, state layers and ART-B review remain.
 7. Copperwash environment and fortress concepts.
 8. Illustrated portrait and landscape gameplay compositions.
-9. **Visual benchmark (ART-B):** the 14-element scene, in-engine (Flutter), in portrait and landscape, with a first device reading.
+9. **Visual benchmark (ART-B):** the 14-element scene, in-engine (Flutter), in portrait and landscape, with a first device reading. Offline readiness matrix: `assets-source/style-bible/artb_readiness_review_v001.html`; this does not replace scene integration or approval.
 10. Refine the detailed asset inventory from the benchmark (341 records now: 304 planned, 37 concepts).
 
 **Deliverables:** an approved style bible and material library, Rivet's master, gear masters, the Copperwash master, compositions, the approved benchmark, an asset inventory (**`ASSET_INVENTORY.md`, formerly `PRODUCTION_ASSET_INVENTORY.md`; `shared/art/asset_manifest.json`**) and prompts.

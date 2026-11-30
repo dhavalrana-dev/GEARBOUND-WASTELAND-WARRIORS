@@ -147,7 +147,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
     - Gates Phase 05: no full-scale production before this box is ticked
-    - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured.
+    - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured. Session 63 adds `assets-source/style-bible/artb_readiness_review_v001.html`, an offline 14-element readiness matrix; it is planning evidence only and does not pass the gate.
     - Sessions 54–61: added concept-only Scrapstorm portrait card, emblem, landscape banner, progress-track background, locked/ready/claimed milestone markers, completion badge, earned token and locked/expired treatments, alongside the fixed-content star-chest state sheet. Session 62 adds `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html` as an offline review aid. Owner/art review, runtime event wiring, chest animation, full benchmark integration and physical-device reading remain open.
   - _Requirements: 4_
 

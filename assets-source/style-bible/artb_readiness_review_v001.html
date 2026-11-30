@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ART-B Readiness Review · GEARBOUND</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", Arial, sans-serif; background: #171d24; color: #edf0ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 78% 0, #35414a 0, #171d24 58%); }
+    main { width: min(1280px, 100%); margin: auto; padding: 32px 22px 56px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 3rem); }
+    h2 { margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #53606a; }
+    p { line-height: 1.5; }
+    .lede { max-width: 82ch; color: #c1cbd0; }
+    .gate { padding: 15px 18px; border-left: 4px solid #d99e4e; background: #292d2d; line-height: 1.5; }
+    .gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .gate-item { padding: 14px; border: 1px solid #48535a; border-radius: 8px; background: #222a31; }
+    .open { color: #f1c377; font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    a { color: #f1c377; }
+    .links a { padding: 8px 11px; border: 1px solid #65747b; border-radius: 6px; text-decoration: none; }
+    .table-wrap { overflow-x: auto; border: 1px solid #48535a; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; background: #20272d; }
+    th, td { padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #48535a; line-height: 1.4; }
+    th { background: #313a40; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { min-width: 165px; font-weight: 650; }
+    code { color: #f1c377; overflow-wrap: anywhere; }
+    footer { margin-top: 26px; color: #bec9cd; font-size: .92rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ART-B visual benchmark readiness</h1>
+  <p class="lede">A review matrix for the first visual benchmark of GEARBOUND: Wasteland Warriors. It maps the 14 benchmark elements in the asset inventory to their minimum live-scene state. This page is an offline planning and review aid, not a benchmark capture or approval.</p>
+  <p class="gate"><strong>Gate status: <span class="open">OPEN · benchmark scene not assembled</span></strong><br>The owner-approved Tactile Industrial Comic 2.5D direction does not approve the material sheet, Rivet master, individual concepts, or ART-B. Keep each asset at its recorded manifest status. Do not start full-scale production until ART-B is approved.</p>
+
+  <h2>Preconditions</h2>
+  <section class="gates">
+    <div class="gate-item"><span class="open">OPEN · ART-01</span><br>Complete and review the visual reference board, material library and composition rules.</div>
+    <div class="gate-item"><span class="open">OPEN · ART-02</span><br>Approve the Rivet master and settle the open identity decision recorded as ART-ID-06.</div>
+    <div class="gate-item"><span class="open">OPEN · Runtime scene</span><br>Assemble the representative scene in Flutter from only validated, licensed assets and data-driven UI.</div>
+    <div class="gate-item"><span class="open">OPEN · Orientation/device</span><br>Review portrait and landscape and record one representative device reading before sign-off.</div>
+  </section>
+
+  <h2>Benchmark elements</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Element</th><th>Required records / evidence</th><th>Minimum benchmark state</th><th>Readiness</th></tr></thead>
+    <tbody>
+      <tr><td>Rivet</td><td><code>chr_rivet_concept_*</code>, parts, rig, idle and light attack</td><td>Approved master; rigged idle and attack in engine</td><td class="open">OPEN</td></tr>
+      <tr><td>Rivetguard</td><td>Concept, part set, idle, walk, attack</td><td>Animated in engine</td><td class="open">OPEN</td></tr>
+      <tr><td>Representative enemies</td><td><code>raider.basic</code>, <code>raider.bruiser</code>, <code>boss.scrapmaw</code>, part sets, Scrapmaw wind-up</td><td>Animated in engine, including boss telegraph</td><td class="open">OPEN</td></tr>
+      <tr><td>Starter gear catalogue</td><td>Five gears, layers, tier 2/3 wheels and six state overlays</td><td>All states readable on the live board</td><td class="open">OPEN</td></tr>
+      <tr><td>Mechanical board</td><td><code>ui_board_*</code></td><td>Live drag, merge and invalid states</td><td class="open">OPEN</td></tr>
+      <tr><td>Fortress</td><td><code>fortress_wayfarer_*</code></td><td>Base, damaged and producing overlays</td><td class="open">OPEN</td></tr>
+      <tr><td>Copperwash battlefield</td><td>Seven <code>env_copperwash_*</code> layers and six or more props</td><td>Layered in engine with the actors</td><td class="open">OPEN</td></tr>
+      <tr><td>Combat VFX</td><td>Melee hit, unit deploy, projectile impact, boss warning and enemy defeat</td><td>Pooled and timed to simulation events</td><td class="open">OPEN</td></tr>
+      <tr><td>Gear shop</td><td>Gear shop screen, purchase card, cost badge and reroll button</td><td>Live offers and actions</td><td class="open">OPEN</td></tr>
+      <tr><td>Gameplay HUD</td><td>Gameplay screen, HUD strip and icons</td><td>Live session values</td><td class="open">OPEN</td></tr>
+      <tr><td>Victory screen</td><td>Victory screen and star-milestone chest</td><td>Distinct optional rewarded-ad bonus state</td><td class="open">OPEN</td></tr>
+      <tr><td>Campaign map</td><td>Copperwash region, landmark, route path and node states</td><td>Nodes 1–5 with real progress</td><td class="open">OPEN</td></tr>
+      <tr><td>Scrapstorm event card</td><td>Card, emblem, banner, track, milestone, completion badge, token, locked/expired treatment</td><td>Artwork pairs with code-rendered title, timer, rewards and progress</td><td class="open">OPEN</td></tr>
+      <tr><td>Reward chest</td><td><code>ui_reward_chest_star_milestone</code></td><td>Closed, anticipation and open states; animation still required</td><td class="open">OPEN</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Related review material</h2>
+  <nav class="links" aria-label="Related review pages">
+    <a href="../characters/rivet/concepts/chr_rivet_art02_review_v001.html">Rivet ART-02 review</a>
+    <a href="material_library_review_v001.html">Material library review</a>
+    <a href="composition_review_v001.html">Composition review</a>
+    <a href="../ui/events/concepts/scrapstorm_event_art_review_v001.html">Scrapstorm event-art review</a>
+    <a href="../../../docs/ASSET_INVENTORY.md">Asset inventory</a>
+    <a href="../../../docs/ASSET_VALIDATION_GUIDE.md">Asset validation guide</a>
+  </nav>
+
+  <h2>Sign-off evidence required</h2>
+  <p>Record reviewer and date, accepted asset revisions, portrait and landscape review, in-engine screenshots, device and performance reading, accessibility/readability notes, source and license checks, and any follow-up changes. Only then can the owner update acceptance evidence and status in <code>shared/art/asset_manifest.json</code> and close the ART-B task. No sign-off is recorded on this page.</p>
+  <footer>Source of truth: <code>docs/ASSET_INVENTORY.md</code>, <code>docs/ART_DIRECTION.md</code> and <code>shared/art/asset_manifest.json</code>. Current development status is recorded in <code>docs/DEVELOPMENT_STATUS.md</code>.</footer>
+</main>
+</body>
+</html>
