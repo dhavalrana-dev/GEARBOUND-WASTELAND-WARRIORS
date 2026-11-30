@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-scrapstorm-art-review`, based on `main` after PR #56 merged. Session 62 adds an offline review gallery/checklist for the complete Scrapstorm concept set; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-scrapstorm-art-review`, PR [#57](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/57) against `main`, based on `main` after PR #56 merged. Session 62 adds an offline review gallery/checklist for the complete Scrapstorm concept set; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Added `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html`, an offline responsive gallery for the eight Scrapstorm concepts with checks for state distinction, mobile crops, dynamic text, product truth, technical fit and sign-off evidence.
 - The page is a review aid only. All eight records remain `concept`; ART-B, owner/art approval and runtime integration remain open. The manifest count is unchanged at 341 records (304 planned, 37 concepts).
 - PR #56, containing the landscape banner concept, merged to `main` before this session. `git diff --check` passed; no game build, runtime or device validation was performed.
-- Content commit: `bdab38c` (`docs: add Scrapstorm art review gallery`), authored with `dhaval.rana@hotmail.com`; carried by PR #57.
+- Published as [PR #57](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/57). Content commit: `bdab38c` (`docs: add Scrapstorm art review gallery`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 61 (Phase 04 Scrapstorm landscape banner)
 - Generated and visually inspected a full-bleed 1672×941 landscape background concept: quiet left-side negative space for code-rendered title/timer, with a copper-lit dust and scrap vortex on the right.
