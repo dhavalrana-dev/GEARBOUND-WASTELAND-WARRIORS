@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase03-combat-hud` at `0a8f39a`; PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The ART-01/ART-B visual approval gate remains open.
+- **Current checkout:** `codex/phase03-device-check`; PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 32 (owner approval of visual direction; ART-01 material study)
+- The owner approved the Tactile Industrial Comic 2.5D art direction. This records direction approval only; individual studies and the ART-B benchmark are not passed or marked approved.
+- Generated and inspected a 1536×1024, 15-card material-library concept sheet with sphere/cube/gear-tooth examples and gameplay-scale thumbnails. Added a row-major HTML legend and saved the full prompt. Manifest record `style_material_library` is now `concept`, with measured dimensions and generation provenance; image-tool terms remain to be confirmed before `approved_concept`.
+- ART-B remains open: no full Flutter benchmark scene has been assembled in portrait/landscape, and no physical-device performance reading has been taken. Phase 05 production remains gated.
+
 ### 2026-11-30 session 31 (Phase 03 task 3.12: partial emulator check)
 - Built the Flutter profile APK, installed it and launched it on the `Pixel_10_Pro_XL` x86_64 Android 17/API 37 emulator. The portrait preparation screen loaded and showed the combat HUD (fortress health, wave progress, powered outputs and shop state).
 - The mission was not advanced into combat. Bounded shop rolls did not offer the Spark Turret, so no projectile feel was assessed; no Scrapmaw encounter was reached, so telegraph timing was not assessed. No latency, frame-rate or device-performance measurements were made.

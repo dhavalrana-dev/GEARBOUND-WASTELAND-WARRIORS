@@ -2,7 +2,7 @@
 
 **Document version:** 3.0 (2026-11-28). It replaces v2.0, "Industrial Comic 2.5D".
 **Official visual identity: TACTILE INDUSTRIAL COMIC 2.5D.**
-**Status:** proposed production direction. No production art has been approved. Two ART-01 studies are at `concept`: the working HTML reference board (`assets-source/style-bible/reference_board_v001.html`) and one illustrated mood board (`assets-source/style-bible/industrial-comic-style-study_v001.png`). Both await owner review.
+**Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. No production art or ART-B benchmark has been approved. The HTML reference board, illustrated mood board and new painted material-sheet study remain concepts; the complete ART-01 package and in-engine benchmark evidence are still open.
 **Platforms:** Android and iOS. **Rendering:** Unity 6.3 LTS (reference) and Flutter/Flame.
 
 > **Repository reconciliation** (2026-11-27, still current):
@@ -115,9 +115,9 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 |---|---|---|---|---|
 | 1 | Inspect the latest repository | — | 04 | **Done** (session 21) |
 | 2 | Reconcile existing documentation | — | 04 | **Done** (session 21: v3 docs, inventory rename, roadmap, backlog, risks, parity) |
-| 3 | Establish the updated visual direction | ART-01 | 04 | **Documented, proposed**; needs owner approval |
-| 4 | Create the visual reference board | ART-01 | 04 | **Working HTML board and illustrated mood-board study created** (concept); both await owner review |
-| 5 | Define materials and colors | ART-01 | 04 | **Defined, proposed** (`MATERIAL_LIBRARY.md`, palette); the painted material sheet is still needed |
+| 3 | Establish the updated visual direction | ART-01 | 04 | **Direction approved by owner (2026-11-30)**; full ART-01 package remains open |
+| 4 | Create the visual reference board | ART-01 | 04 | **Working HTML board and illustrated mood-board study created** (concept); individual artifacts remain unapproved |
+| 5 | Define materials and colors | ART-01 | 04 | **Defined, proposed** (`MATERIAL_LIBRARY.md`, palette); painted material sheet concept created, review and source work remain |
 | 6 | Approve Rivet's character master | ART-02 | 04 | Not started |
 | 7 | Approve mechanical gear artwork | ART-04 (benchmark part) | 04 | Not started |
 | 8 | Approve the Copperwash environment | ART-04 (benchmark part) | 04 | Not started |
@@ -139,9 +139,9 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 
 | Gate | Deliver | Exit | Status |
 |---|---|---|---|
-| ART-01 Visual direction | Reference board, illustrated mood board, palette, material sheet, character/environment/UI style, compositions | One coherent direction, approved by the owner | Not passed (both boards are concepts; material sheet and compositions still need art; owner review pending) |
+| ART-01 Visual direction | Reference board, illustrated mood board, palette, material sheet, character/environment/UI style, compositions | One coherent direction, approved by the owner | Direction approved 2026-11-30; complete gate not passed (the boards and material-sheet study remain concepts; illustrated screen compositions are missing) |
 | ART-02 Rivet master | Turnaround, near/far limb sheet, proportions, color, weapon, expressions | Identity, anatomy and perspective consistent | Not started |
-| ART-B Visual benchmark | The §6 scene in portrait and landscape, in-engine | Standards approved; first device reading | Not started |
+| ART-B Visual benchmark | The §6 scene in portrait and landscape, in-engine | Standards approved; first device reading | Not passed; scene not assembled in-engine and no first physical-device reading exists |
 | ART-03 Rig and animation | Skeleton, pivots, P0 clips, metadata | No gaps, draw-order errors or detached weapons; events aligned | Not started |
 | ART-04 Mechanical and environment | Full starter gears, board, Copperwash, fortress, units | Coherent battlefield at production scale | Not started |
 | ART-05 UI and engagement | Map, workshop, HUD, events, rewards, shop, responsive layouts | Readable game and progression | Not started |
@@ -164,7 +164,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 - Engine-specific exports are produced separately where needed: atlas formats, compression, the Unity import settings.
 
 **Shared metadata:** `shared/art/`.
-- `asset_manifest.json` exists (schema enforced, 337 records: 335 planned and 2 concepts).
+- `asset_manifest.json` exists (schema enforced, 337 records: 334 planned and 3 concepts as of 2026-11-30).
 - `projection.json`, `character_rigs.json`, `animation_catalog.json`, `environment_layers.json`, `atlases.json` and `ui_tokens.json` are planned (`RENDERING_ARCHITECTURE.md` §2).
 
 **Naming:**

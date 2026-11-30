@@ -117,14 +117,15 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 337 records, 335 `planned` and 2 `concept` (GB-048, GB-040)
+  - [x] 4.2 Asset manifest, schema and validator rules: 337 records, 334 `planned` and 3 `concept` (session 32 refresh)
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
     - Evidence: `assets-source/style-bible/reference_board_v001.html` plus `industrial-comic-style-study_v001.png`; manifest records `style_reference_board` and `style_mood_board` at `concept`. The image is an unapproved ART-01 study; it does not complete approval or production gates (sessions 21–22)
   - [ ] 4.10 Painted material library sheet approved (`style_material_library`, `MATERIAL_LIBRARY.md`)
+    - Session 32: generated `style_material_library_v001.png` as a 15-material concept sheet and added a row-major legend. It is not the layered source or an approved asset; visual/ramp review, tool terms and benchmark integration remain open.
   - [ ] 4.3 ART-01 visual direction approved (GB-040)
-    - Mood-board and diagram-board concepts exist; owner review, painted material sheet and illustrated screen compositions remain
+    - Owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. The ART-01 package remains incomplete: board and material studies are still concepts, and illustrated screen compositions remain.
   - [ ] 4.4 ART-02 Rivet master approved (GB-041)
   - [ ] 4.5 Concepts for enemies, starter gears, the Copperwash environment and the fortress
   - [ ] 4.6 Portrait and landscape compositions
@@ -133,6 +134,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [ ] 4.11 Gear masters for the 5 starter gears, tiers 1–3 and state layers approved
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
     - Gates Phase 05: no full-scale production before this box is ticked
+    - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured.
   - _Requirements: 4_
 
 - [ ] 5. Phase 05 — Production vertical slice

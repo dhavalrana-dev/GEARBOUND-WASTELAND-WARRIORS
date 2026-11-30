@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gearbound — Material Library Concept</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; background: #1b2228; color: #f1e2c5; }
+    body { max-width: 1440px; margin: 0 auto; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.4rem); letter-spacing: .04em; }
+    p { color: #afc4bf; line-height: 1.55; }
+    .notice { border-left: 4px solid #f4bf4f; padding: 10px 14px; background: #263238; }
+    img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 20px 0; }
+    .legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .material { background: #263238; border: 1px solid #43545b; border-radius: 10px; padding: 12px; min-width: 0; }
+    .material h2 { margin: 0 0 8px; font-size: 1rem; }
+    .id { color: #afc4bf; font: .78rem ui-monospace, monospace; overflow-wrap: anywhere; }
+    .ramp { display: flex; gap: 5px; margin-top: 10px; }
+    .chip { flex: 1; height: 20px; border-radius: 4px; border: 1px solid #ffffff24; }
+    .caption { font-size: .75rem; color: #afc4bf; margin-top: 6px; }
+    @media (max-width: 800px) { .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); } body { padding: 16px; } }
+    @media (max-width: 480px) { .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <h1>Material Library — Concept Sheet</h1>
+  <p class="notice">Owner-approved direction: Tactile Industrial Comic 2.5D. This image is a concept study only; color ramps, source layering, asset approval and ART-B integration are still pending.</p>
+  <p>Image cards read left-to-right, top-to-bottom. Each card explores the same material on a sphere, cube and gear tooth, followed by gameplay-scale thumbnails.</p>
+  <img src="style_material_library_v001.png" alt="Fifteen painted material swatches arranged in five columns and three rows, each showing a sphere, cube, gear tooth and small-scale examples">
+  <section class="legend" aria-label="Material card legend">
+    <article class="material"><h2>01 · Painted steel</h2><div class="id">mat_painted_steel</div><div class="ramp"><i class="chip" style="background:#4E7896"></i><i class="chip" style="background:#2F4C66"></i><i class="chip" style="background:#9CC0D2"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>02 · Gunmetal</h2><div class="id">mat_gunmetal</div><div class="ramp"><i class="chip" style="background:#3F4B57"></i><i class="chip" style="background:#252D36"></i><i class="chip" style="background:#8A98A6"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>03 · Brass</h2><div class="id">mat_brass</div><div class="ramp"><i class="chip" style="background:#C99A4E"></i><i class="chip" style="background:#8A6430"></i><i class="chip" style="background:#F1D894"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>04 · Copper</h2><div class="id">mat_copper</div><div class="ramp"><i class="chip" style="background:#C26A3E"></i><i class="chip" style="background:#7E3F25"></i><i class="chip" style="background:#F0A877"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>05 · Rusted machinery</h2><div class="id">mat_rusted_machinery</div><div class="ramp"><i class="chip" style="background:#9A5A3A"></i><i class="chip" style="background:#5E3426"></i><i class="chip" style="background:#C98A5E"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>06 · Weathered concrete</h2><div class="id">mat_weathered_concrete</div><div class="ramp"><i class="chip" style="background:#B9AE9C"></i><i class="chip" style="background:#8A8273"></i><i class="chip" style="background:#E2D8C4"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>07 · Industrial glass</h2><div class="id">mat_industrial_glass</div><div class="ramp"><i class="chip" style="background:#6FA9B6"></i><i class="chip" style="background:#3C6E7D"></i><i class="chip" style="background:#E8F4F2"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>08 · Canvas</h2><div class="id">mat_canvas</div><div class="ramp"><i class="chip" style="background:#B49A6E"></i><i class="chip" style="background:#7F6A48"></i><i class="chip" style="background:#DCC79C"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>09 · Leather</h2><div class="id">mat_leather</div><div class="ramp"><i class="chip" style="background:#7A4B32"></i><i class="chip" style="background:#4C2C1E"></i><i class="chip" style="background:#B07A54"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>10 · Rubber</h2><div class="id">mat_rubber</div><div class="ramp"><i class="chip" style="background:#3A3634"></i><i class="chip" style="background:#222020"></i><i class="chip" style="background:#6E6864"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>11 · Mechanical energy</h2><div class="id">mat_mechanical_energy</div><div class="ramp"><i class="chip" style="background:#F4BF4F"></i><i class="chip" style="background:#D98A2B"></i><i class="chip" style="background:#FFF3C4"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>12 · Sand</h2><div class="id">mat_sand</div><div class="ramp"><i class="chip" style="background:#D8B98B"></i><i class="chip" style="background:#B0916A"></i><i class="chip" style="background:#F0DDB6"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>13 · Rock</h2><div class="id">mat_rock</div><div class="ramp"><i class="chip" style="background:#A0785A"></i><i class="chip" style="background:#6A4E3E"></i><i class="chip" style="background:#CFA683"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>14 · Vegetation</h2><div class="id">mat_vegetation</div><div class="ramp"><i class="chip" style="background:#6F8F4E"></i><i class="chip" style="background:#44603A"></i><i class="chip" style="background:#A9C46E"></i></div><div class="caption">Base · shadow · highlight</div></article>
+    <article class="material"><h2>15 · Water</h2><div class="id">mat_water</div><div class="ramp"><i class="chip" style="background:#3F8C9A"></i><i class="chip" style="background:#275E6E"></i><i class="chip" style="background:#BFE6E6"></i></div><div class="caption">Base · shadow · highlight</div></article>
+  </section>
+</body>
+</html>
