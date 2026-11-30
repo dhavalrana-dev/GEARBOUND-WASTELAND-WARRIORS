@@ -51,7 +51,7 @@ The benchmark is built and approved **before** any mass production (`ART_DIRECTI
 | Gameplay HUD | `ui_screen_gameplay_hud`, `ui_panel_hud_strip`, HUD icons | Live values from the session |
 | Victory screen | `ui_screen_victory`, `ui_reward_chest_star_milestone` | With a rewarded-ad bonus button in its distinct state |
 | Campaign map section | `ui_map_copperwash_region`, a landmark, the route path, the node states | Nodes 1–5 with real progress |
-| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem`, `ui_event_scrapstorm_banner_landscape`, `ui_event_scrapstorm_track_background`, `ui_event_scrapstorm_milestone_marker`, `ui_event_scrapstorm_completion_badge`, `ui_event_scrapstorm_token_icon`, `ui_event_scrapstorm_state_locked_expired` | Emblem, banner, portrait-card, progress-track, milestone-state, completion-badge, earned-token and locked/expired treatment concepts exist; dynamic title, timer, rewards and progress stay in code |
+| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem`, `ui_event_scrapstorm_banner_landscape`, `ui_event_scrapstorm_track_background`, `ui_event_scrapstorm_milestone_marker`, `ui_event_scrapstorm_completion_badge`, `ui_event_scrapstorm_token_icon`, `ui_event_scrapstorm_state_locked_expired` | Emblem, banner, portrait-card, progress-track, milestone-state, completion-badge, earned-token and locked/expired treatment concepts exist; offline review aid at `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html`; dynamic title, timer, rewards and progress stay in code |
 | Reward chest | `ui_reward_chest_star_milestone` | Closed, anticipation and open concept triptych exists; animation remains unbuilt |
 
 ## Open issues found while reconciling with game data

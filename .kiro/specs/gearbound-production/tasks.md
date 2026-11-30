@@ -148,7 +148,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
     - Gates Phase 05: no full-scale production before this box is ticked
     - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured.
-    - Sessions 54–57: added concept-only Scrapstorm portrait event-card, transparent emblem, progress-track background, locked/ready/claimed milestone-marker states and fixed-content star-chest state-sheet art. Owner/art review, runtime event wiring, chest animation, full benchmark integration and physical-device reading remain open.
+    - Sessions 54–61: added concept-only Scrapstorm portrait card, emblem, landscape banner, progress-track background, locked/ready/claimed milestone markers, completion badge, earned token and locked/expired treatments, alongside the fixed-content star-chest state sheet. Session 62 adds `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html` as an offline review aid. Owner/art review, runtime event wiring, chest animation, full benchmark integration and physical-device reading remain open.
   - _Requirements: 4_
 
 - [ ] 5. Phase 05 — Production vertical slice
