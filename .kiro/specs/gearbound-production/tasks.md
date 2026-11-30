@@ -127,7 +127,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [ ] 4.3 ART-01 visual direction approved (GB-040)
     - Owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. The ART-01 package remains incomplete: board and material studies are still concepts, and the portrait/landscape gameplay compositions are unapproved concepts.
   - [ ] 4.4 ART-02 Rivet master approved (GB-041)
-    - Sessions 33–50: neutral-pose, five-view turnaround, wrench-hammer, six-expression, proportion, color/material, action-pose, portrait, selection-illustration and near/far limb depth studies are recorded at `concept`. The complete master and owner review remain; ART-ID-06 gender decision stays open.
+    - Sessions 33–51: neutral-pose, five-view turnaround, wrench-hammer, six-expression, proportion, color/material, action-pose, portrait, selection-illustration and near/far limb depth studies are recorded at `concept`; `assets-source/characters/rivet/concepts/chr_rivet_art02_review_v001.html` gathers them for review. The complete master and owner review remain; ART-ID-06 gender decision stays open.
   - [ ] 4.5 Concepts for enemies, starter gears, the Copperwash environment and the fortress
     - Session 40: created Tier 1 icon concepts for all five shared starter gear IDs (`core.wayfarer`, `drive.coupler`, `boost.ratchet`, `unit.rivetguard`, `turret.spark`). Flattened icons only; enemy/environment/fortress concepts, layer masters, tier variants, owner review and ART-B validation remain open.
     - Session 41: added a provisional three-view Scrap Raider concept for `raider.basic`; other enemy concepts and the Copperwash/fortress studies remain.

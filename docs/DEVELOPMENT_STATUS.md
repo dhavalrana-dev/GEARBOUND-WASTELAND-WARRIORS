@@ -9,9 +9,14 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-rivet-limb-depth-concept`, PR #45 against `main`, based on `main` after PR #44 merged. This session adds a provisional Rivet near/far limb depth study at `concept`; the ART-02 master, owner review, ART-ID-06 gender decision, complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/phase04-art-benchmark-preparation`, based on `main` after PR #45 merged. This session adds an ART-02 concept review packet; all images remain concepts, and the ART-02 master, owner review, ART-ID-06 gender decision, complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 51 (ART-02 Rivet owner review packet)
+- Added a responsive, offline HTML review packet that gathers the ten current Rivet concept sheets in design order and states the decisions needed for ART-02 review.
+- The page is a navigation aid only. It does not alter concept status, approve the character master or resolve ART-ID-06. No game build, browser render check or runtime/device validation was performed.
+- PR #45, containing the prior limb-depth study, merged to `main` before this session.
 
 ### 2026-11-30 session 50 (ART-02 Rivet near/far limb depth concept)
 - Generated and visually inspected a 1536×1024 provisional limb-depth sheet using the existing turnaround and material library as references. It pairs a gameplay-facing pose with separate near/far arm and leg studies, preserving costume asymmetry and distinct perspective, occlusion and cel-step shading.
