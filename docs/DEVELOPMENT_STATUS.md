@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-scrapstorm-milestone-concept`, based on `main` after PR #51 merged. This session adds locked/ready/claimed Scrapstorm milestone-marker concepts; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-scrapstorm-milestone-concept`, PR #52 against `main`, based on `main` after PR #51 merged. This session adds locked/ready/claimed Scrapstorm milestone-marker concepts; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -17,6 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 2172×724 sheet with locked, ready-to-claim and claimed gear markers. Shapes carry the state distinction in addition to color; the progress track and fixed rewards remain code-driven.
 - Registered the sheet at `concept` with measured dimensions, provenance and prompt. Grayscale/small-size review, owner approval and ART-B integration remain open.
 - PR #51, containing the progress-track concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
+- Published as PR #52. Content commit: `245a4f9` (`art: add Scrapstorm milestone marker concepts`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 56 (Phase 04 Scrapstorm progress-track concept)
 - Generated and visually inspected a 1774×887 horizontal progress-track background with three empty milestone sockets, using only project-owned material and event-card concepts as references. Dynamic score, milestone states and fixed rewards remain code-driven.
