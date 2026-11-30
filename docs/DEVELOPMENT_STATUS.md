@@ -9,9 +9,15 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-artb-benchmark-prep`, PR [#58](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/58) against `main`, based on `main` after PR #57 merged. Session 63 adds an offline readiness matrix for the ART-B benchmark; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-bg-far`, PR [#59](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/59) against `main`, based on `main` after PR #58 merged. Session 64 adds an exploratory Copperwash sky/haze concept; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 64 (Phase 04 Copperwash sky concept)
+- Generated and visually inspected a wide opaque 1672×941 warm late-afternoon sky and dust-haze color study for the far Copperwash layer, following the documented palette and composition direction.
+- Registered it at `concept` with measured dimensions, provenance and prompt. It is a flattened PNG exploration, not the planned editable PSD, a complete parallax layer, or production art; `region.copperwash` remains provisional.
+- PR #58, containing the ART-B readiness matrix, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
+- Published as [PR #59](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/59). Content commit: `a07904c` (`art: add Copperwash sky haze concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 63 (Phase 04 ART-B readiness matrix)
 - Added `assets-source/style-bible/artb_readiness_review_v001.html`, mapping all 14 benchmark elements to required records and minimum in-engine states, with links to the focused material, composition, Rivet and Scrapstorm review pages.
