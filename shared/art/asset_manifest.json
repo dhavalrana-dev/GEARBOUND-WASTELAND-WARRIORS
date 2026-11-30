@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept and chr_raider_dasher_concept are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept and chr_scrapmaw_concept are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -3111,31 +3111,31 @@
    "assetId": "chr_scrapmaw_concept",
    "category": "character_concept",
    "logicalOwnerId": "boss.scrapmaw",
-   "sourcePath": "assets-source/bosses/chr_scrapmaw_concept_v001.psd",
+   "sourcePath": "assets-source/bosses/concepts/chr_scrapmaw_concept_v001.png",
    "runtimePaths": [],
-   "sourceWidth": 2048,
-   "sourceHeight": 2048,
+   "sourceWidth": 1774,
+   "sourceHeight": 887,
    "runtimeWidth": null,
    "runtimeHeight": null,
    "pivotX": null,
    "pivotY": null,
    "trimOffset": null,
    "originalCanvasSize": [
-    2048,
-    2048
+    1774,
+    887
    ],
    "atlasGroup": null,
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "pending",
-   "provenance": "none",
-   "revision": 0,
-   "status": "planned",
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-11-30; full prompt at assets-source/bosses/prompts/chr_scrapmaw_concept_v001.md",
+   "revision": 1,
+   "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "ART-ID-01: route node copperwash-05 is named 'Scrapjaw' but the enemy is 'Scrapmaw' (boss.scrapmaw). Resolve the name before concept approval."
+   "notes": "Provisional boss sheet with four neutral turnaround views and one raised-scoop wind-up pose. Shared enemy ID/name remains boss.scrapmaw/Scrapmaw while route node copperwash-05 remains Scrapjaw; ART-ID-01 is unresolved, so no concept approval is implied."
   },
   {
    "assetId": "chr_scrapmaw_parts",

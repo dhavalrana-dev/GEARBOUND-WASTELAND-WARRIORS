@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 338 records, 316 `planned` and 22 `concept` (session 45 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 338 records, 315 `planned` and 23 `concept` (session 46 refresh)
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
@@ -135,6 +135,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 43: added a provisional three-view Slagback Bruiser concept for `raider.bruiser`, emphasizing its broad low stance, slab back armor and oversized empty fists; other enemy, Copperwash and fortress concepts remain.
     - Session 44: added a provisional three-view Cinder Skirmisher concept for `raider.skirmisher`, emphasizing compact ember-lit vents, light armor and one short blade; other enemy, Copperwash and fortress concepts remain.
     - Session 45: added a provisional three-view Spoke Dasher concept for `raider.dasher`, emphasizing the crouched sprint and paired spoked wheel-boots; remaining enemy, Copperwash and fortress concepts remain.
+    - Session 46: added a provisional Scrapmaw sheet for `boss.scrapmaw` with four neutral views and a raised-scoop wind-up pose. ART-ID-01 remains open because the enemy and route-node names differ; this is not an approval.
   - [ ] 4.6 Portrait and landscape compositions
   - [ ] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
     - Owner decision
