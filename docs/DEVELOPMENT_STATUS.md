@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a full-bleed 1672×941 landscape background concept: quiet left-side negative space for code-rendered title/timer, with a copper-lit dust and scrap vortex on the right.
 - Registered the image at `concept` with measured dimensions, provenance and prompt. Mobile crop/responsive review, owner approval, runtime integration and ART-B remain open.
 - PR #55, containing the locked/expired treatments, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
-- Published as PR #56. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
+- Content commit: `53c453c` (`art: add Scrapstorm landscape banner concept`), authored with `dhaval.rana@hotmail.com`; carried by PR #56.
 
 ### 2026-11-30 session 60 (Phase 04 Scrapstorm locked/expired treatments)
 - Generated and visually inspected a transparent 1989×791 paired sheet: locked shutter/padlock and expired dust-worn cracked-hourglass treatments, using the same frame footprint and no baked copy.
