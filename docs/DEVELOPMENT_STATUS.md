@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-starter-gear-icons`, PR #34 against `main`; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet and starter-gear concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/phase04-scrap-raider-concept`, PR #35 against `main`; PR #34's five starter-gear icon concepts and prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear and Scrap Raider concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -39,6 +39,7 @@ The entries below name the branch each item was built on; all of them are merged
 ### 2026-11-30 session 41 (Phase 04 Scrap Raider concept)
 - Generated and visually inspected a provisional front, right-facing three-quarter, and right-side view sheet for `raider.basic` at 1536×1024. It follows the lean wedge role with a jagged scrap shoulder plate and Enemy Crimson rag scarf; the pose is unarmed, leaving weapon choice open.
 - Registered `chr_raider_basic_concept` as `concept` with measured dimensions, provenance and prompt. This is one enemy exploration, not an approved master or runtime asset; remaining Copperwash enemy/environment/fortress concepts and owner review remain open.
+- Committed as `1d93028` using `dhaval.rana@hotmail.com`, pushed on `codex/phase04-scrap-raider-concept`, and opened as PR #35 against `main`.
 - Phase 04 remains in progress; no approval gate or phase-progress subtask was completed.
 
 ### 2026-11-30 session 40 (Phase 04 starter-gear icon concepts)
