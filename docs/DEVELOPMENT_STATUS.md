@@ -9,9 +9,15 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-scrapstorm-expired-state`, PR [#55](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/55) against `main`, based on `main` after PR #54 merged. Session 60 adds Scrapstorm locked/expired treatments; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-scrapstorm-landscape-banner`, PR [#56](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/56) against `main`, based on `main` after PR #55 merged. Session 61 adds a Scrapstorm landscape banner background concept; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 61 (Phase 04 Scrapstorm landscape banner)
+- Generated and visually inspected a full-bleed 1672×941 landscape background concept: quiet left-side negative space for code-rendered title/timer, with a copper-lit dust and scrap vortex on the right.
+- Registered the image at `concept` with measured dimensions, provenance and prompt. Mobile crop/responsive review, owner approval, runtime integration and ART-B remain open.
+- PR #55, containing the locked/expired treatments, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
+- Published as [PR #56](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/56). Content commit: `53c453c` (`art: add Scrapstorm landscape banner concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 60 (Phase 04 Scrapstorm locked/expired treatments)
 - Generated and visually inspected a transparent 1989×791 paired sheet: locked shutter/padlock and expired dust-worn cracked-hourglass treatments, using the same frame footprint and no baked copy.

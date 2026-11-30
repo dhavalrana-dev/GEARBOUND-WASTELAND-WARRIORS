@@ -110,7 +110,7 @@ Every system uses **modular templates**:
 | Seasonal events | Planned (Phase 09) | The same event template with a season motif layer |
 | Supply Depot | Planned (Phases 11/13) | Clear product cards (§7) |
 
-*Scrapstorm and star-chest concept status (2026-11-30):* provisional Scrapstorm emblem, portrait card, progress-track background, locked/ready/claimed milestone-marker sheet, completion honor badge, earned event-token icon and paired locked/expired treatments are at `assets-source/ui/events/concepts/`; a fixed-content star-chest closed/anticipation/open study is at `assets-source/ui/rewards/concepts/ui_reward_chest_star_milestone_v001.png`. All remain concepts. Dynamic labels, progress, rewards and event states stay in code; no text is baked into the art.
+*Scrapstorm and star-chest concept status (2026-11-30):* provisional Scrapstorm emblem, landscape banner, portrait card, progress-track background, locked/ready/claimed milestone-marker sheet, completion honor badge, earned event-token icon and paired locked/expired treatments are at `assets-source/ui/events/concepts/`; a fixed-content star-chest closed/anticipation/open study is at `assets-source/ui/rewards/concepts/ui_reward_chest_star_milestone_v001.png`. All remain concepts. Dynamic labels, progress, rewards and event states stay in code; no text is baked into the art.
 
 ## 7. Monetization visual states (policy-bound)
 
