@@ -2,7 +2,7 @@
 
 **Document version:** 3.0 (2026-11-28). It replaces v2.0, "Industrial Comic 2.5D".
 **Official visual identity: TACTILE INDUSTRIAL COMIC 2.5D.**
-**Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. No production art or ART-B benchmark has been approved. The HTML reference board, illustrated mood board, painted material-sheet study, Rivet concept sheets, five starter-gear icon studies and Scrap Raider/Rustrunner/Slagback Bruiser studies remain concepts; the complete ART-01 package and in-engine benchmark evidence are still open.
+**Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. No production art or ART-B benchmark has been approved. The HTML reference board, illustrated mood board, painted material-sheet study, Rivet concept sheets, five starter-gear icon studies and Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher studies remain concepts; the complete ART-01 package and in-engine benchmark evidence are still open.
 **Platforms:** Android and iOS. **Rendering:** Unity 6.3 LTS (reference) and Flutter/Flame.
 
 > **Repository reconciliation** (2026-11-27, still current):
@@ -122,7 +122,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 | 7 | Approve mechanical gear artwork | ART-04 (benchmark part) | 04 | Five Tier 1 starter-gear icon concepts created; layered masters, owner review and ART-B validation remain |
 | 8 | Approve the Copperwash environment | ART-04 (benchmark part) | 04 | Not started |
 | 9 | Approve portrait and landscape gameplay compositions | ART-01, then ART-B | 04 | Wireframes on the board; illustrated compositions not started |
-| 10 | Produce the detailed asset inventory | — | 04 | **338 records: 318 planned, 20 concepts**; refine after ART-B |
+| 10 | Produce the detailed asset inventory | — | 04 | **338 records: 317 planned, 21 concepts**; refine after ART-B |
 | 11 | Produce individual production assets | ART-03/04/05 | 05 | Blocked on ART-B |
 | 12 | Assemble character skeletons | ART-03 | 05 | Blocked |
 | 13 | Create animation sets | ART-03 | 05 | Blocked |
@@ -143,7 +143,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 | ART-02 Rivet master | Turnaround, near/far limb sheet, proportions, color, weapon, expressions | Identity, anatomy and perspective consistent | Pose, turnaround, weapon, expression, proportion, color/material, action-pose, portrait and selection illustration concepts created; complete master and owner review remain |
 | ART-B Visual benchmark | The §6 scene in portrait and landscape, in-engine | Standards approved; first device reading | Not passed; scene not assembled in-engine and no first physical-device reading exists |
 | ART-03 Rig and animation | Skeleton, pivots, P0 clips, metadata | No gaps, draw-order errors or detached weapons; events aligned | Not started |
-| ART-04 Mechanical and environment | Full starter gears, board, Copperwash, fortress, units | Coherent battlefield at production scale | Tier 1 icon concepts exist for the five starter gears and provisional Scrap Raider, Rustrunner and Slagback Bruiser studies; remaining enemies, Copperwash/fortress concepts, production masters and ART-B remain open |
+| ART-04 Mechanical and environment | Full starter gears, board, Copperwash, fortress, units | Coherent battlefield at production scale | Tier 1 icon concepts exist for the five starter gears and provisional Scrap Raider, Rustrunner, Slagback Bruiser and Cinder Skirmisher studies; remaining enemies, Copperwash/fortress concepts, production masters and ART-B remain open |
 | ART-05 UI and engagement | Map, workshop, HUD, events, rewards, shop, responsive layouts | Readable game and progression | Not started |
 | ART-06 Cross-engine | Unity and Flutter slices, paired captures, profiling | Approved art works in both engines | Not started |
 
@@ -164,7 +164,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 - Engine-specific exports are produced separately where needed: atlas formats, compression, the Unity import settings.
 
 **Shared metadata:** `shared/art/`.
-- `asset_manifest.json` exists (schema enforced, 338 records: 318 planned and 20 concepts as of 2026-11-30).
+- `asset_manifest.json` exists (schema enforced, 338 records: 317 planned and 21 concepts as of 2026-11-30).
 - `projection.json`, `character_rigs.json`, `animation_catalog.json`, `environment_layers.json`, `atlases.json` and `ui_tokens.json` are planned (`RENDERING_ARCHITECTURE.md` §2).
 
 **Naming:**
