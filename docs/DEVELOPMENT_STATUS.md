@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 40 (Phase 04 starter-gear icon concepts)
+- Generated and visually inspected Tier 1 catalogue-icon concepts for the five stable starter gears: Wayfarer Core, Drive Coupler, Ratchet Booster, Rivetguard Press and Spark Turret. Final files are transparent 1254×1254 RGBA PNGs; corrected the plain drive silhouette and removed a baked-in tier numeral from the unit icon.
+- Updated the existing five icon records to `concept` with measured dimensions and provenance. All are flattened exploratory icons; base/wheel/hub/badge layers, gameplay-scale verification, tier variants, other gear states, owner review and ART-B validation remain open.
+- Shared-data validation and phase-progress checks pass. Phase progress remains 57/126 (45%); ART-04 production approval is not passed.
+
 ### 2026-11-30 session 39 (ART-02 Rivet portrait and selection concepts)
 - Generated and visually inspected a square Rivet portrait study (1254×1254) and a portrait-format selection illustration (1024×1536), using only the existing project-owned concept sheets as references.
 - Registered `chr_rivet_portrait` and `chr_rivet_selection_illustration` as `concept`, with actual dimensions, provenance and prompts. Both are P1 exploration art, not runtime/UI assets; identity review and ART-ID-06 remain open.

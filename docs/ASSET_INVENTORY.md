@@ -5,7 +5,7 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 338 records: 326 `planned` and 12 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, `chr_rivet_neutral_pose`, `chr_rivet_turnaround_sheet`, `chr_rivet_weapon_sheet`, `chr_rivet_expression_sheet`, `chr_rivet_proportion_sheet`, `chr_rivet_color_material_sheet`, `chr_rivet_action_pose_sheet`, `chr_rivet_portrait` and `chr_rivet_selection_illustration`). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 338 records: 321 `planned` and 17 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, the nine Rivet concepts, and Tier 1 icon studies for `gear_core_wayfarer_icon`, `gear_drive_coupler_icon`, `gear_boost_ratchet_icon`, `gear_unit_rivetguard_icon` and `gear_turret_spark_icon`). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
@@ -16,7 +16,7 @@
 | Character parts | 27 + 7 part sets | Rivet's parts with default draw order from §12; part sets for the other characters |
 | Rig | 1 | Rivet skeleton (§11) |
 | Animations | 50 | Rivet 13 (8 P0, 5 P1), units and enemies 5 each, Scrapmaw 7 |
-| Gears and overlays | 33 + 6 | 5 layers per gear, tier 2/3 wheels for mergeable gears, 6 shared state overlays |
+| Gears and overlays | 33 + 6 | 5 layers per gear, tier 2/3 wheels for mergeable gears, 6 shared state overlays; five Tier 1 icon concepts now exist |
 | Board UI and screens | 13 + 3 | Frame, slots, overlays, drag preview, purchase card, reroll, sell, undo; benchmark screen compositions for the HUD, gear shop and victory |
 | Environment | 7 layers + 18 props | Copperwash (§16–17) |
 | Fortress | 7 | Base plus 6 state overlays |
