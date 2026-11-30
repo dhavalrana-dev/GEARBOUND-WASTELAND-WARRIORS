@@ -112,7 +112,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [ ] 3.11 Complete combat feedback HUD (03.4) with final visuals (GB-071)
     - Current prototype evidence (session 30): HUD reports fortress health, wave clear progress, powered output count and phase; combat view shows short-lived critical callouts and an explicit STUN badge. Widget check covers portrait and landscape; Flutter tests 199/199 and analyze clean. Final visual kit/in-engine art and device review remain open behind ART-B; do not tick this task yet.
   - [ ] 3.12 Device check of telegraph timing and turret feel
-    - Can start on the emulator; final judgment needs a physical phone
+    - Partial emulator evidence (session 31): profile APK built, installed and launched on the Pixel_10_Pro_XL x86_64/API 37 emulator. The portrait preparation screen and combat HUD were visible. No wave was started, so boss telegraph timing and Spark Turret projectile feel were not assessed; the bounded shop attempts did not offer a Spark Turret. Final timing/feel judgment still needs a physical phone. Keep this task unchecked.
   - _Requirements: 3_
 
 - [ ] 4. Phase 04 — Visual preproduction

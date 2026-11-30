@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase03-combat-hud`, based on current `origin/main` after PR #22. PR #22 merged Phase 03 task 3.10 (GB-070). This branch records in-progress Phase 03 task 3.11 (GB-071). Earlier merges: PR #15 (GB-012/GB-062), PR #17 (GB-065/GB-066), PR #18 (GB-067), PR #20 (GB-069). The ART-01/ART-B visual approval gate remains open.
+- **Current checkout:** `codex/phase03-combat-hud` at `0a8f39a`; PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The ART-01/ART-B visual approval gate remains open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 31 (Phase 03 task 3.12: partial emulator check)
+- Built the Flutter profile APK, installed it and launched it on the `Pixel_10_Pro_XL` x86_64 Android 17/API 37 emulator. The portrait preparation screen loaded and showed the combat HUD (fortress health, wave progress, powered outputs and shop state).
+- The mission was not advanced into combat. Bounded shop rolls did not offer the Spark Turret, so no projectile feel was assessed; no Scrapmaw encounter was reached, so telegraph timing was not assessed. No latency, frame-rate or device-performance measurements were made.
+- Task 3.12 remains unchecked pending an actual telegraph/turret play-through and physical-phone judgment. Task 3.11 also remains open until its approved visual kit and ART-B review are complete.
+
 ### 2026-11-30 session 30 (Phase 03 task 3.11 prototype: combat HUD, GB-071)
 - Added fortress health and current-wave clear meters, a powered-output count, timed `CRIT ×2` callouts and an explicit `STUN` badge. Wave counters are exposed by `BattleSession`; health and progress bars have numeric semantic values.
 - Widget check verifies the HUD in portrait and landscape and confirms wave phase and output reporting. The first test pass found non-numeric semantics and a narrow-screen overflow; both were fixed. Flutter tests **199/199** and analyze clean.
