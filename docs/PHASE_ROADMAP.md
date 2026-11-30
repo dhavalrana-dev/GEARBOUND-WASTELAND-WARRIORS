@@ -205,12 +205,12 @@ Updated 2026-11-28.
 2. Establish the visual direction. **Documented and owner-approved at direction level (2026-11-30):** `ART_DIRECTION.md` v3, `VISUAL_STYLE_BIBLE.md`, `CHARACTER_DESIGN.md`, `CHARACTER_RIGGING_GUIDE.md`, `MATERIAL_LIBRARY.md`, `ANIMATION_SPECIFICATION.md`, `ENVIRONMENT_PRODUCTION.md`, `ASSET_GENERATION_PROMPTS.md`, `ASSET_VALIDATION_GUIDE.md`, `RENDERING_ARCHITECTURE.md`, `VISUAL_PERFORMANCE_BUDGET.md`, `UI_UX_SPECIFICATION.md` v2. The full ART-01 package is still open.
 3. Visual reference boards. The diagrammatic board and illustrated mood-board study remain at `concept` (`assets-source/style-bible/reference_board_v001.html`, `industrial-comic-style-study_v001.png`); neither is approved as an individual asset.
 4. Materials and colors. **Proposed** (15-material library, palette tokens); a painted material-sheet concept now exists, but its visual/ramp review and layered source remain open.
-5. Rivet master: turnaround, near/far limb sheet, expressions, weapon, proportions and color/material callouts (ART-02). Neutral-pose, five-view turnaround, weapon, expression, proportion and color/material concepts now exist; the full master and owner decisions remain open.
+5. Rivet master: turnaround, near/far limb sheet, expressions, weapon, proportions, color/material callouts and action-pose thumbnails (ART-02). Neutral-pose, five-view turnaround, weapon, expression, proportion, color/material and action-pose concepts now exist; the full master and owner decisions remain open.
 6. Mechanical gear artwork: all 5 starter gears, tiers 1–3, state layers.
 7. Copperwash environment and fortress concepts.
 8. Illustrated portrait and landscape gameplay compositions.
 9. **Visual benchmark (ART-B):** the 14-element scene, in-engine (Flutter), in portrait and landscape, with a first device reading.
-10. Refine the detailed asset inventory from the benchmark (338 records now: 329 planned, 9 concepts).
+10. Refine the detailed asset inventory from the benchmark (338 records now: 328 planned, 10 concepts).
 
 **Deliverables:** an approved style bible and material library, Rivet's master, gear masters, the Copperwash master, compositions, the approved benchmark, an asset inventory (**`ASSET_INVENTORY.md`, formerly `PRODUCTION_ASSET_INVENTORY.md`; `shared/art/asset_manifest.json`**) and prompts.
 

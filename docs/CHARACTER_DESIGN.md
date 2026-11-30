@@ -1,6 +1,6 @@
 # Character design
 
-**Version:** 1.6 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, weapon, six-expression, proportion and color/material concepts exist for Rivet; all remain unapproved. Rivet's identity is **established and preserved**: these studies do not complete the master or resolve the open gender decision.
+**Version:** 1.7 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, weapon, six-expression, proportion, color/material and action-pose concepts exist for Rivet; all remain unapproved. Rivet's identity is **established and preserved**: these studies do not complete the master or resolve the open gender decision.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `MATERIAL_LIBRARY.md`, `shared/enemies/enemies.json`.
 
 ## 1. Design language
@@ -51,7 +51,7 @@ Enemies are readable as threats from their silhouette and crimson accents togeth
 
 **Personality:** inventive, resourceful, energetic and approachable, able to fix a machine and to fight. Never a generic futuristic soldier.
 
-**Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon. The neutral-pose, turnaround, weapon, expression, proportion and color/material concepts are explorations only; do not infer a gender decision from them. The sheets still need owner review.
+**Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon. The neutral-pose, turnaround, weapon, expression, proportion, color/material and action-pose concepts are explorations only; do not infer a gender decision from them. The sheets still need owner review.
 
 **Gameplay links:**
 - Rivet's attacks and the Wrench Quake special (GB-055) need readable anticipation and impact poses.
@@ -65,7 +65,7 @@ Enemies are readable as threats from their silhouette and crimson accents togeth
 5. Proportion sheet with head-height measurements. A provisional five-head-height study now exists at `assets-source/characters/rivet/concepts/chr_rivet_proportion_sheet_v001.png`; guide alignment and anatomy still need review before proportions can be locked.
 6. Color and material callouts using the IDs in `MATERIAL_LIBRARY.md`. A provisional seven-callout study and exact HTML ID/hex legend now exist at `assets-source/characters/rivet/concepts/chr_rivet_color_material_sheet_v001.png` and `.html`; generated colors and leader lines still need review.
 7. Weapon sheet: the wrench-hammer from three angles, with its socket and pivot.
-8. Action-pose thumbnails: attack wind-up, impact, special, hit and victory.
+8. Action-pose thumbnails: attack wind-up, impact, special, hit and victory. A provisional five-pose sheet now exists at `assets-source/characters/rivet/concepts/chr_rivet_action_pose_sheet_v001.png`; it is an ideation guide only, not event-timed animation or a rig source.
 9. Portrait and selection-screen illustration (P1).
 
 The approved master is the authoritative reference for all later Rivet assets.

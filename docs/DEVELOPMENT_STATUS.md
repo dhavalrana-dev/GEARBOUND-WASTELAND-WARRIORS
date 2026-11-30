@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 38 (ART-02 Rivet action-pose concept)
+- Generated and visually inspected a five-panel action thumbnail sheet at 1774×887, covering attack wind-up, impact, Wrench Quake, hit reaction and victory. Special Violet appears only in the Wrench Quake panel.
+- Registered `chr_rivet_action_pose_sheet` as `concept`, with measured dimensions, provenance and prompt. It is not an animation timing sheet; simulation-event alignment, pose accuracy and owner review remain open.
+- Shared-data validation and phase-progress checks pass. ART-02 remains open; phase progress remains 57/126 (45%) because no gated production task was completed.
+
 ### 2026-11-30 session 37 (ART-02 Rivet color/material concept)
 - Generated and visually inspected a 1536×1024 seven-callout color/material concept. Added an HTML legend mapping each number to the exact material ID, base/shadow/highlight colors and provisional costume use from `docs/MATERIAL_LIBRARY.md`.
 - Registered `chr_rivet_color_material_sheet` as `concept`, with dimensions, provenance and prompt. Image swatches and leader lines remain provisional pending exact color matching and owner/art review; this is not a locked palette or production asset.
