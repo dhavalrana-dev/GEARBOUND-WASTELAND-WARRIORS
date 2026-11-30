@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/art02-rivet-material-callouts`, PR #31 stacked on PR #30 (`codex/art02-rivet-proportions`), itself stacked on PR #29 (`codex/art02-rivet-expressions`, targeting `main`). PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/art02-rivet-action-poses`, PR #32 stacked on PR #31 (`codex/art02-rivet-material-callouts`), PR #30 (`codex/art02-rivet-proportions`), then PR #29 (`codex/art02-rivet-expressions`, targeting `main`). PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -39,7 +39,7 @@ The entries below name the branch each item was built on; all of them are merged
 ### 2026-11-30 session 38 (ART-02 Rivet action-pose concept)
 - Generated and visually inspected a five-panel action thumbnail sheet at 1774×887, covering attack wind-up, impact, Wrench Quake, hit reaction and victory. Special Violet appears only in the Wrench Quake panel.
 - Registered `chr_rivet_action_pose_sheet` as `concept`, with measured dimensions, provenance and prompt. It is not an animation timing sheet; simulation-event alignment, pose accuracy and owner review remain open.
-- Shared-data validation and phase-progress checks pass. ART-02 remains open; phase progress remains 57/126 (45%) because no gated production task was completed.
+- Shared-data validation and phase-progress checks pass. Committed as `f85ecfe` using `dhaval.rana@hotmail.com`, pushed on `codex/art02-rivet-action-poses`, and opened as PR #32 stacked on PR #31. ART-02 remains open; phase progress remains 57/126 (45%) because no gated production task was completed.
 
 ### 2026-11-30 session 37 (ART-02 Rivet color/material concept)
 - Generated and visually inspected a 1536×1024 seven-callout color/material concept. Added an HTML legend mapping each number to the exact material ID, base/shadow/highlight colors and provisional costume use from `docs/MATERIAL_LIBRARY.md`.
