@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-artb-benchmark-prep`, based on `main` after PR #57 merged. Session 63 adds an offline readiness matrix for the ART-B benchmark; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-artb-benchmark-prep`, PR [#58](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/58) against `main`, based on `main` after PR #57 merged. Session 63 adds an offline readiness matrix for the ART-B benchmark; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Added `assets-source/style-bible/artb_readiness_review_v001.html`, mapping all 14 benchmark elements to required records and minimum in-engine states, with links to the focused material, composition, Rivet and Scrapstorm review pages.
 - The matrix makes current gates explicit; it is not a live benchmark scene, capture or approval. The Flutter ART-B scene and first physical-device reading remain unassembled; no phase approval task was completed.
 - PR #57, containing the Scrapstorm art review gallery, merged to `main` before this session. `git diff --check` passed; no game build, browser/device validation or runtime integration was performed.
-- Content commit: `90bd2c9` (`docs: add ART-B readiness matrix`), authored with `dhaval.rana@hotmail.com`; carried by PR #58.
+- Published as [PR #58](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/58). Content commit: `90bd2c9` (`docs: add ART-B readiness matrix`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 62 (Phase 04 Scrapstorm art review aid)
 - Added `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html`, an offline responsive gallery for the eight Scrapstorm concepts with checks for state distinction, mobile crops, dynamic text, product truth, technical fit and sign-off evidence.
