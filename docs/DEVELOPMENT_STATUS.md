@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-scrapstorm-token-icon`, based on `main` after PR #53 merged. Session 59 adds a Scrapstorm earned-token icon concept; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-scrapstorm-token-icon`, PR [#54](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/54) against `main`, based on `main` after PR #53 merged. Session 59 adds a Scrapstorm earned-token icon concept; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 1536×1024 event-token icon concept: storm-blue hexagonal steel token with an aged-brass rim and copper whirlwind mark, distinct from premium currency and the completion badge.
 - Registered the icon at `concept` with measured dimensions, provenance and prompt. 32 dp and grayscale checks, owner approval, in-engine integration and ART-B remain open.
 - PR #53, containing the completion badge concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
-- Content commit: `f789076` (`art: add Scrapstorm event token concept`), authored with `dhaval.rana@hotmail.com`; carried by PR #54.
+- Published as [PR #54](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/54). Content commit: `f789076` (`art: add Scrapstorm event token concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 58 (Phase 04 Scrapstorm completion badge)
 - Generated and visually inspected a transparent 1536×1024 completion honor badge concept with an aged-brass gear ring and raised steel star, distinct from the tier markers and star chest.
