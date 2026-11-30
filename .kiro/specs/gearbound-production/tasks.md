@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 339 records, 315 `planned` and 24 `concept` (session 47 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 340 records, 315 `planned` and 25 `concept` (session 48 refresh)
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
@@ -137,6 +137,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 45: added a provisional three-view Spoke Dasher concept for `raider.dasher`, emphasizing the crouched sprint and paired spoked wheel-boots; remaining enemy, Copperwash and fortress concepts remain.
     - Session 46: added a provisional Scrapmaw sheet for `boss.scrapmaw` with four neutral views and a raised-scoop wind-up pose. ART-ID-01 remains open because the enemy and route-node names differ; this is not an approval.
     - Session 47: added one provisional flattened Copperwash composition study (`env_copperwash_visual_concept`) to explore the lane layout, landmarks and edge framing. It is not a parallax layer set; seven production layers, owner review and ART-B remain open.
+    - Session 48: added one provisional Wayfarer fortress concept (`fortress_wayfarer_visual_concept`) exploring the rolling workshop silhouette and three deploy hatches. State overlays, owner review and ART-B remain open; `fortress.wayfarer` stays provisional under ART-ID-02.
   - [ ] 4.6 Portrait and landscape compositions
   - [ ] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
     - Owner decision
