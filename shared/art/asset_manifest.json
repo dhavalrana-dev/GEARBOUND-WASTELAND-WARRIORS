@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board and style_mood_board are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board and style_material_library are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -243,31 +243,31 @@
    "assetId": "style_material_library",
    "category": "style_reference",
    "logicalOwnerId": "project",
-   "sourcePath": "assets-source/style-bible/style_material_library_v001.psd",
+   "sourcePath": "assets-source/style-bible/style_material_library_v001.png",
    "runtimePaths": [],
-   "sourceWidth": 3840,
-   "sourceHeight": 2160,
+   "sourceWidth": 1536,
+   "sourceHeight": 1024,
    "runtimeWidth": null,
    "runtimeHeight": null,
    "pivotX": null,
    "pivotY": null,
    "trimOffset": null,
    "originalCanvasSize": [
-    3840,
-    2160
+    1536,
+    1024
    ],
    "atlasGroup": null,
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "pending",
-   "provenance": "none",
-   "revision": 0,
-   "status": "planned",
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-11-30; full prompt at assets-source/style-bible/prompts/style_material_library_v001.md",
+   "revision": 1,
+   "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "ART-01 painted material sheet: 15 materials (MATERIAL_LIBRARY.md), sphere/cube/gear-tooth swatches, lit/shadow/worn."
+   "notes": "ART-01 concept only: 15 material cards in the order listed by MATERIAL_LIBRARY.md, each with painted sphere/cube/gear-tooth forms and gameplay-scale thumbnails. The concept is unlabelled; material_library_sheet_v001.html provides the row-major legend. Not a layered source, approved palette sheet, runtime asset or ART-B benchmark evidence."
   },
   {
    "assetId": "style_benchmark_portrait",

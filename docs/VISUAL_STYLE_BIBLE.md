@@ -1,7 +1,7 @@
 # Visual style bible: Tactile Industrial Comic 2.5D
 
 **Version:** 3.0 (2026-11-28). It replaces the style sections (§2–6) of art direction v2.
-**Status:** proposed. An illustrated mood-board study and a diagrammatic reference board exist at `concept`; no production artwork is approved. These rules become binding when the owner approves ART-01 using the boards and, later, the visual benchmark (`ART_DIRECTION.md` §6).
+**Status:** the owner approved this visual direction on 2026-11-30. Individual art studies remain at `concept`; no production artwork or ART-B benchmark is approved. The rules guide preproduction while the complete ART-01 package and benchmark evidence are built (`ART_DIRECTION.md` §6).
 **Related:** `ART_DIRECTION.md` (decisions, gates and execution order), `MATERIAL_LIBRARY.md`, `CHARACTER_DESIGN.md`, `ENVIRONMENT_PRODUCTION.md`, `UI_UX_SPECIFICATION.md`, `RENDERING_ARCHITECTURE.md`.
 
 ## 1. Identity statement
@@ -154,7 +154,7 @@ During combat, nonessential shop controls collapse; the output status stays visi
   - the lane projection;
   - portrait and landscape wireframes;
   - the benchmark checklist.
-- **Review status:** both boards are concepts, not approved designs. ART-01 still needs owner review, the painted material sheet and illustrated portrait/landscape compositions.
+- **Review status:** the overall direction is owner-approved (2026-11-30). Both boards and the painted material-sheet study are concepts, not approved assets. Illustrated portrait/landscape compositions and the full ART-01 package remain open.
 - **No outside imagery:** no reference-game screenshot or artwork is stored in the repository. Reference observations are written in `REFERENCE_GAME_ANALYSIS.md`.
 
 ## 12. Mechanical artwork: gears and board

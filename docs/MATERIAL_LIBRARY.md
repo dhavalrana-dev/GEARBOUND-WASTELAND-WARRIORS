@@ -1,6 +1,6 @@
 # Material library
 
-**Version:** 1.0 (2026-11-28). **Status:** proposed. The hex ramps are starting values until the owner approves them at ART-01, using the swatches on the reference board and, later, the benchmark scene. No painted material sheet exists yet (manifest `style_material_library`, `planned`).
+**Version:** 1.1 (2026-11-30). **Status:** the owner approved the overall visual direction on 2026-11-30. The palette ramps and the new material-sheet image remain concept evidence pending asset-specific visual, technical and in-engine review; the image is not approved or production-ready (manifest `style_material_library`, `concept`).
 **Related:** `VISUAL_STYLE_BIBLE.md` (tokens, lighting, shading), `ENVIRONMENT_PRODUCTION.md`, `ASSET_GENERATION_PROMPTS.md`.
 
 ## 1. How a material is painted
@@ -59,9 +59,8 @@ Each ramp lists base, shadow and highlight hex values, plus an accent where one 
 
 ## 4. Deliverable
 
-**Painted material sheet:** `assets-source/style-bible/style_material_library_v001.psd`.
-- One sphere, one cube and one gear-tooth swatch per material.
-- Each swatch shows lit, shadow and worn states, at master scale and at gameplay scale.
-- It is exported as a PNG for review.
+**Painted material sheet concept:** `assets-source/style-bible/style_material_library_v001.png` (1536×1024), generated 2026-11-30. It arranges the 15 materials in five columns and three rows; each card shows a sphere, cube and gear-tooth form with a gameplay-scale thumbnail. `assets-source/style-bible/material_library_sheet_v001.html` gives the row-major material names and palette ramps.
+
+This is a review concept, not the final layered PSD or the approved sheet. It still needs visual comparison against the exact ramps and wear rules, a layered source, and review in the actual benchmark scene. Image-generation terms must be confirmed before the asset can move to `approved_concept`.
 
 **Approval:** the sheet is approved at ART-01. After that, the IDs in this table are the vocabulary for manifest notes and prompts.
