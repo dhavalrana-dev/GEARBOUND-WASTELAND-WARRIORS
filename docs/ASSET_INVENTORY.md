@@ -5,7 +5,7 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 341 records: 301 `planned` and 40 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, portrait/landscape gameplay composition studies, the ten Rivet concepts including the near/far limb depth study, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw and Copperwash composition, sky/haze, distant-silhouette and far-architecture studies, one Wayfarer fortress study, Scrapstorm emblem, banner, portrait-card, track-background, milestone-marker, completion-badge, event-token and locked/expired treatment concepts, and a star-milestone chest state concept). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 341 records: 300 `planned` and 41 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, portrait/landscape gameplay composition studies, the ten Rivet concepts including the near/far limb depth study, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw and Copperwash composition, sky/haze, distant-silhouette, far-architecture and mid-background studies, one Wayfarer fortress study, Scrapstorm emblem, banner, portrait-card, track-background, milestone-marker, completion-badge, event-token and locked/expired treatment concepts, and a star-milestone chest state concept). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
@@ -18,7 +18,7 @@
 | Animations | 50 | Rivet 13 (8 P0, 5 P1), units and enemies 5 each, Scrapmaw 7 |
 | Gears and overlays | 33 + 6 | 5 layers per gear, tier 2/3 wheels for mergeable gears, 6 shared state overlays; five Tier 1 icon concepts now exist |
 | Board UI and screens | 13 + 3 | Frame, slots, overlays, drag preview, purchase card, reroll, sell, undo; benchmark screen compositions for the HUD, gear shop and victory |
-| Environment | 7 planned layers + 18 planned props + 4 concepts | Copperwash (§16–17); flattened scene, far-sky/haze, distant-silhouette and far-architecture studies are concepts, not production layers |
+| Environment | 7 planned layers + 18 planned props + 5 concepts | Copperwash (§16–17); flattened scene, sky/haze, distant-silhouette, far-architecture and mid-background studies are concepts, not production layers |
 | Fortress | 7 + 1 concept study | Base plus 6 state overlays; concept is not a production asset |
 | VFX | 15 | §19 list |
 | UI panels, buttons, icons | 5 + 7 + 32 | 6 currency icons, 26 HUD and system icons |
