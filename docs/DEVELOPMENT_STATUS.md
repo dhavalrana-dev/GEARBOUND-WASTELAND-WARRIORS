@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 1536×1024 completion honor badge concept with an aged-brass gear ring and raised steel star, distinct from the tier markers and star chest.
 - Registered the image at `concept` with measured dimensions, provenance and prompt. Small-size/grayscale review, owner approval, in-engine integration and ART-B remain open.
 - PR #52, containing the milestone-marker states, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
-- Published as PR #53. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
+- Content commit: `9d0f1fd` (`art: add Scrapstorm completion badge concept`), authored with `dhaval.rana@hotmail.com`; PR #53 will carry this change.
 
 ### 2026-11-30 session 57 (Phase 04 Scrapstorm milestone marker states)
 - Generated and visually inspected a transparent 2172×724 sheet with locked, ready-to-claim and claimed gear markers. Shapes carry the state distinction in addition to color; the progress track and fixed rewards remain code-driven.
