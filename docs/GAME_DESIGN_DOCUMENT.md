@@ -24,7 +24,7 @@ Workshop → select Rivet/loadout/route → inspect threat → buy/place/connect
 - 5×5 grid, one core, orthogonal ports, three lanes, one hero, one infantry output, one turret, one booster, three enemy patterns, fortress health and a three-wave script.
 - Board preparation and battle are distinct phases. Only small hero controls remain during battle; board edits wait until intermission.
 - Production is capped at four friendly units per lane. Excess output waits on a single queued spawn clock.
-- Rivet's MVP controls: move, lane shift, quick melee, heavy melee, dash. Assisted basic attacks share damage, range, and cooldown rules.
+- Rivet's current vertical-slice controls: lane shift, assisted auto-attack, and Wrench Quake. Dash and heavy attack were evaluated for Phase 03 and deferred; see `HERO_ACTION_EVALUATION.md`. Add an action only when an authored encounter or balance probe demonstrates its value.
 
 ## First session targets
 First purchase or placement within 10 seconds; prep phase 15–30 seconds; wave 20–60 seconds. Initial tuning assumptions are hypotheses until tested with players.

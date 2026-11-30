@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase 03 task 3.9 (GB-069): evaluate dash, heavy attack and auto-attack. Keep lane shift, assisted auto-attack and Wrench Quake; defer extra actions until an authored encounter or balance probe demonstrates a need. Record the decision in `HERO_ACTION_EVALUATION.md`.
 - Phase 03 task 3.7: Wrench Quake applies a deterministic 350 mm push and 15-tick stun to surviving enemies in Dart and C#. The regenerated `boss-wave-hero-special` trace matches across engines; stun/knockback tests pass.
 - Hero recovery (GB-067, Phase 03 task 3.8): a knocked-out hero returns at the fortress line after 300 ticks with 50% health (data in `heroes.json`), and recovers at once if a wave ends while down; HUD countdown. New combat trace `hero-knockout-recovery` matches in both engines; older traces unchanged.
 - Unity workshop checkpoints (GB-066, Phase 02 task 2.11): C# `WorkshopController.ToJson`/`Restore` and `Wallet.ToJson`/`FromJson` read and write the Flutter checkpoint format; the new `checkpoint-resume` fixture case makes Unity resume from Dart-written checkpoints step for step.
