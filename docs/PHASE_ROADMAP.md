@@ -210,7 +210,7 @@ Updated 2026-11-28.
 7. Copperwash environment and fortress concepts.
 8. Illustrated portrait and landscape gameplay compositions.
 9. **Visual benchmark (ART-B):** the 14-element scene, in-engine (Flutter), in portrait and landscape, with a first device reading.
-10. Refine the detailed asset inventory from the benchmark (338 records now: 315 planned, 23 concepts).
+10. Refine the detailed asset inventory from the benchmark (339 records now: 315 planned, 24 concepts).
 
 **Deliverables:** an approved style bible and material library, Rivet's master, gear masters, the Copperwash master, compositions, the approved benchmark, an asset inventory (**`ASSET_INVENTORY.md`, formerly `PRODUCTION_ASSET_INVENTORY.md`; `shared/art/asset_manifest.json`**) and prompts.
 

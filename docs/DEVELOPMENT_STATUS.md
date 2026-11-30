@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-scrapmaw-concept`, PR #41 against `main`; PR #40 is merged. PR #39's Cinder Skirmisher concept, PR #38's Slagback Bruiser concept, PR #37's Rivet material callouts and PR #34's five starter-gear icon concepts are merged; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear, Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/phase04-copperwash-environment-concept`, PR #42 against `main`; PR #41's Scrapmaw concept is merged. PR #40's Spoke Dasher concept, PR #39's Cinder Skirmisher concept, PR #38's Slagback Bruiser concept, PR #37's Rivet material callouts and PR #34's five starter-gear icon concepts are merged; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear, enemy, Scrapmaw and Copperwash composition concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -36,6 +36,12 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 47 (Phase 04 Copperwash composition concept)
+- Generated and visually inspected a provisional 1774×887 wide composition study for Copperwash Pass. It shows three quiet horizontal lanes, left fortress pad, right raider gate, distant mesas/crane/conveyor, midground pipes/wind pump/scrap tower and edge framing.
+- Registered `env_copperwash_visual_concept` as `concept`; it is one flattened composition, not seven production layers or runtime art. `region.copperwash` remains provisional under ART-ID-02; owner review, layered environment work and ART-B remain open.
+- Committed as `56f2d98` using `dhaval.rana@hotmail.com`, pushed on `codex/phase04-copperwash-environment-concept`, and opened as PR #42 against `main`.
+- Phase 04 remains in progress; no approval gate or phase-progress subtask was completed.
+
 ### 2026-11-30 session 46 (Phase 04 Scrapmaw boss concept)
 - Generated and visually inspected a provisional sheet for `boss.scrapmaw` at 1774×887 with front, three-quarter, side and back neutral views plus a raised-scoop wind-up pose. Three mechanical zones read as body, scoop arm and exhaust stack; the wind-up focuses the scoop strike area and a ground warning shape.
 - Registered `chr_scrapmaw_concept` as `concept` with measured dimensions, provenance and prompt. ART-ID-01 remains unresolved (route node “Scrapjaw” vs enemy “Scrapmaw”); no canonical rename, concept approval or runtime asset is implied. Owner review, in-engine validation and ART-B remain open.
