@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept and env_copperwash_visual_concept are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept and fortress_wayfarer_visual_concept are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -5815,6 +5815,36 @@
    "acceptanceEvidence": [],
    "priority": "P0",
    "notes": "Fortress has no shared data ID; 'fortress.wayfarer' is provisional."
+  },
+  {
+   "assetId": "fortress_wayfarer_visual_concept",
+   "category": "fortress_concept",
+   "logicalOwnerId": "fortress.wayfarer",
+   "sourcePath": "assets-source/fortress/concepts/fortress_wayfarer_visual_concept_v001.png",
+   "runtimePaths": [],
+   "sourceWidth": 1752,
+   "sourceHeight": 897,
+   "runtimeWidth": null,
+   "runtimeHeight": null,
+   "pivotX": null,
+   "pivotY": null,
+   "trimOffset": null,
+   "originalCanvasSize": [
+    1752,
+    897
+   ],
+   "atlasGroup": null,
+   "colorSpace": "sRGB",
+   "animationReference": null,
+   "drawOrder": null,
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-11-30; full prompt at assets-source/fortress/prompts/fortress_wayfarer_visual_concept_v001.md",
+   "revision": 1,
+   "status": "concept",
+   "reviewer": null,
+   "acceptanceEvidence": [],
+   "priority": "P0",
+   "notes": "Provisional single-view rolling workshop fortress concept with three right-facing deploy hatches, teal windows, power column, tool storage and empty defensive mount. Does not resolve provisional owner fortress.wayfarer under ART-ID-02; not a production base or state overlay."
   },
   {
    "assetId": "fortress_wayfarer_overlay_producing",

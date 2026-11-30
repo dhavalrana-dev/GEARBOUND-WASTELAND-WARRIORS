@@ -83,6 +83,8 @@ The thresholds are proposals tied to the HUD (`UI_UX_SPECIFICATION.md`).
 
 **Defensive equipment** (Spark Turret mounts): base, rotating head, barrel, muzzle socket, activation effect, projectile origin and cooldown state. It is drawn only for implemented equipment.
 
+**Concept study status:** `fortress_wayfarer_visual_concept` is a single-view visual exploration of the rolling workshop base. The three deploy hatches and empty defensive mount are silhouette cues; this study does not create the six planned state overlays, approve an implemented weapon, or resolve provisional owner `fortress.wayfarer` (ART-ID-02). Owner review, production validation and ART-B remain open.
+
 ## 5. Later regions (gated on the Copperwash benchmark)
 
 | Region | Direction | Extra palette (to be proposed) |
