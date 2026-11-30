@@ -5,7 +5,7 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 341 records: 311 `planned` and 30 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, portrait/landscape gameplay composition studies, the ten Rivet concepts including the near/far limb depth study, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw and Copperwash studies, one Wayfarer fortress study, a Scrapstorm event-card concept and a star-milestone chest state concept). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 341 records: 310 `planned` and 31 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, portrait/landscape gameplay composition studies, the ten Rivet concepts including the near/far limb depth study, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw and Copperwash studies, one Wayfarer fortress study, Scrapstorm emblem and portrait-card concepts, and a star-milestone chest state concept). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
@@ -23,7 +23,7 @@
 | VFX | 15 | §19 list |
 | UI panels, buttons, icons | 5 + 7 + 32 | 6 currency icons, 26 HUD and system icons |
 | Campaign map | 17 | Copperwash region, landmarks, 10 node states |
-| Event art | 24 | Scrapstorm (P0), Gear Frenzy and Engineering Trials (P1), 8 assets each; Scrapstorm portrait card concept exists |
+| Event art | 24 | Scrapstorm (P0), Gear Frenzy and Engineering Trials (P1), 8 assets each; Scrapstorm emblem and portrait-card concepts exist |
 | Rewards | 6 | Crates and chests; star-milestone chest state concept exists |
 | Shop products | 8 | P1; IAP not implemented |
 | Audio | 16 | P1 |
@@ -51,7 +51,7 @@ The benchmark is built and approved **before** any mass production (`ART_DIRECTI
 | Gameplay HUD | `ui_screen_gameplay_hud`, `ui_panel_hud_strip`, HUD icons | Live values from the session |
 | Victory screen | `ui_screen_victory`, `ui_reward_chest_star_milestone` | With a rewarded-ad bonus button in its distinct state |
 | Campaign map section | `ui_map_copperwash_region`, a landmark, the route path, the node states | Nodes 1–5 with real progress |
-| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem` | Portrait card concept exists; dynamic title, timer and rewards stay in code |
+| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem` | Emblem and portrait-card concepts exist; dynamic title, timer and rewards stay in code |
 | Reward chest | `ui_reward_chest_star_milestone` | Closed, anticipation and open concept triptych exists; animation remains unbuilt |
 
 ## Open issues found while reconciling with game data
