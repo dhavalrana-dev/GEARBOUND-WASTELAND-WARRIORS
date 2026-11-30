@@ -1,6 +1,6 @@
 # Combat engine (implemented rules)
 
-Updated 2026-11-28. Implemented identically in `unity/Assets/Game/Core/CombatSimulation.cs` + `BattleSession.cs` and `flutter/lib/combat/`. The C# trace generator has refreshed `shared/test-fixtures/combat_traces.json` for the Wrench Quake control effect; Dart parity and the full suites remain to be verified.
+Updated 2026-11-30. Implemented identically in `unity/Assets/Game/Core/CombatSimulation.cs` + `BattleSession.cs` and `flutter/lib/combat/`. The C# generator and Dart parity test agree on the Wrench Quake control effect in `shared/test-fixtures/combat_traces.json`.
 
 ## Space and time
 - **Space:** lanes 0–2 and integer millimeters. Friendlies start at 0 (the fortress line) and enemies at the world length, approaching from the right.
@@ -48,5 +48,5 @@ Updated 2026-11-28. Implemented identically in `unity/Assets/Game/Core/CombatSim
 
 ## Not implemented yet
 - Critical hits and other random combat rolls (they must use the shared `SeededRandom`, in a documented order, with new trace scenarios).
-- General status-effect sources beyond Wrench Quake; effect duration and push behavior still need cross-engine tests and an in-game feedback treatment. Arcing or splash projectiles (mortars).
+- Additional status-effect types and authored sources beyond Wrench Quake. Arcing or splash projectiles (mortars).
 - Ranged enemy behavior beyond attack range.
