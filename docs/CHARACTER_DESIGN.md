@@ -1,6 +1,6 @@
 # Character design
 
-**Version:** 2.0 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration concepts exist for Rivet; provisional Scrap Raider, Rustrunner, Slagback Bruiser and Cinder Skirmisher concepts also exist. All remain unapproved. Rivet's identity is **established and preserved**: its studies do not complete the master or resolve the open gender decision.
+**Version:** 2.0 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration concepts exist for Rivet; provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher and Spoke Dasher concepts also exist. All remain unapproved. Rivet's identity is **established and preserved**: its studies do not complete the master or resolve the open gender decision.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `MATERIAL_LIBRARY.md`, `shared/enemies/enemies.json`.
 
 ## 1. Design language
@@ -88,7 +88,7 @@ The approved master is the authoritative reference for all later Rivet assets.
 - **Never invent runtime IDs** that conflict with shared data.
 - **No ranged friendly unit** exists in the data, so none is designed (ART-ID-03).
 
-**Copperwash enemy concept status:** `chr_raider_basic_concept`, `chr_raider_runner_concept`, `chr_raider_bruiser_concept` and `chr_raider_skirmisher_concept` are provisional front/three-quarter/side explorations for the Scrap Raider, Rustrunner, Slagback Bruiser and Cinder Skirmisher. These explorations do not settle final weapon, costume or animation design; owner review and the remaining Copperwash enemy concepts are pending.
+**Copperwash enemy concept status:** `chr_raider_basic_concept`, `chr_raider_runner_concept`, `chr_raider_bruiser_concept`, `chr_raider_skirmisher_concept` and `chr_raider_dasher_concept` are provisional front/three-quarter/side explorations for the Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher and Spoke Dasher. These explorations do not settle final costume or animation design; owner review and the remaining Copperwash enemy concepts are pending.
 
 **Concept deliverables for every other character:**
 - a neutral three-quarter pose and a turnaround: front, three-quarter and side at minimum, plus the back for bosses;

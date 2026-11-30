@@ -5,7 +5,7 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 338 records: 317 `planned` and 21 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, the nine Rivet concepts, Tier 1 icon studies for the five starter gears, and the Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher studies). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 338 records: 316 `planned` and 22 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, the nine Rivet concepts, Tier 1 icon studies for the five starter gears, and the Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
