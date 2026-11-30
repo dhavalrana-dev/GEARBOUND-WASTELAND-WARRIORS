@@ -23,7 +23,7 @@
 | VFX | 15 | §19 list |
 | UI panels, buttons, icons | 5 + 7 + 32 | 6 currency icons, 26 HUD and system icons |
 | Campaign map | 17 | Copperwash region, landmarks, 10 node states |
-| Event art | 24 | Scrapstorm (P0), Gear Frenzy and Engineering Trials (P1), 8 assets each; Scrapstorm emblem, portrait-card, track-background and milestone-marker concepts exist |
+| Event art | 24 | Scrapstorm (P0), Gear Frenzy and Engineering Trials (P1), 8 assets each; Scrapstorm emblem, portrait-card, track-background, milestone-marker and completion-badge concepts exist |
 | Rewards | 6 | Crates and chests; star-milestone chest state concept exists |
 | Shop products | 8 | P1; IAP not implemented |
 | Audio | 16 | P1 |
@@ -51,7 +51,7 @@ The benchmark is built and approved **before** any mass production (`ART_DIRECTI
 | Gameplay HUD | `ui_screen_gameplay_hud`, `ui_panel_hud_strip`, HUD icons | Live values from the session |
 | Victory screen | `ui_screen_victory`, `ui_reward_chest_star_milestone` | With a rewarded-ad bonus button in its distinct state |
 | Campaign map section | `ui_map_copperwash_region`, a landmark, the route path, the node states | Nodes 1–5 with real progress |
-| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem`, `ui_event_scrapstorm_track_background`, `ui_event_scrapstorm_milestone_marker` | Emblem, portrait-card, progress-track and milestone-state concepts exist; dynamic title, timer, rewards and progress stay in code |
+| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem`, `ui_event_scrapstorm_track_background`, `ui_event_scrapstorm_milestone_marker`, `ui_event_scrapstorm_completion_badge` | Emblem, portrait-card, progress-track, milestone-state and completion-badge concepts exist; dynamic title, timer, rewards and progress stay in code |
 | Reward chest | `ui_reward_chest_star_milestone` | Closed, anticipation and open concept triptych exists; animation remains unbuilt |
 
 ## Open issues found while reconciling with game data
