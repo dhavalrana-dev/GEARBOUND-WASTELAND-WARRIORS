@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase 03 task 3.11 prototype progress (GB-071): add fortress health and wave-clear meters, powered-output count, short-lived critical-hit callouts and a stun badge to the combat HUD. Portrait/landscape widget coverage passes; final visual treatment remains gated on ART-B.
 - Phase 03 task 3.10 (GB-070): add deterministic critical rolls to Dart and C#. Shared tuning sets a 10% chance and 2× damage; stable wave-ID seeds and target/attacker ordering keep results reproducible. New seeded critical trace matches, and the prior traces are unchanged.
 - Phase 03 task 3.9 (GB-069): evaluate dash, heavy attack and auto-attack. Keep lane shift, assisted auto-attack and Wrench Quake; defer extra actions until an authored encounter or balance probe demonstrates a need. Record the decision in `HERO_ACTION_EVALUATION.md`.
 - Phase 03 task 3.7: Wrench Quake applies a deterministic 350 mm push and 15-tick stun to surviving enemies in Dart and C#. The regenerated `boss-wave-hero-special` trace matches across engines; stun/knockback tests pass.

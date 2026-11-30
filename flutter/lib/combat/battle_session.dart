@@ -265,6 +265,18 @@ class BattleSession {
   WaveDefinition get currentWave => waves[waveIndex];
   bool get isFinalWave => waveIndex == waves.length - 1;
 
+  /// Progress counters for the active wave HUD. Defeated excludes spawns that
+  /// are still scheduled and clamps at the authored total.
+  int get currentWaveEnemiesSpawned => _nextSpawnIndex;
+  int get currentWaveEnemyCount => currentWave.spawns.length;
+  int get currentWaveEnemiesRemaining => combat.combatants
+      .where((unit) => unit.isAlive && unit.faction == CombatFaction.enemy)
+      .length;
+  int get currentWaveEnemiesDefeated =>
+      (_nextSpawnIndex - currentWaveEnemiesRemaining)
+          .clamp(0, currentWave.spawns.length)
+          .toInt();
+
   /// Starts the first wave from preparation, or the next wave from an
   /// intermission. Spawn ticks are relative to each wave's start.
   bool start() {

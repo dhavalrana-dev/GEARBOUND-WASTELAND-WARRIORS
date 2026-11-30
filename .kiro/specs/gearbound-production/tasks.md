@@ -109,7 +109,8 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Evidence: `docs/HERO_ACTION_EVALUATION.md` compares player value, overlap, input/balance cost and records the slice decision. Keep lane shift + assisted auto-attack + Wrench Quake; defer dash/heavy attack until authored encounter evidence justifies them (session 28).
   - [x] 3.10 Critical hits and other random rolls through `SeededRandom`, with new traces (GB-070)
     - Evidence: critical chance (10%) and damage multiplier (2×) are shared/schema-validated; each scheduled attack and projectile hit rolls once in target-ID then attacker-ID order, and fortress hits use the same rule. Wave RNG seed derives from the persistent wave ID using UTF-8 FNV-1a + shared `mixSeed32`, then `mixSeed32(masterSeed XOR waveSeed)`. Added seeded critical trace; older traces remain byte-for-byte unchanged. Flutter 198/198, analyze clean, Unity EditMode 72/72, VM/AOT baseline 57 checks, validator/reference/asset sync/trace/workshop/phase checks all pass (session 29).
-  - [ ] 3.11 Complete combat feedback HUD (03.4) with final visuals
+  - [ ] 3.11 Complete combat feedback HUD (03.4) with final visuals (GB-071)
+    - Current prototype evidence (session 30): HUD reports fortress health, wave clear progress, powered output count and phase; combat view shows short-lived critical callouts and an explicit STUN badge. Widget check covers portrait and landscape; Flutter tests 199/199 and analyze clean. Final visual kit/in-engine art and device review remain open behind ART-B; do not tick this task yet.
   - [ ] 3.12 Device check of telegraph timing and turret feel
     - Can start on the emulator; final judgment needs a physical phone
   - _Requirements: 3_

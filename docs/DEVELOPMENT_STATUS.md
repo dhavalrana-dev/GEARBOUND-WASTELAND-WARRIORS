@@ -9,9 +9,9 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase03-critical-rolls`, based on `origin/main` after PR #20. PR #19 merged the initial Phase 03 task 3.7 implementation; PR #21 merged its final test/checklist commit. This branch adds Phase 03 task 3.10 (GB-070). PR #15 merged GB-012/GB-062; PR #17 merged GB-065/GB-066; PR #18 merged GB-067; PR #20 merged GB-069. The visual ART-01 approval gate remains open.
+- **Current checkout:** `codex/phase03-combat-hud`, based on current `origin/main` after PR #22. PR #22 merged Phase 03 task 3.10 (GB-070). This branch records in-progress Phase 03 task 3.11 (GB-071). Earlier merges: PR #15 (GB-012/GB-062), PR #17 (GB-065/GB-066), PR #18 (GB-067), PR #20 (GB-069). The ART-01/ART-B visual approval gate remains open.
 
-Latest combat verification is recorded in session 29 below: Flutter 198/198, Flutter analyze clean, Unity EditMode 72/72, and 57-check VM/AOT baselines pass.
+Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
 ### Merged to `main` (PRs #1–#13)
 The entries below name the branch each item was built on; all of them are merged.
@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 30 (Phase 03 task 3.11 prototype: combat HUD, GB-071)
+- Added fortress health and current-wave clear meters, a powered-output count, timed `CRIT ×2` callouts and an explicit `STUN` badge. Wave counters are exposed by `BattleSession`; health and progress bars have numeric semantic values.
+- Widget check verifies the HUD in portrait and landscape and confirms wave phase and output reporting. The first test pass found non-numeric semantics and a narrow-screen overflow; both were fixed. Flutter tests **199/199** and analyze clean.
+- Task 3.11 remains in progress: only code-drawn prototype styling is present. Final industrial-comic visual assets/materials and device review cannot pass the ART-B approval gate yet. Phase 03 remains **10/12 (83%)**; overall **57/126 (45%)**.
+
 ### 2026-11-30 session 29 (Phase 03 task 3.10: seeded critical hits, GB-070)
 - Added shared `criticalChancePercent: 10` and `criticalDamageMultiplier: 2`, with schema/validator range checks. Both engines resolve criticals from `SeededRandom` in target-ID then attacker-ID order, including projectile and fortress hits. Stable wave-ID seeding is UTF-8 FNV-1a followed by shared `mixSeed32`; each wave derives its stream from the session master seed and wave ID.
 - Added one seeded critical-hit scenario and cross-engine trace. The previous eight traces remain unchanged. Focused Dart and Unity tests cover stable-ID seed parity, event ordering, damage and draw counts, disabled-roll behavior, and shared tuning parity.
