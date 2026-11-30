@@ -117,8 +117,8 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 304 `planned` and 37 `concept` (session 61 refresh)
-    - Session 61: Scrapstorm landscape banner background added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
+  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 303 `planned` and 38 `concept` (session 64 refresh)
+    - Session 64: Copperwash far-sky/haze study added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
@@ -139,6 +139,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 46: added a provisional Scrapmaw sheet for `boss.scrapmaw` with four neutral views and a raised-scoop wind-up pose. ART-ID-01 remains open because the enemy and route-node names differ; this is not an approval.
     - Session 47: added one provisional flattened Copperwash composition study (`env_copperwash_visual_concept`) to explore the lane layout, landmarks and edge framing. It is not a parallax layer set; seven production layers, owner review and ART-B remain open.
     - Session 48: added one provisional Wayfarer fortress concept (`fortress_wayfarer_visual_concept`) exploring the rolling workshop silhouette and three deploy hatches. State overlays, owner review and ART-B remain open; `fortress.wayfarer` stays provisional under ART-ID-02.
+    - Session 64: added one far-sky/haze color-study concept for `env_copperwash_sky`. It is a flattened PNG concept, not the planned layered PSD source or a production-ready environment layer; the remaining parallax stack, owner review and ART-B remain open.
   - [ ] 4.6 Portrait and landscape compositions
     - Session 49: created separate provisional portrait (9:16) and landscape (16:9) workshop/battle composition mockups following `UI_UX_SPECIFICATION.md` §2; both keep the battlefield, hero controls, board and shop visible. Session 53 adds `assets-source/style-bible/composition_review_v001.html` with orientation-specific review criteria. Owner review, responsive/device checks, final UI art and ART-B remain open.
   - [ ] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
@@ -147,7 +148,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
     - Gates Phase 05: no full-scale production before this box is ticked
-    - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured. Session 63 adds `assets-source/style-bible/artb_readiness_review_v001.html`, an offline 14-element readiness matrix; it is planning evidence only and does not pass the gate.
+    - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured. Session 63 adds `assets-source/style-bible/artb_readiness_review_v001.html`, an offline 14-element readiness matrix; it is planning evidence only and does not pass the gate. Session 64 adds a Copperwash sky/haze concept; this does not complete the layered battlefield or pass ART-B.
     - Sessions 54–61: added concept-only Scrapstorm portrait card, emblem, landscape banner, progress-track background, locked/ready/claimed milestone markers, completion badge, earned token and locked/expired treatments, alongside the fixed-content star-chest state sheet. Session 62 adds `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html` as an offline review aid. Owner/art review, runtime event wiring, chest animation, full benchmark integration and physical-device reading remain open.
   - _Requirements: 4_
 
