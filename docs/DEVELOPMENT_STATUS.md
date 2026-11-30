@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 1672×941 mid-background ruins-and-pipes study with a static pump-wheel anchor; kept the gameplay lane open and the layer subordinate to actors.
 - Registered it at `concept` with measured dimensions, provenance and prompt. It is a flattened PNG, not the planned editable PSD, and the pump wheel is not animated; `region.copperwash` remains provisional.
 - PR #61, containing the far-architecture study, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
-- Published as PR #62. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
+- Content commit: `0b9839d` (`art: add Copperwash mid-background concept`), authored with `dhaval.rana@hotmail.com`; carried by PR #62.
 
 ### 2026-11-30 session 66 (Phase 04 Copperwash far architecture)
 - Generated and visually inspected a transparent 1672×941 far-factory, conveyor-span and ore-crane study. Kept it sparse, muted and atmospherically faded so the sky and distant silhouettes remain subordinate layers.
