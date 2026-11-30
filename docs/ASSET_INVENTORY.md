@@ -5,14 +5,14 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 338 records: 328 `planned` and 10 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, `chr_rivet_neutral_pose`, `chr_rivet_turnaround_sheet`, `chr_rivet_weapon_sheet`, `chr_rivet_expression_sheet`, `chr_rivet_proportion_sheet`, `chr_rivet_color_material_sheet` and `chr_rivet_action_pose_sheet`). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 338 records: 326 `planned` and 12 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, `chr_rivet_neutral_pose`, `chr_rivet_turnaround_sheet`, `chr_rivet_weapon_sheet`, `chr_rivet_expression_sheet`, `chr_rivet_proportion_sheet`, `chr_rivet_color_material_sheet`, `chr_rivet_action_pose_sheet`, `chr_rivet_portrait` and `chr_rivet_selection_illustration`). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
 | Category | Records | Notes |
 |---|---|---|
 | Style references | 11 | ART-01: mood board, reference board, palette, material library, character, environment and UI style, portrait and landscape compositions; ART-B: benchmark captures in portrait and landscape |
-| Character concepts | 21 | Rivet: 14 sheets, including neutral pose, provisional turnaround and proportion study. One concept each for Rivetguard, Raider, Rustrunner, Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw |
+| Character concepts | 21 | Rivet: 14 sheets, including neutral pose, provisional turnaround, portrait and selection illustration. One concept each for Rivetguard, Raider, Rustrunner, Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw |
 | Character parts | 27 + 7 part sets | Rivet's parts with default draw order from §12; part sets for the other characters |
 | Rig | 1 | Rivet skeleton (§11) |
 | Animations | 50 | Rivet 13 (8 P0, 5 P1), units and enemies 5 each, Scrapmaw 7 |

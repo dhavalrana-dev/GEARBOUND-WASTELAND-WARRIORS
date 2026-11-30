@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 39 (ART-02 Rivet portrait and selection concepts)
+- Generated and visually inspected a square Rivet portrait study (1254×1254) and a portrait-format selection illustration (1024×1536), using only the existing project-owned concept sheets as references.
+- Registered `chr_rivet_portrait` and `chr_rivet_selection_illustration` as `concept`, with actual dimensions, provenance and prompts. Both are P1 exploration art, not runtime/UI assets; identity review and ART-ID-06 remain open.
+- ART-02 remains open; phase progress remains 57/126 (45%) because no gated production task was completed.
+
 ### 2026-11-30 session 38 (ART-02 Rivet action-pose concept)
 - Generated and visually inspected a five-panel action thumbnail sheet at 1774×887, covering attack wind-up, impact, Wrench Quake, hit reaction and victory. Special Violet appears only in the Wrench Quake panel.
 - Registered `chr_rivet_action_pose_sheet` as `concept`, with measured dimensions, provenance and prompt. It is not an animation timing sheet; simulation-event alignment, pose accuracy and owner review remain open.
