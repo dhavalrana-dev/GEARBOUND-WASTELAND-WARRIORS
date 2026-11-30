@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rivet · ART-02 concept review</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #172127;
+      --panel: #222f35;
+      --panel-raised: #2c3b42;
+      --line: #526168;
+      --cream: #f1e2c4;
+      --muted: #b9c3bf;
+      --amber: #e2ad59;
+      --teal: #76b9b3;
+      --warning: #f0ca76;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 52% -20%, #435158 0, var(--ink) 60%);
+      color: var(--cream);
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    main { width: min(1500px, 100%); margin: auto; padding: clamp(18px, 4vw, 54px); }
+    header { max-width: 920px; margin-bottom: 38px; }
+    .eyebrow { color: var(--teal); font-size: .76rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 8px 0 12px; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em; }
+    h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 2rem); }
+    p { color: var(--muted); }
+    .notice {
+      margin: 24px 0 0; padding: 15px 18px; border: 1px solid #a68142;
+      border-left: 5px solid var(--amber); border-radius: 8px; background: #493d2a;
+      color: #fff0cb;
+    }
+    .notice strong { color: var(--warning); }
+    section { margin: 38px 0 44px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 15px; border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+    .section-head p { margin: 0; font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid.featured { grid-template-columns: 1fr; }
+    figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    figure img { display: block; width: 100%; max-height: 690px; object-fit: contain; background: #b4b1a8; }
+    figcaption { padding: 13px 16px 16px; }
+    figcaption strong { display: block; margin-bottom: 3px; color: var(--cream); }
+    figcaption span { color: var(--muted); font-size: .9rem; }
+    .compact img { max-height: 510px; }
+    .decision-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+    .decision-list li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    .decision-list strong { display: block; color: var(--amber); }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 700px) {
+      main { padding: 20px 14px; }
+      .grid, .decision-list { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+      figure img { max-height: 72vh; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">GEARBOUND · Phase 04 · ART-02</div>
+    <h1>Rivet concept review</h1>
+    <p>This review page gathers the current Rivet studies in design order. The images explore a consistent provisional identity; together they do not yet form an approved master, a rig source or production artwork.</p>
+    <div class="notice"><strong>Review status: concept only.</strong> No character identity, gender, anatomy, palette or asset is approved by this page. ART-ID-06 remains open. Please review the decisions below before ART-02 can close.</div>
+  </header>
+
+  <section>
+    <div class="section-head"><h2>Identity and construction</h2><p>Silhouette, camera, perspective and landmarks</p></div>
+    <div class="grid featured">
+      <figure><img src="chr_rivet_neutral_pose_v002.png" alt="Rivet standing in a neutral right-facing three-quarter pose"><figcaption><strong>01 · Neutral pose</strong><span>Provisional gameplay-facing pose and costume baseline.</span></figcaption></figure>
+      <figure><img src="chr_rivet_turnaround_sheet_v001.png" alt="Five view provisional Rivet turnaround"><figcaption><strong>02 · Five-view turnaround</strong><span>Front, right three-quarter, right profile, back and back three-quarter.</span></figcaption></figure>
+      <figure><img src="chr_rivet_limb_depth_concept_v001.png" alt="Rivet near and far arm and leg depth study"><figcaption><strong>03 · Near and far limb depth</strong><span>Gameplay pose with separate limb studies for occlusion, foreshortening and surface orientation.</span></figcaption></figure>
+      <figure><img src="chr_rivet_proportion_sheet_v001.png" alt="Rivet proportion and height landmark study"><figcaption><strong>04 · Proportion study</strong><span>Provisional head-height guide; anatomy and alignment still need review.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Materials, tool and expressions</h2><p>Color language and character acting</p></div>
+    <div class="grid">
+      <figure><img src="chr_rivet_color_material_sheet_v001.png" alt="Rivet color and material callouts"><figcaption><strong>05 · Color and material</strong><span>Provisional costume callouts against the shared material vocabulary.</span></figcaption></figure>
+      <figure><img src="chr_rivet_weapon_sheet_v001.png" alt="Three views of Rivet's crescent wrench hammer"><figcaption><strong>06 · Wrench-hammer</strong><span>Three-angle exploration of the crescent wrench jaw and opposing hammer face.</span></figcaption></figure>
+      <figure><img src="chr_rivet_expression_sheet_v001.png" alt="Six Rivet facial expressions"><figcaption><strong>07 · Expressions</strong><span>Neutral, determined, effort, hurt, triumphant and surprised.</span></figcaption></figure>
+      <figure><img src="chr_rivet_action_pose_sheet_v001.png" alt="Five Rivet action pose thumbnails"><figcaption><strong>08 · Action poses</strong><span>Wind-up, impact, Wrench Quake, hit reaction and victory; not timed animation.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Portrait and selection</h2><p>P1 illustration explorations</p></div>
+    <div class="grid compact">
+      <figure><img src="chr_rivet_portrait_v001.png" alt="Square portrait illustration concept for Rivet"><figcaption><strong>09 · Portrait</strong><span>Provisional square portrait; small-size readability remains unverified.</span></figcaption></figure>
+      <figure><img src="chr_rivet_selection_illustration_v001.png" alt="Full body selection illustration concept for Rivet"><figcaption><strong>10 · Selection illustration</strong><span>Portrait-format illustration with space for future interface copy.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Owner review decisions</h2><p>Needed before ART-02 approval</p></div>
+    <ul class="decision-list">
+      <li><strong>Identity · ART-ID-06</strong>Confirm Rivet's gender/presentation, or explicitly keep it unspecified.</li>
+      <li><strong>Silhouette and costume</strong>Confirm the reinforced shoulder side, tool hand, jacket asymmetry, goggles and belt.</li>
+      <li><strong>Perspective and proportions</strong>Review the five-view alignment, five-head-height guide and independent far-limb construction.</li>
+      <li><strong>Materials and weapon</strong>Confirm the material callouts and crescent wrench-hammer silhouette.</li>
+      <li><strong>Acting and P1 illustrations</strong>Review expression/action poses and portrait/selection direction; animation timing remains a later technical check.</li>
+    </ul>
+  </section>
+
+  <footer>Generated 2026-11-30 · Source images are project concept studies under <code>assets-source/characters/rivet/concepts/</code>. Check individual manifest provenance and image-generation terms before advancing any image beyond concept status.</footer>
+</main>
+</body>
+</html>

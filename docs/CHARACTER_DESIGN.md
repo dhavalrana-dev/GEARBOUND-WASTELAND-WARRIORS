@@ -53,6 +53,8 @@ Enemies are readable as threats from their silhouette and crimson accents togeth
 
 **Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon. The neutral-pose, turnaround, near/far limb depth, weapon, expression, proportion, color/material, action-pose, portrait and selection-illustration concepts are explorations only; do not infer a gender decision from them. The sheets still need owner review.
 
+**Review packet:** `assets-source/characters/rivet/concepts/chr_rivet_art02_review_v001.html` gathers the ten current concept sheets with their scope and open owner decisions. It is a navigation aid; it does not approve any sheet or resolve ART-ID-06.
+
 **Gameplay links:**
 - Rivet's attacks and the Wrench Quake special (GB-055) need readable anticipation and impact poses.
 - The SP bar and the special use Special Violet only for the special itself.
