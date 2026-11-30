@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 37 (ART-02 Rivet color/material concept)
+- Generated and visually inspected a 1536×1024 seven-callout color/material concept. Added an HTML legend mapping each number to the exact material ID, base/shadow/highlight colors and provisional costume use from `docs/MATERIAL_LIBRARY.md`.
+- Registered `chr_rivet_color_material_sheet` as `concept`, with dimensions, provenance and prompt. Image swatches and leader lines remain provisional pending exact color matching and owner/art review; this is not a locked palette or production asset.
+- ART-02 remains open; phase progress remains 57/126 (45%) because no gated production task was completed.
+
 ### 2026-11-30 session 36 (ART-02 Rivet proportion concept)
 - Generated and visually inspected a 1536×1024 proportion-study concept with a nominal five-head-height scale, body landmark guides and a front comparison silhouette, using the existing provisional Rivet identity and material references.
 - Registered `chr_rivet_proportion_sheet` as `concept`, with dimensions, provenance and prompt. Guide alignment and anatomy need owner/art review; this is not a locked proportion master, rig source or runtime asset, and ART-ID-06 remains open. Committed as `6fc02ca` using `dhaval.rana@hotmail.com`, pushed on `codex/art02-rivet-proportions`, and opened as PR #30 stacked on PR #29.
