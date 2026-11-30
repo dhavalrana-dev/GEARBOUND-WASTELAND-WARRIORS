@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 340 records, 313 `planned` and 27 `concept` (session 49 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 313 `planned` and 28 `concept` (session 50 refresh)
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
@@ -127,7 +127,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [ ] 4.3 ART-01 visual direction approved (GB-040)
     - Owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. The ART-01 package remains incomplete: board and material studies are still concepts, and the portrait/landscape gameplay compositions are unapproved concepts.
   - [ ] 4.4 ART-02 Rivet master approved (GB-041)
-    - Sessions 33–39: neutral-pose, five-view turnaround, wrench-hammer, six-expression, proportion, color/material, action-pose, portrait and selection-illustration studies are recorded at `concept`. Near/far limb sheets and owner review remain; ART-ID-06 gender decision stays open.
+    - Sessions 33–50: neutral-pose, five-view turnaround, wrench-hammer, six-expression, proportion, color/material, action-pose, portrait, selection-illustration and near/far limb depth studies are recorded at `concept`. The complete master and owner review remain; ART-ID-06 gender decision stays open.
   - [ ] 4.5 Concepts for enemies, starter gears, the Copperwash environment and the fortress
     - Session 40: created Tier 1 icon concepts for all five shared starter gear IDs (`core.wayfarer`, `drive.coupler`, `boost.ratchet`, `unit.rivetguard`, `turret.spark`). Flattened icons only; enemy/environment/fortress concepts, layer masters, tier variants, owner review and ART-B validation remain open.
     - Session 41: added a provisional three-view Scrap Raider concept for `raider.basic`; other enemy concepts and the Copperwash/fortress studies remain.

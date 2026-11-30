@@ -750,6 +750,36 @@
    "notes": "Provisional full-body portrait-format selection illustration with left-side negative space for future UI. Illustration only, not a screen mockup or runtime asset. Owner identity review and layout integration remain open; does not settle ART-ID-06 or approve the ART-02 master."
   },
   {
+   "assetId": "chr_rivet_limb_depth_concept",
+   "category": "character_concept",
+   "logicalOwnerId": "hero.rivet",
+   "sourcePath": "assets-source/characters/rivet/concepts/chr_rivet_limb_depth_concept_v001.png",
+   "runtimePaths": [],
+   "sourceWidth": 1536,
+   "sourceHeight": 1024,
+   "runtimeWidth": null,
+   "runtimeHeight": null,
+   "pivotX": null,
+   "pivotY": null,
+   "trimOffset": null,
+   "originalCanvasSize": [
+    1536,
+    1024
+   ],
+   "atlasGroup": null,
+   "colorSpace": "sRGB",
+   "animationReference": null,
+   "drawOrder": null,
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-11-30; concept references: Rivet turnaround and style material library; full prompt at assets-source/characters/rivet/prompts/chr_rivet_limb_depth_concept_v001.md",
+   "revision": 1,
+   "status": "concept",
+   "reviewer": null,
+   "acceptanceEvidence": [],
+   "priority": "P0",
+   "notes": "Provisional near/far limb depth exploration with a neutral gameplay-facing pose and separate arm/leg shape studies. Not an approved character master, source-ready rig sheet, production part or runtime asset. Owner review and ART-ID-06 gender decision remain open."
+  },
+  {
    "assetId": "chr_rivet_hair_back",
    "category": "character_part",
    "logicalOwnerId": "hero.rivet",
