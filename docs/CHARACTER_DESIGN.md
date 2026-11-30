@@ -1,6 +1,6 @@
 # Character design
 
-**Version:** 1.4 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, weapon and six-expression concepts exist for Rivet; all remain unapproved. Rivet's identity is **established and preserved**: these studies do not complete the master or resolve the open gender decision.
+**Version:** 1.5 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, weapon, six-expression and proportion concepts exist for Rivet; all remain unapproved. Rivet's identity is **established and preserved**: these studies do not complete the master or resolve the open gender decision.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `MATERIAL_LIBRARY.md`, `shared/enemies/enemies.json`.
 
 ## 1. Design language
@@ -62,7 +62,7 @@ Enemies are readable as threats from their silhouette and crimson accents togeth
 2. **Turnaround:** front, right three-quarter, right side, back, and back three-quarter. All views share one height line, head line, belt line and knee line.
 3. **Near/far limb sheet:** the near and far arm and leg drawn separately in the gameplay view, with visible surfaces, foreshortening, occlusion and shading for each (see `CHARACTER_RIGGING_GUIDE.md` §3).
 4. Expression sheet: neutral, determined, effort, hurt, triumphant and surprised.
-5. Proportion sheet with head-height measurements.
+5. Proportion sheet with head-height measurements. A provisional five-head-height study now exists at `assets-source/characters/rivet/concepts/chr_rivet_proportion_sheet_v001.png`; guide alignment and anatomy still need review before proportions can be locked.
 6. Color and material callouts using the IDs in `MATERIAL_LIBRARY.md`.
 7. Weapon sheet: the wrench-hammer from three angles, with its socket and pivot.
 8. Action-pose thumbnails: attack wind-up, impact, special, hit and victory.
