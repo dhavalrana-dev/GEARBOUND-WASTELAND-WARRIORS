@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-wayfarer-fortress-concept`, PR #43 against `main`; PR #42's Copperwash composition concept is merged. PR #41's Scrapmaw concept, PR #40's Spoke Dasher concept, PR #39's Cinder Skirmisher concept, PR #38's Slagback Bruiser concept, PR #37's Rivet material callouts and PR #34's five starter-gear icon concepts are merged; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear, enemy, Scrapmaw, Copperwash and Wayfarer composition concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/phase04-gameplay-compositions`, PR #44 against `main`; PR #43's Wayfarer concept is merged. PR #42's Copperwash composition concept, PR #41's Scrapmaw concept, PR #40's Spoke Dasher concept, PR #39's Cinder Skirmisher concept, PR #38's Slagback Bruiser concept, PR #37's Rivet material callouts and PR #34's five starter-gear icon concepts are merged; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear, enemy, Scrapmaw, Copperwash, Wayfarer and portrait/landscape composition concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 49 (Phase 04 portrait/landscape gameplay compositions)
+- Generated and visually inspected separate portrait (941×1672) and landscape (1672×941) workshop/battle composition mockups. Portrait keeps the status strip, battlefield, hero controls, 5×5 board and shop visible; landscape places board/shop at left and battlefield/controls at right.
+- Registered `style_portrait_composition` and `style_landscape_composition` as `concept` with measured dimensions, provenance and executed prompts. These are proposed UI layouts only; no final UI art, implementation, device review or ART-B approval is implied.
+- Committed as `723530a` using `dhaval.rana@hotmail.com`, pushed on `codex/phase04-gameplay-compositions`, and opened as PR #44 against `main`.
+- Phase 04 remains in progress; task 4.6 remains unchecked pending review and ART-B evidence.
 ### 2026-11-30 session 48 (Phase 04 Wayfarer fortress concept)
 - Generated and visually inspected a provisional 1752×897 single-view rolling workshop fortress concept. The visible right-facing side has three deploy hatches; the vehicle includes tread chassis, tool storage, teal windows, power column and an empty defensive mount.
 - Registered `fortress_wayfarer_visual_concept` as `concept`, separate from the planned fortress base and state overlays. `fortress.wayfarer` remains provisional under ART-ID-02; owner review, state overlays, production validation and ART-B remain open.

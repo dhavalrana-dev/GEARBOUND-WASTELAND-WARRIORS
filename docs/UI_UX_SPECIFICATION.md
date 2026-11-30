@@ -3,7 +3,7 @@
 **Version:** 2.0 (2026-11-28). It expands the three-paragraph v1 note, keeping all of it, and absorbs art direction v2 §20–23. Prototype HUD implementation notes updated 2026-11-30.
 **Status:**
 - The interaction rules in §2–3 describe the current Flutter prototype and stay binding.
-- The visual system in §4 onward is **proposed**; no final UI art exists.
+- The visual system in §4 onward is **proposed**; provisional portrait and landscape gameplay-composition concepts exist, but no final UI art has been approved or implemented.
 - The prototype uses Flutter Material widgets styled by `flutter/lib/design_system/tokens.dart`. That is a scaffold, not the final look.
 
 **Related:** `VISUAL_STYLE_BIBLE.md`, `ANIMATION_SPECIFICATION.md` §6, `MONETIZATION_STRATEGY.md`, `GAMIFICATION_AND_EVENTS.md`, `RENDERING_ARCHITECTURE.md` §6.

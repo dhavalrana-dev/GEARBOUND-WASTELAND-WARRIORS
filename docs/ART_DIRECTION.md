@@ -2,7 +2,7 @@
 
 **Document version:** 3.0 (2026-11-28). It replaces v2.0, "Industrial Comic 2.5D".
 **Official visual identity: TACTILE INDUSTRIAL COMIC 2.5D.**
-**Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. No production art or ART-B benchmark has been approved. The HTML reference board, illustrated mood board, painted material-sheet study, Rivet concept sheets, five starter-gear icon studies, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw sheet, Copperwash composition and Wayfarer fortress studies remain concepts; the complete ART-01 package and in-engine benchmark evidence are still open.
+**Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. No production art or ART-B benchmark has been approved. The HTML reference board, illustrated mood board, painted material-sheet study, portrait/landscape gameplay compositions, Rivet concept sheets, five starter-gear icon studies, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw sheet, Copperwash composition and Wayfarer fortress studies remain concepts; the complete ART-01 package and in-engine benchmark evidence are still open.
 **Platforms:** Android and iOS. **Rendering:** Unity 6.3 LTS (reference) and Flutter/Flame.
 
 > **Repository reconciliation** (2026-11-27, still current):
@@ -115,14 +115,14 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 |---|---|---|---|---|
 | 1 | Inspect the latest repository | — | 04 | **Done** (session 21) |
 | 2 | Reconcile existing documentation | — | 04 | **Done** (session 21: v3 docs, inventory rename, roadmap, backlog, risks, parity) |
-| 3 | Establish the updated visual direction | ART-01 | 04 | **Direction approved by owner (2026-11-30)**; full ART-01 package remains open |
+| 3 | Establish the updated visual direction | ART-01 | 04 | **Direction approved by owner (2026-11-30)**; full ART-01 package remains open, including owner review of the composition concepts |
 | 4 | Create the visual reference board | ART-01 | 04 | **Working HTML board and illustrated mood-board study created** (concept); individual artifacts remain unapproved |
 | 5 | Define materials and colors | ART-01 | 04 | **Defined, proposed** (`MATERIAL_LIBRARY.md`, palette); painted material sheet concept created, review and source work remain |
 | 6 | Approve Rivet's character master | ART-02 | 04 | **Neutral-pose, five-view turnaround, weapon, expression, proportion, color/material, action-pose, portrait and selection-illustration concepts created**; complete master remains |
 | 7 | Approve mechanical gear artwork | ART-04 (benchmark part) | 04 | Five Tier 1 starter-gear icon concepts created; layered masters, owner review and ART-B validation remain |
 | 8 | Approve the Copperwash environment | ART-04 (benchmark part) | 04 | **Composition concept study created**; seven production layers, owner review and ART-B remain open |
-| 9 | Approve portrait and landscape gameplay compositions | ART-01, then ART-B | 04 | Wireframes on the board; illustrated compositions not started |
-| 10 | Produce the detailed asset inventory | — | 04 | **340 records: 315 planned, 25 concepts**; refine after ART-B |
+| 9 | Approve portrait and landscape gameplay compositions | ART-01, then ART-B | 04 | **Provisional portrait and landscape mockups created**; owner review, final UI art and ART-B remain open |
+| 10 | Produce the detailed asset inventory | — | 04 | **340 records: 313 planned, 27 concepts**; refine after ART-B |
 | 11 | Produce individual production assets | ART-03/04/05 | 05 | Blocked on ART-B |
 | 12 | Assemble character skeletons | ART-03 | 05 | Blocked |
 | 13 | Create animation sets | ART-03 | 05 | Blocked |
@@ -164,7 +164,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 - Engine-specific exports are produced separately where needed: atlas formats, compression, the Unity import settings.
 
 **Shared metadata:** `shared/art/`.
-- `asset_manifest.json` exists (schema enforced, 340 records: 315 planned and 25 concepts as of 2026-11-30).
+- `asset_manifest.json` exists (schema enforced, 340 records: 313 planned and 27 concepts as of 2026-11-30).
 - `projection.json`, `character_rigs.json`, `animation_catalog.json`, `environment_layers.json`, `atlases.json` and `ui_tokens.json` are planned (`RENDERING_ARCHITECTURE.md` §2).
 
 **Naming:**
