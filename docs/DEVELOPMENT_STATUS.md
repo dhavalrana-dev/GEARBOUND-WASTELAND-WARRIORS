@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 41 (Phase 04 Scrap Raider concept)
+- Generated and visually inspected a provisional front, right-facing three-quarter, and right-side view sheet for `raider.basic` at 1536×1024. It follows the lean wedge role with a jagged scrap shoulder plate and Enemy Crimson rag scarf; the pose is unarmed, leaving weapon choice open.
+- Registered `chr_raider_basic_concept` as `concept` with measured dimensions, provenance and prompt. This is one enemy exploration, not an approved master or runtime asset; remaining Copperwash enemy/environment/fortress concepts and owner review remain open.
+- Phase 04 remains in progress; no approval gate or phase-progress subtask was completed.
+
 ### 2026-11-30 session 40 (Phase 04 starter-gear icon concepts)
 - Generated and visually inspected Tier 1 catalogue-icon concepts for the five stable starter gears: Wayfarer Core, Drive Coupler, Ratchet Booster, Rivetguard Press and Spark Turret. Final files are transparent 1254×1254 RGBA PNGs; corrected the plain drive silhouette and removed a baked-in tier numeral from the unit icon.
 - Updated the existing five icon records to `concept` with measured dimensions and provenance. All are flattened exploratory icons; base/wheel/hub/badge layers, gameplay-scale verification, tier variants, other gear states, owner review and ART-B validation remain open.

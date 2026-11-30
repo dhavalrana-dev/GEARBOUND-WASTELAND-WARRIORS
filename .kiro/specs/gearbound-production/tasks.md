@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 338 records, 321 `planned` and 17 `concept` (session 40 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 338 records, 320 `planned` and 18 `concept` (session 41 refresh)
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
@@ -130,6 +130,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Sessions 33–39: neutral-pose, five-view turnaround, wrench-hammer, six-expression, proportion, color/material, action-pose, portrait and selection-illustration studies are recorded at `concept`. Near/far limb sheets and owner review remain; ART-ID-06 gender decision stays open.
   - [ ] 4.5 Concepts for enemies, starter gears, the Copperwash environment and the fortress
     - Session 40: created Tier 1 icon concepts for all five shared starter gear IDs (`core.wayfarer`, `drive.coupler`, `boost.ratchet`, `unit.rivetguard`, `turret.spark`). Flattened icons only; enemy/environment/fortress concepts, layer masters, tier variants, owner review and ART-B validation remain open.
+    - Session 41: added a provisional three-view Scrap Raider concept for `raider.basic`; other enemy concepts and the Copperwash/fortress studies remain.
   - [ ] 4.6 Portrait and landscape compositions
   - [ ] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
     - Owner decision
