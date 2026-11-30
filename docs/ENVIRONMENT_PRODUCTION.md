@@ -64,7 +64,7 @@ Never export every layer at source resolution. The runtime sizes come from `VISU
 - the lane strips, with subtle wear marks along them;
 - lane-boundary cues: painted guide stones, never strong lines.
 
-**Concept study status:** `env_copperwash_visual_concept` is a single flattened composition study; `env_copperwash_sky` is an exploratory flattened sky/haze color study; and `env_copperwash_distant_silhouettes` is a transparent far-mesa/tower study. None is an exportable layered source or approved environment art. These studies do not complete the seven-layer environment, settle the provisional `region.copperwash` owner (ART-ID-02), pass production validation, or approve the Copperwash scene. The ART-B benchmark and owner review remain open.
+**Concept study status:** `env_copperwash_visual_concept` is a single flattened composition study; `env_copperwash_sky` is an exploratory flattened sky/haze color study; `env_copperwash_distant_silhouettes` is a transparent far-mesa/tower study; and `env_copperwash_far_architecture` is a transparent factory/conveyor/crane study. None is an exportable layered source or approved environment art. These studies do not complete the seven-layer environment, settle the provisional `region.copperwash` owner (ART-ID-02), pass production validation, or approve the Copperwash scene. The ART-B benchmark and owner review remain open.
 
 ## 4. Fortress: the Wayfarer
 
