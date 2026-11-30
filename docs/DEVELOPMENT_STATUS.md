@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 1989×791 paired sheet: locked shutter/padlock and expired dust-worn cracked-hourglass treatments, using the same frame footprint and no baked copy.
 - Registered the sheet at `concept` with measured dimensions, provenance and prompt. Grayscale/small-size checks, owner approval, in-engine integration and ART-B remain open.
 - PR #54, containing the earned event-token concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
-- Published as PR #55. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
+- Content commit: `bbf9ebe` (`art: add Scrapstorm locked expired treatments`), authored with `dhaval.rana@hotmail.com`; carried by PR #55.
 
 ### 2026-11-30 session 59 (Phase 04 Scrapstorm event-token icon)
 - Generated and visually inspected a transparent 1536×1024 event-token icon concept: storm-blue hexagonal steel token with an aged-brass rim and copper whirlwind mark, distinct from premium currency and the completion badge.
