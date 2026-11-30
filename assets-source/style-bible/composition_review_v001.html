@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEARBOUND · Gameplay composition review</title>
+  <style>
+    :root { color-scheme: dark; --ink:#172127; --panel:#222f35; --line:#526168; --cream:#f1e2c4; --muted:#b9c3bf; --amber:#e2ad59; --teal:#76b9b3; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 50% -15%,#435158,var(--ink) 65%); color:var(--cream); font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+    main { width:min(1600px,100%); margin:auto; padding:clamp(18px,4vw,52px); }
+    .eyebrow { color:var(--teal); font-size:.76rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { margin:8px 0; font-size:clamp(2rem,5vw,3.8rem); line-height:1.05; letter-spacing:-.035em; }
+    h2 { margin:0; font-size:clamp(1.3rem,2.5vw,1.8rem); }
+    p { color:var(--muted); }
+    .notice { margin:22px 0; padding:15px 18px; border:1px solid #a68142; border-left:5px solid var(--amber); border-radius:8px; background:#493d2a; color:#fff0cb; }
+    .notice strong { color:#f0ca76; }
+    section { margin:38px 0; }
+    .head { display:flex; align-items:baseline; justify-content:space-between; gap:18px; margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+    .head p { margin:0; font-size:.9rem; }
+    .pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
+    figure { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+    figure img { width:100%; height:auto; display:block; background:#b9b3a7; }
+    figcaption { padding:13px 16px 16px; color:var(--muted); }
+    figcaption strong { display:block; margin-bottom:4px; color:var(--cream); }
+    .checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0; list-style:none; }
+    .checks li { padding:14px 16px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--muted); }
+    .checks strong { display:block; margin-bottom:4px; color:var(--cream); }
+    table { width:100%; border-collapse:collapse; overflow:hidden; border-radius:8px; }
+    th,td { padding:11px 13px; border-bottom:1px solid var(--line); text-align:left; }
+    th { color:var(--amber); background:var(--panel); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+    td { color:var(--muted); background:#202c32; }
+    footer { margin-top:44px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.86rem; }
+    @media(max-width:760px) { main{padding:18px 14px}.pair,.checks{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column;gap:0} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">GEARBOUND · Phase 04 · ART-01 / ART-B</div>
+    <h1>Gameplay composition review</h1>
+    <p>Compare the provisional portrait and landscape workshop/battle layouts. These are static composition studies for owner review; they do not show live simulation data or approved UI art.</p>
+    <div class="notice"><strong>Status: concept only.</strong> The studies do not pass ART-01, responsive checks or ART-B. Final UI artwork, safe-area behavior and device-size checks remain open.</div>
+  </header>
+
+  <section>
+    <div class="head"><h2>Portrait · 9:16</h2><p>Battlefield, controls, 5×5 board and shop arranged for vertical play</p></div>
+    <figure><img src="concepts/style_portrait_composition_v001.png" alt="Provisional portrait composition showing the battlefield above the hero controls, 5 by 5 gear board and shop controls"><figcaption><strong>Current study · 941 × 1672</strong>Review battlefield height and readability, board visibility, shop access, touch target size, safe areas and the resource strip at a compact phone width.</figcaption></figure>
+  </section>
+
+  <section>
+    <div class="head"><h2>Landscape · 16:9</h2><p>Board and shop left; battlefield and hero controls right</p></div>
+    <figure><img src="concepts/style_landscape_composition_v001.png" alt="Provisional landscape composition showing the gear board and shop at left, battlefield and hero controls at right"><figcaption><strong>Current study · 1672 × 941</strong>Review whether the board remains usable without crowding the battlefield, and whether status, hero controls and telegraphs remain legible at compact landscape dimensions.</figcaption></figure>
+  </section>
+
+  <section>
+    <div class="head"><h2>Review checks</h2><p>Compare the concepts with <code>UI_UX_SPECIFICATION.md</code> §2</p></div>
+    <ul class="checks">
+      <li><strong>Portrait hierarchy</strong>Can players read wave and fortress status, then see battlefield, controls, board and shop without hiding combat?</li>
+      <li><strong>Landscape hierarchy</strong>Does the 5×5 board and shop fit on the left while the battlefield and hero controls keep the larger right area?</li>
+      <li><strong>Live information</strong>Are health, wave progress, powered outputs, currencies, offers, prices and action states clearly reserved for dynamic text?</li>
+      <li><strong>Accessibility</strong>Do icon meanings have shape or labels as well as color? Are touch controls reachable and at least 48 dp?</li>
+      <li><strong>Responsive states</strong>Check safe areas, 360 dp compact phones, tall phones, tablet and foldable layouts; preserve mission state on rotation.</li>
+      <li><strong>Art scope</strong>Keep layout and placeholder illustrations as a benchmark study; do not treat this flattened mockup as UI production artwork.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><h2>Reference proportions</h2><p>From the current UI composition specification</p></div>
+    <table>
+      <thead><tr><th>Orientation</th><th>Target layout</th><th>Still to verify</th></tr></thead>
+      <tbody>
+        <tr><td>Portrait</td><td>Status 6%; battlefield 40%; hero controls 8%; board 29%; shop/actions 17%.</td><td>Safe areas, compact/tall phone fit, live-state readability and touch reach.</td></tr>
+        <tr><td>Landscape</td><td>Board and shop at left (34%); battlefield and controls at right (66%); shared top status strip.</td><td>Compact width, no overlap, readable telegraph and live board interaction.</td></tr>
+        <tr><td>Tablet</td><td>Increase panel spacing and target size; do not increase gameplay capacity.</td><td>First tablet and foldable layout check.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="notice"><strong>Owner review needed:</strong> confirm the overall information hierarchy and proportions for both orientations. Individual UI art, responsive implementation and ART-B approval are separate later checks.</section>
+
+  <footer>Offline review aid · 2026-11-30 · Original concept images remain in <code>assets-source/style-bible/concepts/</code> with their prompts and manifest provenance.</footer>
+</main>
+</body>
+</html>
