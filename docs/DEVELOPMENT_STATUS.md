@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase03-hero-dash`, branched from the latest fetched `origin/main`. PR #19 merged the initial Phase 03 task 3.7 implementation; its final test/checklist commit is carried here. This branch records the test-backed completion of task 3.7 and the task 3.9 action evaluation. PR #15 merged GB-012/GB-062; PR #17 merged GB-065/GB-066; PR #18 merged GB-067. The visual ART-01 approval gate remains open.
+- **Current checkout:** `codex/phase03-hero-dash`, based on the latest fetched `origin/main`. PR #19 merged the initial Phase 03 task 3.7 implementation; PR #21 merged its final test/checklist commit. This branch records the Phase 03 task 3.9 action evaluation. PR #15 merged GB-012/GB-062; PR #17 merged GB-065/GB-066; PR #18 merged GB-067. The visual ART-01 approval gate remains open.
 
 Latest combat verification is recorded in session 27: Flutter 194/194, Flutter analyze clean, Unity EditMode 57/57, and the 55-check VM/AOT baselines pass.
 

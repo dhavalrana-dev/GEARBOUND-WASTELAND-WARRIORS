@@ -33,7 +33,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | **All** | | **56/126** | **44%** |
 <!-- progress:end -->
 
-Last verified 2026-11-28 session 19: Flutter 183/183, analyze clean, every shared check clean; Unity EditMode previous report 57/57.
+Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditMode 57/57, VM/AOT baseline 55/55; shared checks passed. Session 28 phase progress: 56/126 tasks.
 
 ## Tasks
 

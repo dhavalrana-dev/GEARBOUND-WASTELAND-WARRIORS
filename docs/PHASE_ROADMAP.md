@@ -177,7 +177,7 @@ Updated 2026-11-28.
 | 03.4 Feedback | Fortress, hero, enemy count, wave number, production state, deployment, damage, status, results. Temporary visuals are labeled. |
 | 03.5 Lifecycle | Pause, background/resume, rotation, interruption, return to workshop, reward claim |
 
-**Status (2026-11-28):**
+**Status (2026-11-30):**
 - 03.1 done in both engines (GB-025): init, prep, wave, intermission with rewards, victory or defeat, result.
 - 03.2 evaluation complete (session 28): keep lane shift, assisted auto-attack and Wrench Quake; defer dash and heavy attack until authored encounters or balance probes show a need (`HERO_ACTION_EVALUATION.md`).
 - 03.3 partial: armor, shields, wind-up and cleave (GB-058), turret projectiles (GB-037), hero recovery (GB-067), and Wrench Quake stun/knockback (task 3.7). Additional effect types can be authored with future encounters.
