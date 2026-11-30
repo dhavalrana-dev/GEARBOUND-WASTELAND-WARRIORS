@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-scrapstorm-track-concept`, based on `main` after PR #50 merged. This session adds a Scrapstorm progress-track concept; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-scrapstorm-track-concept`, PR #51 against `main`, based on `main` after PR #50 merged. This session adds a Scrapstorm progress-track concept; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -17,6 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a 1774×887 horizontal progress-track background with three empty milestone sockets, using only project-owned material and event-card concepts as references. Dynamic score, milestone states and fixed rewards remain code-driven.
 - Registered the background as `concept` with actual dimensions, provenance and prompt. It is not a live event track or production-ready UI; owner review and ART-B remain open.
 - PR #50, containing the prior emblem, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
+- Published as PR #51. Content commit: `d8376c3` (`art: add Scrapstorm progress track concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 55 (Phase 04 Scrapstorm emblem concept)
 - Generated and visually inspected a transparent 1536×1024 Scrapstorm gear-and-dust emblem using only the project-owned material library as its style reference. The concept is intended to pair with the event-card study and remains unapproved.
