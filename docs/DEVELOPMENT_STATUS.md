@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/art02-rivet-weapon`, PR #27 stacked on PR #26, which is stacked on PR #25 and PR #24. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/art02-rivet-expressions`, PR #29 against `main`. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -36,6 +36,11 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 35 (ART-02 Rivet expression concept)
+- Generated a six-state expression sheet for the same provisional Rivet face: neutral, determined, effort, hurt, triumphant and surprised. It preserves the current face, goggles, bandage, collar and palette across the grid.
+- Registered `chr_rivet_expression_sheet` as `concept`, with measured dimensions and prompt/provenance. It remains unreviewed, does not resolve ART-ID-06, and is not a final identity sheet or runtime asset.
+- Shared data validation passes; phase progress remains **57/126 (45%)**. ART-02 remains open.
+
 ### 2026-11-30 session 34 (ART-02 wrench-hammer concept)
 - Generated a provisional three-angle study of Rivet's crescent wrench-hammer hybrid, using the neutral pose, turnaround and material sheet as references. The sheet shows the crescent jaw, opposing hammer face, pivot/socket, wrapped handle and brass grip marker.
 - Registered the existing `chr_rivet_weapon_sheet` record as `concept`, with measured dimensions, provenance and prompt. Image-generation terms remain to be confirmed before `approved_concept`; the tool concept has not been owner-reviewed or integrated in an engine.
