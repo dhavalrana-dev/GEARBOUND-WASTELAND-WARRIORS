@@ -1,7 +1,7 @@
 # GEARBOUND: Wasteland Warriors — Production and Development Roadmap
 
 **Document version:** 2.0 (replaces the five-phase v1 and the A–J extension table; mapping in §25)
-**Updated:** 2026-11-27
+**Updated:** 2026-11-30
 **Delivery strategy:** Incremental, test-driven, vertical-slice-first
 **Engines:** Unity 6.3 LTS and Flutter/Flame — **Platforms:** Android and iOS
 
@@ -76,7 +76,7 @@ Updated 2026-11-28.
 | 00 | Repository and simulation foundation | **Complete** (2026-11-28): schemas enforced; baseline identical on the Dart VM, Windows AOT, and the Android emulator in debug and AOT |
 | 01 | Toolchain and build readiness | Partial (7/9): Flutter debug and profile APKs and the Unity IL2CPP baseline APK run on the emulator; Windows runner (GB-059); `cmdline-tools` (owner) and iOS (macOS) remain; a physical phone is Phase 15 |
 | 02 | Complete mechanical workshop | **Implemented in Flutter** (shop, drag, move, undo, previews); workshop rules ported to Unity C# with a shared fixture (GB-036); device test and Unity UI pending |
-| 03 | Combat and multi-wave mission flow | In progress: multi-wave, intermission, lifecycle, checkpoints, hero special, boss telegraphs (wind-up and cleave) and turret projectiles and hero recovery done; status effects and knockback pending |
+| 03 | Combat and multi-wave mission flow | In progress: multi-wave, intermission, lifecycle, checkpoints, hero special, boss telegraphs, turret projectiles, hero recovery and Wrench Quake stun/knockback done; hero-action evaluation recorded; critical rolls and final feedback remain |
 | 04 | Visual preproduction | In progress: v3 specifications, diagram board and illustrated mood-board study at concept; ART-01 approval, painted material sheet and illustrated compositions pending |
 | 05 | Production vertical slice | Planned |
 | 06 | Unity and Flutter playable parity | Partial: simulation, workshop rules, economy and ad-policy parity; no Unity client (GB-046) |
@@ -177,10 +177,10 @@ Updated 2026-11-28.
 | 03.4 Feedback | Fortress, hero, enemy count, wave number, production state, deployment, damage, status, results. Temporary visuals are labeled. |
 | 03.5 Lifecycle | Pause, background/resume, rotation, interruption, return to workshop, reward claim |
 
-**Status (2026-11-28):**
+**Status (2026-11-30):**
 - 03.1 done in both engines (GB-025): init, prep, wave, intermission with rewards, victory or defeat, result.
-- 03.2 partial: lane commands and the Wrench Quake special (GB-055). Other hero actions not evaluated yet.
-- 03.3 partial: armor, shields, wind-up and cleave (GB-058), turret projectiles (GB-037), and hero recovery (GB-067). Initial stun/knockback support is now wired to Wrench Quake; broader effect sources and cross-engine verification remain before this item is complete.
+- 03.2 evaluation complete (session 28): keep lane shift, assisted auto-attack and Wrench Quake; defer dash and heavy attack until authored encounters or balance probes show a need (`HERO_ACTION_EVALUATION.md`).
+- 03.3 partial: armor, shields, wind-up and cleave (GB-058), turret projectiles (GB-037), hero recovery (GB-067), and Wrench Quake stun/knockback (task 3.7). Additional effect types can be authored with future encounters.
 - 03.4 partial: fortress, wave, SP and telegraph feedback with temporary visuals.
 - 03.5 done in Flutter (GB-052, GB-053); not device-tested.
 - Playable builds: the Android debug APK on the emulator and the Windows desktop debug runner. Not yet on a physical phone.

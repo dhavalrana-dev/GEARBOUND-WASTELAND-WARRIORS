@@ -14,7 +14,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 00 | Repository and simulation foundation | 10/10 | 100% |
 | 01 | Toolchain and build readiness | 7/9 | 77% |
 | 02 | Complete mechanical workshop | 10/13 | 76% |
-| 03 | Combat and multi-wave mission flow | 8/12 | 66% |
+| 03 | Combat and multi-wave mission flow | 9/12 | 75% |
 | 04 | Visual preproduction | 4/12 | 33% |
 | 05 | Production vertical slice | 0/9 | 0% |
 | 06 | Unity and Flutter playable parity | 4/9 | 44% |
@@ -30,10 +30,10 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **55/126** | **43%** |
+| **All** | | **56/126** | **44%** |
 <!-- progress:end -->
 
-Last verified 2026-11-28 session 19: Flutter 183/183, analyze clean, every shared check clean; Unity EditMode previous report 57/57.
+Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditMode 57/57, VM/AOT baseline 55/55; shared checks passed. Session 28 phase progress: 56/126 tasks.
 
 ## Tasks
 
@@ -105,7 +105,8 @@ Last verified 2026-11-28 session 19: Flutter 183/183, analyze clean, every share
     - Evidence: shared Wrench Quake values (350 mm knockback, 15-tick stun); both engines push living targets away from Rivet, clamp to the field, suppress movement/attacks while stunned, and preserve attack cooldown; tests cover shared-data parity, displacement, exact stun duration and resumed attacks. `boss-wave-hero-special` regenerated and matched by Dart. Flutter tests 194/194, analyze clean; Unity EditMode 57/57; VM and AOT baseline 55/55; validator, reference fixtures, asset sync, trace check and workshop cases pass (session 27). Broader effect types can be authored in later combat content.
   - [x] 3.8 Hero recovery after a knockout (GB-067)
     - Evidence: `heroes.json` `recovery` (300 ticks, 50% health) in schema and both engines with parity tests; revive after exactly `ticks`, intermission revive, checkpoint restart; new trace `hero-knockout-recovery` (down at 248, back at 548, victory at 656) matches in C# and Dart, older 7 hashes unchanged; HUD countdown. Flutter 193/193, Unity EditMode 67/67, baseline 55 checks on VM and AOT (session 25). Current content never knocks the hero out (probe noted in COMBAT_ENGINE.md)
-  - [ ] 3.9 Evaluate further hero actions: dash, heavy attack, auto-attack
+  - [x] 3.9 Evaluate further hero actions: dash, heavy attack, auto-attack (GB-069)
+    - Evidence: `docs/HERO_ACTION_EVALUATION.md` compares player value, overlap, input/balance cost and records the slice decision. Keep lane shift + assisted auto-attack + Wrench Quake; defer dash/heavy attack until authored encounter evidence justifies them (session 28).
   - [ ] 3.10 Critical hits and other random rolls through `SeededRandom`, with new traces
   - [ ] 3.11 Complete combat feedback HUD (03.4) with final visuals
   - [ ] 3.12 Device check of telegraph timing and turret feel
