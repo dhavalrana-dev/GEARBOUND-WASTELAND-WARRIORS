@@ -9,9 +9,15 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-bg-far`, PR [#59](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/59) against `main`, based on `main` after PR #58 merged. Session 64 adds an exploratory Copperwash sky/haze concept; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-distant-silhouettes`, PR [#60](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/60) against `main`, based on `main` after PR #59 merged. Session 65 adds a Copperwash distant-silhouette concept; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 65 (Phase 04 Copperwash distant silhouettes)
+- Generated and visually inspected a transparent 1672×941 distant-mesa/tower silhouette study over a separately painted sky. Kept the forms low contrast with atmospheric fade and no outline, matching the documented distant-layer treatment.
+- Registered it at `concept` with measured dimensions, provenance and prompt. It is a flattened PNG study, not the planned editable PSD or a complete parallax layer; `region.copperwash` remains provisional.
+- PR #59, containing the Copperwash sky/haze concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
+- Published as [PR #60](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/60). Content commit: `4f32fea` (`art: add Copperwash distant silhouette concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 64 (Phase 04 Copperwash sky concept)
 - Generated and visually inspected a wide opaque 1672×941 warm late-afternoon sky and dust-haze color study for the far Copperwash layer, following the documented palette and composition direction.
