@@ -9,9 +9,14 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-composition-review`, PR #48 against `main`, based on `main` after PR #47 merged. This session prepares the portrait and landscape composition review; ART-01/ART-02 owner reviews, ART-ID-06 gender decision, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-scrapstorm-event-reward-concepts`, based on `main` after PR #48 merged. This session adds concept-only Scrapstorm event-card and star-chest visuals; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 54 (Phase 04 event card and reward chest concepts)
+- Generated and visually inspected a 1024×1536 Scrapstorm card concept with blank dynamic-text plates and a three-step fixed-reward track, plus a 1774×887 star-chest triptych showing closed, anticipation and open states with fixed sample contents. Both use only the project-owned material sheet as a style reference and remain `concept`.
+- Registered the two records with measured dimensions, provenance and prompts. They are not production UI, animation sources or runtime assets; no monetization or reward rules changed.
+- PR #48, containing the composition-review packet, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
 
 ### 2026-11-30 session 53 (Phase 04 gameplay composition review packet)
 - Added an offline review page for the provisional portrait and landscape workshop/battle composition concepts, with the documented proportions and device/responsive review checks.

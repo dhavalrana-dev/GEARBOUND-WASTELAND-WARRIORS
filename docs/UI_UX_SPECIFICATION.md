@@ -110,6 +110,8 @@ Every system uses **modular templates**:
 | Seasonal events | Planned (Phase 09) | The same event template with a season motif layer |
 | Supply Depot | Planned (Phases 11/13) | Clear product cards (§7) |
 
+*Scrapstorm and star-chest concept status (2026-11-30):* provisional Scrapstorm portrait card art is at `assets-source/ui/events/concepts/ui_event_scrapstorm_card_portrait_v001.png`; a fixed-content star-chest closed/anticipation/open study is at `assets-source/ui/rewards/concepts/ui_reward_chest_star_milestone_v001.png`. Both remain concepts. Dynamic labels and event state stay in code; no text is baked into the art.
+
 ## 7. Monetization visual states (policy-bound)
 
 These follow `AGENTS.md` and `MONETIZATION_STRATEGY.md`.
