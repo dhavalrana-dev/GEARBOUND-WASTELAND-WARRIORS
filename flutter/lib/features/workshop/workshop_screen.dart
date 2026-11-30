@@ -109,7 +109,10 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       network: _network,
       wave: _waves.first,
       laterWaves: _waves.skip(1).toList(),
-      combat: CombatSimulation(worldLengthMm: 10000),
+      combat: CombatSimulation(
+        worldLengthMm: 10000,
+        rules: content?.combatRules ?? CombatRules.disabled,
+      ),
     );
     _game = GearboundGame(_session)
       ..onCellTap = _onCellTap

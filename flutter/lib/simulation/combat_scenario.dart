@@ -39,14 +39,16 @@ List<CombatScenarioResult> runCombatScenarios({
   required String scenariosJson,
   required String missionJson,
   required String enemiesJson,
+  required String gearRulesJson,
 }) {
   final root = jsonDecode(scenariosJson) as Map<String, Object?>;
   final waves = loadMissionWaves(missionJson);
   final enemies = loadEnemies(enemiesJson);
+  final combatRules = CombatRules.fromGearRulesJson(gearRulesJson);
   final every = root['checkpointEveryTicks'] as int;
   return [
     for (final s in (root['scenarios'] as List).cast<Map<String, Object?>>())
-      _run(s, waves, enemies, every),
+      _run(s, waves, enemies, combatRules, every),
   ];
 }
 
@@ -54,6 +56,7 @@ CombatScenarioResult _run(
   Map<String, Object?> s,
   List<AuthoredWave> waves,
   List<EnemyDefinition> enemies,
+  CombatRules combatRules,
   int every,
 ) {
   final wave = waves.firstWhere((w) => w.id == s['waveId']);
@@ -94,11 +97,16 @@ CombatScenarioResult _run(
   // Optional: the hero recovers after a knockout (scenarios recorded before
   // recovery leave it off, so their hashes are unchanged).
   final heroRecovers = s['heroRecovers'] as bool? ?? false;
+  final criticalRolls = s['criticalRolls'] as bool? ?? false;
   final session = BattleSession(
     board: board,
     network: GearNetwork.rebuild(board),
     wave: buildWave(wave, enemies),
-    combat: CombatSimulation(worldLengthMm: s['worldLengthMm'] as int),
+    combat: CombatSimulation(
+      worldLengthMm: s['worldLengthMm'] as int,
+      rules: criticalRolls ? combatRules : CombatRules.disabled,
+    ),
+    combatSeed: s['combatSeed'] as int?,
     recovery: heroRecovers ? HeroRecovery.rivet : null,
   );
   // Optional: the hero starts the wave hurt, as after a checkpoint that
@@ -147,6 +155,9 @@ CombatScenarioResult _run(
     }
     if (autoSpecial) line.write('sp:${session.heroSp}');
     if (heroRecovers) line.write('rc:${session.heroRecoveryRemaining};');
+    if (criticalRolls) {
+      line.write('rng:${session.combat.randomState}:${session.combat.randomDraws};');
+    }
     // Projectiles join the hash only when present (older hashes unchanged).
     for (final p in session.combat.projectiles) {
       line.write('P${p.id}:${p.lane}:${p.positionMm};');

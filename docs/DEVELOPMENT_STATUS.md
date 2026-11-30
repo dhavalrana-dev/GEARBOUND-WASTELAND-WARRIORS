@@ -9,9 +9,9 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase03-hero-dash`, based on the latest fetched `origin/main`. PR #19 merged the initial Phase 03 task 3.7 implementation; PR #21 merged its final test/checklist commit. This branch records the Phase 03 task 3.9 action evaluation. PR #15 merged GB-012/GB-062; PR #17 merged GB-065/GB-066; PR #18 merged GB-067. The visual ART-01 approval gate remains open.
+- **Current checkout:** `codex/phase03-critical-rolls`, based on `origin/main` after PR #20. PR #19 merged the initial Phase 03 task 3.7 implementation; PR #21 merged its final test/checklist commit. This branch adds Phase 03 task 3.10 (GB-070). PR #15 merged GB-012/GB-062; PR #17 merged GB-065/GB-066; PR #18 merged GB-067; PR #20 merged GB-069. The visual ART-01 approval gate remains open.
 
-Latest combat verification is recorded in session 27: Flutter 194/194, Flutter analyze clean, Unity EditMode 57/57, and the 55-check VM/AOT baselines pass.
+Latest combat verification is recorded in session 29 below: Flutter 198/198, Flutter analyze clean, Unity EditMode 72/72, and 57-check VM/AOT baselines pass.
 
 ### Merged to `main` (PRs #1–#13)
 The entries below name the branch each item was built on; all of them are merged.
@@ -36,6 +36,12 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter/Flame now has a route hub, twelve progressive nodes, health-based stars, local save data, daily contracts, a weekly best-score event, and a playable workshop/battle screen. All 12 nodes load shared missions since GB-024 (session 15); node 1 has three waves, nodes 2–12 one each until GB-051.
 
 ## Verification ledger
+### 2026-11-30 session 29 (Phase 03 task 3.10: seeded critical hits, GB-070)
+- Added shared `criticalChancePercent: 10` and `criticalDamageMultiplier: 2`, with schema/validator range checks. Both engines resolve criticals from `SeededRandom` in target-ID then attacker-ID order, including projectile and fortress hits. Stable wave-ID seeding is UTF-8 FNV-1a followed by shared `mixSeed32`; each wave derives its stream from the session master seed and wave ID.
+- Added one seeded critical-hit scenario and cross-engine trace. The previous eight traces remain unchanged. Focused Dart and Unity tests cover stable-ID seed parity, event ordering, damage and draw counts, disabled-roll behavior, and shared tuning parity.
+- Flutter tests **198/198**; analyze clean. Unity EditMode **72/72**. Baseline checker **57 checks** passed on VM and AOT; workshop cases, shared validator, reference rules, Flutter asset sync, trace check and phase table check passed.
+- Progress: Phase 03 **10/12 (83%)**; overall **57/126 (45%)**. Next: task 3.11 complete combat feedback HUD with final visuals; production art remains gated by visual benchmark ART-B approval.
+
 ### 2026-11-30 session 28 (Phase 03 task 3.9: evaluate hero actions, GB-069)
 - Reviewed the implemented controls and combat rules. Lane shift already dodges lane telegraphs; basic attacks already auto-target the nearest valid enemy with an ID tie-break; Wrench Quake provides a validated, data-driven burst action.
 - Decision recorded in `docs/HERO_ACTION_EVALUATION.md`: keep lane shift, assisted auto-attack and Wrench Quake for the slice; defer dash and heavy attack until an authored encounter or balance probe proves a gap. Updated the GDD so it describes current controls, not a wishlist.

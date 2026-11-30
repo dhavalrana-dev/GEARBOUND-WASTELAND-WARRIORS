@@ -122,7 +122,8 @@ namespace Gearbound.Baseline
 
         private static void CombatTraces(Func<string, string> read, BaselineResult result)
         {
-            var results = CombatScenarioRunner.RunAll(read("test-fixtures/combat_scenarios.json"), read("waves/mission_001.json"), read("enemies/enemies.json"));
+            var results = CombatScenarioRunner.RunAll(read("test-fixtures/combat_scenarios.json"), read("waves/mission_001.json"),
+                read("enemies/enemies.json"), read("configs/gear_rules.json"));
             var expected = SharedJson.Arr(Fixture(read, "combat_traces.json"), "results").Select(r => SharedJson.Obj(r, "result")).ToArray();
             Check(result, expected.Length == results.Count, "combat trace count");
             for (var i = 0; i < Math.Min(expected.Length, results.Count); i++)

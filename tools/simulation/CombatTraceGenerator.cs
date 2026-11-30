@@ -14,7 +14,8 @@ internal static class CombatTraceGenerator
         var results = CombatScenarioRunner.RunAll(
             File.ReadAllText(Path.Combine(shared, "test-fixtures", "combat_scenarios.json")),
             File.ReadAllText(Path.Combine(shared, "waves", "mission_001.json")),
-            File.ReadAllText(Path.Combine(shared, "enemies", "enemies.json")));
+            File.ReadAllText(Path.Combine(shared, "enemies", "enemies.json")),
+            File.ReadAllText(Path.Combine(shared, "configs", "gear_rules.json")));
         var json = CombatScenarioRunner.ToJson(results);
         var target = Path.Combine(shared, "test-fixtures", "combat_traces.json");
         foreach (var r in results)

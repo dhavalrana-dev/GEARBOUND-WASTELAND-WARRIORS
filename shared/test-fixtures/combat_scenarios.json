@@ -322,6 +322,26 @@
       "heroCommands": []
     },
     {
+      "id": "boss-wave-seeded-critical-rolls",
+      "waveId": "wave.3",
+      "worldLengthMm": 10000,
+      "maxTicks": 3600,
+      "combatSeed": 424242,
+      "criticalRolls": true,
+      "gears": [
+        { "id": "core", "kind": "core", "x": 2, "y": 2 },
+        { "id": "press-a", "kind": "infantry", "x": 1, "y": 2, "intervalTicks": 90, "targetLane": 0 },
+        { "id": "press-b", "kind": "infantry", "x": 3, "y": 2, "intervalTicks": 90, "targetLane": 2 },
+        { "id": "press-c", "kind": "infantry", "x": 2, "y": 1, "intervalTicks": 90, "targetLane": 1 },
+        { "id": "ratchet", "kind": "booster", "x": 2, "y": 3 }
+      ],
+      "heroCommands": [
+        { "tick": 0, "lane": 0 },
+        { "tick": 120, "lane": 2 },
+        { "tick": 240, "lane": 1 }
+      ]
+    },
+    {
       "id": "hero-knockout-recovery",
       "waveId": "wave.3",
       "worldLengthMm": 6000,

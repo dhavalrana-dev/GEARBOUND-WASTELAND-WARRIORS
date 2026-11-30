@@ -7,6 +7,22 @@ namespace Gearbound.Core
     public enum CombatFaction { Friendly, Enemy }
     public enum CombatState { Idle, Moving, AcquiringTarget, Attacking, Recovering, Stunned, KnockedBack, Dying, Dead }
 
+    /// <summary>Shared combat tuning from simulation in gear_rules.json.</summary>
+    public sealed class CombatRules
+    {
+        public int CriticalChancePercent { get; }
+        public int CriticalDamageMultiplier { get; }
+        public static readonly CombatRules Disabled = new CombatRules(0, 1);
+
+        public CombatRules(int criticalChancePercent, int criticalDamageMultiplier)
+        {
+            if (criticalChancePercent < 0 || criticalChancePercent > 100 || criticalDamageMultiplier < 1)
+                throw new ArgumentOutOfRangeException("Critical hit tuning is outside its allowed range.");
+            CriticalChancePercent = criticalChancePercent;
+            CriticalDamageMultiplier = criticalDamageMultiplier;
+        }
+    }
+
     public sealed class Combatant
     {
         public int Id { get; }
@@ -94,14 +110,23 @@ namespace Gearbound.Core
         public int FortressHealth { get; private set; }
         public int FortressMaxHealth { get; }
         public int WorldLengthMm { get; }
+        public CombatRules Rules { get; }
+        private SeededRandom random;
+        public uint RandomState => random.State;
+        public int RandomDraws => random.Draws;
         public bool IsDefeated => FortressHealth <= 0;
 
-        public CombatSimulation(int fortressHealth = 100, int worldLengthMm = 20000)
+        public CombatSimulation(int fortressHealth = 100, int worldLengthMm = 20000,
+            CombatRules rules = null, uint randomSeed = 1u)
         {
             if (fortressHealth <= 0 || worldLengthMm <= 0) throw new ArgumentOutOfRangeException("Battle dimensions and fortress health must be positive.");
             FortressHealth = FortressMaxHealth = fortressHealth;
             WorldLengthMm = worldLengthMm;
+            Rules = rules ?? CombatRules.Disabled;
+            random = new SeededRandom(randomSeed);
         }
+
+        public void ResetRandomSeed(uint seed) => random = new SeededRandom(seed);
 
         public bool Add(Combatant combatant)
         {
@@ -129,6 +154,7 @@ namespace Gearbound.Core
         }
 
         private readonly List<(int attackerId, int targetId)> lastHits = new List<(int attackerId, int targetId)>();
+        private readonly List<(int attackerId, int targetId)> lastCriticalHits = new List<(int attackerId, int targetId)>();
         private readonly List<Projectile> projectiles = new List<Projectile>();
         private int nextProjectileId = 1;
 
@@ -151,6 +177,7 @@ namespace Gearbound.Core
 
         /// <summary>Unit hits resolved during the most recent Tick, in resolution order (fortress hits excluded). Bookkeeping only.</summary>
         public IReadOnlyList<(int attackerId, int targetId)> LastHits => lastHits;
+        public IReadOnlyList<(int attackerId, int targetId)> LastCriticalHits => lastCriticalHits;
 
         /// <summary>
         /// Deals damage (armor, reduction and shields apply as for a normal hit) to every living combatant of
@@ -176,6 +203,7 @@ namespace Gearbound.Core
             if (IsDefeated) return;
             TickIndex++;
             lastHits.Clear();
+            lastCriticalHits.Clear();
             var living = combatants.Where(unit => unit.IsAlive).OrderBy(unit => unit.Id).ToArray();
 
             // Phase 1: advance cooldowns and movement in stable entity order.
@@ -263,11 +291,14 @@ namespace Gearbound.Core
             // Phase 3: simultaneous hits are resolved by target ID, then attacker ID.
             foreach (var hit in events.OrderBy(e => e.TargetId).ThenBy(e => e.AttackerId))
             {
-                if (hit.TargetId == 0) FortressHealth = Math.Max(0, FortressHealth - hit.Damage);
+                var critical = RollCritical();
+                if (critical) lastCriticalHits.Add((hit.AttackerId, hit.TargetId));
+                var damage = critical ? hit.Damage * Rules.CriticalDamageMultiplier : hit.Damage;
+                if (hit.TargetId == 0) FortressHealth = Math.Max(0, FortressHealth - damage);
                 else
                 {
                     var target = combatants.First(unit => unit.Id == hit.TargetId);
-                    ApplyDamage(target, hit.Damage);
+                    ApplyDamage(target, damage);
                     lastHits.Add((hit.AttackerId, hit.TargetId));
                 }
             }
@@ -325,6 +356,8 @@ namespace Gearbound.Core
             target.Shield -= absorbed;
             target.Health = Math.Max(0, target.Health - (remaining - absorbed));
         }
+
+        private bool RollCritical() => Rules.CriticalChancePercent > 0 && random.NextInt(100) < Rules.CriticalChancePercent;
 
         private void ApplyControlEffect(Combatant target, int centerMm, int knockbackMm, int stunTicks)
         {
