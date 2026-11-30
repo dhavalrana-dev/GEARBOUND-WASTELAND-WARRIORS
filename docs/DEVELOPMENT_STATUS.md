@@ -9,9 +9,15 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-gameplay-compositions`, PR #44 against `main`; PR #43's Wayfarer concept is merged. PR #42's Copperwash composition concept, PR #41's Scrapmaw concept, PR #40's Spoke Dasher concept, PR #39's Cinder Skirmisher concept, PR #38's Slagback Bruiser concept, PR #37's Rivet material callouts and PR #34's five starter-gear icon concepts are merged; prerequisite art PRs #29–#33 have merged. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet, Rivet, starter-gear, enemy, Scrapmaw, Copperwash, Wayfarer and portrait/landscape composition concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/phase04-rivet-limb-depth-concept`, PR #45 against `main`, based on `main` after PR #44 merged. This session adds a provisional Rivet near/far limb depth study at `concept`; the ART-02 master, owner review, ART-ID-06 gender decision, complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 50 (ART-02 Rivet near/far limb depth concept)
+- Generated and visually inspected a 1536×1024 provisional limb-depth sheet using the existing turnaround and material library as references. It pairs a gameplay-facing pose with separate near/far arm and leg studies, preserving costume asymmetry and distinct perspective, occlusion and cel-step shading.
+- Registered `chr_rivet_limb_depth_concept` as `concept` and recorded the generation prompt. It is not approved master art, rig-ready source or a runtime part; owner review and ART-ID-06 remain open. No approval task was completed.
+- Verification for this session is limited to shared-data validation, phase-progress refresh/check and `git diff --check`; no game build or runtime/device validation was performed.
+- Published as PR #45. Initial content commit: `838fea1` (`art: add Rivet limb depth concept`); author email is `dhaval.rana@hotmail.com`.
 
 ### Merged to `main` (PRs #1–#13)
 The entries below name the branch each item was built on; all of them are merged.

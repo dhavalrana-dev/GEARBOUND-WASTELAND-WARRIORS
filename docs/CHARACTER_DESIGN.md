@@ -1,6 +1,6 @@
 # Character design
 
-**Version:** 2.0 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration concepts exist for Rivet; provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw concepts also exist. All remain unapproved. Rivet's identity is **established and preserved**: its studies do not complete the master or resolve the open gender decision.
+**Version:** 2.0 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, near/far limb depth, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration concepts exist for Rivet; provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw concepts also exist. All remain unapproved. Rivet's identity is **established and preserved**: its studies do not complete the master or resolve the open gender decision.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `MATERIAL_LIBRARY.md`, `shared/enemies/enemies.json`.
 
 ## 1. Design language
@@ -51,7 +51,7 @@ Enemies are readable as threats from their silhouette and crimson accents togeth
 
 **Personality:** inventive, resourceful, energetic and approachable, able to fix a machine and to fight. Never a generic futuristic soldier.
 
-**Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon. The neutral-pose, turnaround, weapon, expression, proportion, color/material, action-pose, portrait and selection-illustration concepts are explorations only; do not infer a gender decision from them. The sheets still need owner review.
+**Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon. The neutral-pose, turnaround, near/far limb depth, weapon, expression, proportion, color/material, action-pose, portrait and selection-illustration concepts are explorations only; do not infer a gender decision from them. The sheets still need owner review.
 
 **Gameplay links:**
 - Rivet's attacks and the Wrench Quake special (GB-055) need readable anticipation and impact poses.
