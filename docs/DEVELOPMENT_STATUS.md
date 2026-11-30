@@ -9,9 +9,15 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-art-benchmark-preparation`, PR #46 against `main`, based on `main` after PR #45 merged. This session adds an ART-02 concept review packet; all images remain concepts, and the ART-02 master, owner review, ART-ID-06 gender decision, complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/phase04-material-library-review`, PR #47 against `main`, based on `main` after PR #46 merged. This session prepares the ART-01 material-sheet review; the individual material approval, ART-02 master, owner review, ART-ID-06 gender decision, complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 52 (ART-01 material library review packet)
+- Added an offline review page that presents the existing 15-material painted concept sheet, links its exact-ID ramp legend, and lists the visual, gameplay-scale, contrast and production-readiness checks.
+- Clarified `MATERIAL_LIBRARY.md`: the owner-approved overall direction does not mean the individual painted sheet is approved. The sheet remains `concept`, and no task was completed.
+- PR #46, containing the Rivet ART-02 review packet, merged to `main` before this session. No game build, browser render check, or in-engine/device validation was performed.
+- Published as PR #47. Content commit: `64d9c90` (`art: add material library review packet`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 51 (ART-02 Rivet owner review packet)
 - Added a responsive, offline HTML review packet that gathers the ten current Rivet concept sheets in design order and states the decisions needed for ART-02 review.
