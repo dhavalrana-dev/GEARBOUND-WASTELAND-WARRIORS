@@ -34,7 +34,11 @@
 **Portrait composition (`style_portrait_composition`):**
 > A vertical 9:16 gameplay mock-up. Top: a thin resource bar. Upper 40%: an elevated side-view battlefield with three receding horizontal lanes, a rolling workshop fortress on the left and a scrap gate on the right, in a warm desert industrial pass. Middle: a hero control strip. Lower 45%: a 5×5 mechanical gear board in an industrial control-station frame with tactile gears, and three shop cards below. Interface areas are blank shapes; no text.
 
+Generated provisional composition v001: `assets-source/style-bible/concepts/style_portrait_composition_v001.png`. Executed prompt and provenance: `assets-source/style-bible/prompts/style_portrait_composition_v001.md`. It remains a concept pending layout/visual review and ART-B.
+
 **Landscape composition (`style_landscape_composition`):** the same, at 16:9, with the board and shop in the left third and the battlefield and hero controls in the right two-thirds.
+
+Generated provisional composition v001: `assets-source/style-bible/concepts/style_landscape_composition_v001.png`. Executed prompt and provenance: `assets-source/style-bible/prompts/style_landscape_composition_v001.md`. It remains a concept pending layout/visual review and ART-B.
 
 ## 3. ART-02: Rivet master
 
