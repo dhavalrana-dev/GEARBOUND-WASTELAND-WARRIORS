@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/art02-rivet-expressions`, PR #29 against `main`. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/art02-rivet-proportions`, PR #30 stacked on open PR #29 (`codex/art02-rivet-expressions`, targeting `main`). PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
@@ -38,7 +38,7 @@ The entries below name the branch each item was built on; all of them are merged
 ## Verification ledger
 ### 2026-11-30 session 36 (ART-02 Rivet proportion concept)
 - Generated and visually inspected a 1536×1024 proportion-study concept with a nominal five-head-height scale, body landmark guides and a front comparison silhouette, using the existing provisional Rivet identity and material references.
-- Registered `chr_rivet_proportion_sheet` as `concept`, with dimensions, provenance and prompt. Guide alignment and anatomy need owner/art review; this is not a locked proportion master, rig source or runtime asset, and ART-ID-06 remains open.
+- Registered `chr_rivet_proportion_sheet` as `concept`, with dimensions, provenance and prompt. Guide alignment and anatomy need owner/art review; this is not a locked proportion master, rig source or runtime asset, and ART-ID-06 remains open. Committed as `6fc02ca` using `dhaval.rana@hotmail.com`, pushed on `codex/art02-rivet-proportions`, and opened as PR #30 stacked on PR #29.
 - Shared data validation and phase-progress checks pass for this change. ART-02 remains open; phase progress remains 57/126 (45%) because no gated production task was completed.
 
 ### 2026-11-30 session 35 (ART-02 Rivet expression concept)
