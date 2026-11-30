@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept and fortress_wayfarer_visual_concept are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, fortress_wayfarer_visual_concept, ui_event_scrapstorm_card_portrait and ui_reward_chest_star_milestone are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -8400,31 +8400,31 @@
    "assetId": "ui_event_scrapstorm_card_portrait",
    "category": "event_art",
    "logicalOwnerId": "event.scrapstorm",
-   "sourcePath": "assets-source/ui/events/ui_event_scrapstorm_card_portrait_v001.png",
+   "sourcePath": "assets-source/ui/events/concepts/ui_event_scrapstorm_card_portrait_v001.png",
    "runtimePaths": [],
-   "sourceWidth": 2048,
-   "sourceHeight": 1024,
+   "sourceWidth": 1024,
+   "sourceHeight": 1536,
    "runtimeWidth": null,
    "runtimeHeight": null,
    "pivotX": null,
    "pivotY": null,
    "trimOffset": null,
    "originalCanvasSize": [
-    2048,
-    1024
+    1024,
+    1536
    ],
    "atlasGroup": "atlas_event_scrapstorm",
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "pending",
-   "provenance": "none",
-   "revision": 0,
-   "status": "planned",
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-11-30; style reference: project material library; full prompt at assets-source/ui/events/prompts/ui_event_scrapstorm_card_portrait_v001.md",
+   "revision": 1,
+   "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": ""
+   "notes": "Provisional portrait Scrapstorm card concept with blank code-filled title/timer plates and three fixed reward sockets. Not final UI art, a live event screen or runtime-ready. Owner review, dynamic-state integration and ART-B remain open."
   },
   {
    "assetId": "ui_event_scrapstorm_track_background",
@@ -9150,31 +9150,31 @@
    "assetId": "ui_reward_chest_star_milestone",
    "category": "reward",
    "logicalOwnerId": "rewards",
-   "sourcePath": "assets-source/ui/rewards/ui_reward_chest_star_milestone_v001.psd",
+   "sourcePath": "assets-source/ui/rewards/concepts/ui_reward_chest_star_milestone_v001.png",
    "runtimePaths": [],
-   "sourceWidth": 1024,
-   "sourceHeight": 1024,
+   "sourceWidth": 1774,
+   "sourceHeight": 887,
    "runtimeWidth": null,
    "runtimeHeight": null,
    "pivotX": null,
    "pivotY": null,
    "trimOffset": null,
    "originalCanvasSize": [
-    1024,
-    1024
+    1774,
+    887
    ],
    "atlasGroup": "atlas_rewards",
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "pending",
-   "provenance": "none",
-   "revision": 0,
-   "status": "planned",
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-11-30; style reference: project material library; full prompt at assets-source/ui/rewards/prompts/ui_reward_chest_star_milestone_v001.md",
+   "revision": 1,
+   "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": ""
+   "notes": "Provisional fixed-content star chest triptych: closed, anticipation and open with sample rewards. Not an animation source, layered master or runtime asset. Owner review, sequence timing and ART-B integration remain open."
   },
   {
    "assetId": "ui_reward_container_blueprint",

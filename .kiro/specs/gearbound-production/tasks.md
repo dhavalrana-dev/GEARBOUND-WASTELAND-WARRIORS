@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 313 `planned` and 28 `concept` (session 50 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 311 `planned` and 30 `concept` (session 54 refresh)
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
@@ -147,6 +147,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
     - Gates Phase 05: no full-scale production before this box is ticked
     - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured.
+    - Session 54: added concept-only Scrapstorm portrait event-card and fixed-content star-chest state-sheet art, both represented in the benchmark set. Owner/art review, runtime event wiring, chest animation, full benchmark integration and physical-device reading remain open.
   - _Requirements: 4_
 
 - [ ] 5. Phase 05 — Production vertical slice
