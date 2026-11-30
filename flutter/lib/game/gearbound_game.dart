@@ -10,6 +10,17 @@ import '../combat/battle_session.dart';
 import '../combat/combat_simulation.dart';
 import '../mechanical/gear_network.dart';
 
+class CombatCallout {
+  CombatCallout({required this.targetId, required this.text});
+
+  final int targetId;
+  final String text;
+  double _ageSeconds = 0;
+  static const lifetimeSeconds = 0.9;
+  double get progress => (_ageSeconds / lifetimeSeconds).clamp(0, 1);
+  void advance(double dt) => _ageSeconds += dt;
+}
+
 class GearboundGame extends FlameGame {
   GearboundGame(this.session);
 
@@ -19,6 +30,8 @@ class GearboundGame extends FlameGame {
   double _uiNotifyRemainder = 0;
   BattlePhase _lastNotifiedPhase = BattlePhase.preparation;
   void Function()? onSessionChanged;
+  final List<CombatCallout> _combatCallouts = [];
+  Iterable<CombatCallout> get combatCallouts => _combatCallouts;
 
   /// Most simulated time one frame may catch up. Longer stalls (debugger,
   /// slow device) are dropped instead of fast-forwarding dozens of ticks.
@@ -77,6 +90,10 @@ class GearboundGame extends FlameGame {
   @override
   void update(double dt) {
     super.update(dt);
+    for (final callout in _combatCallouts) {
+      callout.advance(dt);
+    }
+    _combatCallouts.removeWhere((callout) => callout.progress >= 1);
     if (session.phase == BattlePhase.combat && !_simulationPaused) {
       _simulationRemainder += dt;
       if (_simulationRemainder > maxCatchUpSeconds) {
@@ -86,6 +103,17 @@ class GearboundGame extends FlameGame {
       while (_simulationRemainder >= step &&
           session.phase == BattlePhase.combat) {
         session.tick();
+        for (final hit in session.combat.lastCriticalHits) {
+          _combatCallouts.add(
+            CombatCallout(
+              targetId: hit.targetId,
+              text: 'CRIT ×${session.combat.rules.criticalDamageMultiplier}',
+            ),
+          );
+        }
+        if (_combatCallouts.length > 12) {
+          _combatCallouts.removeRange(0, _combatCallouts.length - 12);
+        }
         _simulationRemainder -= step;
       }
     }
@@ -616,7 +644,18 @@ class WorkshopBoardView extends PositionComponent
             ui.Size(barWidth * unit.health / unit.maxHealth, barRect.height),
         ui.Paint()..color = const ui.Color(0xFF9CDD74),
       );
+      if (unit.state == CombatState.stunned) {
+        _drawBadge(
+          canvas,
+          'STUN',
+          x,
+          y - radius * 2.4,
+          0xFFFFE8C8,
+          background: 0xE6A9473B,
+        );
+      }
     }
+    _drawCombatCallouts(canvas, panelRect, laneTop, laneSpacing, battleWidth);
     final footerY = panelRect.bottom - 20;
     final phaseText = switch (session.phase) {
       BattlePhase.preparation => 'WAVE 1/${session.waves.length} · READY',
@@ -636,6 +675,72 @@ class WorkshopBoardView extends PositionComponent
         width: panelRect.width - 28,
       ),
       ui.Offset(panelRect.left + 14, footerY),
+    );
+  }
+
+  void _drawCombatCallouts(
+    ui.Canvas canvas,
+    ui.Rect panelRect,
+    double laneTop,
+    double laneSpacing,
+    double battleWidth,
+  ) {
+    final callouts = game?.combatCallouts ?? const <CombatCallout>[];
+    final stackedByTarget = <int, int>{};
+    for (final callout in callouts) {
+      Combatant? target;
+      for (final candidate in session.combat.combatants) {
+        if (candidate.id == callout.targetId) {
+          target = candidate;
+          break;
+        }
+      }
+      final x = target == null
+          ? panelRect.left + 18
+          : panelRect.left +
+                16 +
+                battleWidth *
+                    (target.positionMm / session.combat.worldLengthMm).clamp(
+                      0.0,
+                      1.0,
+                    );
+      final lane = target?.lane ?? 1;
+      final stack = stackedByTarget.update(
+        callout.targetId,
+        (count) => count + 1,
+        ifAbsent: () => 0,
+      );
+      final y =
+          laneTop +
+          lane * laneSpacing -
+          24 -
+          stack * 18 -
+          18 * callout.progress;
+      _drawBadge(canvas, callout.text, x, y, 0xFFFFD36A);
+    }
+  }
+
+  void _drawBadge(
+    ui.Canvas canvas,
+    String text,
+    double centerX,
+    double top,
+    int textColor, {
+    int background = 0xE61B2228,
+  }) {
+    final textLayout = _paragraph(text, 9, textColor, bold: true);
+    final width = math.max(34.0, textLayout.maxIntrinsicWidth + 10);
+    final rect = ui.Rect.fromLTWH(centerX - width / 2, top, width, 15);
+    canvas.drawRRect(
+      ui.RRect.fromRectAndRadius(rect, const ui.Radius.circular(4)),
+      ui.Paint()..color = ui.Color(background),
+    );
+    canvas.drawParagraph(
+      textLayout,
+      ui.Offset(
+        rect.left + (width - textLayout.maxIntrinsicWidth) / 2,
+        top + 2,
+      ),
     );
   }
 

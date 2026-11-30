@@ -524,11 +524,11 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
   /// Status, shop, loadout and actions. Shared by both orientations and
   /// scrollable, so small or short screens never overflow.
   List<Widget> _controls() {
-    final powered = _network.nodes.values
-        .where((node) => node.state == NetworkState.powered)
-        .length;
-    final enemies = _session.combat.combatants
-        .where((unit) => unit.isAlive && unit.faction == CombatFaction.enemy)
+    final outputNodes = _board.nodes
+        .where((node) => node.outputKind != GearOutputKind.none)
+        .toList();
+    final poweredOutputs = outputNodes
+        .where((node) => _network.nodes[node.id]?.state == NetworkState.powered)
         .length;
     if (_pauseMenuOpen || _game.simulationPaused) {
       return [
@@ -546,9 +546,14 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
         onMenu: _missionActive ? _openPauseMenu : null,
         waveNumber: _session.waveIndex + 1,
         waveCount: _session.waves.length,
-        poweredGears: powered,
-        enemiesRemaining: enemies,
+        poweredOutputs: poweredOutputs,
+        outputCount: outputNodes.length,
+        enemiesRemaining: _session.currentWaveEnemiesRemaining,
+        enemiesDefeated: _session.currentWaveEnemiesDefeated,
+        enemyCount: _session.currentWaveEnemyCount,
         phase: _session.phase,
+        fortressHealth: _session.combat.fortressHealth,
+        fortressMaxHealth: _session.combat.fortressMaxHealth,
       ),
       const SizedBox(height: 8),
       _shopPanel(),
@@ -696,46 +701,162 @@ class _StatusCard extends StatelessWidget {
   const _StatusCard({
     required this.waveNumber,
     required this.waveCount,
-    required this.poweredGears,
+    required this.poweredOutputs,
+    required this.outputCount,
     required this.enemiesRemaining,
+    required this.enemiesDefeated,
+    required this.enemyCount,
     required this.phase,
+    required this.fortressHealth,
+    required this.fortressMaxHealth,
     this.onMenu,
   });
   final VoidCallback? onMenu;
   final int waveNumber;
   final int waveCount;
-  final int poweredGears;
+  final int poweredOutputs;
+  final int outputCount;
   final int enemiesRemaining;
+  final int enemiesDefeated;
+  final int enemyCount;
   final BattlePhase phase;
+  final int fortressHealth;
+  final int fortressMaxHealth;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(12),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(
       color: GbColors.panel,
       borderRadius: BorderRadius.circular(16),
     ),
-    child: Row(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.bolt, color: Color(0xFF97E077)),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            'Wave $waveNumber/$waveCount · ${_phaseLabel(phase)} · $poweredGears powered · $enemiesRemaining raiders',
-            style: const TextStyle(
-              color: GbColors.cream,
-              fontWeight: FontWeight.w600,
+        Row(
+          children: [
+            const Icon(Icons.bolt, color: GbColors.energyYellow, size: 18),
+            const SizedBox(width: 7),
+            Expanded(
+              child: Text(
+                'Wave $waveNumber/$waveCount · ${_phaseLabel(phase)}',
+                key: const ValueKey('combat-wave-phase'),
+                style: const TextStyle(
+                  color: GbColors.cream,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.4,
+                ),
+              ),
             ),
-          ),
+            Text(
+              'OUTPUTS $poweredOutputs/$outputCount',
+              key: const ValueKey('combat-output-status'),
+              style: const TextStyle(
+                color: GbColors.cream,
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            if (onMenu != null)
+              IconButton(
+                onPressed: onMenu,
+                tooltip: 'Pause',
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.pause_circle, color: GbColors.amber),
+              ),
+          ],
         ),
-        if (onMenu != null)
-          IconButton(
-            onPressed: onMenu,
-            tooltip: 'Pause',
-            icon: const Icon(Icons.pause_circle, color: GbColors.amber),
-          ),
+        const SizedBox(height: 5),
+        _HudMeter(
+          label: 'FORTRESS',
+          valueLabel: '$fortressHealth/$fortressMaxHealth',
+          value: fortressMaxHealth == 0
+              ? 0
+              : fortressHealth / fortressMaxHealth,
+          color: GbColors.friendlyGreen,
+          semanticsLabel: 'Fortress health',
+          semanticsValue:
+              '${fortressMaxHealth == 0 ? 0 : fortressHealth * 100 ~/ fortressMaxHealth}',
+        ),
+        const SizedBox(height: 3),
+        _HudMeter(
+          label: 'RAIDERS',
+          valueLabel:
+              '$enemiesDefeated/$enemyCount cleared · $enemiesRemaining alive',
+          value: enemyCount == 0 ? 0 : enemiesDefeated / enemyCount,
+          color: GbColors.energyYellow,
+          semanticsLabel: 'Wave progress',
+          semanticsValue:
+              '${enemyCount == 0 ? 0 : enemiesDefeated * 100 ~/ enemyCount}',
+        ),
       ],
     ),
+  );
+}
+
+class _HudMeter extends StatelessWidget {
+  const _HudMeter({
+    required this.label,
+    required this.valueLabel,
+    required this.value,
+    required this.color,
+    required this.semanticsLabel,
+    required this.semanticsValue,
+  });
+
+  final String label;
+  final String valueLabel;
+  final double value;
+  final Color color;
+  final String semanticsLabel;
+  final String semanticsValue;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      SizedBox(
+        width: 62,
+        child: Text(
+          label,
+          key: ValueKey('combat-meter-${label.toLowerCase()}'),
+          style: const TextStyle(
+            color: Colors.white70,
+            fontSize: 9,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 0.7,
+          ),
+        ),
+      ),
+      const SizedBox(width: 5),
+      Expanded(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(3),
+          child: LinearProgressIndicator(
+            value: value.clamp(0, 1),
+            minHeight: 7,
+            color: color,
+            backgroundColor: Colors.black38,
+            semanticsLabel: semanticsLabel,
+            semanticsValue: semanticsValue,
+          ),
+        ),
+      ),
+      const SizedBox(width: 7),
+      Flexible(
+        child: Text(
+          valueLabel,
+          key: ValueKey('combat-meter-${label.toLowerCase()}-value'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.end,
+          style: const TextStyle(
+            color: GbColors.cream,
+            fontSize: 10,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    ],
   );
 }
 

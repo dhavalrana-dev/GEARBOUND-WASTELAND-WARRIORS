@@ -1,6 +1,6 @@
 # UI/UX specification
 
-**Version:** 2.0 (2026-11-28). It expands the three-paragraph v1 note, keeping all of it, and absorbs art direction v2 §20–23.
+**Version:** 2.0 (2026-11-28). It expands the three-paragraph v1 note, keeping all of it, and absorbs art direction v2 §20–23. Prototype HUD implementation notes updated 2026-11-30.
 **Status:**
 - The interaction rules in §2–3 describe the current Flutter prototype and stay binding.
 - The visual system in §4 onward is **proposed**; no final UI art exists.
@@ -40,7 +40,9 @@
 - Errors explain the bounds, occupancy, cost or connection constraint.
 - *Rotation and a conflict explanation are deferred (task 2.10) until gears with partial ports exist.*
 
-**Combat HUD:** fortress health, wave, battle scrap, gear output status, lane buttons, attack, and the hero's SP and special.
+**Combat HUD:** fortress health, wave number and clear progress, battle scrap, powered-output status, lane buttons, attack, hero SP and special, and recovery state. Fortress/wave meters expose numeric accessibility values. The battlefield retains unit health bars and telegraphs; current prototype feedback adds timed `CRIT ×2` callouts and a `STUN` badge.
+
+*Current prototype status (2026-11-30):* the Flutter HUD now reports the fortress meter, authored-wave clear count and powered-output count in portrait and landscape. Critical-hit callouts and the status badge use code-drawn placeholders. The premium mechanical-comic panels, painted icons and final visual treatment are not approved or implemented; the ART-B benchmark gate still applies.
 
 **During combat** the board refuses edits; the board shows its locked state and stays visible.
 

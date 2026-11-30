@@ -183,6 +183,7 @@ Updated 2026-11-28.
 - 03.3 partial: armor, shields, wind-up and cleave (GB-058), turret projectiles (GB-037), hero recovery (GB-067), and Wrench Quake stun/knockback (task 3.7). Additional effect types can be authored with future encounters.
 - 03.3 includes seeded critical hits (GB-070): shared 10% chance / 2× multiplier, per-wave stable-ID seed derivation, ordered damage-event draws and matching C#/Dart traces.
 - 03.4 partial: fortress, wave, SP and telegraph feedback with temporary visuals.
+- 03.4 HUD prototype progress (session 30): fortress health, current-wave clear progress, powered-output count, critical-hit callouts and a stun badge are present in Flutter. Production panels, iconography, material treatment and device review remain open pending ART-B.
 - 03.5 done in Flutter (GB-052, GB-053); not device-tested.
 - Playable builds: the Android debug APK on the emulator and the Windows desktop debug runner. Not yet on a physical phone.
 
