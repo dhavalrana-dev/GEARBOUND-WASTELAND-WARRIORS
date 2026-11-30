@@ -5,7 +5,7 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 341 records: 306 `planned` and 35 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, portrait/landscape gameplay composition studies, the ten Rivet concepts including the near/far limb depth study, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw and Copperwash studies, one Wayfarer fortress study, Scrapstorm emblem, portrait-card, track-background, milestone-marker, completion-badge and event-token concepts, and a star-milestone chest state concept). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 341 records: 305 `planned` and 36 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, portrait/landscape gameplay composition studies, the ten Rivet concepts including the near/far limb depth study, Tier 1 icon studies for the five starter gears, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw and Copperwash studies, one Wayfarer fortress study, Scrapstorm emblem, portrait-card, track-background, milestone-marker, completion-badge, event-token and locked/expired treatment concepts, and a star-milestone chest state concept). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
@@ -23,7 +23,7 @@
 | VFX | 15 | §19 list |
 | UI panels, buttons, icons | 5 + 7 + 32 | 6 currency icons, 26 HUD and system icons |
 | Campaign map | 17 | Copperwash region, landmarks, 10 node states |
-| Event art | 24 | Scrapstorm (P0), Gear Frenzy and Engineering Trials (P1), 8 assets each; Scrapstorm emblem, portrait-card, track-background, milestone-marker, completion-badge and earned-token concepts exist |
+| Event art | 24 | Scrapstorm (P0), Gear Frenzy and Engineering Trials (P1), 8 assets each; Scrapstorm emblem, portrait-card, track-background, milestone-marker, completion-badge, earned-token and locked/expired treatment concepts exist |
 | Rewards | 6 | Crates and chests; star-milestone chest state concept exists |
 | Shop products | 8 | P1; IAP not implemented |
 | Audio | 16 | P1 |
@@ -51,7 +51,7 @@ The benchmark is built and approved **before** any mass production (`ART_DIRECTI
 | Gameplay HUD | `ui_screen_gameplay_hud`, `ui_panel_hud_strip`, HUD icons | Live values from the session |
 | Victory screen | `ui_screen_victory`, `ui_reward_chest_star_milestone` | With a rewarded-ad bonus button in its distinct state |
 | Campaign map section | `ui_map_copperwash_region`, a landmark, the route path, the node states | Nodes 1–5 with real progress |
-| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem`, `ui_event_scrapstorm_track_background`, `ui_event_scrapstorm_milestone_marker`, `ui_event_scrapstorm_completion_badge`, `ui_event_scrapstorm_token_icon` | Emblem, portrait-card, progress-track, milestone-state, completion-badge and earned-token concepts exist; dynamic title, timer, rewards and progress stay in code |
+| Event card | `ui_event_scrapstorm_card_portrait`, `ui_event_scrapstorm_emblem`, `ui_event_scrapstorm_track_background`, `ui_event_scrapstorm_milestone_marker`, `ui_event_scrapstorm_completion_badge`, `ui_event_scrapstorm_token_icon`, `ui_event_scrapstorm_state_locked_expired` | Emblem, portrait-card, progress-track, milestone-state, completion-badge, earned-token and locked/expired treatment concepts exist; dynamic title, timer, rewards and progress stay in code |
 | Reward chest | `ui_reward_chest_star_milestone` | Closed, anticipation and open concept triptych exists; animation remains unbuilt |
 
 ## Open issues found while reconciling with game data
