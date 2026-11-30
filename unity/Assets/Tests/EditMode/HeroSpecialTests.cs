@@ -32,6 +32,8 @@ namespace Gearbound.Tests
             Assert.AreEqual(SharedJson.Int(sp, "spPerHit"), HeroSpecial.Rivet.SpPerHit);
             Assert.AreEqual(SharedJson.Int(sp, "damage"), HeroSpecial.Rivet.Damage);
             Assert.AreEqual(SharedJson.Int(sp, "radiusMm"), HeroSpecial.Rivet.RadiusMm);
+            Assert.AreEqual(SharedJson.Int(sp, "knockbackMm"), HeroSpecial.Rivet.KnockbackMm);
+            Assert.AreEqual(SharedJson.Int(sp, "stunTicks"), HeroSpecial.Rivet.StunTicks);
 
             var hero = Session(Enemy(0)).Combat.Combatants.First(u => u.Id == 1);
             Assert.AreEqual(SharedJson.Int(rivet, "health"), hero.MaxHealth);
@@ -78,6 +80,32 @@ namespace Gearbound.Tests
             Assert.Less(s.HeroSp, HeroSpecial.Rivet.SpMax);
             Assert.GreaterOrEqual(nearBefore - near.Health, 25);
             Assert.AreEqual(otherBefore, other.Health);
+        }
+
+        [Test]
+        public void WrenchQuakePushesAndStunsSurvivorsForConfiguredTicks()
+        {
+            var combat = new CombatSimulation(worldLengthMm: 2000);
+            var friendly = new Combatant(1, CombatFaction.Friendly, 1, 900, 100, 0, 1, 0, 0, 10);
+            var enemy = new Combatant(2, CombatFaction.Enemy, 1, 600, 100, 0, 5, 500, 100, 10);
+            combat.Add(friendly);
+            combat.Add(enemy);
+
+            combat.AreaDamage(CombatFaction.Enemy, 1, 500, 200, 1,
+                HeroSpecial.Rivet.KnockbackMm, 2);
+
+            Assert.AreEqual(950, enemy.PositionMm);
+            Assert.AreEqual(99, enemy.Health);
+            for (var i = 0; i < 2; i++)
+            {
+                combat.Tick();
+                Assert.AreEqual(950, enemy.PositionMm);
+                Assert.AreEqual(CombatState.Stunned, enemy.State);
+                Assert.IsEmpty(combat.LastHits);
+            }
+            combat.Tick();
+            CollectionAssert.AreEqual(new[] { (2, 1) }, combat.LastHits);
+            Assert.AreEqual(95, friendly.Health);
         }
     }
 }
