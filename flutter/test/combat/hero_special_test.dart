@@ -45,8 +45,18 @@ void main() {
         HeroSpecial.rivet.spPerHit,
         HeroSpecial.rivet.damage,
         HeroSpecial.rivet.radiusMm,
+        HeroSpecial.rivet.knockbackMm,
+        HeroSpecial.rivet.stunTicks,
       ],
-      [sp['id'], sp['spMax'], sp['spPerHit'], sp['damage'], sp['radiusMm']],
+      [
+        sp['id'],
+        sp['spMax'],
+        sp['spPerHit'],
+        sp['damage'],
+        sp['radiusMm'],
+        sp['knockbackMm'],
+        sp['stunTicks'],
+      ],
     );
     // The hero's base stats in BattleSession must also match the file.
     final s = _session([_enemy(0)]);
@@ -109,6 +119,58 @@ void main() {
     // The special's 25 damage lands, plus any normal hero hit this tick.
     expect(nearBefore - near.health, greaterThanOrEqualTo(25));
     expect(otherLane.health, otherBefore);
+  });
+
+  test('Wrench Quake pushes and stuns survivors for the configured ticks', () {
+    final combat = CombatSimulation(worldLengthMm: 2000);
+    final friendly = Combatant(
+      id: 1,
+      faction: CombatFaction.friendly,
+      lane: 1,
+      positionMm: 900,
+      health: 100,
+      armor: 0,
+      damage: 1,
+      attackRangeMm: 0,
+      movementMmPerTick: 0,
+      attackIntervalTicks: 10,
+    );
+    final enemy = Combatant(
+      id: 2,
+      faction: CombatFaction.enemy,
+      lane: 1,
+      positionMm: 600,
+      health: 100,
+      armor: 0,
+      damage: 5,
+      attackRangeMm: 500,
+      movementMmPerTick: 100,
+      attackIntervalTicks: 10,
+    );
+    combat.add(friendly);
+    combat.add(enemy);
+
+    combat.areaDamage(
+      faction: CombatFaction.enemy,
+      lane: 1,
+      centerMm: 500,
+      radiusMm: 200,
+      damage: 1,
+      knockbackMm: HeroSpecial.rivet.knockbackMm,
+      stunTicks: 2,
+    );
+
+    expect(enemy.positionMm, 950);
+    expect(enemy.health, 99);
+    for (var i = 0; i < 2; i++) {
+      combat.tick();
+      expect(enemy.positionMm, 950);
+      expect(enemy.state, CombatState.stunned);
+      expect(combat.lastHits, isEmpty);
+    }
+    combat.tick();
+    expect(combat.lastHits, [(attackerId: enemy.id, targetId: friendly.id)]);
+    expect(friendly.health, 95);
   });
 
   test('a queued special does nothing if the hero died before it applied', () {
