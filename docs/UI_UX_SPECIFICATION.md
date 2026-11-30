@@ -44,6 +44,8 @@
 
 *Current prototype status (2026-11-30):* the Flutter HUD now reports the fortress meter, authored-wave clear count and powered-output count in portrait and landscape. Critical-hit callouts and the status badge use code-drawn placeholders. The premium mechanical-comic panels, painted icons and final visual treatment are not approved or implemented; the ART-B benchmark gate still applies.
 
+*Composition review:* `assets-source/style-bible/composition_review_v001.html` gathers the provisional portrait and landscape layout studies with the open hierarchy and responsive checks. The mockups are for owner review and are not runtime layouts, approved UI art or ART-B evidence.
+
 **During combat** the board refuses edits; the board shows its locked state and stays visible.
 
 ## 4. Component kit (premium mechanical comic)

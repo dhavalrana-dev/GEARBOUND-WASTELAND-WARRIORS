@@ -139,7 +139,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 47: added one provisional flattened Copperwash composition study (`env_copperwash_visual_concept`) to explore the lane layout, landmarks and edge framing. It is not a parallax layer set; seven production layers, owner review and ART-B remain open.
     - Session 48: added one provisional Wayfarer fortress concept (`fortress_wayfarer_visual_concept`) exploring the rolling workshop silhouette and three deploy hatches. State overlays, owner review and ART-B remain open; `fortress.wayfarer` stays provisional under ART-ID-02.
   - [ ] 4.6 Portrait and landscape compositions
-    - Session 49: created separate provisional portrait (9:16) and landscape (16:9) workshop/battle composition mockups following `UI_UX_SPECIFICATION.md` §2; both keep the battlefield, hero controls, board and shop visible. Owner review, responsive/device checks, final UI art and ART-B remain open.
+    - Session 49: created separate provisional portrait (9:16) and landscape (16:9) workshop/battle composition mockups following `UI_UX_SPECIFICATION.md` §2; both keep the battlefield, hero controls, board and shop visible. Session 53 adds `assets-source/style-bible/composition_review_v001.html` with orientation-specific review criteria. Owner review, responsive/device checks, final UI art and ART-B remain open.
   - [ ] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
     - Owner decision
   - [ ] 4.11 Gear masters for the 5 starter gears, tiers 1–3 and state layers approved
