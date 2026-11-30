@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 1672×941 far-factory, conveyor-span and ore-crane study. Kept it sparse, muted and atmospherically faded so the sky and distant silhouettes remain subordinate layers.
 - Registered it at `concept` with measured dimensions, provenance and prompt. It is a flattened PNG study, not the planned editable PSD or a production layer; `region.copperwash` remains provisional.
 - PR #60, containing the distant-silhouette concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
-- Published as PR #61. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
+- Content commit: `617bc0a` (`art: add Copperwash far architecture concept`), authored with `dhaval.rana@hotmail.com`; carried by PR #61.
 
 ### 2026-11-30 session 65 (Phase 04 Copperwash distant silhouettes)
 - Generated and visually inspected a transparent 1672×941 distant-mesa/tower silhouette study over a separately painted sky. Kept the forms low contrast with atmospheric fade and no outline, matching the documented distant-layer treatment.
