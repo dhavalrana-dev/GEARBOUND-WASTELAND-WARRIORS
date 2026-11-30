@@ -9,7 +9,7 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/art02-rivet-expressions`, PR #28 stacked on PR #27, then PRs #26, #25 and #24. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
+- **Current checkout:** `codex/art02-rivet-expressions`, PR #29 against `main`. PR #27 merged the Rivet weapon concept; PR #28 carried the neutral-pose and turnaround concepts to `main`. PR #23 merged the Phase 03 task 3.11 HUD prototype (GB-071) into `main` at `7cfd11c`. Session 31 records a partial emulator pass for task 3.12; the task remains open. The owner approved the visual direction in session 32; Phase 04 has material-sheet and Rivet concepts, while the complete ART-01 package and ART-B benchmark remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
