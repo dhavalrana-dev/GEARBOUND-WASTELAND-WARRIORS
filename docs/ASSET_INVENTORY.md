@@ -5,14 +5,14 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Status (2026-11-30): 337 records: 333 `planned` and 4 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library` and `chr_rivet_neutral_pose`). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
+**Status (2026-11-30): 338 records: 333 `planned` and 5 `concept` (`style_reference_board`, `style_mood_board`, `style_material_library`, `chr_rivet_neutral_pose` and `chr_rivet_turnaround_sheet`). The owner approved the visual direction, but the studies remain concepts; no production artwork or ART-B benchmark has been approved, and the ART-01 package is incomplete.** The game still uses canvas primitives drawn in `flutter/lib/game/gearbound_game.dart`.
 
 ## Counts
 
 | Category | Records | Notes |
 |---|---|---|
 | Style references | 11 | ART-01: mood board, reference board, palette, material library, character, environment and UI style, portrait and landscape compositions; ART-B: benchmark captures in portrait and landscape |
-| Character concepts | 20 | Rivet: 13 sheets. One concept each for Rivetguard, Raider, Rustrunner, Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw |
+| Character concepts | 21 | Rivet: 14 sheets, including the neutral pose and provisional turnaround. One concept each for Rivetguard, Raider, Rustrunner, Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw |
 | Character parts | 27 + 7 part sets | Rivet's parts with default draw order from §12; part sets for the other characters |
 | Rig | 1 | Rivet skeleton (§11) |
 | Animations | 50 | Rivet 13 (8 P0, 5 P1), units and enemies 5 each, Scrapmaw 7 |
@@ -29,7 +29,7 @@
 | Audio | 16 | P1 |
 | Marketing | 4 | P1/P2 |
 
-By priority: **282 P0, 52 P1, 3 P2.**
+By priority: **283 P0, 52 P1, 3 P2.**
 
 Changed 2026-11-28: the Spark Turret's 7 gear records moved from P2 to P0 (it is sold since GB-037); `anim_rivet_special` moved to P0 (Wrench Quake exists, GB-055); 14 records added for the Copperwash enemies `raider.skirmisher` and `raider.dasher` (GB-024). The Ironwood and Sunken archetypes are outside this slice and have no records.
 

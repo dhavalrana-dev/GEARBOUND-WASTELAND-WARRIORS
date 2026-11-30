@@ -205,12 +205,12 @@ Updated 2026-11-28.
 2. Establish the visual direction. **Documented and owner-approved at direction level (2026-11-30):** `ART_DIRECTION.md` v3, `VISUAL_STYLE_BIBLE.md`, `CHARACTER_DESIGN.md`, `CHARACTER_RIGGING_GUIDE.md`, `MATERIAL_LIBRARY.md`, `ANIMATION_SPECIFICATION.md`, `ENVIRONMENT_PRODUCTION.md`, `ASSET_GENERATION_PROMPTS.md`, `ASSET_VALIDATION_GUIDE.md`, `RENDERING_ARCHITECTURE.md`, `VISUAL_PERFORMANCE_BUDGET.md`, `UI_UX_SPECIFICATION.md` v2. The full ART-01 package is still open.
 3. Visual reference boards. The diagrammatic board and illustrated mood-board study remain at `concept` (`assets-source/style-bible/reference_board_v001.html`, `industrial-comic-style-study_v001.png`); neither is approved as an individual asset.
 4. Materials and colors. **Proposed** (15-material library, palette tokens); a painted material-sheet concept now exists, but its visual/ramp review and layered source remain open.
-5. Rivet master: turnaround, near/far limb sheet, expressions, weapon (ART-02). A single neutral-pose concept now exists; the full master and owner decisions remain open.
+5. Rivet master: turnaround, near/far limb sheet, expressions, weapon (ART-02). Neutral-pose and five-view turnaround concepts now exist; the full master and owner decisions remain open.
 6. Mechanical gear artwork: all 5 starter gears, tiers 1–3, state layers.
 7. Copperwash environment and fortress concepts.
 8. Illustrated portrait and landscape gameplay compositions.
 9. **Visual benchmark (ART-B):** the 14-element scene, in-engine (Flutter), in portrait and landscape, with a first device reading.
-10. Refine the detailed asset inventory from the benchmark (337 records now: 333 planned, 4 concept).
+10. Refine the detailed asset inventory from the benchmark (338 records now: 333 planned, 5 concept).
 
 **Deliverables:** an approved style bible and material library, Rivet's master, gear masters, the Copperwash master, compositions, the approved benchmark, an asset inventory (**`ASSET_INVENTORY.md`, formerly `PRODUCTION_ASSET_INVENTORY.md`; `shared/art/asset_manifest.json`**) and prompts.
 
@@ -414,7 +414,7 @@ Never skip a gate without a documented reason, risk and approval.
 |---|---|---|
 | 01 | Finish the workshop: GB-030 remainder → **GB-039** (drag, move, undo, previews) | Done in Flutter; device check pending |
 | 02 | Mission loop: GB-025 (multi-wave, inter-wave prep, results, persistence, lifecycle) | Done in Flutter (GB-025, GB-052, GB-053); combat depth GB-055, GB-058, GB-037 added |
-| 03 | Visual preproduction: v3 direction, reference board, materials, Rivet master, gear and Copperwash masters, compositions, benchmark (GB-040, GB-041, GB-062, GB-063) | v3 docs and diagram board done; illustrated mood-board study at concept; ART-01 owner review and the material sheet/compositions remain |
+| 03 | Visual preproduction: v3 direction, reference board, materials, Rivet master, gear and Copperwash masters, compositions, benchmark (GB-040, GB-041, GB-062, GB-063) | Direction owner-approved; reference boards, material sheet and Rivet pose/turnaround are concepts; illustrated compositions and ART-B scene remain |
 | 04 | First production art: Rivet parts and rig, animations, enemies, gears, environment layers (GB-042–044) | Not started (needs Sprint 03) |
 | 05 | Playable production slice: rendering, VFX, HUD, audio (GB-045) | Not started (needs approved art) |
 | 06 | Unity playable presentation and parity (GB-046, GB-036) | GB-036 and GB-049 done (rules); client not started |
