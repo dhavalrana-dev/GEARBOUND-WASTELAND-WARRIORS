@@ -9,9 +9,15 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-scrapstorm-token-icon`, PR [#54](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/54) against `main`, based on `main` after PR #53 merged. Session 59 adds a Scrapstorm earned-token icon concept; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-scrapstorm-expired-state`, based on `main` after PR #54 merged. Session 60 adds Scrapstorm locked/expired treatments; owner review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-11-30 session 60 (Phase 04 Scrapstorm locked/expired treatments)
+- Generated and visually inspected a transparent 1989×791 paired sheet: locked shutter/padlock and expired dust-worn cracked-hourglass treatments, using the same frame footprint and no baked copy.
+- Registered the sheet at `concept` with measured dimensions, provenance and prompt. Grayscale/small-size checks, owner approval, in-engine integration and ART-B remain open.
+- PR #54, containing the earned event-token concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build or device validation was performed.
+- Published as PR #55. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 59 (Phase 04 Scrapstorm event-token icon)
 - Generated and visually inspected a transparent 1536×1024 event-token icon concept: storm-blue hexagonal steel token with an aged-brass rim and copper whirlwind mark, distinct from premium currency and the completion badge.
