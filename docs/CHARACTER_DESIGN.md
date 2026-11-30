@@ -1,6 +1,6 @@
 # Character design
 
-**Version:** 1.0 (2026-11-28). It replaces art direction v2 §7–9. **Status:** proposed; no character art exists. Rivet's identity is **established and preserved**: this document details it and changes none of it.
+**Version:** 1.3 (2026-11-30). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround and weapon concepts exist for Rivet; all remain unapproved. Rivet's identity is **established and preserved**: these studies do not complete the master or resolve the open gender decision.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `MATERIAL_LIBRARY.md`, `shared/enemies/enemies.json`.
 
 ## 1. Design language
@@ -51,7 +51,7 @@ Enemies are readable as threats from their silhouette and crimson accents togeth
 
 **Personality:** inventive, resourceful, energetic and approachable, able to fix a machine and to fight. Never a generic futuristic soldier.
 
-**Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon.
+**Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon. The neutral-pose, turnaround and weapon concepts are shape/color explorations only; do not infer a gender decision from them. The new weapon sheet still needs tool-geometry and grip-point review.
 
 **Gameplay links:**
 - Rivet's attacks and the Wrench Quake special (GB-055) need readable anticipation and impact poses.
