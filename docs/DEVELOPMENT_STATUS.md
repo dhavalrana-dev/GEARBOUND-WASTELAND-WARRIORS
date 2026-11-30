@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 1672×941 distant-mesa/tower silhouette study over a separately painted sky. Kept the forms low contrast with atmospheric fade and no outline, matching the documented distant-layer treatment.
 - Registered it at `concept` with measured dimensions, provenance and prompt. It is a flattened PNG study, not the planned editable PSD or a complete parallax layer; `region.copperwash` remains provisional.
 - PR #59, containing the Copperwash sky/haze concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
-- Published as PR #60. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
+- Content commit: `4f32fea` (`art: add Copperwash distant silhouette concept`), authored with `dhaval.rana@hotmail.com`; carried by PR #60.
 
 ### 2026-11-30 session 64 (Phase 04 Copperwash sky concept)
 - Generated and visually inspected a wide opaque 1672×941 warm late-afternoon sky and dust-haze color study for the far Copperwash layer, following the documented palette and composition direction.
