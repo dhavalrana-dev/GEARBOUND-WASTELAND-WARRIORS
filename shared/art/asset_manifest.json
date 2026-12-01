@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md §1 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_material_library_v002, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, env_copperwash_prop_old_crane, env_copperwash_prop_water_tank, env_copperwash_prop_rock_a, env_copperwash_prop_rock_b, env_copperwash_prop_signpost, env_copperwash_prop_barrel_stack, env_copperwash_prop_generator_husk, env_copperwash_prop_fence_segment, env_copperwash_prop_foreground_debris_a, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_track_background, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon and ui_event_scrapstorm_state_locked_expired are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md §1 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_material_library_v002, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, chr_rivetguard_concept, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, env_copperwash_prop_old_crane, env_copperwash_prop_water_tank, env_copperwash_prop_rock_a, env_copperwash_prop_rock_b, env_copperwash_prop_signpost, env_copperwash_prop_barrel_stack, env_copperwash_prop_generator_husk, env_copperwash_prop_fence_segment, env_copperwash_prop_foreground_debris_a, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_track_background, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon and ui_event_scrapstorm_state_locked_expired are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -2001,31 +2001,31 @@
    "assetId": "chr_rivetguard_concept",
    "category": "character_concept",
    "logicalOwnerId": "unit.rivetguard",
-   "sourcePath": "assets-source/characters/rivetguard/chr_rivetguard_concept_v001.psd",
+   "sourcePath": "assets-source/characters/rivetguard/chr_rivetguard_concept_v001.png",
    "runtimePaths": [],
-   "sourceWidth": 2048,
-   "sourceHeight": 2048,
+   "sourceWidth": 1536,
+   "sourceHeight": 1024,
    "runtimeWidth": null,
    "runtimeHeight": null,
    "pivotX": null,
    "pivotY": null,
    "trimOffset": null,
    "originalCanvasSize": [
-    2048,
-    2048
+    1536,
+    1024
    ],
    "atlasGroup": null,
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "pending",
-   "provenance": "none",
-   "revision": 0,
-   "status": "planned",
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-12-01; no reference images; full prompt at assets-source/characters/rivetguard/prompts/chr_rivetguard_concept_v001.md",
+   "revision": 1,
+   "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "Spawned by gear unit.rivetguard; there is no separate unit definition."
+   "notes": "First character concept study for the P0 Wayfarer melee infantry: three-quarter, front and side views plus a silhouette thumbnail. It is not a full character master, layered source, approved design or ART-B evidence. Spawned by gear unit.rivetguard; there is no separate unit definition."
   },
   {
    "assetId": "chr_rivetguard_parts",
