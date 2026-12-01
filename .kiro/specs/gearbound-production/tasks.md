@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 343 records, 278 `planned` and 65 `concept` (session 94 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 344 records, 278 `planned` and 66 `concept` (session 95 refresh)
     - Session 69: Copperwash gameplay-ground concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 70: Copperwash foreground edge-frame concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 71: restored the rusted-tower prop concept in a direct-mainline change after its stacked PR merge did not reach `main`. Its 1254×1254 canvas exceeds the planned prop-source maximum.
@@ -141,6 +141,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 92: added `style_material_library_v002` at `concept`, with a separately logged prompt and 1536×1024 source. The review page compares v001/v002; palette accuracy, owner review, source layering, tool terms and in-engine checks remain open.
     - Session 93: changed the existing P0 `chr_rivetguard_concept` manifest record from `planned` to `concept` after adding a first 1536×1024 three-view study. It remains unapproved; material callouts, attack poses, corrected limb labels/layer order, layered source and in-engine validation remain open.
     - Session 94: added `chr_rivetguard_limb_depth_concept` as a 1536×1024 near/far overlap discussion aid. The oblique-view arm labels repeat and numbered panels are illustrative; rigging order remains unvalidated. Both Rivetguard studies stay at `concept`.
+    - Session 95: added a three-pose Rivetguard melee action study (`chr_rivetguard_action_pose_concept`) at 1536×1024. It has no timing, hit-frame, pivot or runtime validation; all three Rivetguard studies remain concepts.
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
