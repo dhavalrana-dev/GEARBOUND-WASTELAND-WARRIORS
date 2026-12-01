@@ -28,6 +28,7 @@ flutter:
     # Phase 04 review-only compositions; these are flattened concepts, not
     # production exports or ART-B approval evidence.
     - assets/review_only/art_benchmarks/
+    - assets/review_only/art_benchmarks/copperwash/
     - assets/shared/configs/
     - assets/shared/gears/
     - assets/shared/enemies/

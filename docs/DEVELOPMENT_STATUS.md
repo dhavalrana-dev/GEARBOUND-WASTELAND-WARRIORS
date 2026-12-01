@@ -10,6 +10,8 @@ Updated: 2026-12-01 (Asia/Calcutta)
 
 ## Current milestone
 
+The owner resolved ART-ID-06 by selecting the woman depicted in the mood board as Rivet's master reference. The ART-B layers button now opens a Copperwash terrain study with seven environment layers and six props exported from the v001 concept sources as review WebPs (up to 960 px for layers and 240 px for props). Dart analysis passed. Actor integration, orientation captures and physical-device measurement are pending. ADB enumerated zero connected devices.
+
 The ART-B live mission launcher now offers authored Copperwash encounters, including Scrapmaw, with a fixed shop seed for repeatable comparisons. Runtime captures and phone measurements are pending.
 
 - **Current checkout:** `codex/phases02-04-completion`. Phase progress is 62/126 overall: Phase 02 12/13, Phase 03 10/12, Phase 04 7/12. Phase 05 remains gated by ART-B approval and a first physical-device reading (Phase 04 task 4.12); no production art has started. Phase 08.4/8.5 remain partial pending runtime verification.
