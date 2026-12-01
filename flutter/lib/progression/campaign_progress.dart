@@ -125,7 +125,9 @@ const weeklyContracts = <ContractDefinition>[
 
 const defaultProgressionContractRules = ProgressionContractRules(
   dailyPool: dailyContracts,
+  dailySelectionCount: 3,
   weeklyPool: weeklyContracts,
+  weeklySelectionCount: 3,
   weeklyCompletionChest: RewardBundle(
     scrap: 25,
     boosters: {vanguardBoosterId: 1},
@@ -165,12 +167,14 @@ class CampaignProgress {
     this.dayKey = '',
     Map<String, int>? contractProgress,
     Set<String>? claimedContracts,
+    List<String>? activeDailyContractIds,
     this.weekKey = '',
     this.eventPoints = 0,
     Set<int>? claimedEventTiers,
     Map<String, int>? weeklyBestStars,
     Map<String, int>? weeklyContractProgress,
     Set<String>? claimedWeeklyContracts,
+    List<String>? activeWeeklyContractIds,
     this.weeklyCompletionChestClaimed = false,
     this.winStreak = 0,
     Map<String, int>? boosters,
@@ -185,28 +189,32 @@ class CampaignProgress {
        bestStars = bestStars ?? {},
        contractProgress = contractProgress ?? {},
        claimedContracts = claimedContracts ?? {},
+       activeDailyContractIds = activeDailyContractIds ?? [],
        claimedEventTiers = claimedEventTiers ?? {},
        weeklyBestStars = weeklyBestStars ?? {},
        weeklyContractProgress = weeklyContractProgress ?? {},
-       claimedWeeklyContracts = claimedWeeklyContracts ?? {} {
+       claimedWeeklyContracts = claimedWeeklyContracts ?? {},
+       activeWeeklyContractIds = activeWeeklyContractIds ?? [] {
     if (wallet == null) {
       _seedLegacyBalances(scrap, boosters ?? const {}, 'seed');
     }
   }
 
-  static const saveVersion = 4;
+  static const saveVersion = 5;
 
   final Wallet wallet;
   final Map<String, int> bestStars;
   String dayKey;
   final Map<String, int> contractProgress;
   final Set<String> claimedContracts;
+  final List<String> activeDailyContractIds;
   String weekKey;
   int eventPoints;
   final Set<int> claimedEventTiers;
   final Map<String, int> weeklyBestStars;
   final Map<String, int> weeklyContractProgress;
   final Set<String> claimedWeeklyContracts;
+  final List<String> activeWeeklyContractIds;
   bool weeklyCompletionChestClaimed;
 
   /// Consecutive victories, capped at [winStreakMaxLevel]; a defeat resets it.
@@ -328,6 +336,54 @@ class CampaignProgress {
   int contractValue(String id) => contractProgress[id] ?? 0;
   int weeklyContractValue(String id) => weeklyContractProgress[id] ?? 0;
 
+  List<ContractDefinition> dailyContractsFor(
+    ProgressionContractRules rules, {
+    DateTime? at,
+  }) {
+    _ensurePeriods(_effectiveNow(at, observe: false));
+    if (activeDailyContractIds.isEmpty) {
+      activeDailyContractIds.addAll(
+        rules.dailyFor(unlockedLevelIndex, dayKey).map((task) => task.id),
+      );
+    }
+    return _resolveActiveContracts(
+      activeDailyContractIds,
+      rules.dailyPool,
+      unlockedLevelIndex,
+    );
+  }
+
+  List<ContractDefinition> weeklyContractsFor(
+    ProgressionContractRules rules, {
+    DateTime? at,
+  }) {
+    _ensurePeriods(_effectiveNow(at, observe: false));
+    if (activeWeeklyContractIds.isEmpty) {
+      activeWeeklyContractIds.addAll(
+        rules.weeklyFor(unlockedLevelIndex, weekKey).map((task) => task.id),
+      );
+    }
+    return _resolveActiveContracts(
+      activeWeeklyContractIds,
+      rules.weeklyPool,
+      unlockedLevelIndex,
+    );
+  }
+
+  List<ContractDefinition> _resolveActiveContracts(
+    List<String> ids,
+    List<ContractDefinition> pool,
+    int unlockedIndex,
+  ) {
+    final definitions = {for (final task in pool) task.id: task};
+    return [
+      for (final id in ids)
+        if (definitions[id] case final task?
+            when task.availableFromLevelIndex <= unlockedIndex)
+          task,
+    ];
+  }
+
   void refreshPeriods({DateTime? at}) => _ensurePeriods(_effectiveNow(at));
 
   void recordSetup(
@@ -337,8 +393,10 @@ class CampaignProgress {
   }) {
     final now = _effectiveNow(at);
     _ensurePeriods(now);
+    final daily = dailyContractsFor(rules, at: now);
+    final weekly = weeklyContractsFor(rules, at: now);
     _recordBestSetup(
-      rules.dailyFor(unlockedLevelIndex),
+      daily,
       contractProgress,
       claimedContracts,
       poweredGearCount,
@@ -346,7 +404,7 @@ class CampaignProgress {
       weekly: false,
     );
     _recordBestSetup(
-      rules.weeklyFor(unlockedLevelIndex),
+      weekly,
       weeklyContractProgress,
       claimedWeeklyContracts,
       poweredGearCount,
@@ -411,7 +469,7 @@ class CampaignProgress {
   }) {
     final now = _effectiveNow(at, observe: false);
     _ensurePeriods(now);
-    final tasks = rules.weeklyFor(unlockedLevelIndex);
+    final tasks = weeklyContractsFor(rules, at: now);
     return tasks.isNotEmpty &&
         tasks.every((task) => claimedWeeklyContracts.contains(task.id)) &&
         !weeklyCompletionChestClaimed;
@@ -462,12 +520,12 @@ class CampaignProgress {
     DateTime now,
     ProgressionContractRules rules,
   ) {
-    for (final task in rules.dailyFor(unlockedLevelIndex)) {
+    for (final task in dailyContractsFor(rules, at: now)) {
       if (task.eventType == eventType) {
         _advanceContract(task, amount, now, weekly: false);
       }
     }
-    for (final task in rules.weeklyFor(unlockedLevelIndex)) {
+    for (final task in weeklyContractsFor(rules, at: now)) {
       if (task.eventType == eventType) {
         _advanceContract(task, amount, now, weekly: true);
       }
@@ -552,6 +610,7 @@ class CampaignProgress {
       dayKey = today;
       contractProgress.clear();
       claimedContracts.clear();
+      activeDailyContractIds.clear();
     }
     final monday = DateTime(
       now.year,
@@ -567,6 +626,7 @@ class CampaignProgress {
       weeklyContractProgress.clear();
       claimedWeeklyContracts.clear();
       weeklyCompletionChestClaimed = false;
+      activeWeeklyContractIds.clear();
     }
   }
 
@@ -614,19 +674,21 @@ class CampaignProgress {
       'dayKey': dayKey,
       'contractProgress': contractProgress,
       'claimedContracts': claimedContracts.toList()..sort(),
+      'activeDailyContractIds': activeDailyContractIds,
       'weekKey': weekKey,
       'eventPoints': eventPoints,
       'claimedEventTiers': claimedEventTiers.toList()..sort(),
       'weeklyBestStars': weeklyBestStars,
       'weeklyContractProgress': weeklyContractProgress,
       'claimedWeeklyContracts': claimedWeeklyContracts.toList()..sort(),
+      'activeWeeklyContractIds': activeWeeklyContractIds,
       'weeklyCompletionChestClaimed': weeklyCompletionChestClaimed,
     },
     'wallet': wallet.toJson(),
     'clock': {'lastObservedUtc': lastObservedUtc},
   };
 
-  /// Reads save versions 1–4. Versions 1 and 2 were flat maps whose `scrap`
+  /// Reads save versions 1–5. Versions 1 and 2 were flat maps whose `scrap`
   /// and `boosters` become ledger-backed `workshop_scrap` and booster balances.
   factory CampaignProgress.fromJson(Map<String, Object?> json) {
     final version = json['saveVersion'] as int? ?? 1;
@@ -645,12 +707,18 @@ class CampaignProgress {
       dayKey: periods['dayKey'] as String? ?? '',
       contractProgress: _intMap(periods['contractProgress']),
       claimedContracts: _strings(periods['claimedContracts']),
+      activeDailyContractIds: _orderedStrings(
+        periods['activeDailyContractIds'],
+      ),
       weekKey: periods['weekKey'] as String? ?? '',
       eventPoints: _nonNegative(periods['eventPoints']),
       claimedEventTiers: _ints(periods['claimedEventTiers']),
       weeklyBestStars: _stars(periods['weeklyBestStars']),
       weeklyContractProgress: _intMap(periods['weeklyContractProgress']),
       claimedWeeklyContracts: _strings(periods['claimedWeeklyContracts']),
+      activeWeeklyContractIds: _orderedStrings(
+        periods['activeWeeklyContractIds'],
+      ),
       weeklyCompletionChestClaimed:
           periods['weeklyCompletionChestClaimed'] as bool? ?? false,
       wallet: Wallet.fromJson(
@@ -723,6 +791,8 @@ class CampaignProgress {
       (value is List ? value : const []).whereType<int>().toSet();
   static Set<String> _strings(Object? value) =>
       (value is List ? value : const []).whereType<String>().toSet();
+  static List<String> _orderedStrings(Object? value) =>
+      (value is List ? value : const []).whereType<String>().toSet().toList();
   static int _nonNegative(Object? value) =>
       value is int && value > 0 ? value : 0;
   static int _streak(Object? value) =>

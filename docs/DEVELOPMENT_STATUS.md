@@ -9,14 +9,19 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase08-contract-pools`. Phase 08 task 8.4 is partially implemented: shared daily/weekly contract definitions, unlock filtering, weekly progress and a ledger-backed completion chest are wired in Flutter. Runtime verification and deterministic selection review remain open; the task is unchecked.
+- **Current checkout:** `codex/phase08-contract-pools`. Phase 08 task 8.4 is partially implemented: shared daily/weekly contract pools now select a deterministic subset by period and unlock state, persist selected IDs, track weekly progress and ledger-claim the completion chest. Runtime verification remains open; the task is unchecked.
 
 Historical core verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines. Recent session-specific verification is recorded in the entries below.
+
+### 2026-12-01 session 98 (Phase 08 task 8.4: deterministic contract selection, partial)
+- Added configurable daily and weekly selection counts. Eligible contracts are sorted by stable ID, selected from a period-keyed FNV-1a hash, and persisted in save version 5 so reloads keep the same set. The hub initializes and displays the persisted selection.
+- Updated migration notes for v4→v5. Task 8.4 remains unchecked because runtime verification has not been performed.
+- `validate_shared.py`, Flutter shared-asset sync check, phase-progress check (57/126), `git diff --check`, and Dart analysis of the three changed Dart files passed. No tests, app build, runtime session or device verification was run.
 
 ### 2026-12-01 session 97 (Phase 08 task 8.4: contract pools, partial)
 - Versioned `progression_rewards.json` to schema 2 with typed daily and weekly contract entries, unlock thresholds, and a weekly completion-chest reward. Flutter now loads these rules from shared content; contract progress is driven by validated mission-clear, powered-gear-count and lane-command events.
 - Weekly contract progress and claims reset with the existing Monday period. Contract rewards and the completion chest use period-scoped wallet idempotency keys. Save version 4 reads version 3 state with safe empty defaults for the new fields; migration notes updated.
-- Shared-data validation, Flutter shared-asset sync check and phase-progress check passed; Dart analysis of the five changed files reports no issues. No build, runtime or test verification was performed. Task 8.4 remains unchecked; the authored lists currently show all eligible entries in stable config order rather than selecting a rotating subset.
+- Shared-data validation, Flutter shared-asset sync check and phase-progress check passed; Dart analysis of the five changed files reports no issues. No build, runtime or test verification was performed. Deterministic selection was added in session 98; runtime verification remains open.
 
 ### 2026-12-01 session 92 (Phase 04 material-sheet concept v002)
 - Reviewed v001 against `MATERIAL_LIBRARY.md`: its dimensional glossy treatment and dense surface detail do not clearly express the specified hard-edged cel planes. Generated v002 as a flatter, inked alternative while preserving the 15-material order and card count.

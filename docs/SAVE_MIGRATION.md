@@ -10,6 +10,7 @@ Implementation: `flutter/lib/progression/campaign_progress.dart` (`CampaignProgr
 | 2 | v1 plus streak, boosters, star chests, Supply Log (`saveVersion: 2`) | key `gearbound.campaign.v1` |
 | 3 | Sections `campaign`, `periods`, `wallet` (ledger), `clock` | keys `gearbound.save.primary` and `gearbound.save.backup`, each holding `{sequence, save}` |
 | 4 | v3 plus weekly contract progress, claims and completion-chest state | same two-slot keys |
+| 5 | v4 plus persisted active daily and weekly contract IDs for deterministic period selection | same two-slot keys |
 
 ## v1/v2 → v3
 
@@ -24,6 +25,11 @@ Implementation: `flutter/lib/progression/campaign_progress.dart` (`CampaignProgr
 - Adds `periods.weeklyContractProgress`, `periods.claimedWeeklyContracts` and `periods.weeklyCompletionChestClaimed`.
 - Missing fields in v3 saves default to empty progress/claims and an unclaimed chest. Existing weekly event scores, daily contracts, wallet ledger and clock state remain intact.
 - Weekly contract and completion-chest rewards use period-scoped wallet idempotency keys, so a replayed claim cannot pay twice.
+
+## v4 → v5
+
+- Adds `periods.activeDailyContractIds` and `periods.activeWeeklyContractIds`. Existing v4 saves default to empty selections and deterministically select from the shared pools when the campaign hub loads.
+- Selection IDs are stored for the current day/week so a save reload does not reroll the displayed contracts. Period rollover clears the corresponding IDs along with period progress.
 
 ## Store behavior
 

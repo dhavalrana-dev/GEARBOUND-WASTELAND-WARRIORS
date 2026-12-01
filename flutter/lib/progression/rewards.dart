@@ -2,6 +2,8 @@
 /// test/progression/rewards_parity_test.dart fails if the two drift apart.
 library;
 
+import 'dart:convert' show utf8;
+
 class BoosterDefinition {
   const BoosterDefinition({
     required this.id,
@@ -58,23 +60,57 @@ class ContractDefinition {
 class ProgressionContractRules {
   const ProgressionContractRules({
     required this.dailyPool,
+    required this.dailySelectionCount,
     required this.weeklyPool,
+    required this.weeklySelectionCount,
     required this.weeklyCompletionChest,
   });
 
   final List<ContractDefinition> dailyPool;
+  final int dailySelectionCount;
   final List<ContractDefinition> weeklyPool;
+  final int weeklySelectionCount;
   final RewardBundle weeklyCompletionChest;
 
-  List<ContractDefinition> dailyFor(int unlockedLevelIndex) => [
-    for (final task in dailyPool)
-      if (task.availableFromLevelIndex <= unlockedLevelIndex) task,
-  ];
+  List<ContractDefinition> dailyFor(int unlockedLevelIndex, String dayKey) =>
+      _select(
+        dailyPool,
+        dailySelectionCount,
+        unlockedLevelIndex,
+        'daily:$dayKey',
+      );
 
-  List<ContractDefinition> weeklyFor(int unlockedLevelIndex) => [
-    for (final task in weeklyPool)
-      if (task.availableFromLevelIndex <= unlockedLevelIndex) task,
-  ];
+  List<ContractDefinition> weeklyFor(int unlockedLevelIndex, String weekKey) =>
+      _select(
+        weeklyPool,
+        weeklySelectionCount,
+        unlockedLevelIndex,
+        'weekly:$weekKey',
+      );
+
+  List<ContractDefinition> _select(
+    List<ContractDefinition> pool,
+    int count,
+    int unlockedLevelIndex,
+    String periodSeed,
+  ) {
+    final eligible =
+        pool
+            .where((task) => task.availableFromLevelIndex <= unlockedLevelIndex)
+            .toList()
+          ..sort((a, b) => a.id.compareTo(b.id));
+    if (eligible.isEmpty || count <= 0) return const [];
+    final selectedCount = count.clamp(1, eligible.length);
+    var hash = 0x811c9dc5;
+    for (final byte in utf8.encode(periodSeed)) {
+      hash = ((hash ^ byte) * 0x01000193) & 0xffffffff;
+    }
+    final start = hash % eligible.length;
+    return [
+      for (var i = 0; i < selectedCount; i++)
+        eligible[(start + i) % eligible.length],
+    ];
+  }
 
   factory ProgressionContractRules.fromJson(Map<String, Object?> json) {
     List<ContractDefinition> contracts(String key) => (json[key] as List)
@@ -90,7 +126,9 @@ class ProgressionContractRules {
     final boosters = (chest['boosters'] as Map).cast<String, Object?>();
     return ProgressionContractRules(
       dailyPool: contracts('dailyContracts'),
+      dailySelectionCount: json['dailySelectionCount'] as int,
       weeklyPool: contracts('weeklyContracts'),
+      weeklySelectionCount: json['weeklySelectionCount'] as int,
       weeklyCompletionChest: RewardBundle(
         scrap: chest['scrap'] as int,
         boosters: boosters.map((key, value) => MapEntry(key, value as int)),

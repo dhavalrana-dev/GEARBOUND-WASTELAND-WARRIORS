@@ -46,6 +46,11 @@ class _CampaignHubScreenState extends State<CampaignHubScreen> {
       // Fall back to the built-in encounter scripts rather than blocking play.
       debugPrint('Shared content unavailable: $error');
     }
+    final contractRules =
+        content?.progressionContracts ?? defaultProgressionContractRules;
+    progress.dailyContractsFor(contractRules);
+    progress.weeklyContractsFor(contractRules);
+    await _store.save(progress);
     MissionSnapshot? checkpoint;
     try {
       checkpoint = MissionSnapshot.tryDecode(
@@ -457,7 +462,7 @@ class _ContractCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        for (final task in rules.dailyFor(progress.unlockedLevelIndex))
+        for (final task in progress.dailyContractsFor(rules))
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Row(
@@ -514,7 +519,7 @@ class _ContractCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        for (final task in rules.weeklyFor(progress.unlockedLevelIndex))
+        for (final task in progress.weeklyContractsFor(rules))
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Row(

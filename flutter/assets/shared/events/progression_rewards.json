@@ -35,11 +35,13 @@
     { "id": "daily-power", "title": "Power gears in one setup", "target": 4, "scrapReward": 4, "eventType": "powered_gear_count", "availableFromLevelIndex": 0 },
     { "id": "daily-command", "title": "Shift Rivet between lanes", "target": 3, "scrapReward": 4, "eventType": "lane_command", "availableFromLevelIndex": 0 }
   ],
+  "dailySelectionCount": 2,
   "weeklyContracts": [
     { "id": "weekly-wins", "title": "Clear four routes", "target": 4, "scrapReward": 16, "eventType": "mission_clear", "availableFromLevelIndex": 0 },
     { "id": "weekly-power", "title": "Power four gears in one setup", "target": 4, "scrapReward": 12, "eventType": "powered_gear_count", "availableFromLevelIndex": 0 },
     { "id": "weekly-command", "title": "Shift Rivet between lanes nine times", "target": 9, "scrapReward": 12, "eventType": "lane_command", "availableFromLevelIndex": 0 }
   ],
+  "weeklySelectionCount": 2,
   "weeklyCompletionChest": { "scrap": 25, "boosters": { "booster.vanguard": 1 } },
   "weeklyEventTiers": [
     { "points": 3, "scrap": 5 },
