@@ -32,6 +32,11 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - These HTML/vector files are review aids only. Material, character and gear assets remain unapproved concepts; no manifest state or task checkbox was advanced. ART-B remains incomplete pending all 14 scene elements, portrait/landscape in-engine review, owner sign-off and a physical-device reading.
 - Corrected the Phase 04 review hub links to the existing Flutter benchmark screen and validation guide. Phase 04 remains **7/12**; Phase 05 remains gated by task 4.12.
 
+### 2026-12-01 session 103 (Phase 04.12 ART-B inventory UI, partial)
+- Replaced the ART-B panel's generic all-OPEN list with expandable evidence cards for the same 14 benchmark elements. Each card separates existing concept/live-prototype evidence from its ART-B exit requirement; the ART-B accepted count remains 0/14.
+- This starts the Flutter benchmark assembly work but is only a traceability aid. No production art, engine validation, device reading or asset approval is implied. Phase 04 remains 7/12 and task 4.12 remains open.
+- The Dart formatter stalled during startup and was stopped; no tests, analyzer, build, runtime session or device verification was run.
+
 Historical core verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines. Recent session-specific verification is recorded in the entries below.
 
 ### 2026-12-01 session 99 (Phase 08 task 8.5: achievements and weekly rule sets, partial)
