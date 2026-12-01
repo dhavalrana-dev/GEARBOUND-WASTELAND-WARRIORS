@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected an upright split-crown sandstone spire with a smaller shoulder rock, rust-red strata and restrained teal mineral staining.
 - Registered `env_copperwash_prop_rock_b` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum and nontransparent pixels touch the top and bottom canvas edges; alpha cleanup, optimized dimensions, gameplay-scale readability and in-engine placement remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #PENDING](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/PENDING) against `main`. Content commit: `PENDING` (`art: add Copperwash Rock B concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #79](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/79) against `main`. Content commit: `8a63129` (`art: add Copperwash Rock B concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 82 (Phase 04 Copperwash Rock A)
 - Generated and visually inspected a low, broad layered ochre sandstone boulder with iron-red seams and restrained teal mineral staining.
