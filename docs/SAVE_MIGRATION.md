@@ -11,6 +11,7 @@ Implementation: `flutter/lib/progression/campaign_progress.dart` (`CampaignProgr
 | 3 | Sections `campaign`, `periods`, `wallet` (ledger), `clock` | keys `gearbound.save.primary` and `gearbound.save.backup`, each holding `{sequence, save}` |
 | 4 | v3 plus weekly contract progress, claims and completion-chest state | same two-slot keys |
 | 5 | v4 plus persisted active daily and weekly contract IDs for deterministic period selection | same two-slot keys |
+| 6 | v5 plus achievement progress/unlocks and persisted active weekly rule-set ID | same two-slot keys |
 
 ## v1/v2 → v3
 
@@ -30,6 +31,12 @@ Implementation: `flutter/lib/progression/campaign_progress.dart` (`CampaignProgr
 
 - Adds `periods.activeDailyContractIds` and `periods.activeWeeklyContractIds`. Existing v4 saves default to empty selections and deterministically select from the shared pools when the campaign hub loads.
 - Selection IDs are stored for the current day/week so a save reload does not reroll the displayed contracts. Period rollover clears the corresponding IDs along with period progress.
+
+## v5 → v6
+
+- Adds campaign-level achievement counters and completed achievement IDs, plus the active weekly rule-set ID in `periods`.
+- Missing values in older saves start empty. Existing campaign stars, currency ledger, and daily/weekly contract progress remain intact; cosmetic badges unlock automatically when their data-driven achievement target is reached.
+- Weekly rule bonuses use period, rule-set, and route IDs as wallet idempotency keys, so a replay cannot grant the same bonus twice for one route in a week.
 
 ## Store behavior
 

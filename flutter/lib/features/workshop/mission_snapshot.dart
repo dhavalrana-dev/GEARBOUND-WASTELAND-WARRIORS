@@ -20,6 +20,8 @@ class MissionSnapshot {
     required this.heroSp,
     required this.scrapReward,
     required this.openingLanes,
+    this.usedVanguard = false,
+    this.poweredGearCount = 0,
     required this.board,
     required this.workshop,
   });
@@ -41,6 +43,8 @@ class MissionSnapshot {
 
   /// Opening soldier lanes (streak + Vanguard), re-deployed if wave 1 restarts.
   final List<int> openingLanes;
+  final bool usedVanguard;
+  final int poweredGearCount;
   final List<GearNode> board;
 
   /// `WorkshopController.toJson()`; null on the demo board (no shop).
@@ -57,6 +61,8 @@ class MissionSnapshot {
     'hero': {'lane': heroLane, 'health': heroHealth, 'sp': heroSp},
     'scrapReward': scrapReward,
     'openingLanes': openingLanes,
+    'usedVanguard': usedVanguard,
+    'poweredGearCount': poweredGearCount,
     'board': [for (final n in board) nodeToJson(n)],
     'workshop': workshop,
   };
@@ -82,6 +88,10 @@ class MissionSnapshot {
         heroSp: hero['sp'] as int,
         scrapReward: json['scrapReward'] as int,
         openingLanes: (json['openingLanes'] as List).cast<int>(),
+        usedVanguard: json['usedVanguard'] as bool? ?? false,
+        poweredGearCount: (json['poweredGearCount'] as int? ?? 0)
+            .clamp(0, 100)
+            .toInt(),
         board: [
           for (final n in (json['board'] as List).cast<Map<String, Object?>>())
             nodeFromJson(n),

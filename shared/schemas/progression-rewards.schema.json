@@ -3,9 +3,9 @@
   "$id": "https://gearbound.invalid/schemas/progression-rewards.schema.json",
   "title": "Gearbound earn-only progression rewards",
   "type": "object",
-  "required": ["schemaVersion", "boosters", "winStreak", "starChests", "loginTrack", "dailyContracts", "dailySelectionCount", "weeklyContracts", "weeklySelectionCount", "weeklyCompletionChest", "weeklyEventTiers"],
+  "required": ["schemaVersion", "boosters", "winStreak", "starChests", "loginTrack", "dailyContracts", "dailySelectionCount", "weeklyContracts", "weeklySelectionCount", "weeklyCompletionChest", "achievements", "weeklyRuleSets", "weeklyEventTiers"],
   "properties": {
-    "schemaVersion": { "const": 2 },
+    "schemaVersion": { "const": 3 },
     "boosters": {
       "type": "array",
       "items": {
@@ -109,6 +109,46 @@
         "boosters": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } }
       },
       "additionalProperties": false
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "eventType", "target", "cosmeticId", "availableFromLevelIndex"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^achievement\\.[a-z0-9.-]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "eventType": { "enum": ["mission_clear", "chapter_clear", "three_star_clear", "gear_merge"] },
+          "target": { "type": "integer", "minimum": 1 },
+          "cosmeticId": { "type": "string", "pattern": "^cosmetic\\.[a-z0-9.-]+$" },
+          "availableFromLevelIndex": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "weeklyRuleSets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "effect", "bonusScrap"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^weekly-rule\\.[a-z0-9.-]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "effect": { "enum": ["no_vanguard", "powered_gear_minimum"] },
+          "minimumPoweredGears": { "type": "integer", "minimum": 1 },
+          "bonusScrap": { "type": "integer", "minimum": 0 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "effect": { "const": "powered_gear_minimum" } } },
+            "then": { "required": ["minimumPoweredGears"] }
+          }
+        ],
+        "additionalProperties": false
+      }
     },
     "weeklyEventTiers": {
       "type": "array",

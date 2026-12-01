@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "boosters": [
     { "id": "booster.vanguard", "name": "Vanguard Drop", "description": "One Rivetguard soldier waits in every lane when the wave starts.", "maxStack": 9 }
   ],
@@ -43,6 +43,16 @@
   ],
   "weeklySelectionCount": 2,
   "weeklyCompletionChest": { "scrap": 25, "boosters": { "booster.vanguard": 1 } },
+  "achievements": [
+    { "id": "achievement.first-victory", "title": "First Steps", "description": "Clear any route for the first time.", "eventType": "mission_clear", "target": 1, "cosmeticId": "cosmetic.badge.first-victory", "availableFromLevelIndex": 0 },
+    { "id": "achievement.chapter-one", "title": "Copperwash Veteran", "description": "Clear all of Copperwash Pass.", "eventType": "chapter_clear", "target": 1, "cosmeticId": "cosmetic.badge.copperwash", "availableFromLevelIndex": 0 },
+    { "id": "achievement.perfect-defenses", "title": "Fortress Keeper", "description": "Win three routes with at least 75% fortress health.", "eventType": "three_star_clear", "target": 3, "cosmeticId": "cosmetic.badge.fortress-keeper", "availableFromLevelIndex": 0 },
+    { "id": "achievement.gearwright", "title": "Gearwright", "description": "Merge five gears across cleared routes.", "eventType": "gear_merge", "target": 5, "cosmeticId": "cosmetic.badge.gearwright", "availableFromLevelIndex": 0 }
+  ],
+  "weeklyRuleSets": [
+    { "id": "weekly-rule.supply-discipline", "title": "Supply Discipline", "description": "Win without using a Vanguard Drop for a 4 scrap bonus.", "effect": "no_vanguard", "bonusScrap": 4 },
+    { "id": "weekly-rule.power-grid", "title": "Power Grid", "description": "Start with four powered gears, then win for a 4 scrap bonus.", "effect": "powered_gear_minimum", "minimumPoweredGears": 4, "bonusScrap": 4 }
+  ],
   "weeklyEventTiers": [
     { "points": 3, "scrap": 5 },
     { "points": 6, "scrap": 8 },

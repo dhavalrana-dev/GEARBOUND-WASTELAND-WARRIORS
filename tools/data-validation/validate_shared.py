@@ -20,7 +20,7 @@ ID_PATTERN = re.compile(r"^[a-z0-9]+([.-][a-z0-9]+)*$")
 GEAR_CATEGORIES = {"power-core", "transmission", "booster", "infantry", "turret"}
 PORTS = {"north", "east", "south", "west"}
 errors: list[str] = []
-SCHEMA_VERSION = {"events/progression_rewards.json": 2}
+SCHEMA_VERSION = {"events/progression_rewards.json": 3}
 
 
 def fail(where: str, message: str) -> None:

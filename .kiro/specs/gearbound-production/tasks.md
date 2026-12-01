@@ -244,6 +244,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [ ] 8.4 Data-driven daily and weekly pools with a completion chest (GB-032)
     - Session 97–98: shared contract definitions include event type, unlock threshold and selection counts; Flutter deterministically selects and persists daily/weekly IDs, tracks weekly contracts and ledger-claims one completion chest. Kept unchecked pending runtime verification.
   - [ ] 8.5 Achievements and rotating weekly rule sets (GB-023)
+    - Session 99: versioned achievement definitions, cosmetic badge progress, and deterministic weekly rule sets added to Flutter. Kept unchecked pending runtime verification.
   - [ ] 8.6 Loadout selection before a mission (GB-054)
   - [ ] 8.7 XP, levels, hero mastery and gear collection
   - _Requirements: 8_
