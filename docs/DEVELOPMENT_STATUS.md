@@ -9,7 +9,7 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-rivetguard-concept`, stacked on `codex/phase04-material-library-v2`. Session 93 adds a first Rivetguard turnaround concept; character review, full character master, ART-02, ART-ID-06, the full ART-B scene and device reading remain open.
+- **Current checkout:** `codex/phase04-rivetguard-concept`, stacked on `codex/phase04-material-library-v2`. Session 94 adds a near/far limb-depth discussion aid for Rivetguard; character review, full character master, ART-02, ART-ID-06, the full ART-B scene and device reading remain open.
 
 Historical core verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines. Recent session-specific verification is recorded in the entries below.
 
@@ -18,6 +18,11 @@ Historical core verification is recorded in sessions 29–30 below: Flutter 199/
 - Registered `style_material_library_v002` as `concept` (1536×1024) with its executed prompt and v001 reference. Added a comparison review page; both concepts remain unapproved, and exact palette, licensing terms, layered source and in-engine checks remain open.
 - Manifest now contains 342 records: 279 planned and 63 concepts. Validation pending in this session.
 - Published as [PR #88](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/88) against `main`; commit `9fcc541` (`art: add flatter material library concept v002`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 94 (Phase 04 Rivetguard limb-depth concept)
+- Generated a 1536×1024 near/far limb overlap sheet using the existing turnaround as a visual reference. Added the executed prompt, manifest record `chr_rivetguard_limb_depth_concept`, and an image section with caveats to the offline review page.
+- The oblique view repeats arm labels; small numbered overlap diagrams are illustrative and do not establish rig order. The sheet remains `concept`; no layered source, rig, owner review, or in-engine validation was completed.
+- Manifest now contains 343 records: 278 planned and 65 concepts. Phase 04 remains 4/12; ART-01, ART-02 and ART-B remain open. No build, test, runtime or device check was performed for this artwork.
 
 ### 2026-12-01 session 93 (Phase 04 Rivetguard concept)
 - Audited the P0 character inventory and found `chr_rivetguard_concept` still `planned`, with no source image. Added a first three-view concept based on the written compact Wayfarer melee-infantry brief; it shows front, side and three-quarter views plus a black silhouette.
