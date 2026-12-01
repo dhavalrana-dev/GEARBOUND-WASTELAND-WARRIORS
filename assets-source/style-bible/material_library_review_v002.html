@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEARBOUND · Material Library Review v002</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", Arial, sans-serif; background: #171d24; color: #edf0ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 78% 0, #35414a 0, #171d24 58%); }
+    main { width: min(1280px, 100%); margin: auto; padding: 28px 20px 52px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 3rem); }
+    h2 { margin: 28px 0 8px; font-size: 1.35rem; }
+    p, li { color: #c1cbd0; line-height: 1.5; }
+    .eyebrow { color: #76b9b3; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .notice { padding: 13px 16px; border-left: 4px solid #e2ad59; background: #493d2a; color: #fff0cb; }
+    figure { margin: 18px 0 26px; }
+    img { width: 100%; height: auto; display: block; border: 1px solid #526168; border-radius: 8px; }
+    figcaption { margin-top: 6px; color: #b9c3bf; font-size: .9rem; }
+    .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding: 0; list-style: none; }
+    .checks li { padding: 12px 14px; border: 1px solid #48535a; border-radius: 7px; background: #222a31; }
+    a { color: #f1c377; }
+    footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid #48535a; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">GEARBOUND · Phase 04 · ART-01</div>
+    <h1>Material library review · candidates v001 and v002</h1>
+    <p>Both sheets show the same 15 materials in the documented row-major order. v002 explores harder ink contours and flatter cel planes; it is a candidate for comparison, not an approved replacement.</p>
+    <p class="notice"><strong>Status: both concepts remain unapproved.</strong> Neither image proves exact palette-ramp accuracy, gameplay-scale readability, layered-source readiness, image-tool commercial terms or in-engine validity. Do not mark the manifest record approved from this page.</p>
+  </header>
+
+  <section>
+    <h2>Candidate v001 · original study</h2>
+    <figure>
+      <img src="style_material_library_v001.png" alt="Original 15-material concept sheet arranged in five columns and three rows">
+      <figcaption>Generated 2026-11-30 · existing study retained for comparison.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Candidate v002 · flatter comic treatment</h2>
+    <figure>
+      <img src="style_material_library_v002.png" alt="Revised 15-material concept sheet with stronger ink outlines and hard-edged shading">
+      <figcaption>Generated 2026-12-01 · new concept; separate prompt and provenance are recorded in <code>prompts/style_material_library_v002.md</code>.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Review checks</h2>
+    <ul class="checks">
+      <li><strong>Material order</strong>Confirm the five columns by three rows follow the legend without missing or duplicated materials.</li>
+      <li><strong>Ramp match</strong>Compare base, shadow and highlight treatment with the exact documented hex values in <a href="material_library_sheet_v001.html">the ramp legend</a>.</li>
+      <li><strong>Style match</strong>Check hard cel planes, upper-left highlights, cool shadows, confident contour weights and restrained wear against `MATERIAL_LIBRARY.md`.</li>
+      <li><strong>Distinct materials</strong>Compare copper against rust, brass against mechanical energy, and sand against weathered concrete.</li>
+      <li><strong>Gameplay scale</strong>Check that shape and material cues survive reduction without relying on tiny texture marks.</li>
+      <li><strong>Production gates</strong>Confirm a layered source, exact palette, tool terms, benchmark context and technical validation before any approval state change.</li>
+    </ul>
+  </section>
+
+  <footer>Offline owner-review aid · both images are project concept studies and remain at `concept` in `shared/art/asset_manifest.json`.</footer>
+</main>
+</body>
+</html>

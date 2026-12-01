@@ -31,6 +31,8 @@
 **Material library sheet (`style_material_library`):**
 > A material reference sheet of 15 hand-painted stylized material swatches in a 5×3 grid. Each shows a sphere, a cube and a gear tooth with lit, shadow and worn areas: painted steel, gunmetal, brass, copper, rusted machinery, weathered concrete, industrial glass, canvas, leather, rubber, glowing mechanical energy, sand, rock, vegetation, water. Brush strokes follow the form, with designed hard-edged shadow shapes and no photographic texture. Neutral dark background, even spacing.
 
+Generated alternative concept v002: `assets-source/style-bible/style_material_library_v002.png`. The executed prompt and input reference are archived at `assets-source/style-bible/prompts/style_material_library_v002.md`; compare it with v001 at `assets-source/style-bible/material_library_review_v002.html`. It remains an unapproved concept and does not replace v001.
+
 **Portrait composition (`style_portrait_composition`):**
 > A vertical 9:16 gameplay mock-up. Top: a thin resource bar. Upper 40%: an elevated side-view battlefield with three receding horizontal lanes, a rolling workshop fortress on the left and a scrap gate on the right, in a warm desert industrial pass. Middle: a hero control strip. Lower 45%: a 5×5 mechanical gear board in an industrial control-station frame with tactile gears, and three shop cards below. Interface areas are blank shapes; no text.
 

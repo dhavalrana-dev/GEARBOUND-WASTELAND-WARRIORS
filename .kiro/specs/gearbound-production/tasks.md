@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 279 `planned` and 62 `concept` (session 88 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 342 records, 279 `planned` and 63 `concept` (session 92 refresh)
     - Session 69: Copperwash gameplay-ground concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 70: Copperwash foreground edge-frame concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 71: restored the rusted-tower prop concept in a direct-mainline change after its stacked PR merge did not reach `main`. Its 1254×1254 canvas exceeds the planned prop-source maximum.
@@ -138,12 +138,14 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 86: added an inactive generator husk with vented housing and an exposed flywheel. Its 1254×1254 canvas reaches the top, left and bottom edges; no phase approval task completed.
     - Session 87: added one rusted wire-mesh fence segment between two posts, patched with corrugated scrap. Its 1254×1254 canvas reaches the left and bottom edges; no phase approval task completed.
     - Session 88: added a sparse foreground-debris fan of corrugated fragments, concrete chips and a bent bracket. Its 1254×1254 canvas touches the left edge; no phase approval task completed.
+    - Session 92: added `style_material_library_v002` at `concept`, with a separately logged prompt and 1536×1024 source. The review page compares v001/v002; palette accuracy, owner review, source layering, tool terms and in-engine checks remain open.
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
     - Evidence: `assets-source/style-bible/reference_board_v001.html` plus `industrial-comic-style-study_v001.png`; manifest records `style_reference_board` and `style_mood_board` at `concept`. The image is an unapproved ART-01 study; it does not complete approval or production gates (sessions 21–22)
   - [ ] 4.10 Painted material library sheet approved (`style_material_library`, `MATERIAL_LIBRARY.md`)
     - Session 32: generated `style_material_library_v001.png` as a 15-material concept sheet and added a row-major legend. Session 52 adds `assets-source/style-bible/material_library_review_v001.html` with palette guardrails and review checks. It is not the layered source or an approved asset; visual/ramp review, tool terms, in-engine benchmark integration and owner approval remain open.
+    - Session 92: generated the flatter comic-treatment alternative `style_material_library_v002.png` and added `material_library_review_v002.html` for a side-by-side decision. Both candidates remain `concept`; neither is approved.
   - [ ] 4.3 ART-01 visual direction approved (GB-040)
     - Owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. The ART-01 package remains incomplete: board and material studies are still concepts, and the portrait/landscape gameplay compositions are unapproved concepts.
   - [ ] 4.4 ART-02 Rivet master approved (GB-041)
