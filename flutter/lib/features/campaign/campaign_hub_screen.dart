@@ -167,7 +167,13 @@ class _CampaignHubScreenState extends State<CampaignHubScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
               sliver: SliverToBoxAdapter(
-                child: _ContractCard(progress: progress),
+                child: _ContractCard(
+                  progress: progress,
+                  rules:
+                      _content?.progressionContracts ??
+                      defaultProgressionContractRules,
+                  onClaim: _save,
+                ),
               ),
             ),
             SliverPadding(
@@ -413,8 +419,14 @@ class _TierChip extends StatelessWidget {
 }
 
 class _ContractCard extends StatelessWidget {
-  const _ContractCard({required this.progress});
+  const _ContractCard({
+    required this.progress,
+    required this.rules,
+    required this.onClaim,
+  });
   final CampaignProgress progress;
+  final ProgressionContractRules rules;
+  final VoidCallback onClaim;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -445,7 +457,7 @@ class _ContractCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        for (final task in dailyContracts)
+        for (final task in rules.dailyFor(progress.unlockedLevelIndex))
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Row(
@@ -485,6 +497,82 @@ class _ContractCard extends StatelessWidget {
         const Text(
           'Scrap is awarded automatically when a contract is complete.',
           style: TextStyle(color: Colors.white38, fontSize: 10),
+        ),
+        const SizedBox(height: 14),
+        const Row(
+          children: [
+            Icon(Icons.date_range, color: GbColors.amber, size: 18),
+            SizedBox(width: 8),
+            Text(
+              'WEEKLY CONTRACTS',
+              style: TextStyle(
+                color: GbColors.cream,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 0.8,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        for (final task in rules.weeklyFor(progress.unlockedLevelIndex))
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    task.title,
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                  ),
+                ),
+                Text(
+                  '${progress.weeklyContractValue(task.id).clamp(0, task.target)}/${task.target}',
+                  style: const TextStyle(
+                    color: GbColors.cream,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(
+                  progress.claimedWeeklyContracts.contains(task.id)
+                      ? Icons.check_circle
+                      : Icons.recycling,
+                  size: 15,
+                  color: progress.claimedWeeklyContracts.contains(task.id)
+                      ? const Color(0xFF97E077)
+                      : GbColors.amber,
+                ),
+                const SizedBox(width: 3),
+                Text(
+                  '+${task.scrapReward}',
+                  style: const TextStyle(color: Colors.white54, fontSize: 10),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 4),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.tonalIcon(
+            onPressed: progress.canClaimWeeklyCompletionChest(rules: rules)
+                ? () {
+                    if (progress.claimWeeklyCompletionChest(rules: rules)) {
+                      onClaim();
+                    }
+                  }
+                : null,
+            icon: Icon(
+              progress.weeklyCompletionChestClaimed
+                  ? Icons.check_circle
+                  : Icons.inventory_2,
+            ),
+            label: Text(
+              progress.weeklyCompletionChestClaimed
+                  ? 'WEEKLY CHEST CLAIMED'
+                  : 'WEEKLY COMPLETION CHEST · ${rules.weeklyCompletionChest.scrap} SCRAP',
+            ),
+          ),
         ),
       ],
     ),

@@ -153,6 +153,9 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
         widget.progress.recordVictory(
           campaignLevels[widget.levelIndex].id,
           stars,
+          rules:
+              widget.content?.progressionContracts ??
+              defaultProgressionContractRules,
         );
         unawaited(widget.onProgressSaved(widget.progress));
       }
@@ -291,7 +294,11 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
     );
     final targetLane = (hero.lane + delta).clamp(0, 2).toInt();
     if (targetLane != hero.lane && _game.moveHeroToLane(targetLane)) {
-      widget.progress.recordLaneCommand();
+      widget.progress.recordLaneCommand(
+        rules:
+            widget.content?.progressionContracts ??
+            defaultProgressionContractRules,
+      );
       unawaited(widget.onProgressSaved(widget.progress));
     }
     setState(() {});
@@ -302,6 +309,9 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       _network.nodes.values
           .where((node) => node.state == NetworkState.powered)
           .length,
+      rules:
+          widget.content?.progressionContracts ??
+          defaultProgressionContractRules,
     );
     if (_session.phase == BattlePhase.intermission) {
       _workshop?.lock();

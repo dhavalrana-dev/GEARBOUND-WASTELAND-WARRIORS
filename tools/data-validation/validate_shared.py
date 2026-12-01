@@ -20,6 +20,7 @@ ID_PATTERN = re.compile(r"^[a-z0-9]+([.-][a-z0-9]+)*$")
 GEAR_CATEGORIES = {"power-core", "transmission", "booster", "infantry", "turret"}
 PORTS = {"north", "east", "south", "west"}
 errors: list[str] = []
+SCHEMA_VERSION = {"events/progression_rewards.json": 2}
 
 
 def fail(where: str, message: str) -> None:
@@ -33,8 +34,9 @@ def load(rel: str):
     except (OSError, json.JSONDecodeError) as exc:
         fail(rel, f"cannot read JSON ({exc})")
         return None
-    if data.get("schemaVersion") != 1:
-        fail(rel, "schemaVersion must be 1")
+    expected_version = SCHEMA_VERSION.get(rel, 1)
+    if data.get("schemaVersion") != expected_version:
+        fail(rel, f"schemaVersion must be {expected_version}")
     return data
 
 
@@ -414,6 +416,8 @@ def main() -> int:
         for index, day in enumerate(rewards["loginTrack"]["days"], 1):
             check_bundle(f"login day {index}", day)
         unique_ids(where, rewards["dailyContracts"])
+        unique_ids(where, rewards["weeklyContracts"])
+        check_bundle("weekly completion chest", rewards["weeklyCompletionChest"])
         points = [tier["points"] for tier in rewards["weeklyEventTiers"]]
         if points != sorted(set(points)):
             fail(where, "weekly event tiers must have strictly increasing points")

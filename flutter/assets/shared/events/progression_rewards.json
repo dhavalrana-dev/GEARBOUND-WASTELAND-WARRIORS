@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "boosters": [
     { "id": "booster.vanguard", "name": "Vanguard Drop", "description": "One Rivetguard soldier waits in every lane when the wave starts.", "maxStack": 9 }
   ],
@@ -31,10 +31,16 @@
     ]
   },
   "dailyContracts": [
-    { "id": "daily-win", "title": "Clear a route", "target": 1, "scrapReward": 5 },
-    { "id": "daily-power", "title": "Power gears in one setup", "target": 4, "scrapReward": 4 },
-    { "id": "daily-command", "title": "Shift Rivet between lanes", "target": 3, "scrapReward": 4 }
+    { "id": "daily-win", "title": "Clear a route", "target": 1, "scrapReward": 5, "eventType": "mission_clear", "availableFromLevelIndex": 0 },
+    { "id": "daily-power", "title": "Power gears in one setup", "target": 4, "scrapReward": 4, "eventType": "powered_gear_count", "availableFromLevelIndex": 0 },
+    { "id": "daily-command", "title": "Shift Rivet between lanes", "target": 3, "scrapReward": 4, "eventType": "lane_command", "availableFromLevelIndex": 0 }
   ],
+  "weeklyContracts": [
+    { "id": "weekly-wins", "title": "Clear four routes", "target": 4, "scrapReward": 16, "eventType": "mission_clear", "availableFromLevelIndex": 0 },
+    { "id": "weekly-power", "title": "Power four gears in one setup", "target": 4, "scrapReward": 12, "eventType": "powered_gear_count", "availableFromLevelIndex": 0 },
+    { "id": "weekly-command", "title": "Shift Rivet between lanes nine times", "target": 9, "scrapReward": 12, "eventType": "lane_command", "availableFromLevelIndex": 0 }
+  ],
+  "weeklyCompletionChest": { "scrap": 25, "boosters": { "booster.vanguard": 1 } },
   "weeklyEventTiers": [
     { "points": 3, "scrap": 5 },
     { "points": 6, "scrap": 8 },

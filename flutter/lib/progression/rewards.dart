@@ -27,6 +27,78 @@ class StarChest {
   final RewardBundle reward;
 }
 
+class ContractDefinition {
+  const ContractDefinition({
+    required this.id,
+    required this.title,
+    required this.target,
+    required this.scrapReward,
+    required this.eventType,
+    this.availableFromLevelIndex = 0,
+  });
+
+  final String id;
+  final String title;
+  final int target;
+  final int scrapReward;
+  final String eventType;
+  final int availableFromLevelIndex;
+
+  factory ContractDefinition.fromJson(Map<String, Object?> json) =>
+      ContractDefinition(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        target: json['target'] as int,
+        scrapReward: json['scrapReward'] as int,
+        eventType: json['eventType'] as String,
+        availableFromLevelIndex: json['availableFromLevelIndex'] as int? ?? 0,
+      );
+}
+
+class ProgressionContractRules {
+  const ProgressionContractRules({
+    required this.dailyPool,
+    required this.weeklyPool,
+    required this.weeklyCompletionChest,
+  });
+
+  final List<ContractDefinition> dailyPool;
+  final List<ContractDefinition> weeklyPool;
+  final RewardBundle weeklyCompletionChest;
+
+  List<ContractDefinition> dailyFor(int unlockedLevelIndex) => [
+    for (final task in dailyPool)
+      if (task.availableFromLevelIndex <= unlockedLevelIndex) task,
+  ];
+
+  List<ContractDefinition> weeklyFor(int unlockedLevelIndex) => [
+    for (final task in weeklyPool)
+      if (task.availableFromLevelIndex <= unlockedLevelIndex) task,
+  ];
+
+  factory ProgressionContractRules.fromJson(Map<String, Object?> json) {
+    List<ContractDefinition> contracts(String key) => (json[key] as List)
+        .map((value) {
+          return ContractDefinition.fromJson(
+            (value as Map).cast<String, Object?>(),
+          );
+        })
+        .toList(growable: false);
+
+    final chest = (json['weeklyCompletionChest'] as Map)
+        .cast<String, Object?>();
+    final boosters = (chest['boosters'] as Map).cast<String, Object?>();
+    return ProgressionContractRules(
+      dailyPool: contracts('dailyContracts'),
+      weeklyPool: contracts('weeklyContracts'),
+      weeklyCompletionChest: RewardBundle(
+        scrap: chest['scrap'] as int,
+        boosters: boosters.map((key, value) => MapEntry(key, value as int)),
+      ),
+    );
+  }
+}
+
 const vanguardBoosterId = 'booster.vanguard';
 
 const boosterDefinitions = <BoosterDefinition>[

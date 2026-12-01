@@ -75,40 +75,62 @@ class CampaignLevel {
   final String name;
 }
 
-class ContractDefinition {
-  const ContractDefinition({
-    required this.id,
-    required this.title,
-    required this.target,
-    required this.scrapReward,
-  });
-
-  final String id;
-  final String title;
-  final int target;
-  final int scrapReward;
-}
-
 const dailyContracts = <ContractDefinition>[
   ContractDefinition(
     id: 'daily-win',
     title: 'Clear a route',
     target: 1,
     scrapReward: 5,
+    eventType: 'mission_clear',
   ),
   ContractDefinition(
     id: 'daily-power',
     title: 'Power gears in one setup',
     target: 4,
     scrapReward: 4,
+    eventType: 'powered_gear_count',
   ),
   ContractDefinition(
     id: 'daily-command',
     title: 'Shift Rivet between lanes',
     target: 3,
     scrapReward: 4,
+    eventType: 'lane_command',
   ),
 ];
+
+const weeklyContracts = <ContractDefinition>[
+  ContractDefinition(
+    id: 'weekly-wins',
+    title: 'Clear four routes',
+    target: 4,
+    scrapReward: 16,
+    eventType: 'mission_clear',
+  ),
+  ContractDefinition(
+    id: 'weekly-power',
+    title: 'Power four gears in one setup',
+    target: 4,
+    scrapReward: 12,
+    eventType: 'powered_gear_count',
+  ),
+  ContractDefinition(
+    id: 'weekly-command',
+    title: 'Shift Rivet between lanes nine times',
+    target: 9,
+    scrapReward: 12,
+    eventType: 'lane_command',
+  ),
+];
+
+const defaultProgressionContractRules = ProgressionContractRules(
+  dailyPool: dailyContracts,
+  weeklyPool: weeklyContracts,
+  weeklyCompletionChest: RewardBundle(
+    scrap: 25,
+    boosters: {vanguardBoosterId: 1},
+  ),
+);
 
 const eventRewardTiers = <EventRewardTier>[
   EventRewardTier(points: 3, scrap: 5),
@@ -147,6 +169,9 @@ class CampaignProgress {
     this.eventPoints = 0,
     Set<int>? claimedEventTiers,
     Map<String, int>? weeklyBestStars,
+    Map<String, int>? weeklyContractProgress,
+    Set<String>? claimedWeeklyContracts,
+    this.weeklyCompletionChestClaimed = false,
     this.winStreak = 0,
     Map<String, int>? boosters,
     Set<int>? claimedStarChests,
@@ -161,13 +186,15 @@ class CampaignProgress {
        contractProgress = contractProgress ?? {},
        claimedContracts = claimedContracts ?? {},
        claimedEventTiers = claimedEventTiers ?? {},
-       weeklyBestStars = weeklyBestStars ?? {} {
+       weeklyBestStars = weeklyBestStars ?? {},
+       weeklyContractProgress = weeklyContractProgress ?? {},
+       claimedWeeklyContracts = claimedWeeklyContracts ?? {} {
     if (wallet == null) {
       _seedLegacyBalances(scrap, boosters ?? const {}, 'seed');
     }
   }
 
-  static const saveVersion = 3;
+  static const saveVersion = 4;
 
   final Wallet wallet;
   final Map<String, int> bestStars;
@@ -178,6 +205,9 @@ class CampaignProgress {
   int eventPoints;
   final Set<int> claimedEventTiers;
   final Map<String, int> weeklyBestStars;
+  final Map<String, int> weeklyContractProgress;
+  final Set<String> claimedWeeklyContracts;
+  bool weeklyCompletionChestClaimed;
 
   /// Consecutive victories, capped at [winStreakMaxLevel]; a defeat resets it.
   int winStreak;
@@ -296,33 +326,52 @@ class CampaignProgress {
   bool isUnlocked(int index) => index >= 0 && index <= unlockedLevelIndex;
   int starsFor(String levelId) => bestStars[levelId] ?? 0;
   int contractValue(String id) => contractProgress[id] ?? 0;
+  int weeklyContractValue(String id) => weeklyContractProgress[id] ?? 0;
 
   void refreshPeriods({DateTime? at}) => _ensurePeriods(_effectiveNow(at));
 
-  void recordSetup(int poweredGearCount, {DateTime? at}) {
+  void recordSetup(
+    int poweredGearCount, {
+    DateTime? at,
+    ProgressionContractRules rules = defaultProgressionContractRules,
+  }) {
     final now = _effectiveNow(at);
     _ensurePeriods(now);
-    final def = dailyContracts.firstWhere((task) => task.id == 'daily-power');
-    if (claimedContracts.contains(def.id)) return;
-    final setupCount = poweredGearCount.clamp(0, def.target).toInt();
-    final bestSetup = contractProgress[def.id] ?? 0;
-    contractProgress[def.id] = setupCount > bestSetup ? setupCount : bestSetup;
-    _completeContractIfReady(def, now);
+    _recordBestSetup(
+      rules.dailyFor(unlockedLevelIndex),
+      contractProgress,
+      claimedContracts,
+      poweredGearCount,
+      now,
+      weekly: false,
+    );
+    _recordBestSetup(
+      rules.weeklyFor(unlockedLevelIndex),
+      weeklyContractProgress,
+      claimedWeeklyContracts,
+      poweredGearCount,
+      now,
+      weekly: true,
+    );
   }
 
-  void recordLaneCommand({DateTime? at}) {
+  void recordLaneCommand({
+    DateTime? at,
+    ProgressionContractRules rules = defaultProgressionContractRules,
+  }) {
     final now = _effectiveNow(at);
     _ensurePeriods(now);
-    _advanceContract(
-      dailyContracts.firstWhere((task) => task.id == 'daily-command'),
-      1,
-      now,
-    );
+    _advanceContracts('lane_command', 1, now, rules);
   }
 
   /// Records only the best score per level in a week, so replaying a cleared
   /// node cannot be farmed for unlimited event points or first-clear scrap.
-  bool recordVictory(String levelId, int stars, {DateTime? at}) {
+  bool recordVictory(
+    String levelId,
+    int stars, {
+    DateTime? at,
+    ProgressionContractRules rules = defaultProgressionContractRules,
+  }) {
     if (!campaignLevels.any((level) => level.id == levelId) ||
         stars < 1 ||
         stars > 3) {
@@ -352,11 +401,37 @@ class CampaignProgress {
       );
     }
     if (winStreak < winStreakMaxLevel) winStreak++;
-    _advanceContract(
-      dailyContracts.firstWhere((task) => task.id == 'daily-win'),
-      1,
+    _advanceContracts('mission_clear', 1, now, rules);
+    return true;
+  }
+
+  bool canClaimWeeklyCompletionChest({
+    DateTime? at,
+    ProgressionContractRules rules = defaultProgressionContractRules,
+  }) {
+    final now = _effectiveNow(at, observe: false);
+    _ensurePeriods(now);
+    final tasks = rules.weeklyFor(unlockedLevelIndex);
+    return tasks.isNotEmpty &&
+        tasks.every((task) => claimedWeeklyContracts.contains(task.id)) &&
+        !weeklyCompletionChestClaimed;
+  }
+
+  bool claimWeeklyCompletionChest({
+    DateTime? at,
+    ProgressionContractRules rules = defaultProgressionContractRules,
+  }) {
+    if (!canClaimWeeklyCompletionChest(at: at, rules: rules)) return false;
+    final now = _effectiveNow(at);
+    if (!_grant(
+      rules.weeklyCompletionChest,
+      'weekly_completion_chest:$weekKey',
+      'weekly_contract_chest',
       now,
-    );
+    )) {
+      return false;
+    }
+    weeklyCompletionChestClaimed = true;
     return true;
   }
 
@@ -381,23 +456,80 @@ class CampaignProgress {
     return true;
   }
 
-  void _advanceContract(ContractDefinition task, int amount, DateTime now) {
-    if (claimedContracts.contains(task.id)) return;
-    final next = (contractProgress[task.id] ?? 0) + amount;
-    contractProgress[task.id] = next.clamp(0, task.target).toInt();
-    _completeContractIfReady(task, now);
+  void _advanceContracts(
+    String eventType,
+    int amount,
+    DateTime now,
+    ProgressionContractRules rules,
+  ) {
+    for (final task in rules.dailyFor(unlockedLevelIndex)) {
+      if (task.eventType == eventType) {
+        _advanceContract(task, amount, now, weekly: false);
+      }
+    }
+    for (final task in rules.weeklyFor(unlockedLevelIndex)) {
+      if (task.eventType == eventType) {
+        _advanceContract(task, amount, now, weekly: true);
+      }
+    }
   }
 
-  void _completeContractIfReady(ContractDefinition task, DateTime now) {
-    if (contractProgress[task.id] == task.target &&
-        !claimedContracts.contains(task.id) &&
+  void _recordBestSetup(
+    List<ContractDefinition> tasks,
+    Map<String, int> values,
+    Set<String> claimed,
+    int poweredGearCount,
+    DateTime now, {
+    required bool weekly,
+  }) {
+    for (final task in tasks.where(
+      (candidate) => candidate.eventType == 'powered_gear_count',
+    )) {
+      if (claimed.contains(task.id)) continue;
+      final setup = poweredGearCount.clamp(0, task.target).toInt();
+      final best = values[task.id] ?? 0;
+      if (setup > best) {
+        values[task.id] = setup;
+        _completeContractIfReady(task, now, weekly: weekly);
+      }
+    }
+  }
+
+  void _advanceContract(
+    ContractDefinition task,
+    int amount,
+    DateTime now, {
+    required bool weekly,
+  }) {
+    final values = weekly ? weeklyContractProgress : contractProgress;
+    final claims = weekly ? claimedWeeklyContracts : claimedContracts;
+    if (claims.contains(task.id)) return;
+    values[task.id] = ((values[task.id] ?? 0) + amount)
+        .clamp(0, task.target)
+        .toInt();
+    _completeContractIfReady(task, now, weekly: weekly);
+  }
+
+  void _completeContractIfReady(
+    ContractDefinition task,
+    DateTime now, {
+    required bool weekly,
+  }) {
+    final values = weekly ? weeklyContractProgress : contractProgress;
+    final claims = weekly ? claimedWeeklyContracts : claimedContracts;
+    final period = weekly ? weekKey : dayKey;
+    final key = weekly
+        ? 'weekly_contract:$period:${task.id}'
+        : 'contract:$period:${task.id}';
+    if (values[task.id] == task.target &&
+        !claims.contains(task.id) &&
         _grant(
           RewardBundle(scrap: task.scrapReward),
-          'contract:$dayKey:${task.id}',
-          'daily_contract',
+          key,
+          weekly ? 'weekly_contract' : 'daily_contract',
           now,
         )) {
-      claimedContracts.add(task.id);
+      claims.add(task.id);
     }
   }
 
@@ -432,6 +564,9 @@ class CampaignProgress {
       eventPoints = 0;
       claimedEventTiers.clear();
       weeklyBestStars.clear();
+      weeklyContractProgress.clear();
+      claimedWeeklyContracts.clear();
+      weeklyCompletionChestClaimed = false;
     }
   }
 
@@ -483,12 +618,15 @@ class CampaignProgress {
       'eventPoints': eventPoints,
       'claimedEventTiers': claimedEventTiers.toList()..sort(),
       'weeklyBestStars': weeklyBestStars,
+      'weeklyContractProgress': weeklyContractProgress,
+      'claimedWeeklyContracts': claimedWeeklyContracts.toList()..sort(),
+      'weeklyCompletionChestClaimed': weeklyCompletionChestClaimed,
     },
     'wallet': wallet.toJson(),
     'clock': {'lastObservedUtc': lastObservedUtc},
   };
 
-  /// Reads save versions 1–3. Versions 1 and 2 were flat maps whose `scrap`
+  /// Reads save versions 1–4. Versions 1 and 2 were flat maps whose `scrap`
   /// and `boosters` become ledger-backed `workshop_scrap` and booster balances.
   factory CampaignProgress.fromJson(Map<String, Object?> json) {
     final version = json['saveVersion'] as int? ?? 1;
@@ -511,6 +649,10 @@ class CampaignProgress {
       eventPoints: _nonNegative(periods['eventPoints']),
       claimedEventTiers: _ints(periods['claimedEventTiers']),
       weeklyBestStars: _stars(periods['weeklyBestStars']),
+      weeklyContractProgress: _intMap(periods['weeklyContractProgress']),
+      claimedWeeklyContracts: _strings(periods['claimedWeeklyContracts']),
+      weeklyCompletionChestClaimed:
+          periods['weeklyCompletionChestClaimed'] as bool? ?? false,
       wallet: Wallet.fromJson(
         json['wallet'] as Map<String, Object?>? ?? {},
         defaultAssetRules(),
