@@ -9,6 +9,8 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
+
+The combined Phase 4 branch includes the Copperwash and effects sources and a Flutter gear review at 48 logical pixels. All 26 RGBA review exports verified at 144 px. Dart analysis and shared-data checks passed. Runtime readability, sign-off and physical device evidence remain open. ADB enumerated no devices.
 - **Current checkout:** `codex/phase04-owner-approvals`. Phase 04 is 10/12 after the owner approved ART-01, ART-02 and the material sheet (session 104). Phase 05 remains gated by ART-B approval and a first physical-device reading (Phase 04 task 4.12); no production art has started. Phase 08.4/8.5 remain partial pending runtime verification.
 
 ### 2026-12-01 session 100 (Phase 02 completion and Phase 04 decisions)
@@ -767,3 +769,5 @@ The entries below name the branch each item was built on; all of them are merged
 - Flutter now bundles runtime shared JSON under `flutter/assets/shared` (synced by `tools/build/sync_flutter_shared.py`; a test fails on drift). Route node `copperwash-01` loads its wave from `shared/missions/campaign_route.json` → `mission_001.json` `wave.1`, with a test showing the spawns are identical to the old script. Since GB-024 (session 15) all 12 nodes load shared missions; the old scripts in `encounters.dart` remain only as a test baseline.
 - Gamification is earn-only and offline: see `docs/GAMIFICATION_AND_EVENTS.md`.
 - Campaign and Scrapstorm state save locally through `shared_preferences`; balance playtests, widget-level interaction tests, and mobile-device validation are still outstanding.
+Phase 04 source art update (2026-12-01): assets-source/phase04_gallery.html indexes the concept sources. Five ImageGen PNG studies cover map, HUD/shop, victory, materials and combat effects. The gear review source supplied 15 editable SVG tier studies and 11 overlay exports. Asset approval and runtime validation remain open.
+Phase 04 art revision: victory v002 follows the selected Rivet mood-board reference. Material sheet v004 depicts gold mechanical energy. Five isolated VFX strips have editable SVG and transparent PNG sources. Each strip has three 128 px frames ordered onset, peak, release. Dimensions and per-frame alpha checked. Live timing and phone review remain open.
