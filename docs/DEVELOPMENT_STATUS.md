@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a static rusted generator husk with vented housing, exposed inactive flywheel, capped exhaust and short feet.
 - Registered `env_copperwash_prop_generator_husk` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum and nontransparent pixels touch the top, left and bottom canvas edges; alpha cleanup, optimized dimensions, gameplay-scale readability and in-engine placement remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #PENDING](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/PENDING) against `codex/phase04-copperwash-barrel-stack`. Content commit: `PENDING` (`art: add Copperwash generator-husk concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #82](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/82) against `codex/phase04-copperwash-barrel-stack`. Content commit: `852495b` (`art: add Copperwash generator-husk concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 85 (Phase 04 Copperwash barrel stack)
 - Generated and visually inspected a stack of exactly three closed, dented steel drums with rusted finishes and restrained teal corrosion.
