@@ -161,10 +161,30 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     }
     if (!mounted) return;
 
+    final levelIndex = await showModalBottomSheet<int>(
+      context: context,
+      useSafeArea: true,
+      builder: (context) => ListView(
+        shrinkWrap: true,
+        children: [
+          for (final (index, level) in campaignLevels.indexed)
+            if (level.id.startsWith('copperwash-') &&
+                content.hasEncounter(level.id))
+              ListTile(
+                title: Text(level.name),
+                subtitle: Text(level.id),
+                onTap: () => Navigator.pop(context, index),
+              ),
+        ],
+      ),
+    );
+    if (!mounted || levelIndex == null) return;
+
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => WorkshopScreen(
-          levelIndex: 0,
+          levelIndex: levelIndex,
+          shopSeed: 42,
           progress: CampaignProgress(),
           content: content,
           // ART-B playthroughs are isolated: never mutate the player's save.

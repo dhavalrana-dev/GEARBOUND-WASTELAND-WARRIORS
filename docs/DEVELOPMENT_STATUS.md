@@ -9,6 +9,9 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
+
+The ART-B live mission launcher now offers authored Copperwash encounters, including Scrapmaw, with a fixed shop seed for repeatable comparisons. Runtime captures and phone measurements are pending.
+
 - **Current checkout:** `codex/phases02-04-completion`. Phase progress is 62/126 overall: Phase 02 12/13, Phase 03 10/12, Phase 04 7/12. Phase 05 remains gated by ART-B approval and a first physical-device reading (Phase 04 task 4.12); no production art has started. Phase 08.4/8.5 remain partial pending runtime verification.
 
 ### 2026-12-01 session 100 (Phase 02 completion and Phase 04 decisions)
