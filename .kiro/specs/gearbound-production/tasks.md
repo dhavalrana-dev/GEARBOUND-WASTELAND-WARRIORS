@@ -203,9 +203,11 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
   - [x] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
     - Decision (session 100): standardize the boss display name as **Scrapmaw**, matching stable enemy ID `boss.scrapmaw`; the campaign node label is updated to the same name. Stable IDs are unchanged.
   - [ ] 4.11 Gear masters for the 5 starter gears, tiers 1–3 and state layers approved
+    - All five gear families and three tiers are visible at 48 dp in docs/evidence/phase04/phase04-gear-review.png. Owner acceptance remains open.
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
     - Session 102: added `assets-source/gears/gear_master_review_v001.html`, an editable SVG review study for the five shared starter gear IDs at tiers 1–3, with layer labels and selectable gameplay states. It is not a set of accepted source masters; icon distinctness, state behavior, gameplay-scale readability, engine integration and owner approval remain open.
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
+    - The updated Android build displays the isolated Scrapmaw preparation board in portrait and landscape. Both captures are in docs/evidence/phase04/. Full benchmark approval and physical-phone measurement remain open.
     - Gates Phase 05: no full-scale production before this box is ticked
     - Flutter terrain review assembles seven Copperwash layers and six props. Actor integration, orientation captures and physical-device evidence remain open.
     - The isolated Flutter launcher offers Copperwash missions including Scrapmaw with shop seed 42. Boss telegraph capture and orientation review remain open.

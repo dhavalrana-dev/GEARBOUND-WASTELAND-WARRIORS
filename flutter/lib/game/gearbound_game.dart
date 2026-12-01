@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
+import 'package:flame/cache.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart' show Color;
@@ -22,7 +23,11 @@ class CombatCallout {
 }
 
 class GearboundGame extends FlameGame {
-  GearboundGame(this.session);
+  GearboundGame(this.session, {this.reviewArtwork = false});
+  final bool reviewArtwork;
+  static final _art = Images(prefix: 'assets/review_only/art_benchmarks/');
+  final Map<String, ui.Image> _reviewImages = {};
+  ui.Image? _terrain;
 
   final BattleSession session;
   WorkshopBoardView? _view;
@@ -77,6 +82,26 @@ class GearboundGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
+    if (reviewArtwork) {
+      _terrain = await _art.load('copperwash/battlefield_review.webp');
+      for (final id in [
+        'core.wayfarer',
+        'drive.coupler',
+        'boost.ratchet',
+        'unit.rivetguard',
+        'turret.spark',
+      ]) {
+        for (var tier = 1; tier <= 3; tier++) {
+          final key = '${id}_t0$tier';
+          _reviewImages[key] = await _art.load('gears/${key}_v001.png');
+        }
+      }
+      for (final state in ['powered', 'unpowered', 'jammed', 'conflicted']) {
+        _reviewImages[state] = await _art.load(
+          'gears/overlay_${state}_v001.png',
+        );
+      }
+    }
     _view = WorkshopBoardView(session, this);
     await world.add(_view!);
   }
@@ -315,42 +340,57 @@ class WorkshopBoardView extends PositionComponent
         if (node == null) continue;
         final result = network.nodes[node.id];
         final center = rect.center;
-        final gearColor = switch (node.kind) {
-          GearKind.core => const ui.Color(0xFFFFB447),
-          GearKind.transmission => const ui.Color(0xFFB7C2C3),
-          GearKind.booster => const ui.Color(0xFF9CDD74),
-          GearKind.output => const ui.Color(0xFF65C5D9),
-        };
-        if (node.kind == GearKind.core) {
-          canvas.drawCircle(center, _cell * 0.42, coreGlow);
-        }
-        canvas.drawCircle(center, _cell * 0.33, ui.Paint()..color = gearColor);
-        canvas.drawCircle(
-          center,
-          _cell * 0.11,
-          ui.Paint()..color = const ui.Color(0xFF263238),
-        );
-        for (var tooth = 0; tooth < 4; tooth++) {
-          final angle = (tooth + node.rotationQuarterTurns) * math.pi / 2;
-          final start =
-              center +
-              ui.Offset(
-                math.cos(angle) * _cell * 0.17,
-                math.sin(angle) * _cell * 0.17,
-              );
-          final end =
-              center +
-              ui.Offset(
-                math.cos(angle) * _cell * 0.28,
-                math.sin(angle) * _cell * 0.28,
-              );
-          canvas.drawLine(
-            start,
-            end,
-            ui.Paint()
-              ..color = const ui.Color(0xFF263238)
-              ..strokeWidth = _cell * 0.07,
+        final art = game?._reviewImages['${node.definitionId}_t0${node.tier}'];
+        if (art != null) {
+          canvas.save();
+          canvas.translate(center.dx, center.dy);
+          canvas.rotate(node.rotationQuarterTurns * math.pi / 2);
+          _drawImage(canvas, art, rect.shift(-center));
+          canvas.restore();
+          final overlay = game?._reviewImages[result?.state.name];
+          if (overlay != null) _drawImage(canvas, overlay, rect);
+        } else {
+          final gearColor = switch (node.kind) {
+            GearKind.core => const ui.Color(0xFFFFB447),
+            GearKind.transmission => const ui.Color(0xFFB7C2C3),
+            GearKind.booster => const ui.Color(0xFF9CDD74),
+            GearKind.output => const ui.Color(0xFF65C5D9),
+          };
+          if (node.kind == GearKind.core) {
+            canvas.drawCircle(center, _cell * 0.42, coreGlow);
+          }
+          canvas.drawCircle(
+            center,
+            _cell * 0.33,
+            ui.Paint()..color = gearColor,
           );
+          canvas.drawCircle(
+            center,
+            _cell * 0.11,
+            ui.Paint()..color = const ui.Color(0xFF263238),
+          );
+          for (var tooth = 0; tooth < 4; tooth++) {
+            final angle = (tooth + node.rotationQuarterTurns) * math.pi / 2;
+            final start =
+                center +
+                ui.Offset(
+                  math.cos(angle) * _cell * 0.17,
+                  math.sin(angle) * _cell * 0.17,
+                );
+            final end =
+                center +
+                ui.Offset(
+                  math.cos(angle) * _cell * 0.28,
+                  math.sin(angle) * _cell * 0.28,
+                );
+            canvas.drawLine(
+              start,
+              end,
+              ui.Paint()
+                ..color = const ui.Color(0xFF263238)
+                ..strokeWidth = _cell * 0.07,
+            );
+          }
         }
         final indicator = result?.state == NetworkState.powered
             ? const ui.Color(0xFF9CDD74)
@@ -518,6 +558,15 @@ class WorkshopBoardView extends PositionComponent
     );
   }
 
+  void _drawImage(ui.Canvas canvas, ui.Image image, ui.Rect destination) {
+    canvas.drawImageRect(
+      image,
+      ui.Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      destination,
+      ui.Paint()..filterQuality = ui.FilterQuality.low,
+    );
+  }
+
   void _drawBattlefield(ui.Canvas canvas) {
     late final ui.Rect panelRect;
     late final double laneTop;
@@ -543,6 +592,19 @@ class WorkshopBoardView extends PositionComponent
       ui.RRect.fromRectAndRadius(panelRect, const ui.Radius.circular(16)),
       ui.Paint()..color = const ui.Color(0xFF1D262B),
     );
+    final terrain = game?._terrain;
+    if (terrain != null && !panelRect.isEmpty) {
+      canvas.save();
+      canvas.clipRRect(
+        ui.RRect.fromRectAndRadius(panelRect, const ui.Radius.circular(16)),
+      );
+      _drawImage(canvas, terrain, panelRect);
+      canvas.drawRect(
+        panelRect,
+        ui.Paint()..color = const ui.Color(0x66000000),
+      );
+      canvas.restore();
+    }
     canvas.drawParagraph(
       _paragraph(
         'COPPERWASH PASS',

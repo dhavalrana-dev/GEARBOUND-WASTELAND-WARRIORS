@@ -22,6 +22,7 @@ class WorkshopScreen extends StatefulWidget {
     required this.onProgressSaved,
     this.content,
     this.shopSeed,
+    this.reviewArtwork = false,
     this.resume,
     this.onCheckpoint,
     super.key,
@@ -36,6 +37,7 @@ class WorkshopScreen extends StatefulWidget {
 
   /// Fixed shop seed for tests; production seeds from the clock.
   final int? shopSeed;
+  final bool reviewArtwork;
   final CampaignProgress progress;
   final SharedContent? content;
   final Future<void> Function(CampaignProgress) onProgressSaved;
@@ -116,7 +118,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
         rules: content?.combatRules ?? CombatRules.disabled,
       ),
     );
-    _game = GearboundGame(_session)
+    _game = GearboundGame(_session, reviewArtwork: widget.reviewArtwork)
       ..onCellTap = _onCellTap
       ..selectedCell = (() => _workshop?.selected)
       ..isPlacing = (() => _workshop?.hand != null)
@@ -231,9 +233,12 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
     final result = _network.nodes[node.id];
     final state = switch (result?.state) {
       NetworkState.powered => 'Powered',
-      NetworkState.unpowered => 'INACTIVE · No path to core; rotate or move to connect.',
-      NetworkState.jammed => 'INACTIVE · Gear-loop parity conflict; break the loop.',
-      NetworkState.conflicted => 'INACTIVE · Multiple cores; isolate this component to one core.',
+      NetworkState.unpowered =>
+        'INACTIVE · No path to core; rotate or move to connect.',
+      NetworkState.jammed =>
+        'INACTIVE · Gear-loop parity conflict; break the loop.',
+      NetworkState.conflicted =>
+        'INACTIVE · Multiple cores; isolate this component to one core.',
       null => 'Unknown',
     };
     if (node.outputKind == GearOutputKind.none) {

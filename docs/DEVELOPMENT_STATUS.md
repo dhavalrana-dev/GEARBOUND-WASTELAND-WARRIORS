@@ -10,6 +10,8 @@ Updated: 2026-12-01 (Asia/Calcutta)
 
 ## Current milestone
 
+The isolated ART-B mission now draws the five starter gear studies at the placed tier and rotation. Network state selects the powered, unpowered, jammed or conflicted overlay. Live actors draw over a Copperwash backdrop composed from seven layers and six props. The Android debug build succeeded during integration. All 20 review textures matched the packaged APK byte for byte. The final overlay selection and readiness text received Dart analysis. The current build installed on Pixel_10_Pro_XL. See the [48 dp gear catalogue](evidence/phase04/phase04-gear-review.png) and the isolated Scrapmaw preparation board in [portrait](evidence/phase04/phase04-live-portrait.png) and [landscape](evidence/phase04/phase04-live-landscape.png). All eleven overlays were selected on the emulator. The [state comparison](evidence/phase04/gear-states.png) shows the default and each overlay across the three Wayfarer Core tiers. Combat review, owner acceptance and a physical-phone reading remain open.
+
 The combined Phase 4 branch includes the Copperwash and effects sources and a Flutter gear review at 48 logical pixels. All 26 RGBA review exports verified at 144 px. Dart analysis and shared-data checks passed. Runtime readability, sign-off and physical device evidence remain open. ADB enumerated no devices.
 - **Current checkout:** `codex/phase04-owner-approvals`. Phase 04 is 10/12 after the owner approved ART-01, ART-02 and the material sheet (session 104). Phase 05 remains gated by ART-B approval and a first physical-device reading (Phase 04 task 4.12); no production art has started. Phase 08.4/8.5 remain partial pending runtime verification.
 

@@ -64,7 +64,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Starter gear catalogue',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence: 'Five Tier 1 icon studies exist; tier/state master review is still open.',
+      currentEvidence: 'The live review board displays the starter gear studies at the active tier and rotation.',
       exitEvidence: 'Five gears, tier variants and all six state overlays readable on the live board.',
     ),
     _BenchmarkElement(
@@ -82,7 +82,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Copperwash battlefield',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence: 'Layer and prop studies exist, but no validated layered battlefield is assembled.',
+      currentEvidence: 'The review mission places live actors over the composed seven-layer terrain and six props.',
       exitEvidence: 'Seven-layer scene with at least six props, actors, crop and projection checks.',
     ),
     _BenchmarkElement(
@@ -180,6 +180,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
         builder: (_) => WorkshopScreen(
           levelIndex: levelIndex,
           shopSeed: 42,
+          reviewArtwork: true,
           progress: CampaignProgress(),
           content: content,
           // ART-B playthroughs are isolated: never mutate the player's save.
