@@ -13,6 +13,12 @@ Updated: 2026-12-01 (Asia/Calcutta)
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
+### 2026-12-01 session 80 (Phase 04 Copperwash old crane)
+- Generated and visually inspected a compact static ore-hoist crane with a rusted A-frame, short boom, pulley, slack cable, empty hook and fixed winch.
+- Registered `env_copperwash_prop_old_crane` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #75](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/75) against `main`. Content commit: `PENDING` (`art: add Copperwash old crane concept`), authored with `dhaval.rana@hotmail.com`.
+
 ### 2026-12-01 session 79 (Phase 04 Copperwash scrap pile C)
 - Generated and visually inspected a low mechanical-junk mound with a cracked unpowered gear ring, dented housings and bent rods, distinct from scrap piles A and B.
 - Registered `env_copperwash_prop_scrap_pile_c` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
