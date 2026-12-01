@@ -9,15 +9,69 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-rusted-tower`, stacked on [PR #65](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/65). Session 71 adds a Copperwash collapsed rusted-tower prop concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-scrap-pile-a`, direct from `main` after PR #71 merged. Session 77 adds a Copperwash scrap-pile concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
 
-### 2026-12-01 session 71 (Phase 04 Copperwash rusted tower prop)
-- Generated and visually inspected an isolated transparent 1254×1254 collapsed scrap-tower prop concept with a leaning riveted copper structure, broken braces and fractured footing. The generator exceeded the planned 1024 px source maximum.
-- Registered `env_copperwash_prop_rusted_tower` at `concept` with measured dimensions, provenance and prompt. The source needs optimization; scale, contact shadow and in-engine placement are unvalidated. This is not approved production art.
-- PR #65 remains open; this change is stacked on its foreground branch. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #66](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/66), targeting PR #65. Content commit: `a5efa31` (`art: add Copperwash rusted tower concept`), authored with `dhaval.rana@hotmail.com`.
+### 2026-12-01 session 81 (Phase 04 Copperwash water tank)
+- Generated and visually inspected a squat vertical water tank with domed top, patched riveted body, ladder and capped side valve.
+- Registered `env_copperwash_prop_water_tank` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #76](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/76) against `main`. Content commit: `f2c32cf` (`art: add Copperwash water tank concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 80 (Phase 04 Copperwash old crane)
+- Generated and visually inspected a compact static ore-hoist crane with a rusted A-frame, short boom, pulley, slack cable, empty hook and fixed winch.
+- Registered `env_copperwash_prop_old_crane` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #75](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/75) against `main`. Content commit: `8646030` (`art: add Copperwash old crane concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 79 (Phase 04 Copperwash scrap pile C)
+- Generated and visually inspected a low mechanical-junk mound with a cracked unpowered gear ring, dented housings and bent rods, distinct from scrap piles A and B.
+- Registered `env_copperwash_prop_scrap_pile_c` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #74](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/74) against `main`. Content commit: `8411611` (`art: add Copperwash scrap pile C concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 78 (Phase 04 Copperwash scrap pile B)
+- Generated and visually inspected a squat, boxier bundled mound of corrugated steel, twisted wire mesh and a bent frame, distinct from scrap-pile A.
+- Registered `env_copperwash_prop_scrap_pile_b` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #73](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/73) against `main`. Content commit: `d298455` (`art: add Copperwash scrap pile B concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 77 (Phase 04 Copperwash scrap pile A)
+- Generated and visually inspected a low mound of torn sheet-metal offcuts, bent strips, riveted braces and small concrete chips.
+- Registered `env_copperwash_prop_scrap_pile_a` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #72](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/72) against `main`. Content commit: `9cc2807` (`art: add Copperwash scrap pile A concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 76 (Phase 04 Copperwash cable spool)
+- Generated and visually inspected one upright cable spool with neatly wound cable and a short tucked end, distinct from the static pipe cluster.
+- Registered `env_copperwash_prop_cable_spool` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #71](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/71) against `main`. Content commit: `e3accb1` (`art: add Copperwash cable spool concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 75 (Phase 04 Copperwash pipe cluster)
+- Generated and visually inspected a compact cluster of three oxidized copper pipes with flanges, one elbow and a fixed valve wheel.
+- Registered `env_copperwash_prop_pipe_cluster` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #70](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/70) against `main`. Content commit: `d77365b` (`art: add Copperwash pipe cluster concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 74 (Phase 04 Copperwash broken concrete B)
+- Generated and visually inspected one upright retaining-wall fragment with a jagged top, diagonal fracture and exposed rebar, distinct from low slab A.
+- Registered `env_copperwash_prop_broken_concrete_b` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #69](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/69) against `main`. Content commit: `f26699b` (`art: add Copperwash broken concrete B concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 session 73 (Phase 04 Copperwash broken concrete)
+- Generated and visually inspected one low reinforced-concrete slab fragment with bent rebar and a restrained contact shadow.
+- Registered `env_copperwash_prop_broken_concrete_a` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #68](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/68) against `main`. Content commit: `08037cd` (`art: add Copperwash broken concrete concept`), authored with `dhaval.rana@hotmail.com`.
+
+### 2026-12-01 sessions 71–72 (Phase 04 Copperwash props)
+- PR #66 was marked merged into the stacked foreground branch, but a fresh `main` checkout after PR #65 did not contain its tower files. This direct-mainline change restores the tower concept alongside the next prop study.
+- Added measured, transparent 1254×1254 concepts for the collapsed rusted tower and abandoned static mining workshop. Both exceed the planned 1024 px prop-source maximum; they remain flattened concepts pending optimized sources and scale/contact-shadow/in-engine validation.
+- Updated the manifest to 341 records (295 planned, 46 concepts) and reconciled Phase 04, environment and ART-B review documentation. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #67](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/67) against `main`. Content commit: `57dc762` (`art: add Copperwash landmark prop concepts`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 70 (Phase 04 Copperwash foreground frame)
 - Generated and visually inspected a transparent 1672×941 foreground overlay with a left support, top cable, right broken post and small lower-corner wire coil; the central battlefield stays clear.
