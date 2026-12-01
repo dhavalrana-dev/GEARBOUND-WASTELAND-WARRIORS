@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a transparent 1672×941 ground-plane concept with three left-to-right lanes, quieter guide stones and far/mid/near size hierarchy; left/right staging pads are left open for separate fortress and enemy-gate art.
 - Registered it at `concept` with measured dimensions, provenance and prompt. Relative scales are exploratory and remain unvalidated against the projection contract; this is not the planned PSD or approved art.
 - PR #63, containing the near-background concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
-- Published as PR #64. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
+- Content commit: `3bbc029` (`art: add Copperwash gameplay ground concept`), authored with `dhaval.rana@hotmail.com`; carried by PR #64.
 
 ### 2026-12-01 session 68 (Phase 04 Copperwash near-background)
 - Generated and visually inspected a transparent 1672×941 edge-frame study with ruined wall fragments and scrap piles on the margins, leaving the central and upper gameplay corridor open.
