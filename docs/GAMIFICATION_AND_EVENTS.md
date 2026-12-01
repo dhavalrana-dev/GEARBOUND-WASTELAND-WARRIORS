@@ -16,6 +16,8 @@ Tuning lives in [`shared/events/progression_rewards.json`](../shared/events/prog
 | Star chests | Every 6 total stars opens a chest with fixed, visible contents (scrap + Vanguard Drops). | Contents are never random; each chest opens once. | Implemented (Flutter) |
 | Supply Log | 7-day login track; one claim per local day, then loops. | Missed days pause the track; they never reset it. | Implemented (Flutter) |
 | Vanguard Drop booster | Optional pre-wave booster: one Rivetguard soldier in each lane. | Earned only, never sold; stack cap 9; consumed when the wave starts. | Implemented (Flutter) |
+| Achievements | Route clears, chapter clears, three-star defenses and successful merges progress visible milestones; completed goals unlock fixed cosmetic badge IDs. | Progress is offline and save-backed; cosmetics do not alter combat. | Implemented (Flutter, runtime verification pending) |
+| Weekly rule set | A deterministic week-key selection rotates between Supply Discipline (no Vanguard Drop) and Power Grid (four powered gears); qualifying route wins grant a fixed bonus. | Booster is an optional aid; rules are selected locally and bonuses are paid once per route/week through the wallet ledger. | Implemented (Flutter, runtime verification pending) |
 
 ## Principles
 
@@ -27,8 +29,6 @@ Tuning lives in [`shared/events/progression_rewards.json`](../shared/events/prog
 
 ## Planned next (not implemented)
 
-- Achievement track (chapter clears, merges, perfect defenses) with cosmetic rewards.
-- Rotating weekly event rule sets (e.g. "boosters capped at 10%", "runners only").
 - A second earned booster that acts on the gear board (e.g. a free reroll) once the shop UI exists in Flutter.
 - C# port of the meta-progression model so Unity reaches parity (tracked in `CROSS_ENGINE_PARITY.md`).
 - Human playtest of streak and chest pacing; current values are first-pass tuning.

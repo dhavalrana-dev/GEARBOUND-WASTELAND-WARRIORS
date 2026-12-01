@@ -62,7 +62,7 @@ class SharedContent {
     final progressionJson = jsonDecode(
       await read('events/progression_rewards.json'),
     ) as Map<String, Object?>;
-    if (progressionJson['schemaVersion'] != 2) {
+    if (progressionJson['schemaVersion'] != 3) {
       throw const FormatException('Unsupported progression rewards schema.');
     }
     return SharedContent._(

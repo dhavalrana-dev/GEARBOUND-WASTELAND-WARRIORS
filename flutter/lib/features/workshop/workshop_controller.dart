@@ -93,12 +93,13 @@ class PlacementPreview {
 /// Cancel already refunds an unplaced buy, and undoing a reroll would let a
 /// player preview offers for free.
 class _UndoEntry {
-  _UndoEntry(this.board, this.hand, this.scrapGained);
+  _UndoEntry(this.board, this.hand, this.scrapGained, this.mergeCount);
   final List<GearNode> board;
   final GearDefinition? hand;
 
   /// Battle scrap the edit returned (selling); undo charges it back.
   final int scrapGained;
+  final int mergeCount;
 }
 
 /// Preparation-phase state for one mission attempt: battle scrap (a
@@ -169,6 +170,9 @@ class WorkshopController {
     hand = handId == null ? null : _definition(handId);
     _nextGearNumber = json['nextGearNumber'] as int;
     _nextTxn = json['nextTxn'] as int;
+    mergesThisMission = (json['mergesThisMission'] as int? ?? 0)
+        .clamp(0, 100000)
+        .toInt();
   }
 
   Map<String, Object?> toJson() => {
@@ -183,6 +187,7 @@ class WorkshopController {
     'hand': hand?.id,
     'nextGearNumber': _nextGearNumber,
     'nextTxn': _nextTxn,
+    'mergesThisMission': mergesThisMission,
   };
 
   final GearBoard board;
@@ -201,6 +206,7 @@ class WorkshopController {
   /// Offers the player is holding: a reroll and a new wave's shop keep them.
   List<bool> held = const [];
   int rerollsTaken = 0;
+  int mergesThisMission = 0;
   bool locked = false;
 
   /// Definition bought but not yet placed.
@@ -334,6 +340,7 @@ class WorkshopController {
       _undo.removeLast();
       return WorkshopAction.notMergeable;
     }
+    mergesThisMission++;
     selected = (x: merged.x, y: merged.y);
     return WorkshopAction.ok;
   }
@@ -433,6 +440,7 @@ class WorkshopController {
       board.place(_copy(node));
     }
     hand = entry.hand ?? hand;
+    mergesThisMission = entry.mergeCount;
     selected = null;
     return WorkshopAction.ok;
   }
@@ -507,7 +515,12 @@ class WorkshopController {
   };
 
   void _pushUndo({int scrapGained = 0}) => _undo.add(
-    _UndoEntry([for (final n in board.nodes) _copy(n)], hand, scrapGained),
+    _UndoEntry(
+      [for (final n in board.nodes) _copy(n)],
+      hand,
+      scrapGained,
+      mergesThisMission,
+    ),
   );
 
   GearNode _copy(GearNode n) => _moved(n, n.x, n.y);

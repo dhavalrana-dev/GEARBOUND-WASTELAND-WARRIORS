@@ -57,6 +57,65 @@ class ContractDefinition {
       );
 }
 
+class AchievementDefinition {
+  const AchievementDefinition({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.eventType,
+    required this.target,
+    required this.cosmeticId,
+    this.availableFromLevelIndex = 0,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final String eventType;
+  final int target;
+  final String cosmeticId;
+  final int availableFromLevelIndex;
+
+  factory AchievementDefinition.fromJson(Map<String, Object?> json) =>
+      AchievementDefinition(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        description: json['description'] as String,
+        eventType: json['eventType'] as String,
+        target: json['target'] as int,
+        cosmeticId: json['cosmeticId'] as String,
+        availableFromLevelIndex: json['availableFromLevelIndex'] as int? ?? 0,
+      );
+}
+
+class WeeklyRuleSetDefinition {
+  const WeeklyRuleSetDefinition({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.effect,
+    required this.bonusScrap,
+    this.minimumPoweredGears = 0,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final String effect;
+  final int bonusScrap;
+  final int minimumPoweredGears;
+
+  factory WeeklyRuleSetDefinition.fromJson(Map<String, Object?> json) =>
+      WeeklyRuleSetDefinition(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        description: json['description'] as String,
+        effect: json['effect'] as String,
+        bonusScrap: json['bonusScrap'] as int,
+        minimumPoweredGears: json['minimumPoweredGears'] as int? ?? 0,
+      );
+}
+
 class ProgressionContractRules {
   const ProgressionContractRules({
     required this.dailyPool,
@@ -64,6 +123,8 @@ class ProgressionContractRules {
     required this.weeklyPool,
     required this.weeklySelectionCount,
     required this.weeklyCompletionChest,
+    this.achievements = const [],
+    this.weeklyRuleSets = const [],
   });
 
   final List<ContractDefinition> dailyPool;
@@ -71,6 +132,8 @@ class ProgressionContractRules {
   final List<ContractDefinition> weeklyPool;
   final int weeklySelectionCount;
   final RewardBundle weeklyCompletionChest;
+  final List<AchievementDefinition> achievements;
+  final List<WeeklyRuleSetDefinition> weeklyRuleSets;
 
   List<ContractDefinition> dailyFor(int unlockedLevelIndex, String dayKey) =>
       _select(
@@ -87,6 +150,23 @@ class ProgressionContractRules {
         unlockedLevelIndex,
         'weekly:$weekKey',
       );
+
+  WeeklyRuleSetDefinition? weeklyRuleFor(String weekKey) {
+    if (weeklyRuleSets.isEmpty) return null;
+    final ordered = [...weeklyRuleSets]..sort((a, b) => a.id.compareTo(b.id));
+    final parsedMonday = DateTime.tryParse(weekKey);
+    if (parsedMonday == null) return ordered.first;
+    final monday = DateTime.utc(
+      parsedMonday.year,
+      parsedMonday.month,
+      parsedMonday.day,
+    );
+    final epochMonday = DateTime.utc(2026, 1, 5);
+    final weekIndex = monday.difference(epochMonday).inDays ~/ 7;
+    final index =
+        ((weekIndex % ordered.length) + ordered.length) % ordered.length;
+    return ordered[index];
+  }
 
   List<ContractDefinition> _select(
     List<ContractDefinition> pool,
@@ -133,6 +213,18 @@ class ProgressionContractRules {
         scrap: chest['scrap'] as int,
         boosters: boosters.map((key, value) => MapEntry(key, value as int)),
       ),
+      achievements: [
+        for (final value in (json['achievements'] as List? ?? const []))
+          AchievementDefinition.fromJson(
+            (value as Map).cast<String, Object?>(),
+          ),
+      ],
+      weeklyRuleSets: [
+        for (final value in (json['weeklyRuleSets'] as List? ?? const []))
+          WeeklyRuleSetDefinition.fromJson(
+            (value as Map).cast<String, Object?>(),
+          ),
+      ],
     );
   }
 }

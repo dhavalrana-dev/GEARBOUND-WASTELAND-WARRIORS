@@ -50,6 +50,7 @@ class _CampaignHubScreenState extends State<CampaignHubScreen> {
         content?.progressionContracts ?? defaultProgressionContractRules;
     progress.dailyContractsFor(contractRules);
     progress.weeklyContractsFor(contractRules);
+    progress.weeklyRuleFor(contractRules);
     await _store.save(progress);
     MissionSnapshot? checkpoint;
     try {
@@ -579,6 +580,117 @@ class _ContractCard extends StatelessWidget {
             ),
           ),
         ),
+        if (progress.weeklyRuleFor(rules) case final weeklyRule?) ...[
+          const SizedBox(height: 12),
+          Text(
+            'THIS WEEK · ${weeklyRule.title.toUpperCase()}',
+            style: const TextStyle(
+              color: GbColors.amber,
+              fontSize: 10,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 0.6,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            weeklyRule.description,
+            style: const TextStyle(color: Colors.white60, fontSize: 11),
+          ),
+        ],
+        if (rules.achievements.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          const Row(
+            children: [
+              Icon(
+                Icons.military_tech,
+                color: GbColors.technologyCyan,
+                size: 18,
+              ),
+              SizedBox(width: 8),
+              Text(
+                'ACHIEVEMENTS',
+                style: TextStyle(
+                  color: GbColors.cream,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 0.8,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          for (final achievement in rules.achievements.where(
+            (item) =>
+                item.availableFromLevelIndex <= progress.unlockedLevelIndex,
+          ))
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  Icon(
+                    progress.completedAchievements.contains(achievement.id)
+                        ? Icons.workspace_premium
+                        : Icons.shield_outlined,
+                    size: 17,
+                    color:
+                        progress.completedAchievements.contains(achievement.id)
+                        ? GbColors.amber
+                        : Colors.white38,
+                  ),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          achievement.title,
+                          style: const TextStyle(
+                            color: GbColors.cream,
+                            fontSize: 11,
+                          ),
+                        ),
+                        Text(
+                          achievement.description,
+                          style: const TextStyle(
+                            color: Colors.white54,
+                            fontSize: 9,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    '${progress.achievementProgress[achievement.id] ?? 0}/${achievement.target}',
+                    style: const TextStyle(color: Colors.white60, fontSize: 10),
+                  ),
+                  if (progress.completedAchievements.contains(achievement.id))
+                    const Padding(
+                      padding: EdgeInsets.only(left: 5),
+                      child: Icon(
+                        Icons.check_circle,
+                        color: Color(0xFF97E077),
+                        size: 15,
+                      ),
+                    ),
+                  if (progress.completedAchievements.contains(achievement.id))
+                    const Padding(
+                      padding: EdgeInsets.only(left: 4),
+                      child: Text(
+                        'BADGE',
+                        style: TextStyle(
+                          color: GbColors.amber,
+                          fontSize: 8,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          const Text(
+            'Cosmetic badges unlock automatically; they do not affect combat.',
+            style: TextStyle(color: Colors.white38, fontSize: 9),
+          ),
+        ],
       ],
     ),
   );

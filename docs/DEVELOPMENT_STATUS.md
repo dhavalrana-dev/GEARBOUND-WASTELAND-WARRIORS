@@ -9,9 +9,16 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase08-contract-pools`. Phase 08 task 8.4 is partially implemented: shared daily/weekly contract pools now select a deterministic subset by period and unlock state, persist selected IDs, track weekly progress and ledger-claim the completion chest. Runtime verification remains open; the task is unchecked.
+- **Current checkout:** `codex/phase08-achievements-rulesets`. Phase 08.4 remains partial pending runtime verification. Phase 08.5 now has shared achievement and weekly rule-set definitions, save-backed campaign progress and cosmetic badge unlocks, and weekly route bonuses through the wallet ledger; runtime verification remains open.
 
 Historical core verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines. Recent session-specific verification is recorded in the entries below.
+
+### 2026-12-01 session 99 (Phase 08 task 8.5: achievements and weekly rule sets, partial)
+- Added schema 3 achievement and weekly rule-set definitions. Campaign clears, chapter completion, three-star clears and successful gear merges progress achievements; completed milestones unlock cosmetic badge IDs without affecting combat.
+- Added deterministic week-key rule selection. Supply Discipline disables the optional Vanguard Drop and pays a fixed scrap bonus for qualifying wins; Power Grid pays the same fixed bonus for qualifying wins with at least four powered gears. Bonuses are once per route per week through the wallet ledger.
+- Save version 6 persists achievement counters/unlocks and the selected rule set. Mission checkpoints retain the setup and booster facts needed to evaluate weekly rules after resume.
+- Shared-data validation, Flutter asset sync, phase-progress check (57/126), `git diff --check`, and Dart analysis of the seven changed Dart files passed. No tests, app build, runtime session or device verification was run.
+- Phase 08.5 remains unchecked pending runtime verification. Phase 08.3 device/playtest also remains open; ADB could not start in this environment. No phase checkbox was marked complete.
 
 ### 2026-12-01 session 98 (Phase 08 task 8.4: deterministic contract selection, partial)
 - Added configurable daily and weekly selection counts. Eligible contracts are sorted by stable ID, selected from a period-keyed FNV-1a hash, and persisted in save version 5 so reloads keep the same set. The hub initializes and displays the persisted selection.

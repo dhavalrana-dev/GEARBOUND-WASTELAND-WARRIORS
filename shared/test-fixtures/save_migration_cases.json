@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Legacy saves and what a v4 load must preserve. 'replayClaims' are claim attempts made right after migration; every one must be refused because it was already paid before the ledger existed.",
+  "description": "Legacy saves and what a current save load must preserve. 'replayClaims' are claim attempts made right after migration; every one must be refused because it was already paid before the ledger existed.",
   "cases": [
     {
       "id": "v1-scrap-only",

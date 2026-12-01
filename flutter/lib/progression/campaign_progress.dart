@@ -175,6 +175,9 @@ class CampaignProgress {
     Map<String, int>? weeklyContractProgress,
     Set<String>? claimedWeeklyContracts,
     List<String>? activeWeeklyContractIds,
+    this.activeWeeklyRuleSetId = '',
+    Map<String, int>? achievementProgress,
+    Set<String>? completedAchievements,
     this.weeklyCompletionChestClaimed = false,
     this.winStreak = 0,
     Map<String, int>? boosters,
@@ -194,13 +197,15 @@ class CampaignProgress {
        weeklyBestStars = weeklyBestStars ?? {},
        weeklyContractProgress = weeklyContractProgress ?? {},
        claimedWeeklyContracts = claimedWeeklyContracts ?? {},
-       activeWeeklyContractIds = activeWeeklyContractIds ?? [] {
+       activeWeeklyContractIds = activeWeeklyContractIds ?? [],
+       achievementProgress = achievementProgress ?? {},
+       completedAchievements = completedAchievements ?? {} {
     if (wallet == null) {
       _seedLegacyBalances(scrap, boosters ?? const {}, 'seed');
     }
   }
 
-  static const saveVersion = 5;
+  static const saveVersion = 6;
 
   final Wallet wallet;
   final Map<String, int> bestStars;
@@ -215,6 +220,9 @@ class CampaignProgress {
   final Map<String, int> weeklyContractProgress;
   final Set<String> claimedWeeklyContracts;
   final List<String> activeWeeklyContractIds;
+  String activeWeeklyRuleSetId;
+  final Map<String, int> achievementProgress;
+  final Set<String> completedAchievements;
   bool weeklyCompletionChestClaimed;
 
   /// Consecutive victories, capped at [winStreakMaxLevel]; a defeat resets it.
@@ -335,6 +343,7 @@ class CampaignProgress {
   int starsFor(String levelId) => bestStars[levelId] ?? 0;
   int contractValue(String id) => contractProgress[id] ?? 0;
   int weeklyContractValue(String id) => weeklyContractProgress[id] ?? 0;
+  bool hasAchievement(String id) => completedAchievements.contains(id);
 
   List<ContractDefinition> dailyContractsFor(
     ProgressionContractRules rules, {
@@ -384,6 +393,20 @@ class CampaignProgress {
     ];
   }
 
+  WeeklyRuleSetDefinition? weeklyRuleFor(
+    ProgressionContractRules rules, {
+    DateTime? at,
+  }) {
+    _ensurePeriods(_effectiveNow(at, observe: false));
+    if (activeWeeklyRuleSetId.isEmpty) {
+      activeWeeklyRuleSetId = rules.weeklyRuleFor(weekKey)?.id ?? '';
+    }
+    for (final rule in rules.weeklyRuleSets) {
+      if (rule.id == activeWeeklyRuleSetId) return rule;
+    }
+    return null;
+  }
+
   void refreshPeriods({DateTime? at}) => _ensurePeriods(_effectiveNow(at));
 
   void recordSetup(
@@ -429,6 +452,9 @@ class CampaignProgress {
     int stars, {
     DateTime? at,
     ProgressionContractRules rules = defaultProgressionContractRules,
+    int poweredGearCount = 0,
+    bool usedVanguard = false,
+    int mergeCount = 0,
   }) {
     if (!campaignLevels.any((level) => level.id == levelId) ||
         stars < 1 ||
@@ -458,9 +484,82 @@ class CampaignProgress {
         now,
       );
     }
+    final achievementUnlockIndex = unlockedLevelIndex;
+    _recordAchievementEvent(
+      'mission_clear',
+      1,
+      rules.achievements,
+      achievementUnlockIndex,
+    );
+    if (stars == 3) {
+      _recordAchievementEvent(
+        'three_star_clear',
+        1,
+        rules.achievements,
+        achievementUnlockIndex,
+      );
+    }
+    final level = campaignLevels[levelIndex];
+    final isChapterFinal =
+        levelIndex == campaignLevels.length - 1 ||
+        campaignLevels[levelIndex + 1].chapter != level.chapter;
+    if (isChapterFinal) {
+      _recordAchievementEvent(
+        'chapter_clear',
+        1,
+        rules.achievements,
+        achievementUnlockIndex,
+      );
+    }
+    if (mergeCount > 0) {
+      _recordAchievementEvent(
+        'gear_merge',
+        mergeCount,
+        rules.achievements,
+        achievementUnlockIndex,
+      );
+    }
+    final weeklyRule = weeklyRuleFor(rules, at: now);
+    final qualifiesForWeeklyBonus = switch (weeklyRule?.effect) {
+      'no_vanguard' => !usedVanguard,
+      'powered_gear_minimum' =>
+        poweredGearCount >= (weeklyRule?.minimumPoweredGears ?? 1),
+      _ => false,
+    };
+    if (qualifiesForWeeklyBonus && weeklyRule != null) {
+      _grant(
+        RewardBundle(scrap: weeklyRule.bonusScrap),
+        'weekly_rule:$weekKey:${weeklyRule.id}:$levelId',
+        'weekly_rule_set',
+        now,
+      );
+    }
     if (winStreak < winStreakMaxLevel) winStreak++;
     _advanceContracts('mission_clear', 1, now, rules);
     return true;
+  }
+
+  void _recordAchievementEvent(
+    String eventType,
+    int amount,
+    List<AchievementDefinition> definitions,
+    int unlockedIndex,
+  ) {
+    if (amount <= 0) return;
+    for (final achievement in definitions) {
+      if (achievement.eventType != eventType ||
+          achievement.availableFromLevelIndex > unlockedIndex ||
+          completedAchievements.contains(achievement.id)) {
+        continue;
+      }
+      final next = (achievementProgress[achievement.id] ?? 0) + amount;
+      achievementProgress[achievement.id] = next > achievement.target
+          ? achievement.target
+          : next;
+      if (achievementProgress[achievement.id]! >= achievement.target) {
+        completedAchievements.add(achievement.id);
+      }
+    }
   }
 
   bool canClaimWeeklyCompletionChest({
@@ -627,6 +726,7 @@ class CampaignProgress {
       claimedWeeklyContracts.clear();
       weeklyCompletionChestClaimed = false;
       activeWeeklyContractIds.clear();
+      activeWeeklyRuleSetId = '';
     }
   }
 
@@ -667,6 +767,8 @@ class CampaignProgress {
       'bestStars': bestStars,
       'winStreak': winStreak,
       'claimedStarChests': claimedStarChests.toList()..sort(),
+      'achievementProgress': achievementProgress,
+      'completedAchievements': completedAchievements.toList()..sort(),
       'loginStep': loginStep,
       'lastLoginClaimDay': lastLoginClaimDay,
     },
@@ -682,13 +784,14 @@ class CampaignProgress {
       'weeklyContractProgress': weeklyContractProgress,
       'claimedWeeklyContracts': claimedWeeklyContracts.toList()..sort(),
       'activeWeeklyContractIds': activeWeeklyContractIds,
+      'activeWeeklyRuleSetId': activeWeeklyRuleSetId,
       'weeklyCompletionChestClaimed': weeklyCompletionChestClaimed,
     },
     'wallet': wallet.toJson(),
     'clock': {'lastObservedUtc': lastObservedUtc},
   };
 
-  /// Reads save versions 1–5. Versions 1 and 2 were flat maps whose `scrap`
+  /// Reads save versions 1–6. Versions 1 and 2 were flat maps whose `scrap`
   /// and `boosters` become ledger-backed `workshop_scrap` and booster balances.
   factory CampaignProgress.fromJson(Map<String, Object?> json) {
     final version = json['saveVersion'] as int? ?? 1;
@@ -702,6 +805,8 @@ class CampaignProgress {
       bestStars: _stars(campaign['bestStars']),
       winStreak: _streak(campaign['winStreak']),
       claimedStarChests: _ints(campaign['claimedStarChests']),
+      achievementProgress: _intMap(campaign['achievementProgress']),
+      completedAchievements: _strings(campaign['completedAchievements']),
       loginStep: _nonNegative(campaign['loginStep']),
       lastLoginClaimDay: campaign['lastLoginClaimDay'] as String? ?? '',
       dayKey: periods['dayKey'] as String? ?? '',
@@ -719,6 +824,7 @@ class CampaignProgress {
       activeWeeklyContractIds: _orderedStrings(
         periods['activeWeeklyContractIds'],
       ),
+      activeWeeklyRuleSetId: periods['activeWeeklyRuleSetId'] as String? ?? '',
       weeklyCompletionChestClaimed:
           periods['weeklyCompletionChestClaimed'] as bool? ?? false,
       wallet: Wallet.fromJson(

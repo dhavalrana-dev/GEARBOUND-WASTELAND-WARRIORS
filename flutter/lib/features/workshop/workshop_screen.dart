@@ -63,6 +63,8 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
   String? _notice;
   bool _resultRecorded = false;
   bool _useVanguard = false;
+  bool _usedVanguardThisMission = false;
+  int _poweredGearCountForMission = 0;
   int _openingSoldiers = 0;
 
   @override
@@ -156,6 +158,9 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
           rules:
               widget.content?.progressionContracts ??
               defaultProgressionContractRules,
+          poweredGearCount: _poweredGearCountForMission,
+          usedVanguard: _usedVanguardThisMission,
+          mergeCount: _workshop?.mergesThisMission ?? 0,
         );
         unawaited(widget.onProgressSaved(widget.progress));
       }
@@ -322,10 +327,20 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       return;
     }
     if (_session.phase != BattlePhase.preparation) return;
+    final rules =
+        widget.content?.progressionContracts ?? defaultProgressionContractRules;
+    _poweredGearCountForMission = _network.nodes.values
+        .where((node) => node.state == NetworkState.powered)
+        .length;
+    final weeklyRule = widget.progress.weeklyRuleFor(rules);
+    final vanguardAllowed = weeklyRule?.effect != 'no_vanguard';
     _workshop?.lock();
     _refreshNetwork();
     final vanguard =
-        _useVanguard && widget.progress.consumeBooster(vanguardBoosterId);
+        vanguardAllowed &&
+        _useVanguard &&
+        widget.progress.consumeBooster(vanguardBoosterId);
+    _usedVanguardThisMission = vanguard;
     final lanes = openingSoldierLanes(
       streakLevel: widget.progress.winStreak,
       vanguard: vanguard,
@@ -378,6 +393,9 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
   }
 
   void _applyResume(MissionSnapshot r) {
+    _usedVanguardThisMission =
+        r.usedVanguard || r.openingLanes.length > widget.progress.winStreak;
+    _poweredGearCountForMission = r.poweredGearCount;
     final ok = _session.restoreCheckpoint(
       waveIndex: r.waveIndex,
       atIntermission: r.atIntermission,
@@ -428,6 +446,8 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
           heroSp: _session.heroSp,
           scrapReward: _session.scrapReward,
           openingLanes: _openingLanes,
+          usedVanguard: _usedVanguardThisMission,
+          poweredGearCount: _poweredGearCountForMission,
           board: [..._board.nodes],
           workshop: _workshop?.toJson(),
         ),
@@ -439,6 +459,14 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
     streakLevel: widget.progress.winStreak,
     vanguardOwned: widget.progress.boosterCount(vanguardBoosterId),
     useVanguard: _useVanguard,
+    vanguardAllowed:
+        widget.progress
+            .weeklyRuleFor(
+              widget.content?.progressionContracts ??
+                  defaultProgressionContractRules,
+            )
+            ?.effect !=
+        'no_vanguard',
     deployedSoldiers: _openingSoldiers,
     isPreparation: _session.phase == BattlePhase.preparation,
     onToggleVanguard: (value) => setState(() => _useVanguard = value),
@@ -1022,6 +1050,7 @@ class _LoadoutBar extends StatelessWidget {
     required this.streakLevel,
     required this.vanguardOwned,
     required this.useVanguard,
+    required this.vanguardAllowed,
     required this.deployedSoldiers,
     required this.isPreparation,
     required this.onToggleVanguard,
@@ -1029,6 +1058,7 @@ class _LoadoutBar extends StatelessWidget {
   final int streakLevel;
   final int vanguardOwned;
   final bool useVanguard;
+  final bool vanguardAllowed;
   final int deployedSoldiers;
   final bool isPreparation;
   final ValueChanged<bool> onToggleVanguard;
@@ -1054,12 +1084,14 @@ class _LoadoutBar extends StatelessWidget {
         ),
         if (isPreparation) ...[
           Text(
-            'Vanguard ×$vanguardOwned',
+            vanguardAllowed ? 'Vanguard ×$vanguardOwned' : 'WEEKLY LOCK',
             style: const TextStyle(color: Colors.white70, fontSize: 11),
           ),
           Switch(
-            value: useVanguard && vanguardOwned > 0,
-            onChanged: vanguardOwned > 0 ? onToggleVanguard : null,
+            value: vanguardAllowed && useVanguard && vanguardOwned > 0,
+            onChanged: vanguardAllowed && vanguardOwned > 0
+                ? onToggleVanguard
+                : null,
             activeThumbColor: GbColors.amber,
           ),
         ],
