@@ -777,3 +777,7 @@ The entries below name the branch each item was built on; all of them are merged
 - Campaign and Scrapstorm state save locally through `shared_preferences`; balance playtests, widget-level interaction tests, and mobile-device validation are still outstanding.
 Phase 04 source art update (2026-12-01): assets-source/phase04_gallery.html indexes the concept sources. Five ImageGen PNG studies cover map, HUD/shop, victory, materials and combat effects. The gear review source supplied 15 editable SVG tier studies and 11 overlay exports. Asset approval and runtime validation remain open.
 Phase 04 art revision: victory v002 follows the selected Rivet mood-board reference. Material sheet v004 depicts gold mechanical energy. Five isolated VFX strips have editable SVG and transparent PNG sources. Each strip has three 128 px frames ordered onset, peak, release. Dimensions and per-frame alpha checked. Live timing and phone review remain open.
+
+### 2026-12-01 Phase 4 combat effect follow-up
+- The isolated ART-B renderer now recognizes projectile removals caused by a hit and plays the matching three-frame impact strip at the projectile lane and hit position. The effect remains inside the rendering layer and does not change simulation rules.
+- Dart analysis passed for flutter/lib/game/gearbound_game.dart. The Android build did not finish within the available run and was stopped. No updated emulator capture was recorded.

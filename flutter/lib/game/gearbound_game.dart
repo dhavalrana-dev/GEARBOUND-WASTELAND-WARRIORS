@@ -22,6 +22,16 @@ class CombatCallout {
   void advance(double dt) => _ageSeconds += dt;
 }
 
+class ProjectileImpactFlash {
+  ProjectileImpactFlash({required this.lane, required this.positionMm});
+
+  final int lane;
+  final int positionMm;
+  double ageSeconds = 0;
+  static const lifetimeSeconds = 0.3;
+  double get progress => (ageSeconds / lifetimeSeconds).clamp(0, 1);
+}
+
 class GearboundGame extends FlameGame {
   GearboundGame(this.session, {this.reviewArtwork = false});
   final bool reviewArtwork;
@@ -38,6 +48,8 @@ class GearboundGame extends FlameGame {
   void Function()? onSessionChanged;
   final List<CombatCallout> _combatCallouts = [];
   Iterable<CombatCallout> get combatCallouts => _combatCallouts;
+  final List<ProjectileImpactFlash> _projectileImpacts = [];
+  Iterable<ProjectileImpactFlash> get projectileImpacts => _projectileImpacts;
 
   /// Most simulated time one frame may catch up. Longer stalls (debugger,
   /// slow device) are dropped instead of fast-forwarding dozens of ticks.
@@ -85,6 +97,9 @@ class GearboundGame extends FlameGame {
     await super.onLoad();
     if (reviewArtwork) {
       _windupStrip = await _art.load('fx_boss_warning_v001.png');
+      _reviewImages['projectileImpact'] = await _art.load(
+        'fx_projectile_impact_v001.png',
+      );
       _terrain = await _art.load('copperwash/battlefield_review.webp');
       for (final id in [
         'core.wayfarer',
@@ -120,7 +135,11 @@ class GearboundGame extends FlameGame {
     for (final callout in _combatCallouts) {
       callout.advance(dt);
     }
+    for (final impact in _projectileImpacts) {
+      impact.ageSeconds += dt;
+    }
     _combatCallouts.removeWhere((callout) => callout.progress >= 1);
+    _projectileImpacts.removeWhere((impact) => impact.progress >= 1);
     if (session.phase == BattlePhase.combat && !_simulationPaused) {
       _simulationRemainder += dt;
       if (_simulationRemainder > maxCatchUpSeconds) {
@@ -129,7 +148,29 @@ class GearboundGame extends FlameGame {
       const step = 1 / 30;
       while (_simulationRemainder >= step &&
           session.phase == BattlePhase.combat) {
+        final projectilesBeforeTick = {
+          for (final projectile in session.combat.projectiles)
+            projectile.id: projectile,
+        };
         session.tick();
+        final projectilesAfterTick = {
+          for (final projectile in session.combat.projectiles) projectile.id,
+        };
+        for (final projectile in projectilesBeforeTick.values) {
+          if (!projectilesAfterTick.contains(projectile.id) &&
+              projectile.positionMm + projectile.speedMmPerTick <
+                  session.combat.worldLengthMm) {
+            _projectileImpacts.add(
+              ProjectileImpactFlash(
+                lane: projectile.lane,
+                positionMm: projectile.positionMm + projectile.speedMmPerTick,
+              ),
+            );
+          }
+        }
+        if (_projectileImpacts.length > 12) {
+          _projectileImpacts.removeRange(0, _projectileImpacts.length - 12);
+        }
         for (final hit in session.combat.lastCriticalHits) {
           _combatCallouts.add(
             CombatCallout(
@@ -740,6 +781,34 @@ class WorkshopBoardView extends PositionComponent
           y - radius * 2.4,
           0xFFFFE8C8,
           background: 0xE6A9473B,
+        );
+      }
+    }
+    final impactStrip = game?._reviewImages['projectileImpact'];
+    if (impactStrip != null) {
+      for (final impact in game!._projectileImpacts) {
+        final frame = (impact.progress * 3).floor().clamp(0, 2);
+        final frameWidth = impactStrip.width / 3;
+        final x =
+            panelRect.left +
+            16 +
+            battleWidth * impact.positionMm / session.combat.worldLengthMm;
+        final y = laneTop + impact.lane * laneSpacing - radius;
+        final side = radius * 3.2;
+        canvas.drawImageRect(
+          impactStrip,
+          ui.Rect.fromLTWH(
+            frame * frameWidth,
+            0,
+            frameWidth,
+            impactStrip.height.toDouble(),
+          ),
+          ui.Rect.fromCenter(
+            center: ui.Offset(x, y),
+            width: side,
+            height: side,
+          ),
+          ui.Paint()..filterQuality = ui.FilterQuality.low,
         );
       }
     }
