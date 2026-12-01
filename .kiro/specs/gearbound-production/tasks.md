@@ -113,6 +113,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - Current prototype evidence (session 30): HUD reports fortress health, wave clear progress, powered output count and phase; combat view shows short-lived critical callouts and an explicit STUN badge. Widget check covers portrait and landscape; Flutter tests 199/199 and analyze clean. Final visual kit/in-engine art and device review remain open behind ART-B; do not tick this task yet.
   - [ ] 3.12 Device check of telegraph timing and turret feel
     - Partial emulator evidence (session 31): profile APK built, installed and launched on the Pixel_10_Pro_XL x86_64/API 37 emulator. The portrait preparation screen and combat HUD were visible. No wave was started, so boss telegraph timing and Spark Turret projectile feel were not assessed; the bounded shop attempts did not offer a Spark Turret. Final timing/feel judgment still needs a physical phone. Keep this task unchecked.
+    - Session 101: started the isolated mission's first wave on the Android 17 emulator. Combat advanced to a Wave 1 defeat: the HUD reported Fortress 0/100 and 1/3 raiders cleared, 2 alive. This first wave showed no boss telegraph, and no Spark Turret was available, so neither target feel was assessed. The combat capture is `artifacts/gearbound-emulator-wave1-later.png`; physical-phone timing/feel review remains open.
   - _Requirements: 3_
 
 - [ ] 4. Phase 04 — Visual preproduction
