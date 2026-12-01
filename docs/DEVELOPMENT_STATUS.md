@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a rusted iron roadside signpost with three blank directional plates and a cracked stone footing.
 - Registered `env_copperwash_prop_signpost` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum and nontransparent pixels touch the left and bottom canvas edges; alpha cleanup, optimized dimensions, gameplay-scale readability and in-engine placement remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #PENDING](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/PENDING) against `main`. Content commit: `PENDING` (`art: add Copperwash signpost concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #80](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/80) against `main`. Content commit: `30d5f70` (`art: add Copperwash signpost concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 83 (Phase 04 Copperwash Rock B)
 - Generated and visually inspected an upright split-crown sandstone spire with a smaller shoulder rock, rust-red strata and restrained teal mineral staining.
