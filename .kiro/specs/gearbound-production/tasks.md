@@ -117,7 +117,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 280 `planned` and 61 `concept` (session 87 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 341 records, 279 `planned` and 62 `concept` (session 88 refresh)
     - Session 69: Copperwash gameplay-ground concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 70: Copperwash foreground edge-frame concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 71: restored the rusted-tower prop concept in a direct-mainline change after its stacked PR merge did not reach `main`. Its 1254×1254 canvas exceeds the planned prop-source maximum.
@@ -137,6 +137,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 85: added exactly three closed, dented steel barrels in a stack. Its 1254×1254 canvas reaches the left and bottom edges; no phase approval task completed.
     - Session 86: added an inactive generator husk with vented housing and an exposed flywheel. Its 1254×1254 canvas reaches the top, left and bottom edges; no phase approval task completed.
     - Session 87: added one rusted wire-mesh fence segment between two posts, patched with corrugated scrap. Its 1254×1254 canvas reaches the left and bottom edges; no phase approval task completed.
+    - Session 88: added a sparse foreground-debris fan of corrugated fragments, concrete chips and a bent bracket. Its 1254×1254 canvas touches the left edge; no phase approval task completed.
   - [x] 4.8 Visual direction v3, Tactile Industrial Comic 2.5D: docs reconciled and the supporting specifications written (GB-062)
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
@@ -180,6 +181,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 85: added a stack of three closed industrial barrels, distinct from the single water tank. Alpha padding, source optimization, scale and in-engine placement remain open.
     - Session 86: added a static Copperwash generator husk, distinct from the water tank and barrel stack. Alpha padding, source optimization, scale and in-engine placement remain open.
     - Session 87: added a single Copperwash fence segment with torn mesh and attached corrugated patches. Alpha padding, source optimization, scale and in-engine placement remain open.
+    - Session 88: added a flat foreground-debris cluster, distinct from piled scrap assets. Alpha padding, source optimization, scale and in-engine placement remain open.
   - [ ] 4.6 Portrait and landscape compositions
     - Session 49: created separate provisional portrait (9:16) and landscape (16:9) workshop/battle composition mockups following `UI_UX_SPECIFICATION.md` §2; both keep the battlefield, hero controls, board and shop visible. Session 53 adds `assets-source/style-bible/composition_review_v001.html` with orientation-specific review criteria. Owner review, responsive/device checks, final UI art and ART-B remain open.
   - [ ] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
@@ -188,7 +190,7 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
     - Gates Phase 05: no full-scale production before this box is ticked
-    - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured. Session 63 adds `assets-source/style-bible/artb_readiness_review_v001.html`, an offline 14-element readiness matrix; it is planning evidence only and does not pass the gate. Sessions 64–87 add Copperwash sky/haze, distant-silhouette, far-architecture, mid-background, near-background, gameplay-ground, foreground, collapsed rusted-tower, abandoned-workshop, broken-concrete, pipe-cluster, cable-spool, scrap-pile, old-crane, water-tank, Rock A, Rock B, signpost, barrel-stack, generator-husk and fence-segment concepts; projection validation, the layered battlefield and ART-B remain open.
+    - The style-direction approval does not pass ART-B. The required live Flutter benchmark scene and first physical-device reading have not been assembled or captured. Session 63 adds `assets-source/style-bible/artb_readiness_review_v001.html`, an offline 14-element readiness matrix; it is planning evidence only and does not pass the gate. Sessions 64–88 add Copperwash sky/haze, distant-silhouette, far-architecture, mid-background, near-background, gameplay-ground, foreground, collapsed rusted-tower, abandoned-workshop, broken-concrete, pipe-cluster, cable-spool, scrap-pile, old-crane, water-tank, Rock A, Rock B, signpost, barrel-stack, generator-husk, fence-segment and foreground-debris concepts; projection validation, the layered battlefield and ART-B remain open.
     - Sessions 54–61: added concept-only Scrapstorm portrait card, emblem, landscape banner, progress-track background, locked/ready/claimed milestone markers, completion badge, earned token and locked/expired treatments, alongside the fixed-content star-chest state sheet. Session 62 adds `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html` as an offline review aid. Owner/art review, runtime event wiring, chest animation, full benchmark integration and physical-device reading remain open.
   - _Requirements: 4_
 
