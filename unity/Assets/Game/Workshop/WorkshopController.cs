@@ -84,6 +84,7 @@ namespace Gearbound.Workshop
             public List<GearNode> Board;
             public GearDefinition Hand;
             public int ScrapGained;
+            public int MergeCount;
         }
 
         private SeededRandom rng;
@@ -104,6 +105,8 @@ namespace Gearbound.Workshop
         /// <summary>Offers the player is holding: a reroll and a new wave's shop keep them.</summary>
         public bool[] Held { get; private set; } = Array.Empty<bool>();
         public int RerollsTaken { get; private set; }
+        /// <summary>Merges made this mission; undo restores it and checkpoints carry it (achievement progress).</summary>
+        public int MergesThisMission { get; private set; }
         public bool Locked { get; private set; }
         /// <summary>Definition bought but not yet placed.</summary>
         public GearDefinition Hand { get; private set; }
@@ -167,6 +170,10 @@ namespace Gearbound.Workshop
             w.Hand = json.TryGetValue("hand", out var hand) && hand is string handId ? w.Definition(handId) : null;
             w.nextGearNumber = SharedJson.Int(json, "nextGearNumber");
             w.nextTxn = SharedJson.Int(json, "nextTxn");
+            // Checkpoints written before the merge counter restore with zero merges.
+            w.MergesThisMission = json.TryGetValue("mergesThisMission", out var merges) && merges is long count
+                ? (int)Math.Max(0, Math.Min(100000, count))
+                : 0;
             return w;
         }
 
@@ -184,6 +191,7 @@ namespace Gearbound.Workshop
             ["hand"] = Hand?.Id,
             ["nextGearNumber"] = (long)nextGearNumber,
             ["nextTxn"] = (long)nextTxn,
+            ["mergesThisMission"] = (long)MergesThisMission,
         };
 
         public bool CanUndo => !Locked && undo.Count > 0;
@@ -297,6 +305,7 @@ namespace Gearbound.Workshop
                 undo.RemoveAt(undo.Count - 1);
                 return WorkshopAction.NotMergeable;
             }
+            MergesThisMission++;
             Selected = (merged.X, merged.Y);
             return WorkshopAction.Ok;
         }
@@ -384,6 +393,7 @@ namespace Gearbound.Workshop
             foreach (var node in Board.Nodes.ToList()) Board.RemoveAt(node.X, node.Y);
             foreach (var node in entry.Board) Place(Copy(node));
             Hand = entry.Hand ?? Hand;
+            MergesThisMission = entry.MergeCount;
             Selected = null;
             return WorkshopAction.Ok;
         }
@@ -417,7 +427,7 @@ namespace Gearbound.Workshop
         }
 
         private void PushUndo(int scrapGained = 0) =>
-            undo.Add(new UndoEntry { Board = Board.Nodes.Select(Copy).ToList(), Hand = Hand, ScrapGained = scrapGained });
+            undo.Add(new UndoEntry { Board = Board.Nodes.Select(Copy).ToList(), Hand = Hand, ScrapGained = scrapGained, MergeCount = MergesThisMission });
 
         private void Place(GearNode node)
         {

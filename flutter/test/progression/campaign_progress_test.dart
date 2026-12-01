@@ -46,7 +46,10 @@ void main() {
         progress.claimedContracts,
         containsAll(['daily-power', 'daily-command']),
       );
-      expect(progress.scrap, 8);
+      // The same five-gear setup also completes the default weekly-power
+      // contract (all three weekly contracts are active by default).
+      expect(progress.claimedWeeklyContracts, contains('weekly-power'));
+      expect(progress.scrap, 4 + 4 + 12); // two daily rewards + weekly-power
 
       progress.recordLaneCommand(at: monday.add(const Duration(days: 1)));
       expect(progress.contractValue('daily-command'), 1);
