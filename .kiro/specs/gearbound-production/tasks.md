@@ -15,7 +15,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 01 | Toolchain and build readiness | 7/9 | 77% |
 | 02 | Complete mechanical workshop | 12/13 | 92% |
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
-| 04 | Visual preproduction | 7/12 | 58% |
+| 04 | Visual preproduction | 10/12 | 83% |
 | 05 | Production vertical slice | 0/9 | 0% |
 | 06 | Unity and Flutter playable parity | 4/9 | 44% |
 | 07 | Campaign content | 3/8 | 37% |
@@ -30,7 +30,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **62/126** | **49%** |
+| **All** | | **65/126** | **51%** |
 <!-- progress:end -->
 
 Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtures pass; VM and AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. Overall progress: 62/126 tasks.
@@ -118,7 +118,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 345 records, 278 `planned` and 67 `concept` (session 96 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 345 records: 278 `planned`, 52 `concept`, 15 `approved_concept` (session 104 refresh)
     - Session 69: Copperwash gameplay-ground concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 70: Copperwash foreground edge-frame concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 71: restored the rusted-tower prop concept in a direct-mainline change after its stacked PR merge did not reach `main`. Its 1254×1254 canvas exceeds the planned prop-source maximum.
@@ -148,14 +148,17 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - Evidence: `ART_DIRECTION.md` v3 (decisions, 19-step execution order, gates incl. ART-B) plus `VISUAL_STYLE_BIBLE`, `MATERIAL_LIBRARY`, `CHARACTER_DESIGN`, `CHARACTER_RIGGING_GUIDE`, `ANIMATION_SPECIFICATION`, `ENVIRONMENT_PRODUCTION`, `ASSET_GENERATION_PROMPTS`, `ASSET_VALIDATION_GUIDE`, `RENDERING_ARCHITECTURE`, `VISUAL_PERFORMANCE_BUDGET`, `UI_UX_SPECIFICATION` v2; inventory renamed `ASSET_INVENTORY.md` with the benchmark set; manifest 337 records, validator clean (session 21). Documentation only: nothing is approved
   - [x] 4.9 Working visual reference board (GB-040)
     - Evidence: `assets-source/style-bible/reference_board_v001.html` plus `industrial-comic-style-study_v001.png`; manifest records `style_reference_board` and `style_mood_board` at `concept`. The image is an unapproved ART-01 study; it does not complete approval or production gates (sessions 21–22)
-  - [ ] 4.10 Painted material library sheet approved (`style_material_library`, `MATERIAL_LIBRARY.md`)
+  - [x] 4.10 Painted material library sheet approved (`style_material_library`, `MATERIAL_LIBRARY.md`)
+    - Evidence (session 104): on 2026-12-01 the owner approved the material sheet, selecting v002; `style_material_library_v002` is `approved_concept` with reviewer, acceptance evidence and owner-confirmed tool terms. v001 stays `concept` (not selected). A layered source and in-engine review remain part of ART-B (4.12).
     - Session 32: generated `style_material_library_v001.png` as a 15-material concept sheet and added a row-major legend. Session 52 adds `assets-source/style-bible/material_library_review_v001.html` with palette guardrails and review checks. It is not the layered source or an approved asset; visual/ramp review, tool terms, in-engine benchmark integration and owner approval remain open.
     - Session 92: generated the flatter comic-treatment alternative `style_material_library_v002.png` and added `material_library_review_v002.html` for a side-by-side decision. Both candidates remain `concept`; neither is approved.
     - Session 102: added `material_library_review_v003.html`, a 15-material exact-ramp companion using the canonical values from `MATERIAL_LIBRARY.md`, and `phase04_owner_review_v001.html` as the consolidated decision packet. These are review aids; the layered production source, tool-term check, in-engine review and owner sign-off remain open.
-  - [ ] 4.3 ART-01 visual direction approved (GB-040)
+  - [x] 4.3 ART-01 visual direction approved (GB-040)
+    - Evidence (session 104): on 2026-12-01 the owner approved the ART-01 package. `style_reference_board`, `style_mood_board`, `style_portrait_composition`, `style_landscape_composition` and `style_material_library_v002` are `approved_concept`; the owner confirmed the image tool terms permit commercial use. A font license record is still needed before any display font ships.
     - Owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. The ART-01 package remains incomplete: board and material studies are still concepts, and the portrait/landscape gameplay compositions are unapproved concepts.
     - Session 102: consolidated the reference board, approved broad Style B direction, compositions, palette review and open package requirements in `phase04_owner_review_v001.html`. Asset-specific reviews, font license record and owner approval remain open.
-  - [ ] 4.4 ART-02 Rivet master approved (GB-041)
+  - [x] 4.4 ART-02 Rivet master approved (GB-041)
+    - Evidence (session 104): on 2026-12-01 the owner approved the ten-sheet Rivet master (`chr_rivet_*` records now `approved_concept`) and resolved ART-ID-06: Rivet is a woman (`CHARACTER_DESIGN.md` §3). Later masters must carry that presentation; the weapon sheet still lacks a marked grip/pivot, to be fixed at rigging.
     - Sessions 33–51: neutral-pose, five-view turnaround, wrench-hammer, six-expression, proportion, color/material, action-pose, portrait, selection-illustration and near/far limb depth studies are recorded at `concept`; `assets-source/characters/rivet/concepts/chr_rivet_art02_review_v001.html` gathers them for review. The complete master and owner review remain; ART-ID-06 gender decision stays open.
     - Session 102: linked the existing Rivet packet into the consolidated Phase 04 review hub. No identity choice or master approval was inferred.
   - [x] 4.5 Concepts for enemies, starter gears, the Copperwash environment and the fortress

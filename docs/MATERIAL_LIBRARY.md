@@ -1,6 +1,6 @@
 # Material library
 
-**Version:** 1.2 (2026-12-01). **Status:** the owner approved the overall visual direction on 2026-11-30. The palette ramps and both material-sheet concepts remain pending asset-specific visual, technical and in-engine review; neither image is approved or production-ready (manifest `style_material_library` and `style_material_library_v002`, both `concept`).
+**Version:** 1.3 (2026-12-01). **Status:** the owner approved the material sheet at ART-01 on 2026-12-01, selecting the flatter comic-treatment **v002** (`style_material_library_v002`, `approved_concept`). v001 (`style_material_library`) was not selected and stays `concept`. The approved sheet is a design reference, not a layered source or runtime asset; the ramps in §2 stay authoritative for hex values.
 **Related:** `VISUAL_STYLE_BIBLE.md` (tokens, lighting, shading), `ENVIRONMENT_PRODUCTION.md`, `ASSET_GENERATION_PROMPTS.md`.
 
 ## 1. How a material is painted
@@ -61,8 +61,8 @@ Each ramp lists base, shadow and highlight hex values, plus an accent where one 
 
 **Painted material sheet concepts:** `assets-source/style-bible/style_material_library_v001.png` (1536×1024, generated 2026-11-30) and `assets-source/style-bible/style_material_library_v002.png` (1536×1024, generated 2026-12-01). Both arrange the 15 materials in five columns and three rows; cards show a sphere, cube, gear-tooth form and gameplay-scale example. `assets-source/style-bible/material_library_sheet_v001.html` gives the row-major material names and palette ramps. `assets-source/style-bible/material_library_review_v002.html` presents both candidates for review.
 
-**Review packets:** `assets-source/style-bible/material_library_review_v001.html` reviews the original sheet; `assets-source/style-bible/material_library_review_v002.html` compares both candidates against the open visual checks. These are review aids only; both sheets remain at `concept` until technical, visual, in-engine and owner review are complete.
+**Review packets:** `assets-source/style-bible/material_library_review_v001.html` reviews the original sheet; `assets-source/style-bible/material_library_review_v002.html` compares both candidates against the open visual checks. These are review aids. The owner selected v002 on 2026-12-01.
 
-This is a review concept, not the final layered PSD or the approved sheet. It still needs visual comparison against the exact ramps and wear rules, a layered source, and review in the actual benchmark scene. Image-generation terms must be confirmed before the asset can move to `approved_concept`.
+v002 is an approved design reference, not the final layered PSD. A layered source and review in the actual benchmark scene (ART-B) are still required before production use. The owner confirmed the image-generation terms for commercial use on 2026-12-01.
 
-**Approval:** once the owner approves the sheet at ART-01, the IDs in this table become the vocabulary for manifest notes and prompts. That individual sheet approval remains open.
+**Approval:** the owner approved v002 at ART-01 on 2026-12-01. The IDs in this table are now the vocabulary for manifest notes and prompts.

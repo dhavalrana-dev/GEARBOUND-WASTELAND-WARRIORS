@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md §1 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_material_library_v002, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, chr_rivetguard_concept, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, env_copperwash_prop_old_crane, env_copperwash_prop_water_tank, env_copperwash_prop_rock_a, env_copperwash_prop_rock_b, env_copperwash_prop_signpost, env_copperwash_prop_barrel_stack, env_copperwash_prop_generator_husk, env_copperwash_prop_fence_segment, env_copperwash_prop_foreground_debris_a, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_track_background, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon and ui_event_scrapstorm_state_locked_expired are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md §1 for the status lifecycle. No asset here is production-approved. On 2026-12-01 the owner approved the ART-01 package and the ART-02 Rivet master, so style_mood_board, style_portrait_composition, style_landscape_composition, style_reference_board, style_material_library_v002, chr_rivet_turnaround_sheet, chr_rivet_neutral_pose, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_weapon_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, chr_rivet_limb_depth_concept are approved_concept (design references only); style_material_library, chr_rivetguard_concept, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_raider_bruiser_concept, chr_scrapmaw_concept, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_visual_concept, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, env_copperwash_prop_old_crane, env_copperwash_prop_water_tank, env_copperwash_prop_rock_a, env_copperwash_prop_rock_b, env_copperwash_prop_signpost, env_copperwash_prop_barrel_stack, env_copperwash_prop_generator_husk, env_copperwash_prop_fence_segment, env_copperwash_prop_foreground_debris_a, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_track_background, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon, ui_event_scrapstorm_state_locked_expired, ui_reward_chest_star_milestone, chr_rivetguard_limb_depth_concept, chr_rivetguard_action_pose_concept, chr_rivetguard_material_callouts_concept are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -23,14 +23,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; tool terms must be confirmed before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-28; generation 01a21b39-5ab1-7bb3-ac3d-bb99d1ef480e; no input images; full prompt at assets-source/style-bible/prompts/industrial-comic-style-study_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-01 visual direction package on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "ART-01 illustrated mood board study only. Not an approved character master, production asset, or benchmark; owner review and commercial-use terms check are pending. Pre-review findings (weapon, ranged units, fortress, gear view, line weight) are in the prompt record; use for palette, mood and composition only."
+   "notes": "ART-01 illustrated mood board study only. Not an approved character master, production asset, or benchmark; owner review and commercial-use terms check are pending. Pre-review findings (weapon, ranged units, fortress, gear view, line weight) are in the prompt record; use for palette, mood and composition only. Owner-approved design reference (ART-01 visual direction package, 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "style_palette_sheet",
@@ -173,14 +176,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; Copperwash and Wayfarer concept references; prompt at assets-source/style-bible/prompts/style_portrait_composition_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-01 visual direction package on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Provisional portrait gameplay composition with battlefield, hero controls, 5x5 board and shop in one screen. Mockup only; UI art, typography, live state wiring, responsive review and ART-B remain open."
+   "notes": "Provisional portrait gameplay composition with battlefield, hero controls, 5x5 board and shop in one screen. Mockup only; UI art, typography, live state wiring, responsive review and ART-B remain open. Owner-approved design reference (ART-01 visual direction package, 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "style_landscape_composition",
@@ -203,14 +209,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; Copperwash and Wayfarer concept references; prompt at assets-source/style-bible/prompts/style_landscape_composition_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-01 visual direction package on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Provisional landscape gameplay composition with board/shop at left and battlefield/controls at right. Mockup only; UI art, typography, live state wiring, responsive review and ART-B remain open."
+   "notes": "Provisional landscape gameplay composition with board/shop at left and battlefield/controls at right. Mockup only; UI art, typography, live state wiring, responsive review and ART-B remain open. Owner-approved design reference (ART-01 visual direction package, 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "style_reference_board",
@@ -233,11 +242,13 @@
    "license": "original work owned by the project; no third-party content",
    "provenance": "authored in-repo 2026-11-28 (Claude Code, Opus 5.5) from docs/VISUAL_STYLE_BIBLE.md and MATERIAL_LIBRARY.md tokens; no external imagery or reference-game material",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-01 visual direction package on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104)."
+   ],
    "priority": "P0",
-   "notes": "ART-01 working board: palette, value bands, material swatches, shape language, lane projection, portrait/landscape wireframes, benchmark checklist. Diagrams only; not the illustrated mood board."
+   "notes": "ART-01 working board: palette, value bands, material swatches, shape language, lane projection, portrait/landscape wireframes, benchmark checklist. Diagrams only; not the illustrated mood board. Owner-approved design reference (ART-01 visual direction package, 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "style_material_library",
@@ -267,7 +278,7 @@
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "ART-01 concept only: 15 material cards in the order listed by MATERIAL_LIBRARY.md, each with painted sphere/cube/gear-tooth forms and gameplay-scale thumbnails. The concept is unlabelled; material_library_sheet_v001.html provides the row-major legend. Not a layered source, approved palette sheet, runtime asset or ART-B benchmark evidence."
+   "notes": "ART-01 concept only: 15 material cards in the order listed by MATERIAL_LIBRARY.md, each with painted sphere/cube/gear-tooth forms and gameplay-scale thumbnails. The concept is unlabelled; material_library_sheet_v001.html provides the row-major legend. Not a layered source, approved palette sheet, runtime asset or ART-B benchmark evidence. Not selected: on 2026-12-01 the owner chose style_material_library_v002 as the approved material sheet."
   },
   {
    "assetId": "style_material_library_v002",
@@ -290,14 +301,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-12-01; reference: assets-source/style-bible/style_material_library_v001.png; full prompt at assets-source/style-bible/prompts/style_material_library_v002.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-01 visual direction package on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "ART-01 alternative concept only: same 15-material order with stronger ink contours and flatter hard-edge shading. Not verified against exact palette ramps, owner-approved, layered, runtime-integrated or ART-B evidence; compare in material_library_review_v002.html."
+   "notes": "ART-01 alternative concept only: same 15-material order with stronger ink contours and flatter hard-edge shading. Not verified against exact palette ramps, owner-approved, layered, runtime-integrated or ART-B evidence; compare in material_library_review_v002.html. Owner-approved design reference (ART-01 visual direction package, 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "style_benchmark_portrait",
@@ -380,14 +394,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; concept reference: assets-source/characters/rivet/concepts/chr_rivet_neutral_pose_v002.png; style reference: assets-source/style-bible/style_material_library_v001.png; full prompt at assets-source/characters/rivet/prompts/chr_rivet_turnaround_sheet_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Five-view provisional turnaround concept in the specified order: front, right three-quarter, right side, back, back three-quarter. It is an exploration, not an approved master; view consistency, identity review and ART-ID-06 remain open."
+   "notes": "Five-view provisional turnaround concept in the specified order: front, right three-quarter, right side, back, back three-quarter. It is an exploration, not an approved master; view consistency, identity review and ART-ID-06 remain open. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_neutral_pose",
@@ -410,14 +427,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; palette/style reference: assets-source/style-bible/style_material_library_v001.png; full prompts at assets-source/characters/rivet/prompts/chr_rivet_neutral_pose_v002.md",
    "revision": 2,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Early neutral-pose concept only. ART-ID-06 remains open: the image is intended to avoid settling Rivet's gender and needs owner review. Oversized mechanical glove is on the tool hand; weapon is a crescent wrench-hammer. Not an approved character master, rig source or runtime asset."
+   "notes": "Early neutral-pose concept only. ART-ID-06 remains open: the image is intended to avoid settling Rivet's gender and needs owner review. Oversized mechanical glove is on the tool hand; weapon is a crescent wrench-hammer. Not an approved character master, rig source or runtime asset. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_turnaround_front",
@@ -560,14 +580,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; character references: assets-source/characters/rivet/concepts/chr_rivet_neutral_pose_v002.png and chr_rivet_turnaround_sheet_v001.png; style reference: assets-source/style-bible/style_material_library_v001.png; full prompt at assets-source/characters/rivet/prompts/chr_rivet_expression_sheet_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Provisional six-state face study: neutral, determined, effort, hurt, triumphant and surprised. It is not an approved identity sheet; ART-ID-06 and owner review remain open. Not a rig source or runtime asset."
+   "notes": "Provisional six-state face study: neutral, determined, effort, hurt, triumphant and surprised. It is not an approved identity sheet; ART-ID-06 and owner review remain open. Not a rig source or runtime asset. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_proportion_sheet",
@@ -590,14 +613,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; concept references: assets-source/characters/rivet/concepts/chr_rivet_neutral_pose_v002.png, assets-source/characters/rivet/concepts/chr_rivet_turnaround_sheet_v001.png, assets-source/style-bible/style_material_library_v001.png; full prompt at assets-source/characters/rivet/prompts/chr_rivet_proportion_sheet_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Provisional proportion study with a nominal five-head-height scale, guide lines and front comparison silhouette. Owner/art review is needed to confirm guide alignment and locked anatomy. Does not settle ART-ID-06 or approve the ART-02 master; not a rig source or runtime asset."
+   "notes": "Provisional proportion study with a nominal five-head-height scale, guide lines and front comparison silhouette. Owner/art review is needed to confirm guide alignment and locked anatomy. Does not settle ART-ID-06 or approve the ART-02 master; not a rig source or runtime asset. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_color_material_sheet",
@@ -620,14 +646,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; concept references: assets-source/characters/rivet/concepts/chr_rivet_neutral_pose_v002.png, assets-source/characters/rivet/concepts/chr_rivet_proportion_sheet_v001.png, assets-source/style-bible/style_material_library_v001.png; full prompt at assets-source/characters/rivet/prompts/chr_rivet_color_material_sheet_v001.md; exact ID/hex legend at assets-source/characters/rivet/concepts/chr_rivet_color_material_sheet_v001.html",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Provisional seven-callout material assignment study: mat_copper, mat_painted_steel, mat_canvas, mat_leather, mat_rubber, mat_industrial_glass and mat_brass. The paired HTML legend and MATERIAL_LIBRARY.md contain authoritative IDs and ramps; generated pixels and leader lines are not palette evidence. Owner review and exact color matching remain open. Does not complete or approve the ART-02 master; not a rig source or runtime asset."
+   "notes": "Provisional seven-callout material assignment study: mat_copper, mat_painted_steel, mat_canvas, mat_leather, mat_rubber, mat_industrial_glass and mat_brass. The paired HTML legend and MATERIAL_LIBRARY.md contain authoritative IDs and ramps; generated pixels and leader lines are not palette evidence. Owner review and exact color matching remain open. Does not complete or approve the ART-02 master; not a rig source or runtime asset. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_weapon_sheet",
@@ -650,14 +679,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; character references: assets-source/characters/rivet/concepts/chr_rivet_neutral_pose_v002.png and chr_rivet_turnaround_sheet_v001.png; style reference: assets-source/style-bible/style_material_library_v001.png; full prompt at assets-source/characters/rivet/prompts/chr_rivet_weapon_sheet_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Provisional three-angle study of Rivet's crescent wrench-hammer hybrid. The grip point is marked with a brass circle. Not an approved weapon master, production asset or runtime export."
+   "notes": "Provisional three-angle study of Rivet's crescent wrench-hammer hybrid. The grip point is marked with a brass circle. Not an approved weapon master, production asset or runtime export. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_action_pose_sheet",
@@ -680,14 +712,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; concept references: Rivet neutral pose, proportion, weapon, expression and color/material concept sheets under assets-source/characters/rivet/concepts/; full prompt at assets-source/characters/rivet/prompts/chr_rivet_action_pose_sheet_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Five provisional action thumbnails in order: attack wind-up, impact, Wrench Quake special, hit reaction, victory. The special uses violet only in panel 3. These are not animation frames or timing metadata; pose/event alignment and owner review remain open. Does not complete or approve the ART-02 master; not a rig source or runtime asset."
+   "notes": "Five provisional action thumbnails in order: attack wind-up, impact, Wrench Quake special, hit reaction, victory. The special uses violet only in panel 3. These are not animation frames or timing metadata; pose/event alignment and owner review remain open. Does not complete or approve the ART-02 master; not a rig source or runtime asset. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_modular_part_sheet",
@@ -740,14 +775,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; concept references: Rivet neutral-pose, expression, turnaround and color/material studies under assets-source/characters/rivet/concepts/; full prompt at assets-source/characters/rivet/prompts/chr_rivet_portrait_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P1",
-   "notes": "Provisional square head-and-shoulders portrait exploration, intended to remain readable at small size. Owner identity review and small-size validation remain open; does not settle ART-ID-06, approve the ART-02 master or constitute a runtime icon."
+   "notes": "Provisional square head-and-shoulders portrait exploration, intended to remain readable at small size. Owner identity review and small-size validation remain open; does not settle ART-ID-06, approve the ART-02 master or constitute a runtime icon. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_selection_illustration",
@@ -770,14 +808,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; concept references: Rivet neutral-pose, proportion, action-pose, weapon and color/material studies under assets-source/characters/rivet/concepts/; full prompt at assets-source/characters/rivet/prompts/chr_rivet_selection_illustration_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P1",
-   "notes": "Provisional full-body portrait-format selection illustration with left-side negative space for future UI. Illustration only, not a screen mockup or runtime asset. Owner identity review and layout integration remain open; does not settle ART-ID-06 or approve the ART-02 master."
+   "notes": "Provisional full-body portrait-format selection illustration with left-side negative space for future UI. Illustration only, not a screen mockup or runtime asset. Owner identity review and layout integration remain open; does not settle ART-ID-06 or approve the ART-02 master. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_limb_depth_concept",
@@ -800,14 +841,17 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
    "provenance": "Built-in image_gen, 2026-11-30; concept references: Rivet turnaround and style material library; full prompt at assets-source/characters/rivet/prompts/chr_rivet_limb_depth_concept_v001.md",
    "revision": 1,
-   "status": "concept",
-   "reviewer": null,
-   "acceptanceEvidence": [],
+   "status": "approved_concept",
+   "reviewer": "Project owner",
+   "acceptanceEvidence": [
+    "Owner approved the ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06) on 2026-12-01; recorded in .kiro/specs/gearbound-production/tasks.md and docs/DEVELOPMENT_STATUS.md (session 104).",
+    "Owner confirmed image-generation tool terms for commercial use on 2026-12-01."
+   ],
    "priority": "P0",
-   "notes": "Provisional near/far limb depth exploration with a neutral gameplay-facing pose and separate arm/leg shape studies. Not an approved character master, source-ready rig sheet, production part or runtime asset. Owner review and ART-ID-06 gender decision remain open."
+   "notes": "Provisional near/far limb depth exploration with a neutral gameplay-facing pose and separate arm/leg shape studies. Not an approved character master, source-ready rig sheet, production part or runtime asset. Owner review and ART-ID-06 gender decision remain open. Owner-approved design reference (ART-02 Rivet master (Rivet is a woman, resolving ART-ID-06), 2026-12-01): approved_concept only, not a layered source, rig, runtime asset or ART-B evidence."
   },
   {
    "assetId": "chr_rivet_hair_back",

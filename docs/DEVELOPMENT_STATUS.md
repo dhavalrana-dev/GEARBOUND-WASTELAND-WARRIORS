@@ -9,7 +9,7 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phases02-04-completion`. Phase progress is 62/126 overall: Phase 02 12/13, Phase 03 10/12, Phase 04 7/12. Phase 05 remains gated by ART-B approval and a first physical-device reading (Phase 04 task 4.12); no production art has started. Phase 08.4/8.5 remain partial pending runtime verification.
+- **Current checkout:** `codex/phase04-owner-approvals`. Phase 04 is 10/12 after the owner approved ART-01, ART-02 and the material sheet (session 104). Phase 05 remains gated by ART-B approval and a first physical-device reading (Phase 04 task 4.12); no production art has started. Phase 08.4/8.5 remain partial pending runtime verification.
 
 ### 2026-12-01 session 100 (Phase 02 completion and Phase 04 decisions)
 - Added a partial-port Drive Coupler, clockwise quarter-turn control for selected gears, undo support, and explicit inactive-state/conflict recovery feedback. The cross-engine workshop fixture now records rotation and network state; it demonstrates the coupler changing from unpowered to powered after rotation and reverting on undo. Flutter's UI test exercises placement and rotation.
@@ -31,6 +31,12 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - Added `material_library_review_v003.html`, which presents all 15 canonical material ramps using values copied from `docs/MATERIAL_LIBRARY.md`, alongside the existing v002 painting candidate. Added `assets-source/gears/gear_master_review_v001.html`, an editable SVG study for the five starter gear IDs across tiers 1–3 and selectable state overlays.
 - These HTML/vector files are review aids only. Material, character and gear assets remain unapproved concepts; no manifest state or task checkbox was advanced. ART-B remains incomplete pending all 14 scene elements, portrait/landscape in-engine review, owner sign-off and a physical-device reading.
 - Corrected the Phase 04 review hub links to the existing Flutter benchmark screen and validation guide. Phase 04 remains **7/12**; Phase 05 remains gated by task 4.12.
+
+### 2026-12-01 session 104 (Phase 04 owner approvals: 4.3, 4.4, 4.10)
+- The owner approved the ART-01 package, the ART-02 Rivet master and the material sheet, chose material sheet **v002** over v001, decided **Rivet is a woman** (ART-ID-06 resolved), and confirmed that the image tool's terms permit commercial use of the generated concepts.
+- Moved 15 manifest records to `approved_concept` with reviewer, acceptance evidence and updated license: `style_reference_board`, `style_mood_board`, `style_portrait_composition`, `style_landscape_composition`, `style_material_library_v002` and the ten `chr_rivet_*` sheets. `style_material_library` (v001) stays `concept`. Manifest: 278 planned, 52 concept, 15 approved_concept; nothing is production-`approved`.
+- Updated `ART_DIRECTION.md`, `CHARACTER_DESIGN.md`, `MATERIAL_LIBRARY.md` and `ASSET_INVENTORY.md`. Ticked 4.3, 4.4 and 4.10; Phase 04 is now 10/12.
+- Not approved: 4.11 (layered starter-gear masters do not exist yet) and 4.12 (ART-B: the 14-element scene is 0/14 and no physical-device reading exists). Phase 05 stays gated by 4.12. The HTML review pages predate this decision and still show their pre-approval checklists.
 
 ### 2026-12-01 session 103 (Phase 04.12 ART-B inventory UI, partial)
 - Replaced the ART-B panel's generic all-OPEN list with expandable evidence cards for the same 14 benchmark elements. Each card separates existing concept/live-prototype evidence from its ART-B exit requirement; the ART-B accepted count remains 0/14.
