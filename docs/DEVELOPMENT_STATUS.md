@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-scrap-pile-a`, direct from `main` after PR #71 merged. Session 77 adds a Copperwash scrap-pile concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-rock-a`, direct from `main` after PR #77 merged. Session 82 adds a low Copperwash sandstone boulder concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 82 (Phase 04 Copperwash Rock A)
+- Generated and visually inspected a low, broad layered ochre sandstone boulder with iron-red seams and restrained teal mineral staining.
+- Registered `env_copperwash_prop_rock_a` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum and nontransparent pixels touch the canvas edge; alpha cleanup, optimized dimensions, gameplay-scale readability and in-engine placement remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #PENDING](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/PENDING) against `main`. Content commit: `PENDING` (`art: add Copperwash Rock A concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 81 (Phase 04 Copperwash water tank)
 - Generated and visually inspected a squat vertical water tank with domed top, patched riveted body, ladder and capped side valve.
