@@ -324,6 +324,18 @@ namespace Gearbound.Workshop
             return WorkshopAction.Ok;
         }
 
+        /// <summary>Rotates the selected gear one quarter-turn clockwise. The edit can be undone.</summary>
+        public WorkshopAction RotateSelectedClockwise()
+        {
+            if (Locked) return WorkshopAction.Locked;
+            var cell = Selected;
+            var node = cell.HasValue ? Board.At(cell.Value.X, cell.Value.Y) : null;
+            if (node == null) return WorkshopAction.NothingSelected;
+            PushUndo();
+            node.RotateClockwise();
+            return WorkshopAction.Ok;
+        }
+
         /// <summary>Called when the wave starts; returns any unplaced purchase as scrap.</summary>
         public void Lock()
         {

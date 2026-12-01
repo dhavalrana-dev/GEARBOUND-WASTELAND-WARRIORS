@@ -77,6 +77,17 @@ void main() {
     expect(board.at(2, 2)?.definitionId, 'drive.coupler');
     expect(
       game.session.network.nodes[board.at(2, 2)!.id]?.state,
+      NetworkState.unpowered,
+    );
+
+    // Its north/south ports miss the adjacent starter press until rotated.
+    game.onCellTap!(2, 2);
+    await tester.pump();
+    expect(find.text('ROTATE 90°'), findsOneWidget);
+    await tester.tap(find.text('ROTATE 90°'));
+    await tester.pump();
+    expect(
+      game.session.network.nodes[board.at(2, 2)!.id]?.state,
       NetworkState.powered,
     );
 

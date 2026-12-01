@@ -28,7 +28,7 @@ const campaignLevels = <CampaignLevel>[
   CampaignLevel(
     id: 'copperwash-05',
     chapter: 'COPPERWASH PASS',
-    name: 'Scrapjaw',
+    name: 'Scrapmaw',
   ),
   CampaignLevel(
     id: 'ironwood-01',

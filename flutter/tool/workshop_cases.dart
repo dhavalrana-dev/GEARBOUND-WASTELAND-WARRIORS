@@ -24,7 +24,7 @@ const fixturePath = '../shared/test-fixtures/workshop_cases.json';
 
 /// Scripts. Ops: buy(slot), buyId(id: first slot offering it, else slot -1),
 /// tap(x,y), drop(from,to), sell, undo, cancel, reroll, lock,
-/// intermission(wave,reward), preview(x,y[,from]), hold(slot), checkpoint
+/// intermission(wave,reward), preview(x,y[,from]), hold(slot), rotate, checkpoint
 /// (save with toJson, then continue on a controller restored from that JSON;
 /// the step records the saved JSON so Unity can restore Dart's checkpoint).
 final scripts = <Map<String, Object?>>[
@@ -189,6 +189,20 @@ final scripts = <Map<String, Object?>>[
     ],
   },
   {
+    'id': 'partial-port-rotation',
+    'require': ['ok'],
+    'firstOpOk': true,
+    'ops': [
+      {'op': 'buyId', 'id': 'drive.coupler'},
+      {'op': 'tap', 'x': 2, 'y': 2},
+      {'op': 'tap', 'x': 2, 'y': 2},
+      {'op': 'rotate'},
+      {'op': 'undo'},
+      {'op': 'tap', 'x': 2, 'y': 2},
+      {'op': 'rotate'},
+    ],
+  },
+  {
     'id': 'turret-lanes-and-sale',
     'require': ['ok'],
     'firstOpOk': true,
@@ -220,13 +234,14 @@ final scripts = <Map<String, Object?>>[
   },
 ];
 
-String _node(GearNode n) =>
+String _node(GearNode n, String state) =>
     '${n.id}|${n.definitionId}|t${n.tier}|${n.x},${n.y}|'
-    'lane${n.targetLane}|${n.baseIntervalTicks}';
+    'lane${n.targetLane}|${n.baseIntervalTicks}|r${n.rotationQuarterTurns}|$state';
 
 Map<String, Object?> _snapshot(WorkshopController w, String result) {
   final nodes = w.board.nodes.toList()
     ..sort((a, b) => a.y != b.y ? a.y - b.y : a.x - b.x);
+  final network = GearNetwork.rebuild(w.board);
   final sel = w.selected;
   return {
     'result': result,
@@ -237,7 +252,9 @@ Map<String, Object?> _snapshot(WorkshopController w, String result) {
     'held': w.held,
     'rerollsTaken': w.rerollsTaken,
     'locked': w.locked,
-    'board': [for (final n in nodes) _node(n)],
+    'board': [
+      for (final n in nodes) _node(n, network.nodes[n.id]?.state.name ?? 'unknown'),
+    ],
   };
 }
 
@@ -276,6 +293,8 @@ List<Map<String, Object?>> run(
         result = w.buy(w.offers.indexOf(op['id'] as String)).name;
       case 'tap':
         result = w.tapCell(op['x'] as int, op['y'] as int).name;
+      case 'rotate':
+        result = w.rotateSelectedClockwise().name;
       case 'drop':
         result = w.drop(cell(op['from']), cell(op['to'])).name;
       case 'sell':
@@ -355,8 +374,8 @@ Map<String, Object?> build() {
         'after ops[i-1]. held[i] is true while offer slot i is held. A checkpoint '
         'step also holds the saved WorkshopController JSON (ledger times use '
         'the fixed clock 2026-01-01T00:00:00.000Z). Board '
-        'entries: id|definition|tier|x,y|lane|interval, sorted by row then '
-        'column.',
+        'entries: id|definition|tier|x,y|lane|interval|quarterTurns|networkState, '
+        'sorted by row then column.',
     'mixSeed32': [
       for (final s in [0, 1, 2, 42, 0x7FFFFFFF, 0xFFFFFFFF])
         {'seed': s, 'mixed': mixSeed32(s)},

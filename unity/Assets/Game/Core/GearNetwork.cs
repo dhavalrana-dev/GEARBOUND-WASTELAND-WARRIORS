@@ -54,6 +54,8 @@ namespace Gearbound.Core
             var local = (Direction)(((int)worldDirection - RotationQuarterTurns + 4) % 4);
             return LocalPorts.Contains(local);
         }
+
+        public void RotateClockwise() => RotationQuarterTurns = (RotationQuarterTurns + 1) % 4;
     }
 
     public sealed class GearBoard

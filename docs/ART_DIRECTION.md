@@ -7,7 +7,7 @@
 
 > **Repository reconciliation** (2026-11-27, still current):
 > - Runtime IDs come from shared JSON.
-> - The Copperwash boss *node* is named "Scrapjaw" (`copperwash-05`), but the boss *enemy* is `boss.scrapmaw` ("Scrapmaw"); this is open as ART-ID-01 and GB-047.
+> - Resolved 2026-12-01: the Copperwash boss display name is **Scrapmaw**, matching `boss.scrapmaw`; campaign node `copperwash-05` uses the same display name. IDs are unchanged.
 > - There is no ranged friendly unit in the data. Friendly infantry comes from the `unit.rivetguard` gear.
 > - The prototype colors live in `flutter/lib/design_system/tokens.dart`.
 
