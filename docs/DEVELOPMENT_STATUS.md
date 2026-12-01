@@ -791,3 +791,7 @@ Phase 04 art revision: victory v002 follows the selected Rivet mood-board refere
 - Fixed the VFX asset-name interpolation caught by direct Dart analysis. `dart format` and full Flutter analysis pass. The Android debug APK builds successfully, installs on `sdk_gphone16k_x86_64`, and runs the isolated live Copperwash mission without a captured Flutter asset-load error.
 - Portrait capture at tick 76 and a landscape live capture at tick 29 show the Rivet sprite over the Copperwash battlefield with the adaptive HUD. The emulator's native profile is 1344×2992 at 480 dpi; landscape used a 2992×1344 display override. The brief VFX events have not yet been individually caught in a frame capture.
 - The connected device is an x86_64 emulator, not a physical ARM64 phone. No phone performance measurement was taken; task 4.12 remains open and Phase 04 remains 11/12 (66/126 overall).
+
+### 2026-12-01 ART-B combat feedback capture
+- Captured `docs/evidence/phase04/artb-combat-crit-feedback-emulator.png` from the live Copperwash mission on the Android 17 x86_64 emulator (Wave 1, tick 62). It visibly records the transient `CRIT ×2` combat-feedback callout alongside active actors and the live HUD. This is emulator review evidence only; it is not a physical-device performance reading or ART-B approval.
+- A physical ARM64 handset remains unavailable. Task 4.12 remains open; Phase 04 remains 11/12.
