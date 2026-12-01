@@ -1,0 +1,9 @@
+# Copperwash gameplay-ground concept prompt
+
+**Generated:** 2026-12-01 with the built-in image_gen tool.  
+**Purpose:** exploratory three-lane gameplay-ground study for Copperwash; not a projection-approved layer, editable source master or approved environment art.  
+**Input images:** project-owned material-library, Copperwash sky/haze and mid-background concepts for palette and material reference.
+
+```text
+Create an original transparent Copperwash GAMEPLAY-GROUND layer concept for GEARBOUND: Wasteland Warriors. Elevated fixed side-view battlefield, with the fortress side on the LEFT and enemy side on the RIGHT. Wide 16:9 canvas. Show exactly three distinct horizontal ground strips running left-to-right across the battlefield. They are depth lanes: the FAR lane sits highest and is visibly narrower/smaller, the middle lane is medium, and the NEAR lane sits lowest and is slightly wider/larger. Use a subtle perspective trapezoid and approximately 0.84 / 0.92 / 1.00 relative visual scale, without adding labels or numbers. The strips are quiet, low-saturation dusty concrete and hard-packed sand with sparse directional wear, soft tire scuffs and a few painted guide stones at the boundaries; avoid bold painted lines. Leave clear empty staging pads at far left and right ends for separate fortress and enemy-gate art; do not draw the fortress or gate. Keep actor paths uncluttered and the top/side unused canvas transparent so other environment layers can composite behind. Tactile Industrial Comic 2.5D, hand-painted ground planes, restrained warm pass-dust light, modest contrast, readable three-lane hierarchy. No characters, gears, props, buildings, rocks, debris piles, shadows of actors, text, UI, logos, borders, watermark. Flattened transparent PNG concept only, not an editable PSD, projection-approved asset or production art.
+```
