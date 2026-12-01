@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-rock-b`, direct from `main` after PR #78 merged. Session 83 adds an upright split-crown Copperwash sandstone spire concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-signpost`, direct from `main` after PR #79 merged. Session 84 adds a Copperwash signpost concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 84 (Phase 04 Copperwash signpost)
+- Generated and visually inspected a rusted iron roadside signpost with three blank directional plates and a cracked stone footing.
+- Registered `env_copperwash_prop_signpost` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum and nontransparent pixels touch the left and bottom canvas edges; alpha cleanup, optimized dimensions, gameplay-scale readability and in-engine placement remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #80](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/80) against `main`. Content commit: `30d5f70` (`art: add Copperwash signpost concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 83 (Phase 04 Copperwash Rock B)
 - Generated and visually inspected an upright split-crown sandstone spire with a smaller shoulder rock, rust-red strata and restrained teal mineral staining.
