@@ -42,6 +42,11 @@ Generated provisional composition v001: `assets-source/style-bible/concepts/styl
 
 Generated provisional composition v001: `assets-source/style-bible/concepts/style_landscape_composition_v001.png`. Executed prompt and provenance: `assets-source/style-bible/prompts/style_landscape_composition_v001.md`. It remains a concept pending layout/visual review and ART-B.
 
+**Rivetguard concept (`chr_rivetguard_concept`):**
+> A compact, friendly Wayfarer melee infantry unit, 4–4.5 heads tall, with a round riveted closed-face helmet and one teal status lamp, painted-steel armor, canvas harness, leather straps, reinforced boots and a shield-pack. Show right-facing three-quarter, front and side views on one height line, plus a small black silhouette. Keep a friendly repair-crew identity and a low-held short mechanical baton; no ranged weapons. Tactile Industrial Comic 2.5D, strong ink contours, two- or three-tone cool-shadow cel shading, warm upper-left light and restrained edge wear. No labels or pseudo-text.
+
+Generated first study v001: `assets-source/characters/rivetguard/chr_rivetguard_concept_v001.png`. Exact executed prompt: `assets-source/characters/rivetguard/prompts/chr_rivetguard_concept_v001.md`; offline review: `assets-source/characters/rivetguard/concept_review_v001.html`. Concept only; owner, palette, near/far limb, material, animation and in-engine checks remain open.
+
 ## 3. ART-02: Rivet master
 
 **Turnaround:**

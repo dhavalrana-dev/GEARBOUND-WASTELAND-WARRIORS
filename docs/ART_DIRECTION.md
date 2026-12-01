@@ -122,7 +122,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 | 7 | Approve mechanical gear artwork | ART-04 (benchmark part) | 04 | Five Tier 1 starter-gear icon concepts created; layered masters, owner review and ART-B validation remain |
 | 8 | Approve the Copperwash environment | ART-04 (benchmark part) | 04 | **Composition concept study created**; seven production layers, owner review and ART-B remain open |
 | 9 | Approve portrait and landscape gameplay compositions | ART-01, then ART-B | 04 | **Provisional portrait and landscape mockups created**; owner review, final UI art and ART-B remain open |
-| 10 | Produce the detailed asset inventory | — | 04 | **342 records: 279 planned, 63 concepts**; refine after ART-B |
+| 10 | Produce the detailed asset inventory | — | 04 | **342 records: 278 planned, 64 concepts**; refine after ART-B |
 | 11 | Produce individual production assets | ART-03/04/05 | 05 | Blocked on ART-B |
 | 12 | Assemble character skeletons | ART-03 | 05 | Blocked |
 | 13 | Create animation sets | ART-03 | 05 | Blocked |
@@ -164,7 +164,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 - Engine-specific exports are produced separately where needed: atlas formats, compression, the Unity import settings.
 
 **Shared metadata:** `shared/art/`.
-- `asset_manifest.json` exists (schema enforced, 342 records: 279 planned and 63 concepts as of 2026-12-01).
+- `asset_manifest.json` exists (schema enforced, 342 records: 278 planned and 64 concepts as of 2026-12-01).
 - `projection.json`, `character_rigs.json`, `animation_catalog.json`, `environment_layers.json`, `atlases.json` and `ui_tokens.json` are planned (`RENDERING_ARCHITECTURE.md` §2).
 
 **Naming:**
