@@ -10075,6 +10075,36 @@
    "acceptanceEvidence": [],
    "priority": "P0",
    "notes": "Near/far overlap discussion aid for a future 2.5D rig. The oblique view repeats arm callouts and numbered overlap studies are illustrative only; label and layer order need correction/validation in an editable master. Not approved, production-ready, or ART-B evidence."
+  },
+  {
+   "assetId": "chr_rivetguard_action_pose_concept",
+   "category": "character_concept",
+   "logicalOwnerId": "unit.rivetguard",
+   "sourcePath": "assets-source/characters/rivetguard/chr_rivetguard_action_poses_v001.png",
+   "runtimePaths": [],
+   "sourceWidth": 1536,
+   "sourceHeight": 1024,
+   "runtimeWidth": null,
+   "runtimeHeight": null,
+   "pivotX": null,
+   "pivotY": null,
+   "trimOffset": null,
+   "originalCanvasSize": [
+    1536,
+    1024
+   ],
+   "atlasGroup": null,
+   "colorSpace": "sRGB",
+   "animationReference": null,
+   "drawOrder": null,
+   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
+   "provenance": "Built-in image_gen, 2026-12-01; reference: chr_rivetguard_concept_v001.png; full prompt at assets-source/characters/rivetguard/prompts/chr_rivetguard_action_poses_v001.md",
+   "revision": 1,
+   "status": "concept",
+   "reviewer": null,
+   "acceptanceEvidence": [],
+   "priority": "P0",
+   "notes": "Three-pose melee action exploration (anticipate, swing, recover). Timing, pivots, hit timing, gameplay range and rig are not validated. Not approved, production-ready, or ART-B evidence."
   }
  ]
 }

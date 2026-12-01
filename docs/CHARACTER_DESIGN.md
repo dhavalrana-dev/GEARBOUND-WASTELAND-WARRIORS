@@ -1,6 +1,6 @@
 # Character design
 
-**Version:** 2.1 (2026-12-01). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, near/far limb depth, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration concepts exist for Rivet; a first three-view Rivetguard concept and provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw concepts also exist. All remain unapproved. Rivet's identity is **established and preserved**: its studies do not complete the master or resolve the open gender decision.
+**Version:** 2.1 (2026-12-01). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, near/far limb depth, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration concepts exist for Rivet; a first three-view Rivetguard concept plus limb-depth and melee action-pose studies, and provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw concepts also exist. All remain unapproved. Rivet's identity is **established and preserved**: its studies do not complete the master or resolve the open gender decision.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `MATERIAL_LIBRARY.md`, `shared/enemies/enemies.json`.
 
 ## 1. Design language
