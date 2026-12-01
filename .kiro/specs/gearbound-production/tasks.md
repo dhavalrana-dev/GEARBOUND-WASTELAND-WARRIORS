@@ -91,7 +91,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
   - [x] 2.12 Opening-shop edge case decision: 1 of 500 seeds (GB-050)
     - Decision (session 100): do not add a second-press guarantee. The independent reference-rule audit found infantry in 416/500 openings and an affordable second press in 499/500 after rerolls (above the 400/495 guards). Seed 198 is the single exception: its three affordable rerolls show no infantry; the starter press remains available, so keep the shop's existing offer variety rather than force another press.
   - [ ] 2.13 Touch check on a device
-    - Android emulator available since session 18; a physical phone is still needed for real touch
+    - Partial emulator evidence (session 101): on the Pixel_10_Pro_XL Android 17/API 37 AVD, direct taps bought an offer, placed and selected the coupler, rotated it, exercised undo, and started a wave; the app visibly responded to each action. No physical Android device was connected. Keep this unchecked until the workshop touch flow is checked on a physical phone.
   - _Requirements: 2_
 
 - [ ] 3. Phase 03 — Combat and multi-wave mission flow
