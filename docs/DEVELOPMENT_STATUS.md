@@ -22,7 +22,8 @@ Historical core verification is recorded in sessions 29–30 below: Flutter 199/
 ### 2026-12-01 session 93 (Phase 04 Rivetguard concept)
 - Audited the P0 character inventory and found `chr_rivetguard_concept` still `planned`, with no source image. Added a first three-view concept based on the written compact Wayfarer melee-infantry brief; it shows front, side and three-quarter views plus a black silhouette.
 - Updated the existing manifest record to `concept` with actual 1536×1024 dimensions, prompt provenance and an offline review page. It is not a full character master or approved art; materials, near/far limbs, attack poses, owner review and engine validation remain open.
-- Manifest now contains 342 records: 278 planned and 64 concepts. Validation pending in this session.
+- Manifest contains 342 records: 278 planned and 64 concepts. Shared-data validation, phase-progress refresh/check and `git diff --check` passed; no build, test, runtime or device check was performed for this concept sheet.
+- Published as [PR #89](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/89), stacked on PR #88; commit `2fb7df2` (`art: add Rivetguard turnaround concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 91 (Phase 04 ART-B Android build)
 - Built the debug APK successfully with `ANDROID_HOME=F:\Android\Sdk` using `flutter build apk --debug --no-pub`; output: `flutter/build/app/outputs/flutter-apk/app-debug.apk` (197,628,305 bytes).
