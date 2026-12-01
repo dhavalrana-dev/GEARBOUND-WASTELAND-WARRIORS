@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-gameplay-ground`, PR [#64](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/64) against `main`, based on `main` after PR #63 merged. Session 69 adds a Copperwash gameplay-ground concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-foreground`, [PR #65](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/65) against `main`, based on `main` after PR #64 merged. Session 70 adds a Copperwash foreground edge-frame concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 70 (Phase 04 Copperwash foreground frame)
+- Generated and visually inspected a transparent 1672×941 foreground overlay with a left support, top cable, right broken post and small lower-corner wire coil; the central battlefield stays clear.
+- Registered it at `concept` with measured dimensions, provenance and prompt. The flattened PNG is exploratory, not the planned layered PSD or approved art; safe crop, parallax and projection are unvalidated.
+- PR #64, containing the gameplay-ground study, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
+- Published as [PR #65](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/65). Content commit: `f65f131` (`art: add Copperwash foreground concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 69 (Phase 04 Copperwash gameplay ground)
 - Generated and visually inspected a transparent 1672×941 ground-plane concept with three left-to-right lanes, quieter guide stones and far/mid/near size hierarchy; left/right staging pads are left open for separate fortress and enemy-gate art.
