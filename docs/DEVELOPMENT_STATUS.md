@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-broken-concrete-b`, direct from `main` after PR #68 merged. Session 74 adds the taller broken-concrete B prop variant; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-pipe-cluster`, direct from `main` after PR #69 merged. Session 75 adds a Copperwash pipe-cluster prop concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 75 (Phase 04 Copperwash pipe cluster)
+- Generated and visually inspected a compact cluster of three oxidized copper pipes with flanges, one elbow and a fixed valve wheel.
+- Registered `env_copperwash_prop_pipe_cluster` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #70](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/70) against `main`. Content commit: `d77365b` (`art: add Copperwash pipe cluster concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 74 (Phase 04 Copperwash broken concrete B)
 - Generated and visually inspected one upright retaining-wall fragment with a jagged top, diagonal fracture and exposed rebar, distinct from low slab A.
