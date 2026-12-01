@@ -17,6 +17,7 @@ Historical core verification is recorded in sessions 29–30 below: Flutter 199/
 - Reviewed v001 against `MATERIAL_LIBRARY.md`: its dimensional glossy treatment and dense surface detail do not clearly express the specified hard-edged cel planes. Generated v002 as a flatter, inked alternative while preserving the 15-material order and card count.
 - Registered `style_material_library_v002` as `concept` (1536×1024) with its executed prompt and v001 reference. Added a comparison review page; both concepts remain unapproved, and exact palette, licensing terms, layered source and in-engine checks remain open.
 - Manifest now contains 342 records: 279 planned and 63 concepts. Validation pending in this session.
+- Published as [PR #88](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/88) against `main`; commit `9fcc541` (`art: add flatter material library concept v002`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 91 (Phase 04 ART-B Android build)
 - Built the debug APK successfully with `ANDROID_HOME=F:\Android\Sdk` using `flutter build apk --debug --no-pub`; output: `flutter/build/app/outputs/flutter-apk/app-debug.apk` (197,628,305 bytes).
