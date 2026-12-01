@@ -25,6 +25,9 @@ flutter:
   uses-material-design: true
   # Synced from ../shared by tools/build/sync_flutter_shared.py; do not edit here.
   assets:
+    # Phase 04 review-only compositions; these are flattened concepts, not
+    # production exports or ART-B approval evidence.
+    - assets/review_only/art_benchmarks/
     - assets/shared/configs/
     - assets/shared/gears/
     - assets/shared/enemies/
