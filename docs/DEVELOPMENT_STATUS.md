@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected one low reinforced-concrete slab fragment with bent rebar and a restrained contact shadow.
 - Registered `env_copperwash_prop_broken_concrete_a` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #68](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/68) against `main`. Content commit: `PENDING` (`art: add Copperwash broken concrete concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #68](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/68) against `main`. Content commit: `08037cd` (`art: add Copperwash broken concrete concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 sessions 71–72 (Phase 04 Copperwash props)
 - PR #66 was marked merged into the stacked foreground branch, but a fresh `main` checkout after PR #65 did not contain its tower files. This direct-mainline change restores the tower concept alongside the next prop study.
