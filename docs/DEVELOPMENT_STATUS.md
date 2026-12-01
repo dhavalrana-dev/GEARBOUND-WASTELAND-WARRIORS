@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected an isolated transparent 1254×1254 collapsed scrap-tower prop concept with a leaning riveted copper structure, broken braces and fractured footing. The generator exceeded the planned 1024 px source maximum.
 - Registered `env_copperwash_prop_rusted_tower` at `concept` with measured dimensions, provenance and prompt. The source needs optimization; scale, contact shadow and in-engine placement are unvalidated. This is not approved production art.
 - PR #65 remains open; this change is stacked on its foreground branch. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #66](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/66), targeting PR #65. Content commit: `PENDING` (`art: add Copperwash rusted tower concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #66](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/66), targeting PR #65. Content commit: `a5efa31` (`art: add Copperwash rusted tower concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 70 (Phase 04 Copperwash foreground frame)
 - Generated and visually inspected a transparent 1672×941 foreground overlay with a left support, top cable, right broken post and small lower-corner wire coil; the central battlefield stays clear.
