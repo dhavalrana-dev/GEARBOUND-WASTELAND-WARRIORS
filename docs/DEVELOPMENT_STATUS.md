@@ -17,6 +17,7 @@ Historical core verification is recorded in sessions 29–30 below: Flutter 199/
 - Built the debug APK successfully with `ANDROID_HOME=F:\Android\Sdk` using `flutter build apk --debug --no-pub`; output: `flutter/build/app/outputs/flutter-apk/app-debug.apk` (197,628,305 bytes).
 - Started the existing `Pixel_10_Pro_XL` AVD. The ADB server started, but the emulator reported `authorizing`; no app install, launch, screenshot or performance/device reading was performed.
 - Phase 04 task 4.12 remains unchecked. The APK compile does not validate ART-B or its visual gate.
+- Published as [PR #87](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/87) against `main`; commit `fe466ac` (`docs: record ART-B Android build and emulator state`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 90 (Phase 04 live gameplay review route)
 - Connected the debug ART-B review screen to the existing Flutter `WorkshopScreen`, loading shared mission data and using a fresh `CampaignProgress` with no-op save/checkpoint callbacks. The playable mission preview cannot write to the player's campaign save.
