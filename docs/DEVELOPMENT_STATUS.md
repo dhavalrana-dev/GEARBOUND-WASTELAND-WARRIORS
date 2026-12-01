@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-foreground`, [PR #65](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/65) against `main`, based on `main` after PR #64 merged. Session 70 adds a Copperwash foreground edge-frame concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-abandoned-workshop`, direct from `main` after PR #65 merged. Session 72 adds an abandoned-workshop concept and restores the rusted-tower asset absent from the mainline snapshot; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 sessions 71–72 (Phase 04 Copperwash props)
+- PR #66 was marked merged into the stacked foreground branch, but a fresh `main` checkout after PR #65 did not contain its tower files. This direct-mainline change restores the tower concept alongside the next prop study.
+- Added measured, transparent 1254×1254 concepts for the collapsed rusted tower and abandoned static mining workshop. Both exceed the planned 1024 px prop-source maximum; they remain flattened concepts pending optimized sources and scale/contact-shadow/in-engine validation.
+- Updated the manifest to 341 records (295 planned, 46 concepts) and reconciled Phase 04, environment and ART-B review documentation. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #67](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/67) against `main`. Content commit: `57dc762` (`art: add Copperwash landmark prop concepts`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 70 (Phase 04 Copperwash foreground frame)
 - Generated and visually inspected a transparent 1672×941 foreground overlay with a left support, top cable, right broken post and small lower-corner wire coil; the central battlefield stays clear.
