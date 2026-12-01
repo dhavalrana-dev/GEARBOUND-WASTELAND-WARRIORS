@@ -229,6 +229,7 @@ namespace Gearbound.Baseline
                 case "buy": return Camel(w.Buy(SharedJson.Int(op, "slot")).ToString());
                 case "buyId": return Camel(w.Buy(Array.IndexOf(w.Offers, (string)op["id"])).ToString());
                 case "tap": return Camel(w.TapCell(SharedJson.Int(op, "x"), SharedJson.Int(op, "y")).ToString());
+                case "rotate": return Camel(w.RotateSelectedClockwise().ToString());
                 case "drop": return Camel(w.Drop(Cell(op["from"]), Cell(op["to"])).ToString());
                 case "sell": return Camel(w.SellSelected().ToString());
                 case "undo": return Camel(w.Undo().ToString());

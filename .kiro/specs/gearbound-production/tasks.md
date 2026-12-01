@@ -13,7 +13,7 @@ After changing any box, update the progress table and run `python -I tools/build
 |---|---|---|---|
 | 00 | Repository and simulation foundation | 10/10 | 100% |
 | 01 | Toolchain and build readiness | 7/9 | 77% |
-| 02 | Complete mechanical workshop | 11/13 | 84% |
+| 02 | Complete mechanical workshop | 12/13 | 92% |
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
 | 04 | Visual preproduction | 7/12 | 58% |
 | 05 | Production vertical slice | 0/9 | 0% |
@@ -30,10 +30,10 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **61/126** | **48%** |
+| **All** | | **62/126** | **49%** |
 <!-- progress:end -->
 
-Last verified 2026-12-01 session 100: Flutter 199/199, Dart analysis clean; shared data, reference fixtures, asset sync, Dart workshop cases, combat traces and phase-progress checks passed. The fresh Unity test attempt was blocked by the Licensing Client; overall progress: 61/126 tasks.
+Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtures pass; VM and AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. Overall progress: 62/126 tasks.
 
 ## Tasks
 
@@ -84,8 +84,8 @@ Last verified 2026-12-01 session 100: Flutter 199/199, Dart analysis clean; shar
     - Evidence: Flutter workshop UI tests verify tier/rate and lane labels in portrait and landscape board layouts; full suite 183/183 (session 19)
   - [x] 2.9 Offer locking UI (GB-065)
     - Evidence: hold/release toggle on each shop card (lock icon + HOLD/HELD label, tooltip); held offers survive rerolls and the next wave's shop, clear when bought, and a reroll with every slot held is refused without charge (`allHeld`). Same rule in Dart and C#; new `offer-holds` case in `workshop_cases.json` replayed by both; checkpoints carry `held` and older ones restore with none. Flutter 187/187, Unity EditMode 61/61, baseline 52 checks on VM and AOT (session 23). Not checked on a device
-  - [ ] 2.10 Rotation and a conflict explanation
-    - Implementation/evidence (session 100): `drive.coupler` now has north/south-only ports; Flutter has a selected-gear clockwise quarter-turn control with undo, and the shared `partial-port-rotation` case records quarter-turn and network state, demonstrating unpowered before rotation, powered afterward and restoration by undo. The Flutter UI test and Dart workshop fixture pass; selection feedback explains inactive unpowered, jammed and multi-core-conflicted components. Unity controller and fixture runner are updated, but fresh Unity verification remains open because the Licensing Client refused its connection; the previous 72/72 result predates this fixture.
+  - [x] 2.10 Rotation and a conflict explanation
+    - Evidence (session 101): `drive.coupler` has north/south-only ports; Flutter provides selected-gear clockwise rotation and undo, while selection feedback explains inactive unpowered, jammed and multi-core-conflicted components. The shared `partial-port-rotation` fixture records board/network state before rotation, after rotation and after undo. Fresh Unity EditMode replay passed 72/72, including all 8 workshop cases and the device baseline; Flutter fixture/UI verification is recorded in session 100. Pixel_10_Pro_XL emulator touch exercise placed the coupler, rotated it to powered, and undid the placement; captures are local under `artifacts/`.
   - [x] 2.11 Port workshop checkpoint save and restore to Unity (GB-066)
     - Evidence: C# `WorkshopController.ToJson`/`Restore` and `Wallet.ToJson`/`FromJson` use the Flutter JSON format; new `checkpoint-resume` case in `workshop_cases.json` stores Dart's checkpoint JSON at 3 steps, C# must produce structurally equal JSON and then resume from Dart's copy for the rest of the script. Unity EditMode 63/63, Flutter 187/187, baseline 53 checks on VM and AOT (session 24). The board and battle-session parts of `MissionSnapshot` stay Flutter-only until the Unity client (GB-046)
   - [x] 2.12 Opening-shop edge case decision: 1 of 500 seeds (GB-050)

@@ -21,7 +21,7 @@ namespace Gearbound.Tests
             var result = DeviceBaseline.Run(Read);
             Assert.IsEmpty(result.Failures, result.Summary);
             Assert.AreEqual(9, result.CombatTraces);
-            Assert.AreEqual(7, result.WorkshopCases);
+            Assert.AreEqual(8, result.WorkshopCases);
             TestContext.WriteLine(result.Summary);
         }
 
