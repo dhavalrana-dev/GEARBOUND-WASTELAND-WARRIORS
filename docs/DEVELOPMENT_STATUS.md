@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a squat vertical water tank with domed top, patched riveted body, ladder and capped side valve.
 - Registered `env_copperwash_prop_water_tank` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #76](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/76) against `main`. Content commit: `PENDING` (`art: add Copperwash water tank concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #76](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/76) against `main`. Content commit: `f2c32cf` (`art: add Copperwash water tank concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 80 (Phase 04 Copperwash old crane)
 - Generated and visually inspected a compact static ore-hoist crane with a rusted A-frame, short boom, pulley, slack cable, empty hook and fixed winch.
