@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_track_background, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon and ui_event_scrapstorm_state_locked_expired are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_track_background, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon and ui_event_scrapstorm_state_locked_expired are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -5220,31 +5220,31 @@
    "assetId": "env_copperwash_foreground",
    "category": "environment_layer",
    "logicalOwnerId": "region.copperwash",
-   "sourcePath": "assets-source/environments/copperwash/env_copperwash_foreground_v001.psd",
+   "sourcePath": "assets-source/environments/copperwash/concepts/env_copperwash_foreground_v001.png",
    "runtimePaths": [],
-   "sourceWidth": 3840,
-   "sourceHeight": 2160,
+   "sourceWidth": 1672,
+   "sourceHeight": 941,
    "runtimeWidth": null,
    "runtimeHeight": null,
    "pivotX": null,
    "pivotY": null,
    "trimOffset": null,
    "originalCanvasSize": [
-    3840,
-    2160
+    1672,
+    941
    ],
    "atlasGroup": null,
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": 6,
    "license": "pending",
-   "provenance": "none",
-   "revision": 0,
-   "status": "planned",
+   "provenance": "Built-in image_gen, 2026-12-01; style references: project material library and Copperwash near-background/gameplay-ground concepts; full prompt at assets-source/environments/copperwash/prompts/env_copperwash_foreground_v001.md",
+   "revision": 1,
+   "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "Region has no shared data ID; route nodes copperwash-01..05 use it."
+   "notes": "Exploratory transparent foreground frame with edge-only support posts, top cable and a small lower-right wire coil; central battlefield remains unobscured. Flattened PNG, not the planned layered PSD or approved foreground art; crop, parallax and projection need validation, and owner review/ART-B remain open."
   },
   {
    "assetId": "env_copperwash_visual_concept",
