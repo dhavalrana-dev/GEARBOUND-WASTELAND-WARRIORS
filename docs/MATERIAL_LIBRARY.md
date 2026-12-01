@@ -1,6 +1,6 @@
 # Material library
 
-**Version:** 1.1 (2026-11-30). **Status:** the owner approved the overall visual direction on 2026-11-30. The palette ramps and the new material-sheet image remain concept evidence pending asset-specific visual, technical and in-engine review; the image is not approved or production-ready (manifest `style_material_library`, `concept`).
+**Version:** 1.2 (2026-12-01). **Status:** the owner approved the overall visual direction on 2026-11-30. The palette ramps and both material-sheet concepts remain pending asset-specific visual, technical and in-engine review; neither image is approved or production-ready (manifest `style_material_library` and `style_material_library_v002`, both `concept`).
 **Related:** `VISUAL_STYLE_BIBLE.md` (tokens, lighting, shading), `ENVIRONMENT_PRODUCTION.md`, `ASSET_GENERATION_PROMPTS.md`.
 
 ## 1. How a material is painted
@@ -59,9 +59,9 @@ Each ramp lists base, shadow and highlight hex values, plus an accent where one 
 
 ## 4. Deliverable
 
-**Painted material sheet concept:** `assets-source/style-bible/style_material_library_v001.png` (1536×1024), generated 2026-11-30. It arranges the 15 materials in five columns and three rows; each card shows a sphere, cube and gear-tooth form with a gameplay-scale thumbnail. `assets-source/style-bible/material_library_sheet_v001.html` gives the row-major material names and palette ramps.
+**Painted material sheet concepts:** `assets-source/style-bible/style_material_library_v001.png` (1536×1024, generated 2026-11-30) and `assets-source/style-bible/style_material_library_v002.png` (1536×1024, generated 2026-12-01). Both arrange the 15 materials in five columns and three rows; cards show a sphere, cube, gear-tooth form and gameplay-scale example. `assets-source/style-bible/material_library_sheet_v001.html` gives the row-major material names and palette ramps. `assets-source/style-bible/material_library_review_v002.html` presents both candidates for review.
 
-**Review packet:** `assets-source/style-bible/material_library_review_v001.html` gathers the painted sheet, exact ramp legend and open visual checks. It is a review aid only; the individual material sheet remains a `concept` until technical, visual, in-engine and owner review are complete.
+**Review packets:** `assets-source/style-bible/material_library_review_v001.html` reviews the original sheet; `assets-source/style-bible/material_library_review_v002.html` compares both candidates against the open visual checks. These are review aids only; both sheets remain at `concept` until technical, visual, in-engine and owner review are complete.
 
 This is a review concept, not the final layered PSD or the approved sheet. It still needs visual comparison against the exact ramps and wear rules, a layered source, and review in the actual benchmark scene. Image-generation terms must be confirmed before the asset can move to `approved_concept`.
 

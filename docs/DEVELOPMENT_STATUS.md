@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-artb-device-check` from updated `main`. Session 90 connects the debug ART-B review route to the live Flutter mission with isolated in-memory progression. Session 91 builds a debug APK; the emulator is awaiting ADB authorization, so app runtime and device reading remain open along with the complete 14-element scene, projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive checks and ART-B approval.
+- **Current checkout:** `codex/phase04-material-library-v2` from updated `main`. Session 92 adds a second material-sheet concept and comparison review. Both sheets remain concepts pending exact-ramp checks, owner approval, layered source and in-engine review; ART-02, ART-ID-06, the full ART-B scene and device reading remain open.
 
 Historical core verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines. Recent session-specific verification is recorded in the entries below.
+
+### 2026-12-01 session 92 (Phase 04 material-sheet concept v002)
+- Reviewed v001 against `MATERIAL_LIBRARY.md`: its dimensional glossy treatment and dense surface detail do not clearly express the specified hard-edged cel planes. Generated v002 as a flatter, inked alternative while preserving the 15-material order and card count.
+- Registered `style_material_library_v002` as `concept` (1536×1024) with its executed prompt and v001 reference. Added a comparison review page; both concepts remain unapproved, and exact palette, licensing terms, layered source and in-engine checks remain open.
+- Manifest now contains 342 records: 279 planned and 63 concepts. Validation pending in this session.
+- Published as [PR #88](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/88) against `main`; commit `9fcc541` (`art: add flatter material library concept v002`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 91 (Phase 04 ART-B Android build)
 - Built the debug APK successfully with `ANDROID_HOME=F:\Android\Sdk` using `flutter build apk --debug --no-pub`; output: `flutter/build/app/outputs/flutter-apk/app-debug.apk` (197,628,305 bytes).
