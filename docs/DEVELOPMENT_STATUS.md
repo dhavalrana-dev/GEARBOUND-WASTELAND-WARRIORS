@@ -26,6 +26,12 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - Phase 04 remains **7/12**. Owner approval/package completion for ART-01, ART-02 and the material sheet, starter-gear masters, and the complete in-engine ART-B benchmark plus first physical-device reading remain open (4.3, 4.4, 4.10–4.12). Phase 05 is still gated by 4.12; no production art has started.
 - Combat follow-up: the isolated first wave advanced on the emulator, then ended in defeat with Fortress 0/100, 1/3 raiders cleared and 2 alive. No boss telegraph or Spark Turret appeared, so Phase 03.12 remains open for those specific timing/feel checks. Capture: `artifacts/gearbound-emulator-wave1-later.png`.
 
+### 2026-12-01 session 102 (Phase 04 review packet and exact-ramp studies)
+- Added `assets-source/style-bible/phase04_owner_review_v001.html` to gather evidence and decisions for the five open art gates. It reflects the already-approved broad Style B direction while keeping per-asset approval separate.
+- Added `material_library_review_v003.html`, which presents all 15 canonical material ramps using values copied from `docs/MATERIAL_LIBRARY.md`, alongside the existing v002 painting candidate. Added `assets-source/gears/gear_master_review_v001.html`, an editable SVG study for the five starter gear IDs across tiers 1–3 and selectable state overlays.
+- These HTML/vector files are review aids only. Material, character and gear assets remain unapproved concepts; no manifest state or task checkbox was advanced. ART-B remains incomplete pending all 14 scene elements, portrait/landscape in-engine review, owner sign-off and a physical-device reading.
+- Corrected the Phase 04 review hub links to the existing Flutter benchmark screen and validation guide. Phase 04 remains **7/12**; Phase 05 remains gated by task 4.12.
+
 Historical core verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines. Recent session-specific verification is recorded in the entries below.
 
 ### 2026-12-01 session 99 (Phase 08 task 8.5: achievements and weekly rule sets, partial)

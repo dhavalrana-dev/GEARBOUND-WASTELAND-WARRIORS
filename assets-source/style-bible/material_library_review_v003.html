@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEARBOUND · Material Ramp Review v003</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", Arial, sans-serif; background: #171d24; color: #edf0ec; --steel:#4E7896; --brass:#C99A4E; --teal:#4FA39A; --paper:#F2E6D1; --amber:#F1C377; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 78% 0, #35414a 0, #171d24 58%); }
+    main { width: min(1440px, 100%); margin: auto; padding: 28px 20px 56px; }
+    h1 { margin: 4px 0 8px; font-size: clamp(1.8rem, 4vw, 3rem); }
+    h2 { margin: 30px 0 10px; }
+    p { color: #c1cbd0; line-height: 1.5; }
+    a { color: var(--amber); }
+    .eyebrow { color: #86c9c1; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .notice { padding: 14px 18px; border-left: 4px solid var(--amber); background: #493d2a; color: #fff0cb; line-height: 1.5; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+    .links a { padding:8px 11px; border:1px solid #65747b; border-radius:6px; text-decoration:none; }
+    figure { margin: 16px 0 22px; }
+    figure img { display:block; width:100%; height:auto; border:1px solid #526168; border-radius:8px; }
+    figcaption { margin-top:6px; color:#b9c3bf; font-size:.9rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .material { min-width:0; padding:14px; border:1px solid #48535a; border-radius:9px; background:#222a31; }
+    .material h3 { margin:0 0 10px; font-size:1rem; }
+    .samples { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    .sample { height:42px; border:1px solid #101519; border-radius:5px; }
+    .sample-label { margin-top:3px; color:#bec9cd; font-size:.72rem; }
+    .values { display:grid; grid-template-columns:1fr auto; gap:4px 10px; margin-top:10px; font: .78rem ui-monospace,Consolas,monospace; }
+    .values span:nth-child(odd) { color:#b8c2c6; }
+    .values span:nth-child(even) { text-align:right; color:#f2e6d1; }
+    .example { display:flex; align-items:center; gap:10px; margin-top:12px; padding:9px; border-radius:6px; background:#171d24; }
+    .sphere { flex:none; width:40px; height:40px; border:2px solid #111820; border-radius:50%; background:radial-gradient(circle at 30% 27%,var(--hi) 0 12%,var(--base) 14% 55%,var(--shadow) 78%); box-shadow:inset -6px -6px 0 #11182033; }
+    .mini-gear { display:grid; place-items:center; flex:none; width:40px; height:40px; clip-path:polygon(36% 0,64% 0,69% 17%,82% 9%,95% 23%,87% 36%,100% 42%,100% 61%,85% 67%,94% 80%,79% 95%,66% 85%,61% 100%,41% 100%,36% 84%,22% 93%,7% 78%,16% 65%,0 60%,0 40%,15% 34%,7% 20%,22% 6%,34% 16%); background:var(--base); border:2px solid #111820; }
+    .example span { color:#c1cbd0; font-size:.76rem; line-height:1.25; }
+    .contrast { margin-top:22px; padding:14px 16px; border:1px solid #48535a; border-radius:8px; background:#222a31; }
+    .contrast strong { color:#f2e6d1; }
+    .status { color:var(--amber); font-weight:800; }
+    footer { margin-top:28px; padding-top:14px; border-top:1px solid #48535a; color:#aeb9bd; font-size:.9rem; }
+    @media (max-width:560px) { main { padding:20px 12px 40px; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">GEARBOUND · Phase 04 · ART-01 · exact-ramp companion</div>
+    <h1>Material library review · exact palette v003</h1>
+    <p>The owner-selected Style B direction is represented by the flatter, stronger-contour concept v002. This companion shows the authoritative 15 documented ramps as exact vector swatches beside that painting candidate, so palette discussion does not depend on generated pixels.</p>
+    <p class="notice"><strong class="status">REVIEW CANDIDATE · NOT APPROVED</strong><br>The color values below are copied from <code>docs/MATERIAL_LIBRARY.md</code>. The v002 painting remains a concept; it still needs surface-by-surface ramp matching, source review, in-engine use and owner sign-off. No manifest status is changed by this page.</p>
+    <nav class="links" aria-label="Related material files">
+      <a href="style_material_library_v001.png">Painting concept v001</a>
+      <a href="style_material_library_v002.png">Style B candidate v002</a>
+      <a href="material_library_sheet_v001.html">Material names and ramp source</a>
+      <a href="../../docs/MATERIAL_LIBRARY.md">MATERIAL_LIBRARY.md</a>
+    </nav>
+  </header>
+  <section>
+    <h2>Style B painting candidate</h2>
+    <figure>
+      <img src="style_material_library_v002.png" alt="Style B material-sheet concept with 15 unlabelled material cards">
+      <figcaption>Existing concept retained for review. Its colored surfaces are not palette measurements.</figcaption>
+    </figure>
+  </section>
+  <section>
+    <h2>Exact 15-material ramps</h2>
+    <p>Each card shows shadow, base, highlight and accent in that order. “No accent” means the material has no separate accent swatch in the written specification.</p>
+    <div id="materials" class="grid" aria-live="polite"></div>
+  </section>
+  <section class="contrast">
+    <h2>Approval checks</h2>
+    <ul>
+      <li>Compare copper against rust, and brass against mechanical energy.</li>
+      <li>Check the sand and weathered-concrete bases against the actor outline at lane scale; the written minimum is 3:1.</li>
+      <li>Confirm every swatch and its signature mark survives reduction without texture noise.</li>
+      <li>Confirm the source and image tool terms before changing any generated asset beyond <code>concept</code>.</li>
+      <li>Review the candidate in the in-engine benchmark before approving the material sheet.</li>
+    </ul>
+    <p><strong>Current gate:</strong> overall style direction approved 2026-11-30; this specific sheet remains awaiting visual, technical, in-engine and owner review.</p>
+  </section>
+  <footer>Palette source: <a href="../../docs/MATERIAL_LIBRARY.md">docs/MATERIAL_LIBRARY.md</a> v1.2. Companion authored as editable HTML/CSS/SVG-free swatches; the raster paintings remain unchanged.</footer>
+</main>
+<script>
+const materials = [
+  ["mat_painted_steel","Painted steel","#4E7896","#2F4C66","#9CC0D2","#6C7A86","Machine housings, fortress armor and UI frames"],
+  ["mat_gunmetal","Gunmetal","#3F4B57","#252D36","#8A98A6",null,"Weapons, gear spokes and board frame"],
+  ["mat_brass","Brass","#C99A4E","#8A6430","#F1D894","#E6BF6A","Gear rims and reward trims"],
+  ["mat_copper","Copper","#C26A3E","#7E3F25","#F0A877","#4FA39A","Pipes and jacket trims"],
+  ["mat_rusted_machinery","Rusted machinery","#9A5A3A","#5E3426","#C98A5E","#5E7F8E","Abandoned machines and enemy scrap"],
+  ["mat_weathered_concrete","Weathered concrete","#B9AE9C","#8A8273","#E2D8C4","#9C8E78","Fortifications, ruins and ground slabs"],
+  ["mat_industrial_glass","Industrial glass","#6FA9B6","#3C6E7D","#E8F4F2","#7C8A72","Gauges, windows and lamp covers"],
+  ["mat_canvas","Canvas","#B49A6E","#7F6A48","#DCC79C","#6E5A3C","Tool belts, tents and banners"],
+  ["mat_leather","Leather","#7A4B32","#4C2C1E","#B07A54","#9A6A4A","Gloves, straps and boots"],
+  ["mat_rubber","Rubber","#3A3634","#222020","#6E6864",null,"Tires, hoses, grips and boot soles"],
+  ["mat_mechanical_energy","Mechanical energy","#F4BF4F","#D98A2B","#FFF3C4","#FFFFFF","Powered conduits, hubs and special attacks"],
+  ["mat_sand","Sand","#D8B98B","#B0916A","#F0DDB6","#9C8466","Copperwash ground and dunes"],
+  ["mat_rock","Rock","#A0785A","#6A4E3E","#CFA683","#8A644A","Cliffs, boulders and distant mesas"],
+  ["mat_vegetation","Vegetation","#6F8F4E","#44603A","#A9C46E","#A69456","Scrub, moss and trees"],
+  ["mat_water","Water","#3F8C9A","#275E6E","#BFE6E6","#E8F4F2","Puddles and flooded yard"]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelector('#materials').innerHTML = materials.map(([id,name,base,shadow,hi,accent,use]) => {
+  const accentColor = accent || '#171d24';
+  const accentValue = accent || 'none';
+  return `<article class="material" aria-labelledby="${id}">
+    <h3 id="${id}">${esc(name)} <small>· ${esc(id)}</small></h3>
+    <div class="samples" aria-label="shadow, base, highlight and accent color swatches">
+      <div><div class="sample" style="background:${shadow}"></div><div class="sample-label">Shadow</div></div>
+      <div><div class="sample" style="background:${base}"></div><div class="sample-label">Base</div></div>
+      <div><div class="sample" style="background:${hi}"></div><div class="sample-label">Highlight</div></div>
+      <div><div class="sample" style="background:${accentColor};${accent ? '' : 'background:repeating-linear-gradient(135deg,#171d24 0 6px,#465159 6px 12px)'}"></div><div class="sample-label">Accent</div></div>
+    </div>
+    <div class="values"><span>Shadow</span><span>${shadow}</span><span>Base</span><span>${base}</span><span>Highlight</span><span>${hi}</span><span>Accent</span><span>${accentValue}</span></div>
+    <div class="example"><span class="sphere" style="--base:${base};--shadow:${shadow};--hi:${hi}"></span><span class="mini-gear" style="--base:${base}"></span><span>${esc(use)}</span></div>
+  </article>`;
+}).join('');
+</script>
+</body>
+</html>
