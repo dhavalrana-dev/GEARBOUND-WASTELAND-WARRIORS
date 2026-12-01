@@ -1,6 +1,6 @@
 # Development status
 
-Updated: 2026-11-30 (Asia/Calcutta)
+Updated: 2026-12-01 (Asia/Calcutta)
 
 ## Workspace audit
 - Repository started empty; no existing game code, assets, Git metadata, or project instructions were present.
@@ -9,9 +9,15 @@ Updated: 2026-11-30 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-mid-background`, PR [#62](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/62) against `main`, based on `main` after PR #61 merged. Session 67 adds a Copperwash mid-background concept; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-near-background`, based on `main` after PR #62 merged. Session 68 adds a Copperwash near-background concept; owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 68 (Phase 04 Copperwash near-background)
+- Generated and visually inspected a transparent 1672×941 edge-frame study with ruined wall fragments and scrap piles on the margins, leaving the central and upper gameplay corridor open.
+- Registered it at `concept` with measured dimensions, provenance and prompt. It is a flattened PNG, not the planned editable PSD or approved art; `region.copperwash` remains provisional.
+- PR #62, containing the mid-background concept, merged to `main` before this session. Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded for this change; no game build, runtime or device validation was performed.
+- Published as PR #63. Content commit: to be recorded after publication, authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-11-30 session 67 (Phase 04 Copperwash mid-background)
 - Generated and visually inspected a transparent 1672×941 mid-background ruins-and-pipes study with a static pump-wheel anchor; kept the gameplay lane open and the layer subordinate to actors.
