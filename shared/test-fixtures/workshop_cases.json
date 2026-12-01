@@ -2524,7 +2524,8 @@
             "locked": false,
             "hand": "unit.rivetguard",
             "nextGearNumber": 4,
-            "nextTxn": 4
+            "nextTxn": 4,
+            "mergesThisMission": 0
           }
         },
         {
@@ -2679,7 +2680,8 @@
             "locked": true,
             "hand": null,
             "nextGearNumber": 5,
-            "nextTxn": 4
+            "nextTxn": 4,
+            "mergesThisMission": 0
           }
         },
         {
@@ -2823,7 +2825,8 @@
             "locked": false,
             "hand": null,
             "nextGearNumber": 5,
-            "nextTxn": 4
+            "nextTxn": 4,
+            "mergesThisMission": 0
           }
         },
         {
