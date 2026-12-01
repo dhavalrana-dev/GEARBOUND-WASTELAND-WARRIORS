@@ -45,7 +45,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Rivet',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence: 'Character studies exist; the accepted master and rigged clips are not in the benchmark.',
+      currentEvidence: 'Review-only idle/run/attack sprites render from hero simulation state; accepted rigged clips remain open.',
       exitEvidence: 'Approved master with in-engine idle and light attack.',
     ),
     _BenchmarkElement(
@@ -88,7 +88,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Combat VFX',
       evidenceKind: _EvidenceKind.integrationGap,
-      currentEvidence: 'The three-frame boss warning follows the live wind-up counter.',
+      currentEvidence: 'Review strips for deployment, melee hit, projectile impact and defeat are wired to live combat events; pooling and production VFX remain open.',
       exitEvidence: 'Pooled hit, deploy, impact, boss-warning and defeat effects tied to simulation events.',
     ),
     _BenchmarkElement(
