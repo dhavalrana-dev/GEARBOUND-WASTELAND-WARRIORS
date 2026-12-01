@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a low, broad layered ochre sandstone boulder with iron-red seams and restrained teal mineral staining.
 - Registered `env_copperwash_prop_rock_a` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum and nontransparent pixels touch the canvas edge; alpha cleanup, optimized dimensions, gameplay-scale readability and in-engine placement remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #PENDING](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/PENDING) against `main`. Content commit: `PENDING` (`art: add Copperwash Rock A concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #78](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/78) against `main`. Content commit: `2427294` (`art: add Copperwash Rock A concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 81 (Phase 04 Copperwash water tank)
 - Generated and visually inspected a squat vertical water tank with domed top, patched riveted body, ladder and capped side valve.
