@@ -107,7 +107,7 @@ class GearboundGame extends FlameGame {
         'projectile_impact',
         'enemy_defeat',
       ]) {
-        _reviewImages[effect] = await _art.load('fx_$effect_v001.png');
+        _reviewImages[effect] = await _art.load('fx_${effect}_v001.png');
       }
       for (final pose in ['idle', 'run', 'attack']) {
         _reviewImages['rivet_$pose'] = await _art.load('rivet/$pose.png');
