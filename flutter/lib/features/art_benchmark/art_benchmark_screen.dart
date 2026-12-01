@@ -1,8 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
+import '../../data/shared_content.dart';
 import '../../design_system/tokens.dart';
+import '../../progression/campaign_progress.dart';
+import '../workshop/workshop_screen.dart';
 
 enum _BenchmarkLayout { portrait, landscape }
 
@@ -50,6 +54,34 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkLayout.landscape => 16 / 9,
   };
 
+  Future<void> _openLiveBenchmark() async {
+    final SharedContent content;
+    try {
+      content = await SharedContent.load(rootBundle);
+    } on Object catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not load benchmark data: $error')),
+        );
+      }
+      return;
+    }
+    if (!mounted) return;
+
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => WorkshopScreen(
+          levelIndex: 0,
+          progress: CampaignProgress(),
+          content: content,
+          // ART-B playthroughs are isolated: never mutate the player's save.
+          onProgressSaved: (_) async {},
+          onCheckpoint: (_) async {},
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 820;
@@ -75,6 +107,14 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
               onLayoutChanged: (value) => setState(() => _layout = value),
               onSafeGuidesChanged: (value) =>
                   setState(() => _showSafeGuides = value),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: OutlinedButton.icon(
+                onPressed: _openLiveBenchmark,
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: const Text('OPEN LIVE MISSION · ISOLATED SAVE'),
+              ),
             ),
             Expanded(
               child: wide
@@ -212,9 +252,9 @@ class _ConceptNotice extends StatelessWidget {
       borderRadius: BorderRadius.circular(10),
     ),
     child: const Text(
-      'Review scaffold only. The preview is a flattened concept image; live '
-      'layer integration, gameplay states, technical validation and device '
-      'reading are still open.',
+      'The concept preview is flattened. Open the live mission to inspect the '
+      'current Flutter simulation in either orientation; approved artwork, '
+      'layer integration, technical review and device reading remain open.',
       style: TextStyle(color: Color(0xFFFFF0CB), fontSize: 12),
     ),
   );
