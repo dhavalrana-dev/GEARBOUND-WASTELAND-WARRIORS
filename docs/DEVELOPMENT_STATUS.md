@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected a sparse, low fan of corrugated-metal fragments, small concrete chips and one bent bracket, distinct from scrap-pile mounds.
 - Registered `env_copperwash_prop_foreground_debris_a` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum and nontransparent pixels touch the left canvas edge; alpha cleanup, optimized dimensions, gameplay-scale readability and in-engine placement remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #PENDING](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/PENDING) against `main`. Content commit: `PENDING` (`art: add Copperwash foreground debris A concept`), authored with `dhaval.rana@hotmail.com`. This PR also brings the generator-husk and fence-segment concepts into `main`.
+- Published as [PR #84](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/84) against `main`. Content commit: `33ff749` (`art: add Copperwash foreground debris A concept`), authored with `dhaval.rana@hotmail.com`. This PR also brings the generator-husk and fence-segment concepts into `main`.
 
 ### 2026-12-01 session 87 (Phase 04 Copperwash fence segment)
 - Generated and visually inspected one rusted wire-mesh fence section between two uneven posts, patched with attached corrugated scrap-metal slats.
