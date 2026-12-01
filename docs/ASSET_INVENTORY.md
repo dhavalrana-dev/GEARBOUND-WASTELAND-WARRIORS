@@ -63,7 +63,7 @@ The benchmark is built and approved **before** any mass production (`ART_DIRECTI
 | ART-ID-03 | The art brief lists a "configured ranged friendly unit", but none exists | Not planned until a ranged gear exists. |
 | ART-ID-04 | Spark Turret (`turret.spark`) is in the catalogue, but turret output isn't implemented | **Resolved:** GB-037 implemented turrets; the gear art is P0. Projectile impact VFX (`fx_projectile_impact`) is already P0. |
 | ART-ID-05 | Rivet animations for heavy attack, dash, special, run, a second light attack and knockback have no simulation mechanic yet | P1, produced once the Phase 03.2 mechanics exist. The special now exists (GB-055), so `anim_rivet_special` is P0. |
-| ART-ID-06 | Rivet's gender is not specified in any design document; the mood board study (`style_mood_board`) depicts Rivet as a woman | Owner decision at ART-02; record it in `CHARACTER_DESIGN.md` §3. |
+| ART-ID-06 | Rivet's gender was not specified; the mood board study (`style_mood_board`) depicts Rivet as a woman | **Resolved 2026-12-01:** the owner decided Rivet is a woman (`CHARACTER_DESIGN.md` §3). |
 | ART-ID-07 | The mood board study shows a ranged Rivetguard, a ranged raider and a turret as a tracked field unit, none of which exist in the data | Treat as exploration only. Rivetguard stays melee infantry, and the Spark Turret is a board gear that fires into lanes, unless the game design changes first. |
 
 ## Status lifecycle

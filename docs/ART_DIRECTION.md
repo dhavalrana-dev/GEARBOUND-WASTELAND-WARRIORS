@@ -2,7 +2,7 @@
 
 **Document version:** 3.0 (2026-11-28). It replaces v2.0, "Industrial Comic 2.5D".
 **Official visual identity: TACTILE INDUSTRIAL COMIC 2.5D.**
-**Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. No production art or ART-B benchmark has been approved. The HTML reference board, illustrated mood board, painted material-sheet study, portrait/landscape gameplay compositions, Rivet concept sheets (including a provisional near/far limb depth study), five starter-gear icon studies, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher studies, provisional Scrapmaw sheet, Copperwash scene, sky/haze, distant-silhouette, far-architecture, mid-background, near-background, gameplay-ground, foreground, collapsed rusted-tower, abandoned-workshop, broken-concrete A/B, pipe-cluster, cable-spool, scrap-pile A/B/C, old-crane, water-tank, Rock A, Rock B, signpost, barrel-stack, generator-husk, fence-segment and foreground-debris prop studies, Wayfarer fortress study, Scrapstorm emblem/banner/card/track/milestone/completion-badge/event-token/locked-expired and star-chest state concepts remain concepts; the complete ART-01 package and in-engine benchmark evidence are still open.
+**Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30, and on 2026-12-01 approved the ART-01 package (reference board, mood board, portrait/landscape compositions, material sheet v002) and the ART-02 Rivet master; those records are `approved_concept` design references. No production art or ART-B benchmark has been approved. Starter-gear, enemy, Copperwash, fortress, Rivetguard and Scrapstorm studies remain concepts; layered gear masters and in-engine benchmark evidence are still open.
 **Platforms:** Android and iOS. **Rendering:** Unity 6.3 LTS (reference) and Flutter/Flame.
 
 > **Repository reconciliation** (2026-11-27, still current):
@@ -115,14 +115,14 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 |---|---|---|---|---|
 | 1 | Inspect the latest repository | — | 04 | **Done** (session 21) |
 | 2 | Reconcile existing documentation | — | 04 | **Done** (session 21: v3 docs, inventory rename, roadmap, backlog, risks, parity) |
-| 3 | Establish the updated visual direction | ART-01 | 04 | **Direction approved by owner (2026-11-30)**; full ART-01 package remains open, including owner review of the composition concepts |
-| 4 | Create the visual reference board | ART-01 | 04 | **Working HTML board and illustrated mood-board study created** (concept); individual artifacts remain unapproved |
-| 5 | Define materials and colors | ART-01 | 04 | **Defined, proposed** (`MATERIAL_LIBRARY.md`, palette); painted material sheet concept created, review and source work remain |
-| 6 | Approve Rivet's character master | ART-02 | 04 | **Neutral-pose, five-view turnaround, near/far limb depth, weapon, expression, proportion, color/material, action-pose, portrait and selection-illustration concepts created**; complete master remains |
+| 3 | Establish the updated visual direction | ART-01 | 04 | **Done:** direction approved 2026-11-30; ART-01 package approved by the owner 2026-12-01 |
+| 4 | Create the visual reference board | ART-01 | 04 | **Done:** HTML board and mood board `approved_concept` (2026-12-01) |
+| 5 | Define materials and colors | ART-01 | 04 | **Approved:** material sheet v002 `approved_concept` (2026-12-01); layered source and in-engine review remain for ART-B |
+| 6 | Approve Rivet's character master | ART-02 | 04 | **Done:** owner approved the ten-sheet Rivet master on 2026-12-01 (`approved_concept`); Rivet is a woman (ART-ID-06) |
 | 7 | Approve mechanical gear artwork | ART-04 (benchmark part) | 04 | Five Tier 1 starter-gear icon concepts created; layered masters, owner review and ART-B validation remain |
 | 8 | Approve the Copperwash environment | ART-04 (benchmark part) | 04 | **Composition concept study created**; seven production layers, owner review and ART-B remain open |
-| 9 | Approve portrait and landscape gameplay compositions | ART-01, then ART-B | 04 | **Provisional portrait and landscape mockups created**; owner review, final UI art and ART-B remain open |
-| 10 | Produce the detailed asset inventory | — | 04 | **342 records: 278 planned, 64 concepts**; refine after ART-B |
+| 9 | Approve portrait and landscape gameplay compositions | ART-01, then ART-B | 04 | **Approved** as ART-01 compositions (`approved_concept`, 2026-12-01); final UI art and ART-B remain open |
+| 10 | Produce the detailed asset inventory | — | 04 | **345 records: 278 planned, 52 concepts, 15 approved_concept**; refine after ART-B |
 | 11 | Produce individual production assets | ART-03/04/05 | 05 | Blocked on ART-B |
 | 12 | Assemble character skeletons | ART-03 | 05 | Blocked |
 | 13 | Create animation sets | ART-03 | 05 | Blocked |
@@ -139,8 +139,8 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 
 | Gate | Deliver | Exit | Status |
 |---|---|---|---|
-| ART-01 Visual direction | Reference board, illustrated mood board, palette, material sheet, character/environment/UI style, compositions | One coherent direction, approved by the owner | Direction approved 2026-11-30; complete gate not passed (the boards and material-sheet study remain concepts; illustrated screen compositions are missing) |
-| ART-02 Rivet master | Turnaround, near/far limb sheet, proportions, color, weapon, expressions | Identity, anatomy and perspective consistent | Pose, turnaround, provisional near/far limb depth, weapon, expression, proportion, color/material, action-pose, portrait and selection illustration concepts created; complete master and owner review remain |
+| ART-01 Visual direction | Reference board, illustrated mood board, palette, material sheet, character/environment/UI style, compositions | One coherent direction, approved by the owner | **Passed 2026-12-01** (owner): board, mood board, material sheet v002 and portrait/landscape compositions are `approved_concept` |
+| ART-02 Rivet master | Turnaround, near/far limb sheet, proportions, color, weapon, expressions | Identity, anatomy and perspective consistent | **Passed 2026-12-01** (owner): ten Rivet sheets `approved_concept`; Rivet is a woman |
 | ART-B Visual benchmark | The §6 scene in portrait and landscape, in-engine | Standards approved; first device reading | Not passed; the debug review route now launches the existing live Flutter mission, but the complete 14-element scene is not assembled or approved and no first physical-device reading exists |
 | ART-03 Rig and animation | Skeleton, pivots, P0 clips, metadata | No gaps, draw-order errors or detached weapons; events aligned | Not started |
 | ART-04 Mechanical and environment | Full starter gears, board, Copperwash, fortress, units | Coherent battlefield at production scale | Tier 1 icon concepts exist for the five starter gears and provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher, Scrapmaw, Copperwash and Wayfarer studies; production masters and ART-B remain open |

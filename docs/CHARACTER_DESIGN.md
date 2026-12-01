@@ -1,6 +1,6 @@
 # Character design
 
-**Version:** 2.1 (2026-12-01). It replaces art direction v2 §7–9. **Status:** neutral-pose, five-view turnaround, near/far limb depth, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration concepts exist for Rivet; a first three-view Rivetguard concept plus limb-depth, melee action-pose and material-callout studies, and provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw concepts also exist. All remain unapproved. Rivet's identity is **established and preserved**: its studies do not complete the master or resolve the open gender decision.
+**Version:** 2.2 (2026-12-01). It replaces art direction v2 §7–9. **Status:** the owner approved the ART-02 Rivet master on 2026-12-01: Rivet's neutral-pose, five-view turnaround, near/far limb depth, weapon, six-expression, proportion, color/material, action-pose, portrait and selection-illustration sheets are `approved_concept` design references, and Rivet is a woman (ART-ID-06 resolved). No Rivet layered source, rig or runtime asset exists yet. The Rivetguard studies (three-view, limb-depth, melee action-pose, material callouts) and the Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher and Scrapmaw concepts remain unapproved.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `MATERIAL_LIBRARY.md`, `shared/enemies/enemies.json`.
 
 ## 1. Design language
@@ -51,9 +51,9 @@ Enemies are readable as threats from their silhouette and crimson accents togeth
 
 **Personality:** inventive, resourceful, energetic and approachable, able to fix a machine and to fight. Never a generic futuristic soldier.
 
-**Open at ART-02:** Rivet's gender is not yet specified (ART-ID-06). The first mood board study depicts Rivet as a woman with a plain sledgehammer; the hammer does not match the required crescent wrench-hammer hybrid, so that study is not a reference for the weapon. The neutral-pose, turnaround, near/far limb depth, weapon, expression, proportion, color/material, action-pose, portrait and selection-illustration concepts are explorations only; do not infer a gender decision from them. The sheets still need owner review.
+**Decided at ART-02 (2026-12-01):** Rivet is a **woman** (ART-ID-06, resolved by the owner). Several approved sheets were drawn to avoid settling gender; later Rivet masters, layered sources and runtime art must present Rivet as a woman while keeping the approved costume, proportions, silhouette and weapon. The mood board's plain sledgehammer is still not a weapon reference: the crescent wrench-hammer sheet is.
 
-**Review packet:** `assets-source/characters/rivet/concepts/chr_rivet_art02_review_v001.html` gathers the ten current concept sheets with their scope and open owner decisions. It is a navigation aid; it does not approve any sheet or resolve ART-ID-06.
+**Review packet:** `assets-source/characters/rivet/concepts/chr_rivet_art02_review_v001.html` gathers the ten sheets the owner approved on 2026-12-01. The page itself predates that decision and still shows its pre-approval checklist.
 
 **Gameplay links:**
 - Rivet's attacks and the Wrench Quake special (GB-055) need readable anticipation and impact poses.

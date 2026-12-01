@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GEARBOUND · Phase 04 Owner Review v001</title>
+  <title>GEARBOUND Â· Phase 04 Owner Review v001</title>
   <style>
     :root { color-scheme:dark; font-family:"Segoe UI",Arial,sans-serif; background:#171d24; color:#edf0ec; --amber:#f1c377; --teal:#86c9c1; --panel:#222a31; --line:#48535a; }
     *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 75% 0,#35414a 0,#171d24 58%)}
@@ -13,68 +13,9 @@
 </head>
 <body>
 <main>
-  <header>
-    <div class="eyebrow">GEARBOUND · Phase 04 · review packet v001</div>
-    <h1>Visual preproduction owner review</h1>
-    <p>One navigation and decision packet for the five remaining Phase 04 tasks. The broad Tactile Industrial Comic 2.5D / Style B direction is already owner-approved. That direction approval does not approve each image, the Rivet master, the starter gear masters or ART-B.</p>
-    <p class="gate"><strong>Phase status: 7/12 tasks complete.</strong> Items 4.3, 4.4, 4.10, 4.11 and 4.12 remain open. The linked concept packets make the decisions reviewable; no asset status or production gate is advanced by this page. Keep all candidates at their manifest status until owner and technical evidence is recorded.</p>
-  </header>
-  <section>
-    <h2>Decision packets</h2>
-    <div class="grid">
-      <article class="card">
-        <span class="tag">4.3 · ART-01</span><h3>Visual direction package</h3>
-        <p><span class="done">Direction: accepted</span> · <span class="open">Package: open</span></p>
-        <p>Review the working boards, selected Style B language, exact materials and orientation compositions as one coherent set. Confirm composition details and font licensing before closing ART-01.</p>
-        <nav class="links"><a href="reference_board_v001.html">Reference board</a><a href="industrial-comic-style-study_v001.png">Illustrated mood board</a><a href="composition_review_v001.html">Portrait/landscape comps</a><a href="material_library_review_v003.html">Exact-ramp review v003</a></nav>
-      </article>
-      <article class="card">
-        <span class="tag">4.4 · ART-02</span><h3>Rivet master</h3>
-        <p><span class="open">Owner decisions: open</span></p>
-        <p>Review the ten assembled studies for silhouette, proportions, weapon, materials and expression. The identity sheet explicitly asks whether gender/presentation remains unspecified; it does not infer a choice from prior concept images.</p>
-        <nav class="links"><a href="../characters/rivet/concepts/chr_rivet_art02_review_v001.html">Rivet ART-02 packet</a><a href="../../docs/CHARACTER_DESIGN.md">Character design source</a><a href="../../docs/CHARACTER_RIGGING_GUIDE.md">Rigging requirements</a></nav>
-      </article>
-      <article class="card">
-        <span class="tag">4.10 · material sheet</span><h3>Painted material library</h3>
-        <p><span class="open">Concept comparison: ready · approval: open</span></p>
-        <p>Style B candidate v002 has stronger contours and flatter cel planes. The companion displays the exact 15 documented ramps so painting accuracy can be checked by material ID and hex value.</p>
-        <nav class="links"><a href="material_library_review_v002.html">Painted candidates v001/v002</a><a href="material_library_review_v003.html">Exact-ramp companion v003</a><a href="material_library_sheet_v001.html">Material legend</a></nav>
-      </article>
-      <article class="card">
-        <span class="tag">4.11 · ART-04</span><h3>Five starter gear masters</h3>
-        <p><span class="open">Geometry/layer proposal: ready · approval: open</span></p>
-        <p>The vector study maps all five catalogue gears across tiers 1–3 and previews operational states. Review silhouette distinctness, tier construction, center pivots and overlays before any runtime masters are approved.</p>
-        <nav class="links"><a href="../gears/gear_master_review_v001.html">Starter gear tier/layer study</a><a href="../../docs/VISUAL_STYLE_BIBLE.md">Gear construction rules §12</a><a href="../../shared/gears/starter_gears.json">Shared gear IDs</a></nav>
-      </article>
-      <article class="card">
-        <span class="tag">4.12 · ART-B</span><h3>In-engine benchmark</h3>
-        <p><span class="open">Scene and device gate: open</span></p>
-        <p>The debug route launches the live Flutter workshop, but the complete 14-element scene is not assembled. No physical-device reading is recorded. Do not start Phase 05 production until ART-B is approved.</p>
-        <nav class="links"><a href="artb_readiness_review_v001.html">14-element readiness matrix</a><a href="../../flutter/lib/features/art_benchmark/art_benchmark_screen.dart">Current Flutter review route</a><a href="../../docs/ASSET_VALIDATION_GUIDE.md">Validation gates</a></nav>
-      </article>
-    </div>
-  </section>
-  <section>
-    <h2>Owner decision list</h2>
-    <ol class="steps">
-      <li>Review whether the v002 painting follows the already approved Style B direction and matches the exact palette values in <code>MATERIAL_LIBRARY.md</code>; choose the sheet candidate or request revisions.</li>
-      <li>Review Rivet's silhouette, face, costume, weapon, proportions and acting; explicitly keep gender/presentation unspecified or record a chosen presentation.</li>
-      <li>Approve or revise the five gear silhouettes, tier spoke/hub changes and common state-overlay symbols.</li>
-      <li>Review the full ART-B scene in portrait and landscape, then record a physical-device reading, accessibility/readability notes and a measured initial performance sample.</li>
-    </ol>
-    <p><strong>Approval process:</strong> after review, record reviewer/date, accepted revisions and evidence in <code>shared/art/asset_manifest.json</code> and <code>docs/DEVELOPMENT_STATUS.md</code>. This HTML packet does not capture or imply sign-off.</p>
-  </section>
-  <section>
-    <h2>Phase 04 exit checklist</h2>
-    <div class="table-wrap"><table><thead><tr><th>Task</th><th>Current evidence</th><th>Remaining exit evidence</th></tr></thead><tbody>
-      <tr><td>4.3 ART-01</td><td>Direction approved; boards and compositions exist; Style B selected.</td><td>Complete asset-level review, font license record and owner approval evidence.</td></tr>
-      <tr><td>4.4 ART-02</td><td>Ten concept studies and an organized review page.</td><td>Owner identity decision, consistent accepted master/source and review sign-off.</td></tr>
-      <tr><td>4.10 Material sheet</td><td>Two painted concepts plus exact-ramp companion.</td><td>Visual/ramp match, source/tool terms, benchmark validation and owner sign-off.</td></tr>
-      <tr><td>4.11 Gear masters</td><td>Five Tier 1 icons plus 15 tier/layer vector proposals.</td><td>Accepted editable masters, all state layers, gameplay-scale/contrast checks and in-engine review.</td></tr>
-      <tr><td>4.12 ART-B</td><td>Review scaffold, live Flutter mission and 14-element readiness matrix.</td><td>Complete scene, portrait/landscape capture, physical phone reading, measured device sample and owner approval.</td></tr>
-    </tbody></table></div>
-  </section>
-  <footer>Source of truth remains <a href="../../docs/ART_DIRECTION.md">ART_DIRECTION.md</a>, <a href="../../docs/ASSET_INVENTORY.md">ASSET_INVENTORY.md</a> and <a href="../../shared/art/asset_manifest.json">asset_manifest.json</a>. Candidate studies are not production-ready art.</footer>
-</main>
-</body>
-</html>
+<header><h1>Phase 4 visual review</h1><p>10 of 12 tasks complete. The owner approved ART-01, the Rivet master and painted material sheet v002.</p></header>
+<h2>4.11 · Starter gear masters</h2><p>Open ART-B Review in the Flutter debug app and select Review starter gear states. Inspect the five gear families across three tiers at 48 logical pixels. Select each overlay to review its silhouette and contrast.</p>
+<nav class="links"><a href="../gears/gear_master_review_v001.html">Gear source study</a><a href="../phase04_gallery.html">Source gallery</a></nav>
+<h2>4.12 · Visual benchmark</h2><p>Review the assembled scene in portrait and landscape, record physical-phone performance and capture the accepted revisions. The terrain study and isolated missions are available in ART-B Review.</p>
+<nav class="links"><a href="artb_readiness_review_v001.html">Benchmark elements</a><a href="../../docs/DEVELOPMENT_STATUS.md">Evidence ledger</a></nav>
+</main></body></html>

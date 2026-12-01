@@ -45,8 +45,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Rivet',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence:
-          'Character studies exist; the accepted master and rigged clips are not in the benchmark.',
+      currentEvidence: 'Character studies exist; the accepted master and rigged clips are not in the benchmark.',
       exitEvidence: 'Approved master with in-engine idle and light attack.',
     ),
     _BenchmarkElement(
@@ -58,22 +57,20 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Representative enemies',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence:
-          'Raider, Bruiser and Scrapmaw concept studies exist; no integrated boss telegraph capture.',
-      exitEvidence: 'Enemies animated in-scene, including a timed Scrapmaw wind-up.',
+      currentEvidence: 'Raider, Bruiser and Scrapmaw concept studies exist; no integrated boss telegraph capture.',
+      exitEvidence:
+          'Enemies animated in-scene, including a timed Scrapmaw wind-up.',
     ),
     _BenchmarkElement(
       title: 'Starter gear catalogue',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence:
-          'Five Tier 1 icon studies exist; tier/state master review is still open.',
+      currentEvidence: 'The live review board displays the starter gear studies at the active tier and rotation.',
       exitEvidence: 'Five gears, tier variants and all six state overlays readable on the live board.',
     ),
     _BenchmarkElement(
       title: 'Mechanical board',
       evidenceKind: _EvidenceKind.prototype,
-      currentEvidence:
-          'The Flutter workshop simulates placement, rotation, undo, shop offers and combat.',
+      currentEvidence: 'The Flutter workshop simulates placement, rotation, undo, shop offers and combat.',
       exitEvidence: 'Benchmark gear artwork plus live drag, merge and invalid-state review.',
     ),
     _BenchmarkElement(
@@ -85,16 +82,14 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Copperwash battlefield',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence:
-          'Layer and prop studies exist, but no validated layered battlefield is assembled.',
+      currentEvidence: 'The review mission places live actors over the composed seven-layer terrain and six props.',
       exitEvidence: 'Seven-layer scene with at least six props, actors, crop and projection checks.',
     ),
     _BenchmarkElement(
       title: 'Combat VFX',
       evidenceKind: _EvidenceKind.integrationGap,
       currentEvidence: 'No event-timed benchmark VFX set is integrated.',
-      exitEvidence:
-          'Pooled hit, deploy, impact, boss-warning and defeat effects tied to simulation events.',
+      exitEvidence: 'Pooled hit, deploy, impact, boss-warning and defeat effects tied to simulation events.',
     ),
     _BenchmarkElement(
       title: 'Gear shop',
@@ -105,14 +100,14 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Gameplay HUD',
       evidenceKind: _EvidenceKind.prototype,
-      currentEvidence: 'Live session values are shown in the Flutter workshop HUD.',
+      currentEvidence:
+          'Live session values are shown in the Flutter workshop HUD.',
       exitEvidence: 'Approved HUD artwork and readable live values in portrait and landscape.',
     ),
     _BenchmarkElement(
       title: 'Victory screen',
       evidenceKind: _EvidenceKind.prototype,
-      currentEvidence:
-          'Mission clear and defeat outcomes exist; final ART-B reward presentation is open.',
+      currentEvidence: 'Mission clear and defeat outcomes exist; final ART-B reward presentation is open.',
       exitEvidence: 'Distinct victory presentation with the optional rewarded-ad bonus state.',
     ),
     _BenchmarkElement(
@@ -161,10 +156,31 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     }
     if (!mounted) return;
 
+    final levelIndex = await showModalBottomSheet<int>(
+      context: context,
+      useSafeArea: true,
+      builder: (context) => ListView(
+        shrinkWrap: true,
+        children: [
+          for (final (index, level) in campaignLevels.indexed)
+            if (level.id.startsWith('copperwash-') &&
+                content.hasEncounter(level.id))
+              ListTile(
+                title: Text(level.name),
+                subtitle: Text(level.id),
+                onTap: () => Navigator.pop(context, index),
+              ),
+        ],
+      ),
+    );
+    if (!mounted || levelIndex == null) return;
+
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => WorkshopScreen(
-          levelIndex: 0,
+          levelIndex: levelIndex,
+          shopSeed: 42,
+          reviewArtwork: true,
           progress: CampaignProgress(),
           content: content,
           // ART-B playthroughs are isolated: never mutate the player's save.
@@ -182,6 +198,20 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
       appBar: AppBar(
         title: const Text('ART-B review'),
         actions: [
+          IconButton(
+            tooltip: 'Review starter gear states',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(builder: (_) => const _GearReview()),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Preview Copperwash layers',
+            icon: const Icon(Icons.layers_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(builder: (_) => const _CopperwashScene()),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Center(
@@ -279,6 +309,144 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
         ),
       );
     },
+  );
+}
+
+class _GearReview extends StatefulWidget {
+  const _GearReview();
+  @override
+  State<_GearReview> createState() => _GearReviewState();
+}
+
+class _GearReviewState extends State<_GearReview> {
+  String state = 'available';
+  static const folder = 'assets/review_only/art_benchmarks/gears';
+  static const gears = {
+    'core.wayfarer': 'Wayfarer Core',
+    'drive.coupler': 'Drive Coupler',
+    'boost.ratchet': 'Ratchet Booster',
+    'unit.rivetguard': 'Rivetguard Press',
+    'turret.spark': 'Spark Turret',
+  };
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Starter gear review')),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          DropdownButton<String>(
+            value: state,
+            items: [
+              for (final s in const [
+                'available',
+                'powered',
+                'unpowered',
+                'producing',
+                'blocked',
+                'merge',
+                'jammed',
+                'conflicted',
+                'selected',
+                'dragging',
+                'valid',
+                'invalid',
+              ])
+                DropdownMenuItem(value: s, child: Text(s)),
+            ],
+            onChanged: (value) {
+              if (value != null) setState(() => state = value);
+            },
+          ),
+          for (final gear in gears.entries) ...[
+            Text(gear.value),
+            Wrap(
+              spacing: 16,
+              children: [
+                for (var tier = 1; tier <= 3; tier++)
+                  Column(
+                    children: [
+                      SizedBox.square(
+                        dimension: 48,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(
+                              '$folder/${gear.key}_t0${tier}_v001.png',
+                            ),
+                            if (state != 'available')
+                              Image.asset('$folder/overlay_${state}_v001.png'),
+                          ],
+                        ),
+                      ),
+                      Text('Tier $tier'),
+                    ],
+                  ),
+              ],
+            ),
+            const Divider(),
+          ],
+        ],
+      ),
+    ),
+  );
+}
+
+class _CopperwashScene extends StatelessWidget {
+  const _CopperwashScene();
+
+  Widget _image(String name) => Image.asset(
+    'assets/review_only/art_benchmarks/copperwash/$name.webp',
+    fit: BoxFit.fill,
+    excludeFromSemantics: true,
+  );
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Copperwash terrain study')),
+    body: SafeArea(
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: LayoutBuilder(
+            builder: (_, bounds) {
+              final w = bounds.maxWidth;
+              final h = bounds.maxHeight;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  for (final layer in const [
+                    'sky',
+                    'distant_silhouettes',
+                    'far_architecture',
+                    'mid_background',
+                    'near_background',
+                    'gameplay_ground',
+                  ])
+                    _image(layer),
+                  for (final (name, x, baseline, width) in const [
+                    ('water_tank', .03, .57, .11),
+                    ('signpost', .84, .61, .075),
+                    ('generator_husk', .71, .66, .09),
+                    ('pipe_cluster', .16, .79, .085),
+                    ('scrap_pile_b', .85, .91, .11),
+                    ('rock_a', .04, .94, .13),
+                  ])
+                    Positioned(
+                      left: x * w,
+                      bottom: (1 - baseline) * h,
+                      width: width * w,
+                      child: _image(name),
+                    ),
+                  _image('foreground'),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    ),
   );
 }
 
@@ -415,16 +583,21 @@ class _ReadinessTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, color, icon) = switch (element.evidenceKind) {
-      _EvidenceKind.concept =>
-        ('CONCEPT', GbColors.amber, Icons.image_outlined),
-      _EvidenceKind.prototype =>
-        (
-          'PROTOTYPE',
-          GbColors.technologyCyan,
-          Icons.play_circle_outline_rounded,
-        ),
-      _EvidenceKind.integrationGap =>
-        ('MISSING', Colors.white60, Icons.hourglass_empty_rounded),
+      _EvidenceKind.concept => (
+        'CONCEPT',
+        GbColors.amber,
+        Icons.image_outlined,
+      ),
+      _EvidenceKind.prototype => (
+        'PROTOTYPE',
+        GbColors.technologyCyan,
+        Icons.play_circle_outline_rounded,
+      ),
+      _EvidenceKind.integrationGap => (
+        'MISSING',
+        Colors.white60,
+        Icons.hourglass_empty_rounded,
+      ),
     };
 
     return ExpansionTile(
