@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../combat/battle_session.dart';
 import '../combat/combat_simulation.dart';
 import '../features/workshop/workshop_controller.dart';
+import '../progression/rewards.dart';
 import 'shared_rules.dart';
 
 /// Runtime view of the shared JSON bundled under assets/shared (synced from
@@ -17,6 +18,7 @@ class SharedContent {
     required this.gears,
     required this.enemies,
     required this.shop,
+    required this.progressionContracts,
   });
 
   static const assetRoot = 'assets/shared';
@@ -26,6 +28,7 @@ class SharedContent {
   final List<GearDefinition> gears;
   final List<EnemyDefinition> enemies;
   final ShopConfig shop;
+  final ProgressionContractRules progressionContracts;
   final Map<String, List<AuthoredWave>> _routeWaves;
 
   static Future<SharedContent> load(AssetBundle bundle) async {
@@ -56,6 +59,12 @@ class SharedContent {
       ];
     }
     final gearRulesJson = await read('configs/gear_rules.json');
+    final progressionJson = jsonDecode(
+      await read('events/progression_rewards.json'),
+    ) as Map<String, Object?>;
+    if (progressionJson['schemaVersion'] != 2) {
+      throw const FormatException('Unsupported progression rewards schema.');
+    }
     return SharedContent._(
       routeWaves,
       workshopRules: WorkshopRules.fromJson(gearRulesJson),
@@ -63,6 +72,7 @@ class SharedContent {
       gears: loadGears(await read('gears/starter_gears.json')),
       enemies: loadEnemies(await read('enemies/enemies.json')),
       shop: loadShop(await read('economy/shop.json')),
+      progressionContracts: ProgressionContractRules.fromJson(progressionJson),
     );
   }
 

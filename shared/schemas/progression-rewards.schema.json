@@ -3,9 +3,9 @@
   "$id": "https://gearbound.invalid/schemas/progression-rewards.schema.json",
   "title": "Gearbound earn-only progression rewards",
   "type": "object",
-  "required": ["schemaVersion", "boosters", "winStreak", "starChests", "loginTrack", "dailyContracts", "weeklyEventTiers"],
+  "required": ["schemaVersion", "boosters", "winStreak", "starChests", "loginTrack", "dailyContracts", "dailySelectionCount", "weeklyContracts", "weeklySelectionCount", "weeklyCompletionChest", "weeklyEventTiers"],
   "properties": {
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": { "const": 2 },
     "boosters": {
       "type": "array",
       "items": {
@@ -70,15 +70,45 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title", "target", "scrapReward"],
+        "required": ["id", "title", "target", "scrapReward", "eventType", "availableFromLevelIndex"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
           "title": { "type": "string", "minLength": 1 },
           "target": { "type": "integer", "minimum": 1 },
-          "scrapReward": { "type": "integer", "minimum": 0 }
+          "scrapReward": { "type": "integer", "minimum": 0 },
+          "eventType": { "enum": ["mission_clear", "powered_gear_count", "lane_command"] },
+          "availableFromLevelIndex": { "type": "integer", "minimum": 0 }
         },
         "additionalProperties": false
       }
+    },
+    "dailySelectionCount": { "type": "integer", "minimum": 1 },
+    "weeklyContracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "target", "scrapReward", "eventType", "availableFromLevelIndex"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "target": { "type": "integer", "minimum": 1 },
+          "scrapReward": { "type": "integer", "minimum": 0 },
+          "eventType": { "enum": ["mission_clear", "powered_gear_count", "lane_command"] },
+          "availableFromLevelIndex": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "weeklySelectionCount": { "type": "integer", "minimum": 1 },
+    "weeklyCompletionChest": {
+      "type": "object",
+      "required": ["scrap", "boosters"],
+      "properties": {
+        "scrap": { "type": "integer", "minimum": 0 },
+        "boosters": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } }
+      },
+      "additionalProperties": false
     },
     "weeklyEventTiers": {
       "type": "array",
