@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_track_background, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon and ui_event_scrapstorm_state_locked_expired are concepts.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md \u00a71 for the status lifecycle. No asset here has been approved; style_reference_board, style_mood_board, style_material_library, style_portrait_composition, style_landscape_composition, chr_rivet_neutral_pose, chr_rivet_turnaround_sheet, chr_rivet_weapon_sheet, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_turret_spark_icon, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_bruiser_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_scrapmaw_concept, env_copperwash_visual_concept, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, env_copperwash_prop_old_crane, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_track_background, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon and ui_event_scrapstorm_state_locked_expired are concepts.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -5552,29 +5552,29 @@
    "logicalOwnerId": "region.copperwash",
    "sourcePath": "assets-source/environments/copperwash/props/env_copperwash_prop_old_crane_v001.png",
    "runtimePaths": [],
-   "sourceWidth": 1024,
-   "sourceHeight": 1024,
+   "sourceWidth": 1254,
+   "sourceHeight": 1254,
    "runtimeWidth": null,
    "runtimeHeight": null,
    "pivotX": null,
    "pivotY": null,
    "trimOffset": null,
    "originalCanvasSize": [
-    1024,
-    1024
+    1254,
+    1254
    ],
    "atlasGroup": "atlas_copperwash_props",
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
    "license": "pending",
-   "provenance": "none",
-   "revision": 0,
-   "status": "planned",
+   "provenance": "Built-in image_gen, 2026-12-01; style references: project material library, Copperwash far-architecture and gameplay-ground concepts; full prompt at assets-source/environments/copperwash/prompts/env_copperwash_prop_old_crane_v001.md",
+   "revision": 1,
+   "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": ""
+   "notes": "Exploratory compact static ore-hoist crane prop with a rusted A-frame, short boom, pulley, slack cable, empty hook and fixed winch. The generated 1254\u00d71254 canvas exceeds the planned 1024 px prop-source maximum; flattened transparent concept only, pending optimized dimensions, scale, contact shadow, in-engine placement, owner review and ART-B."
   },
   {
    "assetId": "env_copperwash_prop_water_tank",
