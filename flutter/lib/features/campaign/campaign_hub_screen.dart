@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -8,6 +9,7 @@ import '../../progression/campaign_progress.dart';
 import '../../progression/campaign_store.dart';
 import '../../progression/rewards.dart';
 import '../../design_system/tokens.dart';
+import '../art_benchmark/art_benchmark_screen.dart';
 import '../workshop/mission_snapshot.dart';
 import '../workshop/workshop_screen.dart';
 
@@ -120,6 +122,24 @@ class _CampaignHubScreenState extends State<CampaignHubScreen> {
                 child: _HubHeader(scrap: progress.scrap),
               ),
             ),
+            if (kDebugMode)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+                sliver: SliverToBoxAdapter(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ArtBenchmarkScreen(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.palette_outlined, size: 18),
+                      label: const Text('ART-B REVIEW · CONCEPT ONLY'),
+                    ),
+                  ),
+                ),
+              ),
             if (_checkpoint case final checkpoint?)
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),

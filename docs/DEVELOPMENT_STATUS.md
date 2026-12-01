@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-foreground-debris-a`, carrying the merged generator-husk and fence-segment work from the Phase 04 stack into a main-targeted PR. Session 88 adds a Copperwash foreground-debris concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-artb-benchmark-scene` from `main`. Session 89 adds a debug-only Flutter ART-B concept-review scaffold; flattened preview assets, live-scene integration, projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B approval remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 89 (Phase 04 ART-B review scaffold)
+- Added a debug-only entry from the campaign hub to a Flutter review screen with portrait/landscape flattened concept previews, zoom, safe-area guides, an OPEN-only 14-element readiness list and the unapproved material-sheet reference.
+- Added the three flattened PNGs under `flutter/assets/review_only/art_benchmarks/`. The screen explicitly identifies itself as concept-only; it does not integrate the live battlefield, validate gameplay states or constitute ART-B/device approval. All checklist entries remain OPEN; task 4.12 remains unchecked.
+- `dart format` formatted the two changed Dart files. Direct Dart analysis of both changed files reported no issues. Shared-data validation, reference fixtures, Flutter asset sync, phase-progress refresh/check and `git diff --check` passed. The `flutter.bat analyze` wrapper stalled before reporting; no build, test, runtime or device check has been performed.
+- Published as [PR #85](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/85) against `main`; commit `a654d4f` (`feat: add ART-B concept review scaffold`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 88 (Phase 04 Copperwash foreground debris A)
 - Generated and visually inspected a sparse, low fan of corrugated-metal fragments, small concrete chips and one bent bracket, distinct from scrap-pile mounds.
