@@ -9,9 +9,15 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-copperwash-cable-spool`, direct from `main` after PR #70 merged. Session 76 adds a Copperwash cable-spool concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
+- **Current checkout:** `codex/phase04-copperwash-scrap-pile-a`, direct from `main` after PR #71 merged. Session 77 adds a Copperwash scrap-pile concept; projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 77 (Phase 04 Copperwash scrap pile A)
+- Generated and visually inspected a low mound of torn sheet-metal offcuts, bent strips, riveted braces and small concrete chips.
+- Registered `env_copperwash_prop_scrap_pile_a` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
+- Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
+- Published as [PR #72](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/72) against `main`. Content commit: `9cc2807` (`art: add Copperwash scrap pile A concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 76 (Phase 04 Copperwash cable spool)
 - Generated and visually inspected one upright cable spool with neatly wound cable and a short tucked end, distinct from the static pipe cluster.
