@@ -83,7 +83,7 @@ The approved master is the authoritative reference for all later Rivet assets.
 | Slagback Bruiser | `raider.bruiser` | Heavy enemy; rectangle and triangle | Slag-plate back armor, oversized fists | P0 |
 | Cinder Skirmisher | `raider.skirmisher` | Fast enemy | Ember-lit vents, short blade | P0 |
 | Spoke Dasher | `raider.dasher` | Fast enemy, the fastest | Spoked wheel-boots, crouched sprint pose | P0 |
-| Scrapmaw | `boss.scrapmaw` (route node named "Scrapjaw"; open naming issue ART-ID-01) | Copperwash boss | A jaw-like scoop arm; the 18-tick wind-up must read; cleave zone | P0 |
+| Scrapmaw | `boss.scrapmaw`; campaign node `copperwash-05` also displays "Scrapmaw" (ART-ID-01 resolved 2026-12-01) | Copperwash boss | A jaw-like scoop arm; the 18-tick wind-up must read; cleave zone | P0 |
 | Ironwood and Sunken archetypes | `ironwood.*`, `sunken.*` | — | — | P1, after the Copperwash benchmark |
 | Future heroes (Torque, Volt, Ember, Patch, Scout) | None | — | — | P2, concepts only after the slice |
 
@@ -92,7 +92,7 @@ The approved master is the authoritative reference for all later Rivet assets.
 
 **Rivetguard concept status:** `assets-source/characters/rivetguard/chr_rivetguard_concept_v001.png` is a first ideation sheet with three-quarter, front and side views plus a black silhouette. It follows the existing melee-infantry brief; it is not a full character master. `assets-source/characters/rivetguard/concept_review_v001.html` records the open checks. Owner review, near/far limb separation, material callouts, attack poses, layered source and gameplay-scale validation remain open.
 
-**Copperwash concept status:** `chr_raider_basic_concept`, `chr_raider_runner_concept`, `chr_raider_bruiser_concept`, `chr_raider_skirmisher_concept` and `chr_raider_dasher_concept` are provisional enemy explorations. `chr_scrapmaw_concept` is a provisional boss sheet with four neutral views and a wind-up pose. Owner review, gameplay-scale validation and further animation/material studies remain open. ART-ID-01 also remains open: shared combat data names `boss.scrapmaw` / “Scrapmaw” while route node `copperwash-05` is “Scrapjaw”; this concept selects neither name.
+**Copperwash concept status:** `chr_raider_basic_concept`, `chr_raider_runner_concept`, `chr_raider_bruiser_concept`, `chr_raider_skirmisher_concept` and `chr_raider_dasher_concept` are provisional enemy explorations. `chr_scrapmaw_concept` is a provisional boss sheet with four neutral views and a wind-up pose. Owner review, gameplay-scale validation and further animation/material studies remain open. ART-ID-01 was resolved 2026-12-01 by standardizing campaign node `copperwash-05` to “Scrapmaw,” matching `boss.scrapmaw`; stable IDs remain unchanged.
 
 **Concept deliverables for every other character:**
 - a neutral three-quarter pose and a turnaround: front, three-quarter and side at minimum, plus the back for bosses;

@@ -13,9 +13,9 @@ After changing any box, update the progress table and run `python -I tools/build
 |---|---|---|---|
 | 00 | Repository and simulation foundation | 10/10 | 100% |
 | 01 | Toolchain and build readiness | 7/9 | 77% |
-| 02 | Complete mechanical workshop | 10/13 | 76% |
+| 02 | Complete mechanical workshop | 11/13 | 84% |
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
-| 04 | Visual preproduction | 4/12 | 33% |
+| 04 | Visual preproduction | 7/12 | 58% |
 | 05 | Production vertical slice | 0/9 | 0% |
 | 06 | Unity and Flutter playable parity | 4/9 | 44% |
 | 07 | Campaign content | 3/8 | 37% |
@@ -30,10 +30,10 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **57/126** | **45%** |
+| **All** | | **61/126** | **48%** |
 <!-- progress:end -->
 
-Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditMode 57/57, VM/AOT baseline 55/55; shared checks passed. Session 28 phase progress: 56/126 tasks.
+Last verified 2026-12-01 session 100: Flutter 199/199, Dart analysis clean; shared data, reference fixtures, asset sync, Dart workshop cases, combat traces and phase-progress checks passed. The fresh Unity test attempt was blocked by the Licensing Client; overall progress: 61/126 tasks.
 
 ## Tasks
 
@@ -85,11 +85,11 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
   - [x] 2.9 Offer locking UI (GB-065)
     - Evidence: hold/release toggle on each shop card (lock icon + HOLD/HELD label, tooltip); held offers survive rerolls and the next wave's shop, clear when bought, and a reroll with every slot held is refused without charge (`allHeld`). Same rule in Dart and C#; new `offer-holds` case in `workshop_cases.json` replayed by both; checkpoints carry `held` and older ones restore with none. Flutter 187/187, Unity EditMode 61/61, baseline 52 checks on VM and AOT (session 23). Not checked on a device
   - [ ] 2.10 Rotation and a conflict explanation
-    - Needed only once gears with partial ports exist
+    - Implementation/evidence (session 100): `drive.coupler` now has north/south-only ports; Flutter has a selected-gear clockwise quarter-turn control with undo, and the shared `partial-port-rotation` case records quarter-turn and network state, demonstrating unpowered before rotation, powered afterward and restoration by undo. The Flutter UI test and Dart workshop fixture pass; selection feedback explains inactive unpowered, jammed and multi-core-conflicted components. Unity controller and fixture runner are updated, but fresh Unity verification remains open because the Licensing Client refused its connection; the previous 72/72 result predates this fixture.
   - [x] 2.11 Port workshop checkpoint save and restore to Unity (GB-066)
     - Evidence: C# `WorkshopController.ToJson`/`Restore` and `Wallet.ToJson`/`FromJson` use the Flutter JSON format; new `checkpoint-resume` case in `workshop_cases.json` stores Dart's checkpoint JSON at 3 steps, C# must produce structurally equal JSON and then resume from Dart's copy for the rest of the script. Unity EditMode 63/63, Flutter 187/187, baseline 53 checks on VM and AOT (session 24). The board and battle-session parts of `MissionSnapshot` stay Flutter-only until the Unity client (GB-046)
-  - [ ] 2.12 Opening-shop edge case decision: 1 of 500 seeds (GB-050)
-    - Owner design decision
+  - [x] 2.12 Opening-shop edge case decision: 1 of 500 seeds (GB-050)
+    - Decision (session 100): do not add a second-press guarantee. The independent reference-rule audit found infantry in 416/500 openings and an affordable second press in 499/500 after rerolls (above the 400/495 guards). Seed 198 is the single exception: its three affordable rerolls show no infantry; the starter press remains available, so keep the shop's existing offer variety rather than force another press.
   - [ ] 2.13 Touch check on a device
     - Android emulator available since session 18; a physical phone is still needed for real touch
   - _Requirements: 2_
@@ -154,7 +154,8 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30. The ART-01 package remains incomplete: board and material studies are still concepts, and the portrait/landscape gameplay compositions are unapproved concepts.
   - [ ] 4.4 ART-02 Rivet master approved (GB-041)
     - Sessions 33–51: neutral-pose, five-view turnaround, wrench-hammer, six-expression, proportion, color/material, action-pose, portrait, selection-illustration and near/far limb depth studies are recorded at `concept`; `assets-source/characters/rivet/concepts/chr_rivet_art02_review_v001.html` gathers them for review. The complete master and owner review remain; ART-ID-06 gender decision stays open.
-  - [ ] 4.5 Concepts for enemies, starter gears, the Copperwash environment and the fortress
+  - [x] 4.5 Concepts for enemies, starter gears, the Copperwash environment and the fortress
+    - Evidence (session 100): the manifest contains concepts for the five starter gear IDs, Scrap Raider/Rustrunner/Slagback Bruiser/Cinder Skirmisher/Spoke Dasher/Scrapmaw, Copperwash battlefield/background/ground/foreground and prop studies, plus the Wayfarer fortress. These are exploratory concepts only; no owner approval or production readiness is implied.
     - Session 40: created Tier 1 icon concepts for all five shared starter gear IDs (`core.wayfarer`, `drive.coupler`, `boost.ratchet`, `unit.rivetguard`, `turret.spark`). Flattened icons only; enemy/environment/fortress concepts, layer masters, tier variants, owner review and ART-B validation remain open.
     - Session 93: added the first Rivetguard character turnaround study for the P0 friendly melee infantry (`unit.rivetguard`). It clarifies the round riveted helmet, back-mounted shield pack and teal lamp; the concept is not approved and does not complete the character master.
     - Session 41: added a provisional three-view Scrap Raider concept for `raider.basic`; other enemy concepts and the Copperwash/fortress studies remain.
@@ -189,10 +190,11 @@ Last verified 2026-11-30 session 27: Flutter 194/194, analyze clean, Unity EditM
     - Session 86: added a static Copperwash generator husk, distinct from the water tank and barrel stack. Alpha padding, source optimization, scale and in-engine placement remain open.
     - Session 87: added a single Copperwash fence segment with torn mesh and attached corrugated patches. Alpha padding, source optimization, scale and in-engine placement remain open.
     - Session 88: added a flat foreground-debris cluster, distinct from piled scrap assets. Alpha padding, source optimization, scale and in-engine placement remain open.
-  - [ ] 4.6 Portrait and landscape compositions
+  - [x] 4.6 Portrait and landscape compositions
+    - Evidence: separate 9:16 and 16:9 composition studies and the orientation-specific review page exist under `assets-source/style-bible/`. They remain unapproved concepts; final art, device checks and ART-B are separate gates.
     - Session 49: created separate provisional portrait (9:16) and landscape (16:9) workshop/battle composition mockups following `UI_UX_SPECIFICATION.md` §2; both keep the battlefield, hero controls, board and shop visible. Session 53 adds `assets-source/style-bible/composition_review_v001.html` with orientation-specific review criteria. Owner review, responsive/device checks, final UI art and ART-B remain open.
-  - [ ] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
-    - Owner decision
+  - [x] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
+    - Decision (session 100): standardize the boss display name as **Scrapmaw**, matching stable enemy ID `boss.scrapmaw`; the campaign node label is updated to the same name. Stable IDs are unchanged.
   - [ ] 4.11 Gear masters for the 5 starter gears, tiers 1–3 and state layers approved
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)

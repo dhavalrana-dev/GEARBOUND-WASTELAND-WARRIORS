@@ -231,9 +231,9 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
     final result = _network.nodes[node.id];
     final state = switch (result?.state) {
       NetworkState.powered => 'Powered',
-      NetworkState.unpowered => 'Unpowered: connect it to the core',
-      NetworkState.jammed => 'Jammed: odd gear loop',
-      NetworkState.conflicted => 'Conflicted: more than one core',
+      NetworkState.unpowered => 'INACTIVE · No path to core; rotate or move to connect.',
+      NetworkState.jammed => 'INACTIVE · Gear-loop parity conflict; break the loop.',
+      NetworkState.conflicted => 'INACTIVE · Multiple cores; isolate this component to one core.',
       null => 'Unknown',
     };
     if (node.outputKind == GearOutputKind.none) {
@@ -285,6 +285,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       notice: _notice,
       status: _selectedStatus(),
       onUndo: () => _workshopAction((w) => w.undo()),
+      onRotate: () => _workshopAction((w) => w.rotateSelectedClockwise()),
       onBuy: (slot) => _workshopAction((w) => w.buy(slot)),
       onHold: (slot) => _workshopAction((w) => w.toggleHold(slot)),
       onReroll: () => _workshopAction((w) => w.reroll()),
@@ -1106,6 +1107,7 @@ class _ShopPanel extends StatelessWidget {
     required this.notice,
     required this.status,
     required this.onUndo,
+    required this.onRotate,
     required this.onBuy,
     required this.onHold,
     required this.onReroll,
@@ -1117,6 +1119,7 @@ class _ShopPanel extends StatelessWidget {
   final String? notice;
   final String? status;
   final VoidCallback onUndo;
+  final VoidCallback onRotate;
   final ValueChanged<int> onBuy;
   final ValueChanged<int> onHold;
   final VoidCallback onReroll;
@@ -1196,14 +1199,23 @@ class _ShopPanel extends StatelessWidget {
                 style: const TextStyle(color: GbColors.cream, fontSize: 11),
               ),
             ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: 8,
+            runSpacing: 0,
             children: [
               TextButton.icon(
                 onPressed: workshop.canUndo ? onUndo : null,
                 icon: const Icon(Icons.undo, size: 18),
                 label: const Text('UNDO'),
               ),
+              if (selected != null &&
+                  workshop.selectedDefinition!.ports.length < 4)
+                TextButton.icon(
+                  onPressed: onRotate,
+                  icon: const Icon(Icons.rotate_right, size: 18),
+                  label: const Text('ROTATE 90°'),
+                ),
               if (hand != null || selected != null)
                 hand != null
                     ? TextButton(

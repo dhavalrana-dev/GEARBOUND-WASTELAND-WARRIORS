@@ -345,6 +345,17 @@ class WorkshopController {
     return WorkshopAction.ok;
   }
 
+  /// Rotates the selected gear one quarter-turn clockwise. The edit can be undone.
+  WorkshopAction rotateSelectedClockwise() {
+    if (locked) return WorkshopAction.locked;
+    final cell = selected;
+    final node = cell == null ? null : board.at(cell.x, cell.y);
+    if (node == null) return WorkshopAction.nothingSelected;
+    _pushUndo();
+    node.rotateClockwise();
+    return WorkshopAction.ok;
+  }
+
   WorkshopAction sellSelected() {
     if (locked) return WorkshopAction.locked;
     final cell = selected;

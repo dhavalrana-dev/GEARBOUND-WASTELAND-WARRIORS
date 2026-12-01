@@ -202,8 +202,9 @@ namespace Gearbound.Baseline
 
         private static string Snapshot(WorkshopController w, string result)
         {
+            var network = GearNetwork.Rebuild(w.Board);
             var board = w.Board.Nodes.OrderBy(n => n.Y).ThenBy(n => n.X)
-                .Select(n => $"{n.Id}|{n.DefinitionId}|t{n.Tier}|{n.X},{n.Y}|lane{n.TargetLane}|{n.BaseIntervalTicks}");
+                .Select(n => $"{n.Id}|{n.DefinitionId}|t{n.Tier}|{n.X},{n.Y}|lane{n.TargetLane}|{n.BaseIntervalTicks}|r{n.RotationQuarterTurns}|{network.Nodes[n.Id].State.ToString().ToLowerInvariant()}");
             var sel = w.Selected.HasValue ? $"{w.Selected.Value.X},{w.Selected.Value.Y}" : "null";
             return $"result={result} scrap={w.BattleScrapBalance} offers=[{string.Join(",", w.Offers.Select(o => o ?? "null"))}] " +
                    $"hand={w.Hand?.Id ?? "null"} selected={sel} held=[{string.Join(",", w.Held.Select(h => h ? "true" : "false"))}] " +

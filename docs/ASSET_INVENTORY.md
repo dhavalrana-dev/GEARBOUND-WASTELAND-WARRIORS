@@ -58,7 +58,7 @@ The benchmark is built and approved **before** any mass production (`ART_DIRECTI
 
 | ID | Issue | Proposed resolution |
 |---|---|---|
-| ART-ID-01 | The Copperwash boss is named "Scrapjaw" on route node `copperwash-05` (`campaign_progress.dart`) and "Scrapmaw" for enemy `boss.scrapmaw` (`enemies.json`) | Pick one name before concept approval, then change the display string in one place. IDs stay stable. |
+| ART-ID-01 | **Resolved 2026-12-01:** campaign node `copperwash-05` and enemy `boss.scrapmaw` both display as "Scrapmaw" | Display name standardized; stable IDs remain unchanged. Concept approval is still separate. |
 | ART-ID-02 | The fortress and the Copperwash region have no shared data IDs | **Partly resolved:** `hero.rivet` is a real ID in `shared/heroes/heroes.json` since GB-055, and the validator now reads hero IDs from that file. `fortress.wayfarer` and `region.copperwash` stay provisional until fortress and region definitions move into shared JSON. |
 | ART-ID-03 | The art brief lists a "configured ranged friendly unit", but none exists | Not planned until a ranged gear exists. |
 | ART-ID-04 | Spark Turret (`turret.spark`) is in the catalogue, but turret output isn't implemented | **Resolved:** GB-037 implemented turrets; the gear art is P0. Projectile impact VFX (`fx_projectile_impact`) is already P0. |

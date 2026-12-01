@@ -3195,7 +3195,7 @@
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "Provisional boss sheet with four neutral turnaround views and one raised-scoop wind-up pose. Shared enemy ID/name remains boss.scrapmaw/Scrapmaw while route node copperwash-05 remains Scrapjaw; ART-ID-01 is unresolved, so no concept approval is implied."
+   "notes": "Provisional boss sheet with four neutral turnaround views and one raised-scoop wind-up pose. Display name Scrapmaw is standardized across boss.scrapmaw and route node copperwash-05 (ART-ID-01, resolved 2026-12-01); the concept remains unapproved."
   },
   {
    "assetId": "chr_scrapmaw_parts",

@@ -61,8 +61,9 @@ namespace Gearbound.Tests
 
         private static string Snapshot(WorkshopController w, string result)
         {
+            var network = GearNetwork.Rebuild(w.Board);
             var board = w.Board.Nodes.OrderBy(n => n.Y).ThenBy(n => n.X)
-                .Select(n => $"{n.Id}|{n.DefinitionId}|t{n.Tier}|{n.X},{n.Y}|lane{n.TargetLane}|{n.BaseIntervalTicks}");
+                .Select(n => $"{n.Id}|{n.DefinitionId}|t{n.Tier}|{n.X},{n.Y}|lane{n.TargetLane}|{n.BaseIntervalTicks}|r{n.RotationQuarterTurns}|{network.Nodes[n.Id].State.ToString().ToLowerInvariant()}");
             var sel = w.Selected.HasValue ? $"{w.Selected.Value.X},{w.Selected.Value.Y}" : "null";
             return $"result={result} scrap={w.BattleScrapBalance} offers=[{string.Join(",", w.Offers.Select(o => o ?? "null"))}] " +
                    $"hand={w.Hand?.Id ?? "null"} selected={sel} held=[{string.Join(",", w.Held.Select(h => h ? "true" : "false"))}] " +
@@ -87,6 +88,7 @@ namespace Gearbound.Tests
                 case "buy": return Camel(w.Buy(SharedJson.Int(op, "slot")));
                 case "buyId": return Camel(w.Buy(Array.IndexOf(w.Offers, (string)op["id"])));
                 case "tap": return Camel(w.TapCell(SharedJson.Int(op, "x"), SharedJson.Int(op, "y")));
+                case "rotate": return Camel(w.RotateSelectedClockwise());
                 case "drop": return Camel(w.Drop(Cell(op["from"]), Cell(op["to"])));
                 case "sell": return Camel(w.SellSelected());
                 case "undo": return Camel(w.Undo());

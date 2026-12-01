@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedBy": "flutter/tool/workshop_cases.dart",
-  "rules": "Replay ops on a fresh WorkshopController (shared gear_rules, shop, starter_gears). steps[0] is the state after construction; steps[i] after ops[i-1]. held[i] is true while offer slot i is held. A checkpoint step also holds the saved WorkshopController JSON (ledger times use the fixed clock 2026-01-01T00:00:00.000Z). Board entries: id|definition|tier|x,y|lane|interval, sorted by row then column.",
+  "rules": "Replay ops on a fresh WorkshopController (shared gear_rules, shop, starter_gears). steps[0] is the state after construction; steps[i] after ops[i-1]. held[i] is true while offer slot i is held. A checkpoint step also holds the saved WorkshopController JSON (ledger times use the fixed clock 2026-01-01T00:00:00.000Z). Board entries: id|definition|tier|x,y|lane|interval|quarterTurns|networkState, sorted by row then column.",
   "mixSeed32": [
     {
       "seed": 0,
@@ -133,8 +133,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -155,8 +155,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -177,8 +177,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -199,9 +199,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -225,9 +225,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -251,8 +251,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard:t2@1,2|unit.rivetguard|t2|1,2|lane1|63"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard:t2@1,2|unit.rivetguard|t2|1,2|lane1|63|r0|powered"
           ]
         },
         {
@@ -273,7 +273,7 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered"
           ]
         },
         {
@@ -294,8 +294,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard:t2@1,2|unit.rivetguard|t2|1,2|lane1|63"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard:t2@1,2|unit.rivetguard|t2|1,2|lane1|63|r0|powered"
           ]
         },
         {
@@ -316,9 +316,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -339,8 +339,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -361,8 +361,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -383,8 +383,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -408,8 +408,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -430,8 +430,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -452,9 +452,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "boost.ratchet#4|boost.ratchet|t1|2,2|lane1|0"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "boost.ratchet#4|boost.ratchet|t1|2,2|lane1|0|r0|powered"
           ]
         },
         {
@@ -478,9 +478,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "boost.ratchet#4|boost.ratchet|t1|2,2|lane1|0"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "boost.ratchet#4|boost.ratchet|t1|2,2|lane1|0|r0|powered"
           ]
         },
         {
@@ -504,9 +504,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "boost.ratchet#4|boost.ratchet|t1|2,2|lane1|0"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "boost.ratchet#4|boost.ratchet|t1|2,2|lane1|0|r0|powered"
           ]
         },
         {
@@ -527,8 +527,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -549,8 +549,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -571,8 +571,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -593,8 +593,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         }
       ]
@@ -714,8 +714,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -736,8 +736,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -758,8 +758,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -780,9 +780,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -803,9 +803,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -826,9 +826,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -852,9 +852,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|2,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|2,2|lane1|90|r0|unpowered"
           ]
         },
         {
@@ -878,9 +878,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|2,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|2,2|lane1|90|r0|unpowered"
           ]
         },
         {
@@ -904,8 +904,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard:t2@1,0|unit.rivetguard|t2|1,0|lane0|63",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0"
+            "unit.rivetguard:t2@1,0|unit.rivetguard|t2|1,0|lane0|63|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered"
           ]
         },
         {
@@ -929,8 +929,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard:t2@1,0|unit.rivetguard|t2|1,0|lane0|63",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0"
+            "unit.rivetguard:t2@1,0|unit.rivetguard|t2|1,0|lane0|63|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered"
           ]
         },
         {
@@ -951,9 +951,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|2,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|2,2|lane1|90|r0|unpowered"
           ]
         },
         {
@@ -974,9 +974,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -997,9 +997,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "unit.rivetguard#3|unit.rivetguard|t1|1,0|lane0|90|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         }
       ]
@@ -1072,8 +1072,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1094,8 +1094,8 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1116,8 +1116,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1138,8 +1138,8 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1160,8 +1160,8 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1182,9 +1182,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1205,9 +1205,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1228,9 +1228,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1251,9 +1251,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1274,9 +1274,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1297,9 +1297,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1320,9 +1320,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1343,9 +1343,9 @@
           "rerollsTaken": 3,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|4,4|lane2|90|r0|unpowered"
           ]
         }
       ]
@@ -1433,8 +1433,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1455,8 +1455,8 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1477,8 +1477,8 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1499,8 +1499,8 @@
           "rerollsTaken": 1,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1521,8 +1521,8 @@
           "rerollsTaken": 1,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1543,8 +1543,8 @@
           "rerollsTaken": 1,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1565,30 +1565,8 @@
           "rerollsTaken": 1,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
-          ]
-        },
-        {
-          "result": "ok",
-          "scrap": 20,
-          "offers": [
-            "drive.coupler",
-            "drive.coupler",
-            "unit.rivetguard"
-          ],
-          "hand": null,
-          "selected": null,
-          "held": [
-            false,
-            false,
-            false
-          ],
-          "rerollsTaken": 0,
-          "locked": false,
-          "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1609,8 +1587,30 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 20,
+          "offers": [
+            "drive.coupler",
+            "drive.coupler",
+            "unit.rivetguard"
+          ],
+          "hand": null,
+          "selected": null,
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1631,8 +1631,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1653,9 +1653,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1676,9 +1676,9 @@
           "rerollsTaken": 0,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1699,9 +1699,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1722,9 +1722,9 @@
           "rerollsTaken": 0,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1745,9 +1745,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90|r0|unpowered"
           ]
         },
         {
@@ -1768,9 +1768,9 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|2,4|lane2|90|r0|unpowered"
           ]
         }
       ]
@@ -1857,8 +1857,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1879,8 +1879,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1901,8 +1901,8 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1923,8 +1923,8 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1945,8 +1945,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1967,8 +1967,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -1989,8 +1989,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2011,8 +2011,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2033,8 +2033,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2055,8 +2055,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2077,8 +2077,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2099,8 +2099,8 @@
           "rerollsTaken": 2,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2121,8 +2121,8 @@
           "rerollsTaken": 2,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2143,8 +2143,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2165,8 +2165,8 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2187,8 +2187,8 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2209,8 +2209,8 @@
           "rerollsTaken": 2,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         }
       ]
@@ -2303,8 +2303,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2325,8 +2325,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -2347,9 +2347,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2370,9 +2370,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2393,9 +2393,9 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2416,9 +2416,9 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2439,9 +2439,9 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered"
           ],
           "checkpoint": {
             "seed": 1,
@@ -2546,10 +2546,10 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2570,10 +2570,10 @@
           "rerollsTaken": 1,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2594,10 +2594,10 @@
           "rerollsTaken": 1,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ],
           "checkpoint": {
             "seed": 1,
@@ -2702,10 +2702,10 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2726,10 +2726,10 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ],
           "checkpoint": {
             "seed": 1,
@@ -2847,10 +2847,10 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2871,10 +2871,10 @@
           "rerollsTaken": 1,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2895,10 +2895,10 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2919,10 +2919,10 @@
           "rerollsTaken": 0,
           "locked": true,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2943,10 +2943,10 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
           ]
         },
         {
@@ -2967,10 +2967,240 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90",
-            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "unit.rivetguard#3|unit.rivetguard|t1|1,3|lane2|90|r0|powered",
+            "unit.rivetguard#4|unit.rivetguard|t1|2,3|lane2|90|r0|powered"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partial-port-rotation",
+      "seed": 1,
+      "ops": [
+        {
+          "op": "buyId",
+          "id": "drive.coupler"
+        },
+        {
+          "op": "tap",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "op": "tap",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "op": "rotate"
+        },
+        {
+          "op": "undo"
+        },
+        {
+          "op": "tap",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "op": "rotate"
+        }
+      ],
+      "steps": [
+        {
+          "result": "start",
+          "scrap": 12,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            "drive.coupler"
+          ],
+          "hand": null,
+          "selected": null,
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 10,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            null
+          ],
+          "hand": "drive.coupler",
+          "selected": null,
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 10,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            null
+          ],
+          "hand": null,
+          "selected": null,
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "drive.coupler#3|drive.coupler|t1|2,2|lane1|0|r0|unpowered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 10,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            null
+          ],
+          "hand": null,
+          "selected": [
+            2,
+            2
+          ],
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "drive.coupler#3|drive.coupler|t1|2,2|lane1|0|r0|unpowered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 10,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            null
+          ],
+          "hand": null,
+          "selected": [
+            2,
+            2
+          ],
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "drive.coupler#3|drive.coupler|t1|2,2|lane1|0|r1|powered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 10,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            null
+          ],
+          "hand": null,
+          "selected": null,
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "drive.coupler#3|drive.coupler|t1|2,2|lane1|0|r0|unpowered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 10,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            null
+          ],
+          "hand": null,
+          "selected": [
+            2,
+            2
+          ],
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "drive.coupler#3|drive.coupler|t1|2,2|lane1|0|r0|unpowered"
+          ]
+        },
+        {
+          "result": "ok",
+          "scrap": 10,
+          "offers": [
+            "boost.ratchet",
+            "unit.rivetguard",
+            null
+          ],
+          "hand": null,
+          "selected": [
+            2,
+            2
+          ],
+          "held": [
+            false,
+            false,
+            false
+          ],
+          "rerollsTaken": 0,
+          "locked": false,
+          "board": [
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "drive.coupler#3|drive.coupler|t1|2,2|lane1|0|r1|powered"
           ]
         }
       ]
@@ -3058,8 +3288,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -3080,8 +3310,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -3102,8 +3332,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -3124,9 +3354,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "turret.spark#3|turret.spark|t1|2,1|lane0|45",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "turret.spark#3|turret.spark|t1|2,1|lane0|45|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -3150,9 +3380,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "turret.spark#3|turret.spark|t1|2,1|lane0|45",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "turret.spark#3|turret.spark|t1|2,1|lane0|45|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -3173,8 +3403,8 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -3195,9 +3425,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "turret.spark#3|turret.spark|t1|2,1|lane0|45",
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90"
+            "turret.spark#3|turret.spark|t1|2,1|lane0|45|r0|unpowered",
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered"
           ]
         },
         {
@@ -3221,9 +3451,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "turret.spark#3|turret.spark|t1|2,2|lane1|45"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "turret.spark#3|turret.spark|t1|2,2|lane1|45|r0|powered"
           ]
         },
         {
@@ -3247,9 +3477,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "turret.spark#3|turret.spark|t1|2,2|lane1|45"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "turret.spark#3|turret.spark|t1|2,2|lane1|45|r0|powered"
           ]
         },
         {
@@ -3273,9 +3503,9 @@
           "rerollsTaken": 0,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "turret.spark#3|turret.spark|t1|1,4|lane2|45"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "turret.spark#3|turret.spark|t1|1,4|lane2|45|r0|unpowered"
           ]
         },
         {
@@ -3299,9 +3529,9 @@
           "rerollsTaken": 1,
           "locked": false,
           "board": [
-            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0",
-            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90",
-            "turret.spark#3|turret.spark|t1|1,4|lane2|45"
+            "core.wayfarer#1|core.wayfarer|t1|0,2|lane1|0|r0|powered",
+            "unit.rivetguard#2|unit.rivetguard|t1|1,2|lane1|90|r0|powered",
+            "turret.spark#3|turret.spark|t1|1,4|lane2|45|r0|unpowered"
           ]
         }
       ]
