@@ -17,7 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Generated and visually inspected one upright retaining-wall fragment with a jagged top, diagonal fracture and exposed rebar, distinct from low slab A.
 - Registered `env_copperwash_prop_broken_concrete_b` at `concept` with measured 1254×1254 dimensions, provenance and prompt. The source exceeds the planned 1024 px maximum; optimized source and gameplay-scale/in-engine checks remain open.
 - Shared-data validation, phase-progress refresh/check and `git diff --check` are recorded; no game build, runtime or device validation was performed.
-- Published as [PR #69](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/69) against `main`. Content commit: `PENDING` (`art: add Copperwash broken concrete B concept`), authored with `dhaval.rana@hotmail.com`.
+- Published as [PR #69](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/69) against `main`. Content commit: `f26699b` (`art: add Copperwash broken concrete B concept`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 73 (Phase 04 Copperwash broken concrete)
 - Generated and visually inspected one low reinforced-concrete slab fragment with bent rebar and a restrained contact shadow.
