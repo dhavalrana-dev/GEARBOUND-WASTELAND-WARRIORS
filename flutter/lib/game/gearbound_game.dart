@@ -42,7 +42,6 @@ class GearboundGame extends FlameGame {
   final bool reviewArtwork;
   static final _art = Images(prefix: 'assets/review_only/art_benchmarks/');
   final Map<String, ui.Image> _reviewImages = {};
-  ui.Image? _terrain;
   ui.Image? _windupStrip;
 
   final BattleSession session;
@@ -112,7 +111,25 @@ class GearboundGame extends FlameGame {
       for (final pose in ['idle', 'run', 'attack']) {
         _reviewImages['rivet_$pose'] = await _art.load('rivet/$pose.png');
       }
-      _terrain = await _art.load('copperwash/battlefield_review.webp');
+      for (final layer in [
+        'sky',
+        'distant_silhouettes',
+        'far_architecture',
+        'mid_background',
+        'near_background',
+        'gameplay_ground',
+        'foreground',
+        'water_tank',
+        'signpost',
+        'generator_husk',
+        'pipe_cluster',
+        'scrap_pile_b',
+        'rock_a',
+      ]) {
+        _reviewImages['copperwash_$layer'] = await _art.load(
+          'copperwash/$layer.webp',
+        );
+      }
       for (final id in [
         'core.wayfarer',
         'drive.coupler',
@@ -690,13 +707,51 @@ class WorkshopBoardView extends PositionComponent
       ui.RRect.fromRectAndRadius(panelRect, const ui.Radius.circular(16)),
       ui.Paint()..color = const ui.Color(0xFF1D262B),
     );
-    final terrain = game?._terrain;
-    if (terrain != null && !panelRect.isEmpty) {
+    final reviewImages = game?._reviewImages;
+    if (game?.reviewArtwork == true &&
+        reviewImages != null &&
+        !panelRect.isEmpty) {
       canvas.save();
       canvas.clipRRect(
         ui.RRect.fromRectAndRadius(panelRect, const ui.Radius.circular(16)),
       );
-      _drawImage(canvas, terrain, panelRect);
+      for (final layer in const [
+        'sky',
+        'distant_silhouettes',
+        'far_architecture',
+        'mid_background',
+        'near_background',
+        'gameplay_ground',
+      ]) {
+        final image = reviewImages['copperwash_$layer'];
+        if (image != null) _drawImage(canvas, image, panelRect);
+      }
+      for (final (name, x, baseline, width) in const [
+        ('water_tank', .03, .57, .11),
+        ('signpost', .84, .61, .075),
+        ('generator_husk', .71, .66, .09),
+        ('pipe_cluster', .16, .79, .085),
+        ('scrap_pile_b', .85, .91, .11),
+        ('rock_a', .04, .94, .13),
+      ]) {
+        final image = reviewImages['copperwash_$name'];
+        if (image == null) continue;
+        final propWidth = panelRect.width * width;
+        final propHeight = propWidth * image.height / image.width;
+        final baselineY = panelRect.top + panelRect.height * baseline;
+        _drawImage(
+          canvas,
+          image,
+          ui.Rect.fromLTWH(
+            panelRect.left + panelRect.width * x,
+            baselineY - propHeight,
+            propWidth,
+            propHeight,
+          ),
+        );
+      }
+      final foreground = reviewImages['copperwash_foreground'];
+      if (foreground != null) _drawImage(canvas, foreground, panelRect);
       canvas.drawRect(
         panelRect,
         ui.Paint()..color = const ui.Color(0x66000000),
