@@ -17,6 +17,7 @@ Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and a
 - Connected the debug ART-B review screen to the existing Flutter `WorkshopScreen`, loading shared mission data and using a fresh `CampaignProgress` with no-op save/checkpoint callbacks. The playable mission preview cannot write to the player's campaign save.
 - The live screen adapts between its portrait and landscape layouts. Its current code-drawn/art-placeholder presentation does not cover the full 14-element benchmark, approved production artwork, or a physical-device reading; ART-B remains unchecked.
 - `dart format` and direct Dart analysis of the changed screen passed. Shared-data validation, reference fixtures, Flutter asset sync, phase-progress refresh/check and `git diff --check` passed. The debug APK build did not return output and was interrupted; ADB failed to start its server. No test, successful build, app runtime or device reading is claimed.
+- Published as [PR #86](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/86) against `main`; commit `7640c2a` (`feat: launch isolated live mission from ART-B review`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 89 (Phase 04 ART-B review scaffold)
 - Added a debug-only entry from the campaign hub to a Flutter review screen with portrait/landscape flattened concept previews, zoom, safe-area guides, an OPEN-only 14-element readiness list and the unapproved material-sheet reference.
