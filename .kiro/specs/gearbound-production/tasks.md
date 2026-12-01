@@ -207,6 +207,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
     - Session 102: added `assets-source/gears/gear_master_review_v001.html`, an editable SVG review study for the five shared starter gear IDs at tiers 1–3, with layer labels and selectable gameplay states. It is not a set of accepted source masters; icon distinctness, state behavior, gameplay-scale readability, engine integration and owner approval remain open.
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
+    - Emulator combat evidence in docs/evidence/phase04: combat-portrait-sequence.png (ticks 41, 159, 274) and combat-landscape.png (tick 86). Actor movement and live HUD observed. Boss wind-up, final effects and physical-device review remain open.
     - The updated Android build displays the isolated Scrapmaw preparation board in portrait and landscape. Both captures are in docs/evidence/phase04/. Full benchmark approval and physical-phone measurement remain open.
     - Gates Phase 05: no full-scale production before this box is ticked
     - Flutter terrain review assembles seven Copperwash layers and six props. Actor integration, orientation captures and physical-device evidence remain open.
