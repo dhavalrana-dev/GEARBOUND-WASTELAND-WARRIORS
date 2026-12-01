@@ -10,6 +10,22 @@ import '../workshop/workshop_screen.dart';
 
 enum _BenchmarkLayout { portrait, landscape }
 
+enum _EvidenceKind { concept, prototype, integrationGap }
+
+class _BenchmarkElement {
+  const _BenchmarkElement({
+    required this.title,
+    required this.evidenceKind,
+    required this.currentEvidence,
+    required this.exitEvidence,
+  });
+
+  final String title;
+  final _EvidenceKind evidenceKind;
+  final String currentEvidence;
+  final String exitEvidence;
+}
+
 /// Debug-only review scaffold for the Phase 04 ART-B compositions.
 ///
 /// The image previews are flattened concept studies. This screen does not
@@ -25,21 +41,98 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
   _BenchmarkLayout _layout = _BenchmarkLayout.portrait;
   bool _showSafeGuides = true;
 
-  static const _elements = <String>[
-    'Rivet',
-    'Rivetguard',
-    'Representative enemies',
-    'Starter gear catalogue',
-    'Mechanical board',
-    'Fortress',
-    'Copperwash battlefield',
-    'Combat VFX',
-    'Gear shop',
-    'Gameplay HUD',
-    'Victory screen',
-    'Campaign map',
-    'Scrapstorm event card',
-    'Reward chest',
+  static const _elements = <_BenchmarkElement>[
+    _BenchmarkElement(
+      title: 'Rivet',
+      evidenceKind: _EvidenceKind.concept,
+      currentEvidence:
+          'Character studies exist; the accepted master and rigged clips are not in the benchmark.',
+      exitEvidence: 'Approved master with in-engine idle and light attack.',
+    ),
+    _BenchmarkElement(
+      title: 'Rivetguard',
+      evidenceKind: _EvidenceKind.concept,
+      currentEvidence: 'Turnaround, limb-depth, action-pose and material-callout studies exist.',
+      exitEvidence: 'Animated unit in the scene with idle, walk and attack.',
+    ),
+    _BenchmarkElement(
+      title: 'Representative enemies',
+      evidenceKind: _EvidenceKind.concept,
+      currentEvidence:
+          'Raider, Bruiser and Scrapmaw concept studies exist; no integrated boss telegraph capture.',
+      exitEvidence: 'Enemies animated in-scene, including a timed Scrapmaw wind-up.',
+    ),
+    _BenchmarkElement(
+      title: 'Starter gear catalogue',
+      evidenceKind: _EvidenceKind.concept,
+      currentEvidence:
+          'Five Tier 1 icon studies exist; tier/state master review is still open.',
+      exitEvidence: 'Five gears, tier variants and all six state overlays readable on the live board.',
+    ),
+    _BenchmarkElement(
+      title: 'Mechanical board',
+      evidenceKind: _EvidenceKind.prototype,
+      currentEvidence:
+          'The Flutter workshop simulates placement, rotation, undo, shop offers and combat.',
+      exitEvidence: 'Benchmark gear artwork plus live drag, merge and invalid-state review.',
+    ),
+    _BenchmarkElement(
+      title: 'Fortress',
+      evidenceKind: _EvidenceKind.concept,
+      currentEvidence: 'Wayfarer fortress concept exists; its approved states are not integrated.',
+      exitEvidence: 'Base, damaged and producing states in the live mission.',
+    ),
+    _BenchmarkElement(
+      title: 'Copperwash battlefield',
+      evidenceKind: _EvidenceKind.concept,
+      currentEvidence:
+          'Layer and prop studies exist, but no validated layered battlefield is assembled.',
+      exitEvidence: 'Seven-layer scene with at least six props, actors, crop and projection checks.',
+    ),
+    _BenchmarkElement(
+      title: 'Combat VFX',
+      evidenceKind: _EvidenceKind.integrationGap,
+      currentEvidence: 'No event-timed benchmark VFX set is integrated.',
+      exitEvidence:
+          'Pooled hit, deploy, impact, boss-warning and defeat effects tied to simulation events.',
+    ),
+    _BenchmarkElement(
+      title: 'Gear shop',
+      evidenceKind: _EvidenceKind.prototype,
+      currentEvidence: 'The Flutter workshop shows real offers and supports buy and reroll actions.',
+      exitEvidence: 'Approved shop-card, cost and reroll visuals reviewed in both orientations.',
+    ),
+    _BenchmarkElement(
+      title: 'Gameplay HUD',
+      evidenceKind: _EvidenceKind.prototype,
+      currentEvidence: 'Live session values are shown in the Flutter workshop HUD.',
+      exitEvidence: 'Approved HUD artwork and readable live values in portrait and landscape.',
+    ),
+    _BenchmarkElement(
+      title: 'Victory screen',
+      evidenceKind: _EvidenceKind.prototype,
+      currentEvidence:
+          'Mission clear and defeat outcomes exist; final ART-B reward presentation is open.',
+      exitEvidence: 'Distinct victory presentation with the optional rewarded-ad bonus state.',
+    ),
+    _BenchmarkElement(
+      title: 'Campaign map',
+      evidenceKind: _EvidenceKind.prototype,
+      currentEvidence: 'The campaign hub shows the Copperwash route and persisted node progress.',
+      exitEvidence: 'Approved region, landmark, route and node-state visuals for nodes 1–5.',
+    ),
+    _BenchmarkElement(
+      title: 'Scrapstorm event card',
+      evidenceKind: _EvidenceKind.prototype,
+      currentEvidence: 'The campaign hub includes the event card and reward-track interactions.',
+      exitEvidence: 'Approved event artwork paired with live title, timer, rewards and progress.',
+    ),
+    _BenchmarkElement(
+      title: 'Reward chest',
+      evidenceKind: _EvidenceKind.concept,
+      currentEvidence: 'A star-milestone chest state concept exists; its ART-B animation is not integrated.',
+      exitEvidence: 'Closed, anticipation and open states with a reviewed chest animation.',
+    ),
   ];
 
   String get _imagePath => switch (_layout) {
@@ -263,7 +356,7 @@ class _ConceptNotice extends StatelessWidget {
 class _ReadinessPanel extends StatelessWidget {
   const _ReadinessPanel({required this.elements});
 
-  final List<String> elements;
+  final List<_BenchmarkElement> elements;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -289,25 +382,7 @@ class _ReadinessPanel extends StatelessWidget {
           style: TextStyle(color: Colors.white70, fontSize: 12),
         ),
         const SizedBox(height: 8),
-        for (final element in elements)
-          ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(
-              Icons.radio_button_unchecked,
-              size: 18,
-              color: Colors.white54,
-            ),
-            title: Text(element, style: const TextStyle(fontSize: 12)),
-            trailing: const Text(
-              'OPEN',
-              style: TextStyle(
-                color: GbColors.amber,
-                fontSize: 9,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
+        for (final element in elements) _ReadinessTile(element: element),
         const Divider(),
         const Text(
           'Material reference',
@@ -330,6 +405,64 @@ class _ReadinessPanel extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _ReadinessTile extends StatelessWidget {
+  const _ReadinessTile({required this.element});
+
+  final _BenchmarkElement element;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, color, icon) = switch (element.evidenceKind) {
+      _EvidenceKind.concept =>
+        ('CONCEPT', GbColors.amber, Icons.image_outlined),
+      _EvidenceKind.prototype =>
+        (
+          'PROTOTYPE',
+          GbColors.technologyCyan,
+          Icons.play_circle_outline_rounded,
+        ),
+      _EvidenceKind.integrationGap =>
+        ('MISSING', Colors.white60, Icons.hourglass_empty_rounded),
+    };
+
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      leading: Icon(icon, size: 18, color: color),
+      title: Text(element.title, style: const TextStyle(fontSize: 12)),
+      trailing: _StatusPill(label: label, color: color),
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Current evidence: ${element.currentEvidence}',
+                style: const TextStyle(color: Colors.white70, fontSize: 11),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'ART-B exit: ${element.exitEvidence}',
+                style: const TextStyle(color: Colors.white60, fontSize: 11),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Approval state: OPEN',
+                style: TextStyle(
+                  color: GbColors.amber,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 class _StatusPill extends StatelessWidget {
