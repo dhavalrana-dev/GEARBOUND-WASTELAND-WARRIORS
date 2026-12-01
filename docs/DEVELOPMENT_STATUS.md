@@ -9,9 +9,14 @@ Updated: 2026-12-01 (Asia/Calcutta)
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-artb-benchmark-scene` from `main`. Session 89 adds a debug-only Flutter ART-B concept-review scaffold; flattened preview assets, live-scene integration, projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B approval remain open.
+- **Current checkout:** `codex/phase04-artb-live-gameplay` from updated `main`. Session 90 connects the debug ART-B review route to the live Flutter mission with isolated in-memory progression; the complete 14-element scene, projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B approval remain open.
 
 Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+
+### 2026-12-01 session 90 (Phase 04 live gameplay review route)
+- Connected the debug ART-B review screen to the existing Flutter `WorkshopScreen`, loading shared mission data and using a fresh `CampaignProgress` with no-op save/checkpoint callbacks. The playable mission preview cannot write to the player's campaign save.
+- The live screen adapts between its portrait and landscape layouts. Its current code-drawn/art-placeholder presentation does not cover the full 14-element benchmark, approved production artwork, or a physical-device reading; ART-B remains unchecked.
+- `dart format` and direct Dart analysis of the changed screen passed. Shared-data validation, reference fixtures, Flutter asset sync, phase-progress refresh/check and `git diff --check` passed. The debug APK build did not return output and was interrupted; ADB failed to start its server. No test, successful build, app runtime or device reading is claimed.
 
 ### 2026-12-01 session 89 (Phase 04 ART-B review scaffold)
 - Added a debug-only entry from the campaign hub to a Flutter review screen with portrait/landscape flattened concept previews, zoom, safe-area guides, an OPEN-only 14-element readiness list and the unapproved material-sheet reference.
