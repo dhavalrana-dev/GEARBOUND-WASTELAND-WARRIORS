@@ -57,7 +57,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Representative enemies',
       evidenceKind: _EvidenceKind.concept,
-      currentEvidence: 'Raider, Bruiser and Scrapmaw concept studies exist; no integrated boss telegraph capture.',
+      currentEvidence: 'Raider, Bruiser and Scrapmaw concept studies exist; Scrapmaw has a captured live warning.',
       exitEvidence:
           'Enemies animated in-scene, including a timed Scrapmaw wind-up.',
     ),
@@ -88,7 +88,7 @@ class _ArtBenchmarkScreenState extends State<ArtBenchmarkScreen> {
     _BenchmarkElement(
       title: 'Combat VFX',
       evidenceKind: _EvidenceKind.integrationGap,
-      currentEvidence: 'No event-timed benchmark VFX set is integrated.',
+      currentEvidence: 'The three-frame boss warning follows the live wind-up counter.',
       exitEvidence: 'Pooled hit, deploy, impact, boss-warning and defeat effects tied to simulation events.',
     ),
     _BenchmarkElement(

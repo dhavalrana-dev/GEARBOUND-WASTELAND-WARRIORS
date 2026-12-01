@@ -28,6 +28,7 @@ class GearboundGame extends FlameGame {
   static final _art = Images(prefix: 'assets/review_only/art_benchmarks/');
   final Map<String, ui.Image> _reviewImages = {};
   ui.Image? _terrain;
+  ui.Image? _windupStrip;
 
   final BattleSession session;
   WorkshopBoardView? _view;
@@ -83,6 +84,7 @@ class GearboundGame extends FlameGame {
   Future<void> onLoad() async {
     await super.onLoad();
     if (reviewArtwork) {
+      _windupStrip = await _art.load('fx_boss_warning_v001.png');
       _terrain = await _art.load('copperwash/battlefield_review.webp');
       for (final id in [
         'core.wayfarer',
@@ -518,6 +520,30 @@ class WorkshopBoardView extends PositionComponent
         ..style = ui.PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
+    final strip = game?._windupStrip;
+    if (strip != null && towardFortress && unit.cleave) {
+      final frameWidth = strip.width / 3;
+      final frame =
+          ((unit.windupTicks - unit.windupRemaining) * 3 ~/ unit.windupTicks)
+              .clamp(0, 2);
+      final side = radius * 4;
+      canvas.drawImageRect(
+        strip,
+        ui.Rect.fromLTWH(
+          frame * frameWidth,
+          0,
+          frameWidth,
+          strip.height.toDouble(),
+        ),
+        ui.Rect.fromCenter(
+          center: ui.Offset(x, laneY - radius * 3.5),
+          width: side,
+          height: side,
+        ),
+        ui.Paint()..filterQuality = ui.FilterQuality.low,
+      );
+      return;
+    }
     canvas.drawParagraph(
       _paragraph('!', radius * 1.6, 0xFFFFE8C8, bold: true),
       ui.Offset(x - radius * 0.3, laneY - radius * 4.2),
