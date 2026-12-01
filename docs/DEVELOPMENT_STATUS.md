@@ -5,18 +5,23 @@ Updated: 2026-12-01 (Asia/Calcutta)
 ## Workspace audit
 - Repository started empty; no existing game code, assets, Git metadata, or project instructions were present.
 - Unity Editor 6000.3.27f1 is installed.
-- Flutter 3.47.7 stable and Dart 3.13.5 are installed under `E:\flutter\bin` (verified from the SDK cache and Dart binary; Flutter launcher requires its SDK lockfile cache).
+- Flutter 3.47.7 stable and Dart 3.13.5 are installed under `E:\flutter\bin`. The Android SDK is at `F:\Android\Sdk`; set `ANDROID_HOME` to this path when building from the Flutter project.
 - `dotnet` CLI is unavailable in PATH. Unity's bundled compiler is used for Unity builds.
 
 ## Current milestone
-- **Current checkout:** `codex/phase04-artb-live-gameplay` from updated `main`. Session 90 connects the debug ART-B review route to the live Flutter mission with isolated in-memory progression; the complete 14-element scene, projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive/device checks and ART-B approval remain open.
+- **Current checkout:** `codex/phase04-artb-device-check` from updated `main`. Session 90 connects the debug ART-B review route to the live Flutter mission with isolated in-memory progression. Session 91 builds a debug APK; the emulator is awaiting ADB authorization, so app runtime and device reading remain open along with the complete 14-element scene, projection validation, owner/art review, ART-01/ART-02, ART-ID-06, responsive checks and ART-B approval.
 
-Latest verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines.
+Historical core verification is recorded in sessions 29–30 below: Flutter 199/199 and analyze clean; session 29 also verified Unity EditMode 72/72 and 57-check VM/AOT baselines. Recent session-specific verification is recorded in the entries below.
+
+### 2026-12-01 session 91 (Phase 04 ART-B Android build)
+- Built the debug APK successfully with `ANDROID_HOME=F:\Android\Sdk` using `flutter build apk --debug --no-pub`; output: `flutter/build/app/outputs/flutter-apk/app-debug.apk` (197,628,305 bytes).
+- Started the existing `Pixel_10_Pro_XL` AVD. The ADB server started, but the emulator reported `authorizing`; no app install, launch, screenshot or performance/device reading was performed.
+- Phase 04 task 4.12 remains unchecked. The APK compile does not validate ART-B or its visual gate.
 
 ### 2026-12-01 session 90 (Phase 04 live gameplay review route)
 - Connected the debug ART-B review screen to the existing Flutter `WorkshopScreen`, loading shared mission data and using a fresh `CampaignProgress` with no-op save/checkpoint callbacks. The playable mission preview cannot write to the player's campaign save.
 - The live screen adapts between its portrait and landscape layouts. Its current code-drawn/art-placeholder presentation does not cover the full 14-element benchmark, approved production artwork, or a physical-device reading; ART-B remains unchecked.
-- `dart format` and direct Dart analysis of the changed screen passed. Shared-data validation, reference fixtures, Flutter asset sync, phase-progress refresh/check and `git diff --check` passed. The debug APK build did not return output and was interrupted; ADB failed to start its server. No test, successful build, app runtime or device reading is claimed.
+- `dart format` and direct Dart analysis of the changed screen passed. Shared-data validation, reference fixtures, Flutter asset sync, phase-progress refresh/check and `git diff --check` passed. The initial debug APK attempt stalled before the Android SDK path was configured; session 91 records the successful build. No test, app runtime or device reading is claimed for this session.
 - Published as [PR #86](https://github.com/dhavalrana-dev/GEARBOUND-WASTELAND-WARRIORS/pull/86) against `main`; commit `7640c2a` (`feat: launch isolated live mission from ART-B review`), authored with `dhaval.rana@hotmail.com`.
 
 ### 2026-12-01 session 89 (Phase 04 ART-B review scaffold)
