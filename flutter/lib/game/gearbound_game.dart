@@ -22,12 +22,28 @@ class CombatCallout {
   void advance(double dt) => _ageSeconds += dt;
 }
 
+class CombatEffectFlash {
+  CombatEffectFlash({
+    required this.kind,
+    required this.lane,
+    required this.positionMm,
+  });
+
+  final String kind;
+  final int lane;
+  final int positionMm;
+  double ageSeconds = 0;
+  static const lifetimeSeconds = 0.3;
+  double get progress => (ageSeconds / lifetimeSeconds).clamp(0, 1);
+}
+
 class GearboundGame extends FlameGame {
   GearboundGame(this.session, {this.reviewArtwork = false});
   final bool reviewArtwork;
   static final _art = Images(prefix: 'assets/review_only/art_benchmarks/');
   final Map<String, ui.Image> _reviewImages = {};
   ui.Image? _terrain;
+  ui.Image? _windupStrip;
 
   final BattleSession session;
   WorkshopBoardView? _view;
@@ -37,6 +53,7 @@ class GearboundGame extends FlameGame {
   void Function()? onSessionChanged;
   final List<CombatCallout> _combatCallouts = [];
   Iterable<CombatCallout> get combatCallouts => _combatCallouts;
+  final List<CombatEffectFlash> _combatEffects = [];
 
   /// Most simulated time one frame may catch up. Longer stalls (debugger,
   /// slow device) are dropped instead of fast-forwarding dozens of ticks.
@@ -83,6 +100,18 @@ class GearboundGame extends FlameGame {
   Future<void> onLoad() async {
     await super.onLoad();
     if (reviewArtwork) {
+      _windupStrip = await _art.load('fx_boss_warning_v001.png');
+      for (final effect in [
+        'melee_hit',
+        'unit_deploy',
+        'projectile_impact',
+        'enemy_defeat',
+      ]) {
+        _reviewImages[effect] = await _art.load('fx_$effect_v001.png');
+      }
+      for (final pose in ['idle', 'run', 'attack']) {
+        _reviewImages['rivet_$pose'] = await _art.load('rivet/$pose.png');
+      }
       _terrain = await _art.load('copperwash/battlefield_review.webp');
       for (final id in [
         'core.wayfarer',
@@ -118,7 +147,11 @@ class GearboundGame extends FlameGame {
     for (final callout in _combatCallouts) {
       callout.advance(dt);
     }
+    for (final effect in _combatEffects) {
+      effect.ageSeconds += dt;
+    }
     _combatCallouts.removeWhere((callout) => callout.progress >= 1);
+    _combatEffects.removeWhere((effect) => effect.progress >= 1);
     if (session.phase == BattlePhase.combat && !_simulationPaused) {
       _simulationRemainder += dt;
       if (_simulationRemainder > maxCatchUpSeconds) {
@@ -127,7 +160,38 @@ class GearboundGame extends FlameGame {
       const step = 1 / 30;
       while (_simulationRemainder >= step &&
           session.phase == BattlePhase.combat) {
+        final entitiesBeforeTick = {
+          for (final unit in session.combat.combatants)
+            unit.id: (unit.health, unit.lane, unit.positionMm),
+        };
+        final projectilesBeforeTick = {
+          for (final projectile in session.combat.projectiles)
+            projectile.id: projectile,
+        };
         session.tick();
+        final projectilesAfterTick = {
+          for (final projectile in session.combat.projectiles) projectile.id,
+        };
+        for (final projectile in projectilesBeforeTick.values) {
+          if (!projectilesAfterTick.contains(projectile.id) &&
+              projectile.positionMm + projectile.speedMmPerTick <
+                  session.combat.worldLengthMm) {
+            _addCombatEffect(
+              'projectile_impact',
+              projectile.lane,
+              projectile.positionMm + projectile.speedMmPerTick,
+            );
+          }
+        }
+        for (final unit in session.combat.combatants) {
+          final before = entitiesBeforeTick[unit.id];
+          if (before == null) {
+            _addCombatEffect('unit_deploy', unit.lane, unit.positionMm);
+          } else if (unit.health < before.$1) {
+            final kind = unit.isAlive ? 'melee_hit' : 'enemy_defeat';
+            _addCombatEffect(kind, unit.lane, unit.positionMm);
+          }
+        }
         for (final hit in session.combat.lastCriticalHits) {
           _combatCallouts.add(
             CombatCallout(
@@ -147,6 +211,16 @@ class GearboundGame extends FlameGame {
       _lastNotifiedPhase = session.phase;
       _uiNotifyRemainder = 0;
       onSessionChanged?.call();
+    }
+  }
+
+  void _addCombatEffect(String kind, int lane, int positionMm) {
+    if (!reviewArtwork) return;
+    _combatEffects.add(
+      CombatEffectFlash(kind: kind, lane: lane, positionMm: positionMm),
+    );
+    if (_combatEffects.length > 24) {
+      _combatEffects.removeRange(0, _combatEffects.length - 24);
     }
   }
 
@@ -518,6 +592,30 @@ class WorkshopBoardView extends PositionComponent
         ..style = ui.PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
+    final strip = game?._windupStrip;
+    if (strip != null && towardFortress && unit.cleave) {
+      final frameWidth = strip.width / 3;
+      final frame =
+          ((unit.windupTicks - unit.windupRemaining) * 3 ~/ unit.windupTicks)
+              .clamp(0, 2);
+      final side = radius * 4;
+      canvas.drawImageRect(
+        strip,
+        ui.Rect.fromLTWH(
+          frame * frameWidth,
+          0,
+          frameWidth,
+          strip.height.toDouble(),
+        ),
+        ui.Rect.fromCenter(
+          center: ui.Offset(x, laneY - radius * 3.5),
+          width: side,
+          height: side,
+        ),
+        ui.Paint()..filterQuality = ui.FilterQuality.low,
+      );
+      return;
+    }
     canvas.drawParagraph(
       _paragraph('!', radius * 1.6, 0xFFFFE8C8, bold: true),
       ui.Offset(x - radius * 0.3, laneY - radius * 4.2),
@@ -687,12 +785,38 @@ class WorkshopBoardView extends PositionComponent
         radius + 2,
         ui.Paint()..color = const ui.Color(0x33202A30),
       );
-      canvas.drawCircle(ui.Offset(x, y), radius, ui.Paint()..color = color);
-      canvas.drawCircle(
-        ui.Offset(x + radius * 0.22, y - radius * 0.1),
-        radius * 0.13,
-        ui.Paint()..color = const ui.Color(0xFF202A30),
-      );
+      final rivetPose =
+          game?._reviewImages['rivet_${unit.windupRemaining > 0
+              ? 'attack'
+              : unit.state == CombatState.moving
+              ? 'run'
+              : 'idle'}'];
+      if (game?.reviewArtwork == true && isHero && rivetPose != null) {
+        canvas.drawImageRect(
+          rivetPose,
+          ui.Rect.fromLTWH(
+            0,
+            0,
+            rivetPose.width.toDouble(),
+            rivetPose.height.toDouble(),
+          ),
+          ui.Rect.fromCenter(
+            center: ui.Offset(x, y),
+            width: radius * 3.4,
+            height: radius * 4.4,
+          ),
+          ui.Paint()..filterQuality = ui.FilterQuality.low,
+        );
+      } else {
+        canvas.drawCircle(ui.Offset(x, y), radius, ui.Paint()..color = color);
+      }
+      if (game?.reviewArtwork != true || !isHero || rivetPose == null) {
+        canvas.drawCircle(
+          ui.Offset(x + radius * 0.22, y - radius * 0.1),
+          radius * 0.13,
+          ui.Paint()..color = const ui.Color(0xFF202A30),
+        );
+      }
       final barWidth = radius * 2.5;
       final barRect = ui.Rect.fromLTWH(
         x - barWidth / 2,
@@ -716,6 +840,29 @@ class WorkshopBoardView extends PositionComponent
           background: 0xE6A9473B,
         );
       }
+    }
+    for (final effect in game?._combatEffects ?? const <CombatEffectFlash>[]) {
+      final strip = game?._reviewImages[effect.kind];
+      if (strip == null) continue;
+      final frame = (effect.progress * 3).floor().clamp(0, 2);
+      final frameWidth = strip.width / 3;
+      final x =
+          panelRect.left +
+          16 +
+          battleWidth * effect.positionMm / session.combat.worldLengthMm;
+      final y = laneTop + effect.lane * laneSpacing - radius;
+      final side = effect.kind == 'unit_deploy' ? radius * 5 : radius * 3.2;
+      canvas.drawImageRect(
+        strip,
+        ui.Rect.fromLTWH(
+          frame * frameWidth,
+          0,
+          frameWidth,
+          strip.height.toDouble(),
+        ),
+        ui.Rect.fromCenter(center: ui.Offset(x, y), width: side, height: side),
+        ui.Paint()..filterQuality = ui.FilterQuality.low,
+      );
     }
     _drawCombatCallouts(canvas, panelRect, laneTop, laneSpacing, battleWidth);
     final footerY = panelRect.bottom - 20;

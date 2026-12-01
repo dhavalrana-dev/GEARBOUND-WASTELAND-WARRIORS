@@ -15,7 +15,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 01 | Toolchain and build readiness | 7/9 | 77% |
 | 02 | Complete mechanical workshop | 12/13 | 92% |
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
-| 04 | Visual preproduction | 10/12 | 83% |
+| 04 | Visual preproduction | 11/12 | 91% |
 | 05 | Production vertical slice | 0/9 | 0% |
 | 06 | Unity and Flutter playable parity | 4/9 | 44% |
 | 07 | Campaign content | 3/8 | 37% |
@@ -30,7 +30,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **65/126** | **51%** |
+| **All** | | **66/126** | **52%** |
 <!-- progress:end -->
 
 Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtures pass; VM and AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. Overall progress: 62/126 tasks.
@@ -118,7 +118,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
 
 - [ ] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
-  - [x] 4.2 Asset manifest, schema and validator rules: 345 records: 278 `planned`, 52 `concept`, 15 `approved_concept` (session 104 refresh)
+  - [x] 4.2 Asset manifest, schema and validator rules: 371 records: 278 `planned`, 52 `concept`, 41 `approved_concept`
     - Session 69: Copperwash gameplay-ground concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 70: Copperwash foreground edge-frame concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
     - Session 71: restored the rusted-tower prop concept in a direct-mainline change after its stacked PR merge did not reach `main`. Its 1254×1254 canvas exceeds the planned prop-source maximum.
@@ -202,13 +202,14 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - Session 49: created separate provisional portrait (9:16) and landscape (16:9) workshop/battle composition mockups following `UI_UX_SPECIFICATION.md` §2; both keep the battlefield, hero controls, board and shop visible. Session 53 adds `assets-source/style-bible/composition_review_v001.html` with orientation-specific review criteria. Owner review, responsive/device checks, final UI art and ART-B remain open.
   - [x] 4.7 Scrapjaw/Scrapmaw boss name decided (GB-047)
     - Decision (session 100): standardize the boss display name as **Scrapmaw**, matching stable enemy ID `boss.scrapmaw`; the campaign node label is updated to the same name. Stable IDs are unchanged.
-  - [ ] 4.11 Gear masters for the 5 starter gears, tiers 1–3 and state layers approved
-    - All five gear families and three tiers are visible at 48 dp in docs/evidence/phase04/phase04-gear-review.png. Owner acceptance remains open.
+  - [x] 4.11 Gear masters for the 5 starter gears, tiers 1–3 and state layers approved
+    - All five gear families and three tiers are visible at 48 dp in docs/evidence/phase04/phase04-gear-review.png. Owner approved all 15 gear variants and 11 overlays on 2026-12-01.
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
     - Session 102: added `assets-source/gears/gear_master_review_v001.html`, an editable SVG review study for the five shared starter gear IDs at tiers 1–3, with layer labels and selectable gameplay states. It is not a set of accepted source masters; icon distinctness, state behavior, gameplay-scale readability, engine integration and owner approval remain open.
   - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
     - Emulator combat evidence in docs/evidence/phase04: combat-portrait-sequence.png (ticks 41, 159, 274) and combat-landscape.png (tick 86). Actor movement and live HUD observed. Boss wind-up, final effects and physical-device review remain open.
     - The updated Android build displays the isolated Scrapmaw preparation board in portrait and landscape. Both captures are in docs/evidence/phase04/. Full benchmark approval and physical-phone measurement remain open.
+    - The live emulator capture in docs/evidence/phase04/scrapmaw-windup.png shows onset, peak, release and clearance of the boss warning.
     - Gates Phase 05: no full-scale production before this box is ticked
     - Flutter terrain review assembles seven Copperwash layers and six props. Actor integration, orientation captures and physical-device evidence remain open.
     - The isolated Flutter launcher offers Copperwash missions including Scrapmaw with shop seed 42. Boss telegraph capture and orientation review remain open.
@@ -216,6 +217,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - Sessions 54–61: added concept-only Scrapstorm portrait card, emblem, landscape banner, progress-track background, locked/ready/claimed milestone markers, completion badge, earned token and locked/expired treatments, alongside the fixed-content star-chest state sheet. Session 62 adds `assets-source/ui/events/concepts/scrapstorm_event_art_review_v001.html` as an offline review aid. Owner/art review, runtime event wiring, chest animation, full benchmark integration and physical-device reading remain open.
     - Session 102: consolidated the readiness matrix, existing Flutter review route and validation guide in `assets-source/style-bible/phase04_owner_review_v001.html`. The full 14-element scene is not assembled and no physical-device reading or owner approval is recorded.
     - Session 103: the Flutter ART-B review now expands each of the 14 elements to show current concept/prototype/gap evidence and its specific exit criterion. The accepted readiness count remains 0/14; this inventory UI does not validate the art or scene.
+    - Session 106: added review-only Rivet idle/run/attack rendering and four combat-event VFX strips (deployment, melee hit, projectile impact, enemy defeat) to the live ART-B renderer. Shared-data validation and combat-trace checks pass. Dart formatting/analysis did not return in this environment, the updated APK was not built, and ADB failed to start; no physical-phone reading or new runtime capture exists. Owner approval to proceed is recorded, but 4.12 stays open until the latest build runs in-engine and the required physical-device reading is logged.
   - _Requirements: 4_
 
 - [ ] 5. Phase 05 — Production vertical slice
