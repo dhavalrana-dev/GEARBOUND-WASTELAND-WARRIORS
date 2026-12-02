@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md §1 for the status lifecycle. No asset here is production-approved. On 2026-12-01 the owner approved the ART-01 package and the ART-02 Rivet master, so style_mood_board, style_portrait_composition, style_landscape_composition, style_reference_board, style_material_library_v002, chr_rivet_turnaround_sheet, chr_rivet_neutral_pose, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_weapon_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, chr_rivet_limb_depth_concept are approved_concept (design references only); style_material_library, chr_rivetguard_concept, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_raider_bruiser_concept, chr_scrapmaw_concept, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_visual_concept, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, env_copperwash_prop_old_crane, env_copperwash_prop_water_tank, env_copperwash_prop_rock_a, env_copperwash_prop_rock_b, env_copperwash_prop_signpost, env_copperwash_prop_barrel_stack, env_copperwash_prop_generator_husk, env_copperwash_prop_fence_segment, env_copperwash_prop_foreground_debris_a, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_track_background, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon, ui_event_scrapstorm_state_locked_expired, ui_reward_chest_star_milestone, chr_rivetguard_limb_depth_concept, chr_rivetguard_action_pose_concept, chr_rivetguard_material_callouts_concept are concepts. The 26 reviewed gear master and overlay SVGs have owner concept approval under task 4.11.",
+ "description": "Vertical-slice production asset manifest. Records start as 'planned'; see docs/ASSET_VALIDATION_GUIDE.md §1 for the status lifecycle. No asset here is production-approved. On 2026-12-01 the owner approved the ART-01 package and the ART-02 Rivet master, so style_mood_board, style_portrait_composition, style_landscape_composition, style_reference_board, style_material_library_v002, chr_rivet_turnaround_sheet, chr_rivet_neutral_pose, chr_rivet_expression_sheet, chr_rivet_proportion_sheet, chr_rivet_color_material_sheet, chr_rivet_weapon_sheet, chr_rivet_action_pose_sheet, chr_rivet_portrait, chr_rivet_selection_illustration, chr_rivet_limb_depth_concept are approved_concept (design references only); style_material_library, chr_rivetguard_concept, chr_raider_basic_concept, chr_raider_runner_concept, chr_raider_skirmisher_concept, chr_raider_dasher_concept, chr_raider_bruiser_concept, chr_scrapmaw_concept, gear_core_wayfarer_icon, gear_drive_coupler_icon, gear_boost_ratchet_icon, gear_unit_rivetguard_icon, gear_turret_spark_icon, env_copperwash_sky, env_copperwash_distant_silhouettes, env_copperwash_far_architecture, env_copperwash_mid_background, env_copperwash_near_background, env_copperwash_gameplay_ground, env_copperwash_foreground, env_copperwash_visual_concept, env_copperwash_prop_rusted_tower, env_copperwash_prop_abandoned_workshop, env_copperwash_prop_broken_concrete_a, env_copperwash_prop_broken_concrete_b, env_copperwash_prop_pipe_cluster, env_copperwash_prop_cable_spool, env_copperwash_prop_scrap_pile_a, env_copperwash_prop_scrap_pile_b, env_copperwash_prop_scrap_pile_c, env_copperwash_prop_old_crane, env_copperwash_prop_water_tank, env_copperwash_prop_rock_a, env_copperwash_prop_rock_b, env_copperwash_prop_signpost, env_copperwash_prop_barrel_stack, env_copperwash_prop_generator_husk, env_copperwash_prop_fence_segment, env_copperwash_prop_foreground_debris_a, fortress_wayfarer_visual_concept, ui_event_scrapstorm_emblem, ui_event_scrapstorm_banner_landscape, ui_event_scrapstorm_card_portrait, ui_event_scrapstorm_track_background, ui_event_scrapstorm_milestone_marker, ui_event_scrapstorm_completion_badge, ui_event_scrapstorm_token_icon, ui_event_scrapstorm_state_locked_expired, ui_reward_chest_star_milestone, chr_rivetguard_limb_depth_concept, chr_rivetguard_action_pose_concept, chr_rivetguard_material_callouts_concept are concepts. The 26 reviewed gear master and overlay SVGs have owner concept approval under task 4.11. Review concept generated 2026-12-02: fortress_wayfarer_state_concept_board remains concept-only. Review concept generated 2026-12-02: ui_map_copperwash_region_concept remains concept-only. Review concept generated 2026-12-02: ui_workshop_battle_composition_concept remains concept-only.",
  "assets": [
   {
    "assetId": "style_mood_board",
@@ -11011,6 +11011,96 @@
    ],
    "priority": "P0",
    "notes": "Phase 4 design approval."
+  },
+  {
+   "assetId": "fortress_wayfarer_state_concept_board",
+   "category": "fortress_concept",
+   "logicalOwnerId": "fortress.wayfarer",
+   "sourcePath": "assets-source/fortress/concepts/fortress_wayfarer_state_concepts_v001.png",
+   "runtimePaths": [],
+   "sourceWidth": 1672,
+   "sourceHeight": 941,
+   "runtimeWidth": null,
+   "runtimeHeight": null,
+   "pivotX": null,
+   "pivotY": null,
+   "trimOffset": null,
+   "originalCanvasSize": [
+    1672,
+    941
+   ],
+   "atlasGroup": null,
+   "colorSpace": "sRGB",
+   "animationReference": null,
+   "drawOrder": null,
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
+   "provenance": "Built-in image_gen, 2026-12-02; full prompt at assets-source/fortress/prompts/fortress_wayfarer_state_concepts_v001.md",
+   "revision": 1,
+   "status": "concept",
+   "reviewer": null,
+   "acceptanceEvidence": [],
+   "priority": "P0",
+   "notes": "Base, producing and damaged state exploration using the existing provisional Wayfarer silhouette. One flattened review sheet; not separate state overlays, layered source, or production art."
+  },
+  {
+   "assetId": "ui_map_copperwash_region_concept",
+   "category": "map_concept",
+   "logicalOwnerId": "region.copperwash",
+   "sourcePath": "assets-source/ui/benchmark/copperwash_map_v002.png",
+   "runtimePaths": [],
+   "sourceWidth": 1672,
+   "sourceHeight": 941,
+   "runtimeWidth": null,
+   "runtimeHeight": null,
+   "pivotX": null,
+   "pivotY": null,
+   "trimOffset": null,
+   "originalCanvasSize": [
+    1672,
+    941
+   ],
+   "atlasGroup": null,
+   "colorSpace": "sRGB",
+   "animationReference": null,
+   "drawOrder": null,
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
+   "provenance": "Built-in image_gen, 2026-12-02; full prompt at assets-source/ui/benchmark/prompts/copperwash_map_v002.md",
+   "revision": 1,
+   "status": "concept",
+   "reviewer": null,
+   "acceptanceEvidence": [],
+   "priority": "P0",
+   "notes": "Five-socket Copperwash route concept. Node states, labels, map data, crop validation and runtime map assets remain separate work; not production art."
+  },
+  {
+   "assetId": "ui_workshop_battle_composition_concept",
+   "category": "ui_concept",
+   "logicalOwnerId": "ui",
+   "sourcePath": "assets-source/ui/benchmark/workshop_battle_ui_concepts_v001.png",
+   "runtimePaths": [],
+   "sourceWidth": 1672,
+   "sourceHeight": 941,
+   "runtimeWidth": null,
+   "runtimeHeight": null,
+   "pivotX": null,
+   "pivotY": null,
+   "trimOffset": null,
+   "originalCanvasSize": [
+    1672,
+    941
+   ],
+   "atlasGroup": null,
+   "colorSpace": "sRGB",
+   "animationReference": null,
+   "drawOrder": null,
+   "license": "Generated concept; owner confirmed on 2026-12-01 that the image tool terms permit commercial use",
+   "provenance": "Built-in image_gen, 2026-12-02; full prompt at assets-source/ui/benchmark/prompts/ui_workshop_battle_composition_concept_v001.md",
+   "revision": 1,
+   "status": "concept",
+   "reviewer": null,
+   "acceptanceEvidence": [],
+   "priority": "P0",
+   "notes": "Two-screen concept board for workshop/shop and live battle HUD. All text and dynamic values stay code-rendered; not production UI or runtime-integrated."
   }
  ]
 }
