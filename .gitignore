@@ -27,3 +27,5 @@ unreal/Saved/
 unreal/DerivedDataCache/
 unreal/.vs/
 unreal/*.code-workspace
+unreal/Build/Android/src/
+unreal/Build/*/FileOpenOrder/
