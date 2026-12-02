@@ -1,0 +1,7 @@
+Device: Xiaomi 14 (23127PN0CG), Android 16, ARM64, 1200x2670 at 480 dpi (landscape capture: 2670x1200)
+Build: Flutter profile APK from the current workspace, rebuilt and installed 2026-12-02; SHA-256 C6751085A5B2A38A4C79ACF99DD3B526BFD42D475C18743D707EB61296B0D8F7
+Route reviewed: ART-B concept review, mission picker, isolated Scrapmaw preparation scene
+Evidence: xiaomi14-artb-review-portrait-2026-12-02.png; xiaomi14-artb-mission-picker-portrait-2026-12-02.png; xiaomi14-artb-scrapmaw-prep-portrait-2026-12-02.png; xiaomi14-artb-scrapmaw-prep-landscape-2026-12-02.png
+Observation: Narrow offer cards stack as readable rows; landscape controls rail is widened; enemy count and gear lane/tier/rate chips fit. At rest, the landscape screenshot shows two full offers and part of a third; the controls column is scrollable.
+Validation: dart format succeeded; targeted dart analyze on flutter/lib/features/workshop/workshop_screen.dart and flutter/lib/game/gearbound_game.dart reported no issues; flutter build apk --profile --no-pub succeeded; profile APK installed and launched.
+Limit: This is preparation-screen visual evidence only, not active combat. No fresh PSS/RSS, FPS/frame-time, or thermal sample was recorded; ADB daemon subsequently failed to start. The existing 2026-12-02 home-only reading is not a gameplay benchmark. ART-B acceptance remains 0/14.

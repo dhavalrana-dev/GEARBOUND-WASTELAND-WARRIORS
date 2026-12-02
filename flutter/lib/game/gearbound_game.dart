@@ -541,8 +541,11 @@ class WorkshopBoardView extends PositionComponent
 
   void _drawOutputLabels(ui.Canvas canvas, ui.Rect rect, GearNode node) {
     final chipHeight = math.max(11.0, _cell * 0.18);
-    final laneWidth = math.max(16.0, _cell * 0.25);
-    final rateLabel = outputRateLabel(node)!;
+    final laneWidth = math.max(12.0, math.min(20.0, _cell * 0.3));
+    // Keep the short production rate in its own chip. The tier has a separate
+    // badge so both values remain readable inside phone-sized grid cells.
+    final rateLabel = outputRateLabel(node)!
+        .replaceFirst(RegExp(r'^T\d+\s+'), '');
     final rateRect = ui.Rect.fromLTWH(
       rect.left + 2,
       rect.bottom - chipHeight - 1,
@@ -556,7 +559,7 @@ class WorkshopBoardView extends PositionComponent
     canvas.drawParagraph(
       _paragraph(
         rateLabel,
-        math.max(7.0, _cell * 0.12),
+        math.max(6.0, math.min(8.0, _cell * 0.18)),
         0xFFFFE8C8,
         bold: true,
         width: rateRect.width - 4,
@@ -583,6 +586,27 @@ class WorkshopBoardView extends PositionComponent
         width: laneRect.width - 2,
       ),
       ui.Offset(laneRect.left + 1, laneRect.top + 1),
+    );
+
+    final tierRect = ui.Rect.fromLTWH(
+      rect.right - laneWidth - 2,
+      rect.top + 2,
+      laneWidth,
+      chipHeight,
+    );
+    canvas.drawRRect(
+      ui.RRect.fromRectAndRadius(tierRect, const ui.Radius.circular(4)),
+      ui.Paint()..color = const ui.Color(0xDD182126),
+    );
+    canvas.drawParagraph(
+      _paragraph(
+        'T${node.tier}',
+        math.max(5.5, math.min(7.0, _cell * 0.16)),
+        0xFFFFE8C8,
+        bold: true,
+        width: tierRect.width - 2,
+      ),
+      ui.Offset(tierRect.left + 1, tierRect.top + 1),
     );
   }
 
