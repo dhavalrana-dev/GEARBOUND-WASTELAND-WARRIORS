@@ -1,0 +1,9 @@
+Device: Xiaomi 14 (23127PN0CG), Android 16, ARM64
+Owner action: enabled Developer options > USB debugging (Security settings); switch was visibly on in the session.
+ADB: server restarted; authorized device 3387ed81 detected.
+Navigation: ADB keyboard events reopened ART-B review, mission picker and isolated Scrapmaw prep.
+Capture: xiaomi14-artb-scrapmaw-after-security-2026-12-02.png
+Input result: direct ADB taps on ART-B entry and Rivetguard offer did not activate them. UIAutomator accessibility-node click also failed on the visible offer.
+Isolated mission state: prep phase, 12 battle scrap, no unit placed, no wave started.
+Performance: no combat sample. Existing short prep-only snapshot remains the only current process/thermal sample; no gameplay FPS or 1% low claimed.
+Gate: ART-B 0/14; Phase 04 task 4.12 open; Phase 05 remains gated.
