@@ -5,7 +5,7 @@
 - **Art rules:** `ART_DIRECTION.md` (decisions and gates), `VISUAL_STYLE_BIBLE.md`, `ASSET_VALIDATION_GUIDE.md` (lifecycle and checks).
 - **Renamed** from `PRODUCTION_ASSET_INVENTORY.md` on 2026-11-28 (visual direction v3).
 
-**Current inventory:** 371 records, with 278 planned, 52 concepts and 41 approved concepts. These include the approved ART-01 and Rivet packets and the 26 gear master and overlay SVGs reviewed for task 4.11.
+**Current inventory:** 374 records, with 278 planned, 55 concepts and 41 approved concepts. These include the approved ART-01 and Rivet packets and the 26 gear master and overlay SVGs reviewed for task 4.11.
 
 ## Counts
 
@@ -17,12 +17,12 @@
 | Rig | 1 | Rivet skeleton (§11) |
 | Animations | 50 | Rivet 13 (8 P0, 5 P1), units and enemies 5 each, Scrapmaw 7 |
 | Gears and overlays | 33 + 6 | 5 layers per gear, tier 2/3 wheels for mergeable gears, 6 shared state overlays; five Tier 1 icon concepts now exist |
-| Board UI and screens | 13 + 3 | Frame, slots, overlays, drag preview, purchase card, reroll, sell, undo; benchmark screen compositions for the HUD, gear shop and victory |
+| Board UI and screens | 13 + 3 + 1 concept | Frame, slots, overlays, drag preview, purchase card, reroll, sell, undo; workshop/battle UI concept board and benchmark victory composition |
 | Environment | 7 layer concepts + 18 prop concepts + 1 scene concept | Copperwash (§16–17); seven layer studies, eighteen prop studies and one flattened scene composition; none is production art |
-| Fortress | 7 + 1 concept study | Base plus 6 state overlays; concept is not a production asset |
+| Fortress | 7 + 2 concept studies | Base plus 6 state overlays; single-view and state-sheet studies are not production assets |
 | VFX | 15 | §19 list |
 | UI panels, buttons, icons | 5 + 7 + 32 | 6 currency icons, 26 HUD and system icons |
-| Campaign map | 17 | Copperwash region, landmarks, 10 node states |
+| Campaign map | 17 + 1 concept | Copperwash region, landmarks, 10 node states; five-node route concept is not production map art |
 | Event art | 24 | Scrapstorm (P0), Gear Frenzy and Engineering Trials (P1), 8 assets each; Scrapstorm emblem, banner, portrait-card, track-background, milestone-marker, completion-badge, earned-token and locked/expired treatment concepts exist |
 | Rewards | 6 | Crates and chests; star-milestone chest state concept exists |
 | Shop products | 8 | P1; IAP not implemented |

@@ -1,6 +1,6 @@
 # Development status
 
-Updated: 2026-12-01 (Asia/Calcutta)
+Updated: 2026-12-02 (Asia/Calcutta)
 
 ## Workspace audit
 - Repository started empty; no existing game code, assets, Git metadata, or project instructions were present.
@@ -800,3 +800,7 @@ Phase 04 art revision: victory v002 follows the selected Rivet mood-board refere
 - Replaced the review mission's flattened Copperwash backdrop with the seven review-only terrain layers and six positioned props used by the terrain study. The simulation, actor rendering and combat rules are unchanged.
 - Dart analysis passed and the Android debug APK built, installed and launched on the Android 17/API 37 x86_64 emulator. `artb-layered-battlefield-portrait.png` captures the live portrait mission at Wave 1, tick 81. `artb-layered-battlefield-landscape.png` captures the mission in landscape after that run reached defeat. Both show the layered environment integrated with the mission HUD and actors.
 - These concept-art emulator captures do not establish phone performance, production asset approval or ART-B sign-off. The readiness matrix remains 0/14 accepted; task 4.12 remains open pending the complete review and a physical ARM64 phone reading. Phase 04 remains 11/12.
+
+### 2026-12-02 Phase 04 concept gap fill
+- Generated three review-only concept boards: Wayfarer operational/producing/damaged state comparisons, Copperwash route map v002 with five empty node sockets, and paired workshop/shop plus battle HUD mockups. Full prompts and reference provenance are saved beside the images; all three records are `concept` in `shared/art/asset_manifest.json`.
+- No production assets were generated. Phase 05 remains gated by ART-B. Rigged character parts and animation sources, production gear and fortress layers, final screen UI, runtime state overlays and mobile performance evidence remain unproduced or unvalidated. Phase 04 stays 11/12 and ART-B readiness remains 0/14 accepted.
