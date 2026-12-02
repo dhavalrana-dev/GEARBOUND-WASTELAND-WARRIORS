@@ -1,6 +1,7 @@
 # Asset validation guide
 
 **Version:** 1.0 (2026-11-28). It replaces art direction v2 §26 (lifecycle) and §32 (QA).
+**Target engine update (2026-12-02):** Unreal Engine 5.8 is the target runtime. Unity-specific import, capture and profiling instructions in this guide are legacy reference material. ART-B and production asset approval require review in Unreal; Flutter prototype captures do not satisfy that gate. See `ENGINE_MIGRATION_UNREAL.md`.
 **The rule:** generating an image does not complete an asset. An asset is **production-ready** only when its manifest record reaches `approved`, after passing **visual, technical and in-engine** validation. All three need recorded evidence, and the project owner reviews them.
 
 ## 1. Status lifecycle (`shared/art/asset_manifest.json`)

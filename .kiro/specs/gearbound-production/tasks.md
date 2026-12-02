@@ -17,7 +17,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
 | 04 | Visual preproduction | 11/12 | 91% |
 | 05 | Production vertical slice | 0/9 | 0% |
-| 06 | Unity and Flutter playable parity | 4/9 | 44% |
+| 06 | Unreal target and Flutter prototype parity | 5/11 | 45% |
 | 07 | Campaign content | 3/13 | 23% |
 | 08 | Expanded gamification | 2/15 | 13% |
 | 09 | LiveOps and rotating events | 1/3 | 33% |
@@ -30,10 +30,10 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **66/139** | **47%** |
+| **All** | | **67/141** | **47%** |
 <!-- progress:end -->
 
-Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtures pass; VM and AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. Overall progress: 62/126 tasks.
+Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtures pass; VM/AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. These Unity results are legacy migration evidence, not Unreal acceptance. Engine switch recorded 2026-12-02; UE 5.8.4 is installed at `D:\Epic Games\UE_5.8` and the editor target builds with `Gearbound.Core.*` automation passing (session 119); the Unreal Android build remains unverified. Current checklist count is recalculated below.
 
 ## Tasks
 
@@ -206,7 +206,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - All five gear families and three tiers are visible at 48 dp in docs/evidence/phase04/phase04-gear-review.png. Owner approved all 15 gear variants and 11 overlays on 2026-12-01.
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
     - Session 102: added `assets-source/gears/gear_master_review_v001.html`, an editable SVG review study for the five shared starter gear IDs at tiers 1–3, with layer labels and selectable gameplay states. It is not a set of accepted source masters; icon distinctness, state behavior, gameplay-scale readability, engine integration and owner approval remain open.
-  - [ ] 4.12 Visual benchmark ART-B approved in-engine in portrait and landscape, with a first device reading (GB-063)
+  - [ ] 4.12 Visual benchmark ART-B approved in Unreal Engine in portrait and landscape, with a first device reading (GB-063)
     - Emulator combat evidence in docs/evidence/phase04: combat-portrait-sequence.png (ticks 41, 159, 274) and combat-landscape.png (tick 86). Actor movement and live HUD observed. Boss wind-up, final effects and physical-device review remain open.
     - The updated Android build displays the isolated Scrapmaw preparation board in portrait and landscape. Both captures are in docs/evidence/phase04/. Full benchmark approval and physical-phone measurement remain open.
     - The live emulator capture in docs/evidence/phase04/scrapmaw-windup.png shows onset, peak, release and clearance of the boss warning.
@@ -221,6 +221,7 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - Session 107: direct Dart formatting and full Flutter analysis pass. Android debug APK builds and installs on the available x86_64 emulator. Portrait and landscape live-combat captures show the Rivet sprite and adaptive HUD (`docs/evidence/phase04/artb-combat-portrait-rivet.png`, `artb-combat-landscape-rivet.png`). VFX assets are bundled and the app loads; the short event effects were not individually captured. No physical ARM64 phone is attached, so the required phone performance reading is outstanding and 4.12 remains unchecked.
     - Session 108: captured `docs/evidence/phase04/artb-combat-crit-feedback-emulator.png` in live Wave 1 combat (tick 62), showing the transient CRIT ×2 feedback callout, actors and live HUD on the Android 17 x86_64 emulator. This records combat-feedback visibility only; no physical ARM64 phone/performance reading is available, so 4.12 remains unchecked.
     - Session 109: the isolated live mission now composites the seven Copperwash terrain layers and six positioned props behind active simulation actors. Dart analysis and the Android debug build passed; portrait live combat at tick 81 and a landscape mission capture after defeat are recorded in `docs/evidence/phase04/artb-layered-battlefield-portrait.png` and `artb-layered-battlefield-landscape.png`. These are review-only emulator captures; the ART-B readiness matrix remains 0/14 accepted and the physical ARM64 phone performance reading is outstanding, so 4.12 remains unchecked.
+    - Session 116: first sustained physical-device reading. The Xiaomi 14 profile build ran 630 s of live Scrapmaw combat in portrait then landscape at 116.7 FPS average (every sustained minute 116.2–117.5 FPS), 0.38 % of frames over 16.7 ms, and thermal status 0 throughout. Portrait and landscape live captures are in `docs/evidence/phase04/xiaomi14-artb-sustained-*`. It was taken on a flagship phone, with no memory trend. The readiness list is still 0/14 accepted, and the owner decided that ART-B approval waits for Unreal, so 4.12 stays unchecked.
     - Session 110: generated concept-only Wayfarer base/producing/damaged state sheet, five-node Copperwash campaign map v002 and paired workshop/shop plus battle-HUD screen board. Prompts and provenance are archived under `assets-source/**/prompts/`, and the three records remain `concept` in the asset manifest. Full-scale layered states, runtime UI art, asset-specific review and ART-B acceptance remain open; no task checkbox advanced.
     - Session 111: the authorized Xiaomi 14 (`23127PN0CG`, Android 16, ARM64, 1200×2670) was detected and a current Flutter profile APK built successfully (SHA-256 and device setup record: `docs/evidence/phase04/xiaomi14-artb-setup-2026-12-02.txt`). Three installation attempts were rejected with `INSTALL_FAILED_USER_RESTRICTED`, including after USB install was enabled; therefore no phone run, performance reading or new orientation capture exists. ART-B remains 0/14 accepted and 4.12 remains unchecked.
     - Session 112: the profile APK installed successfully on retry; the concept-only review entry is now exposed in profile builds and Flutter DevTools attached to the Xiaomi 14. Portrait mission and active-combat captures are recorded in `docs/evidence/phase04/xiaomi14-artb-live-portrait.png` and `xiaomi14-artb-live-combat-portrait.png`; the saved landscape capture is the campaign home, so an ART-B live-scene landscape capture remains open. DevTools briefly showed 119 FPS average and a raster-jank frame (14.8 ms raster, 2.1 ms UI paint); this is too short to report 1% low. Android process PSS was 212,099 KiB at the campaign screen, with 76,656 KiB EGL mtrack; thermal status was 0, without a 10-minute run. The physical portrait capture shows placeholder actors and a disabled Wayfarer after defeat. ART-B remains 0/14 accepted; remaining performance, orientation, compact/tablet and art integration gates keep 4.12 unchecked. Details: `docs/evidence/phase04/xiaomi14-artb-profile-reading-2026-12-02.txt`.
@@ -244,16 +245,23 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
   - [ ] 5.9 Slice performance measured on representative devices against `VISUAL_PERFORMANCE_BUDGET.md`
   - _Requirements: 5_
 
-- [ ] 6. Phase 06 — Unity and Flutter playable parity
+- [ ] 6. Phase 06 — Unreal target and Flutter prototype parity
   - [x] 6.1 Simulation and combat trace parity (GB-010, GB-022)
   - [x] 6.2 Wallet and ad policy parity (GB-027, GB-029)
   - [x] 6.3 Workshop rules parity (GB-036)
-  - [x] 6.4 Every route mission loads and builds in Unity (GB-024)
-  - [ ] 6.5 Unity playable client: boot, campaign, workshop, battle (GB-046)
-  - [ ] 6.6 Unity responsive presentation and input (GB-008)
-  - [ ] 6.7 Flutter sprites replacing canvas primitives
-  - [ ] 6.8 The same mission completed in both clients with equivalent outcomes
-  - [ ] 6.9 Unity campaign progress, rewards and saves
+  - [x] 6.4 Every route mission loads from shared data; legacy C# probe/build evidence is retained (GB-024)
+  - [ ] 6.5 Unreal playable client: boot, campaign, workshop, battle (GB-087; supersedes Unity client target GB-046)
+  - [ ] 6.6 Unreal responsive presentation and input (GB-008)
+  - [ ] 6.7 Replace prototype canvas primitives with reviewed runtime art after ART-B
+  - [ ] 6.8 The same mission completed in Unreal and Flutter with equivalent outcomes (GB-088)
+  - [ ] 6.9 Unreal campaign progress, rewards and saves (GB-089)
+  - [ ] 6.10 Unreal Engine 5.8 project and Android development build verified from D: (GB-085)
+    - Session 118: UE 5.8.4 is at `D:\Epic Games\UE_5.8`. `unreal/Gearbound.uproject` (modules `Gearbound` and `GearboundCore`) exists, but the first editor build stopped before compiling because UnrealBuildTool needs the .NET Framework 4.6+ SDK, which the VS 2026 Build Tools install lacks. No Unreal or Android build has succeeded.
+    - Session 119: with the .NET Framework 4.8 SDK now installed, `GearboundEditor Win64 Development` builds with UE 5.8.4 (MSVC 14.51, a non-preferred version that UBT warns about). The Android development build is not attempted yet, so 6.10 stays open.
+  - [x] 6.11 Unreal C++ core replays deterministic shared fixtures (GB-086)
+    - Session 118: `GearboundCore` ports the shared JSON reader, xorshift32 RNG, gear network, wave director, combat, gear outputs, battle session and combat scenario runner to plain C++20. Built standalone with MSVC 14.51 (`/W4 /WX`), `unreal/Tools/CoreParity/run_core_parity.ps1` passes 181 checks: random vectors, JSON strictness, network rules, mission_001 spawn schedules, the two shared wave-one outcomes, and all 9 combat traces with every checkpoint. The same checks are wrapped as `Gearbound.Core.*` automation tests, which have not run because the editor build is blocked. Shop, workshop, wallet, ad-policy, reward and save-migration fixtures are not ported yet.
+    - Session 119: the six `Gearbound.Core.*` automation tests (CombatTraces, GearNetworkRules, JsonStrictness, RandomVectors, SharedWaveOne, WaveSchedules) pass in `UnrealEditor-Cmd` with `-nullrhi`. The remaining fixtures above are still unported, so 6.11 stays open.
+    - Session 120: the shop, workshop (mixSeed32, every step and both Dart checkpoints), reward-transaction, ad-policy and save-migration fixtures are ported. `run_core_parity.ps1` passes 441 checks in 11 groups, and all 11 `Gearbound.Core.*` automation tests report `Success` in `UnrealEditor-Cmd` with `-nullrhi` (`unreal/Saved/Logs/AutomationRun-session120.log`). Save migration checks the format, the migrated values and the guard state that refuses replayed claims; the claim flows themselves belong to 6.9.
   - _Requirements: 6_
 
 - [ ] 7. Phase 07 — Campaign content

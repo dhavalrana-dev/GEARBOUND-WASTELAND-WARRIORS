@@ -1,7 +1,7 @@
 # Technical design document
 
 ## Runtime boundaries
-Shared JSON defines tunable content. Engine-independent simulation owns board occupancy, connectivity, output clocks, combat state, wave progression, IDs, and seeded randomness. Unity presentation owns input mapping, view animation, audio, effects, and responsive composition. Flame will reproduce the same fixtures after rules stabilize.
+Shared JSON defines tunable content. Engine-independent simulation owns board occupancy, connectivity, output clocks, combat state, wave progression, IDs, and seeded randomness. Unreal Engine 5.8 is the target runtime; its C++ core and presentation are pending. Flutter/Flame is the current prototype and comparison client. Unity C# is legacy migration reference only. See `ENGINE_MIGRATION_UNREAL.md`.
 
 ## Time and ordering
 - Target simulation: 30 integer ticks per second; rendering is independent.
@@ -20,4 +20,4 @@ See `MECHANICAL_ENGINE.md`. Recompute the whole small 5×5 graph after each edit
 Shared data schemas are versioned. Save only stable IDs, board layout, mission state, resource totals, RNG state, and tick number. Migrations are pure functions and save writes use temporary-file replacement.
 
 ## Engine decision
-Unity 6.3 LTS is installed and selected as the first reference implementation. URP/Input System are deferred until the core board/combat slice and package compatibility are confirmed. Flutter parity is a later dependent milestone because SDK command behavior currently prevents version verification.
+Unreal Engine 5.8 is the selected target. The owner reports that installation is in progress on D:, but the editor path, Android components, Unreal project, and build are not yet verified. Do not make Unity the target for new client work. Keep existing C# and Flutter implementations as references while the Unreal C++ core is ported and checked against shared fixtures.

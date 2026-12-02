@@ -82,6 +82,22 @@ void main() {
     game.refreshNetwork();
   }
 
+  testWidgets('START WAVE stays on screen on a short portrait phone', (
+    tester,
+  ) async {
+    // Xiaomi 14 portrait: 1200x2670 at 3.0x, i.e. 400x890 logical pixels.
+    tester.view.physicalSize = const Size(1200, 2670);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+    final game = await open(tester);
+    final start = tester.getRect(find.text('START WAVE'));
+    expect(start.bottom, lessThanOrEqualTo(890));
+    await tester.tap(find.text('START WAVE'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(game.session.elapsedTicks, greaterThan(0));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('pause freezes the simulation and resume continues it', (
     tester,
   ) async {

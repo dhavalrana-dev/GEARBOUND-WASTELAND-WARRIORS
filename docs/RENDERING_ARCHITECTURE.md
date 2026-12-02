@@ -1,6 +1,6 @@
 # Rendering architecture
 
-**Version:** 1.0 (2026-11-28). It replaces art direction v2 §5 (projection), §29 and §30. **Status:** design only. Unity has no gameplay scene; its only scene is the generated device-baseline scene from session 20. Flutter still draws canvas primitives in `flutter/lib/game/gearbound_game.dart`.
+**Version:** 1.0 (2026-11-28), updated 2026-12-02. **Engine note:** Unreal Engine 5.8 is now the target runtime; the Unreal rendering pipeline is not selected or verified yet. Unity-specific sections below are historical migration references and do not define the target. Flutter still draws canvas primitives in `flutter/lib/game/gearbound_game.dart`. Follow `docs/ENGINE_MIGRATION_UNREAL.md` for current gates.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `VISUAL_PERFORMANCE_BUDGET.md`, `CROSS_ENGINE_PARITY.md`.
 
 ## 1. Principles

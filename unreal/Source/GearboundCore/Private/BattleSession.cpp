@@ -1,0 +1,312 @@
+#include "GearboundCore/BattleSession.h"
+
+#include <algorithm>
+#include <tuple>
+
+namespace gearbound::core
+{
+	std::string_view BattlePhaseName(BattlePhase phase)
+	{
+		switch (phase)
+		{
+		case BattlePhase::Preparation: return "preparation";
+		case BattlePhase::Combat: return "combat";
+		case BattlePhase::Intermission: return "intermission";
+		case BattlePhase::Victory: return "victory";
+		case BattlePhase::Defeat: return "defeat";
+		}
+		return "unknown";
+	}
+
+	bool ScheduleWave(const AuthoredWave& wave, std::vector<ScheduledSpawn>& out, std::string& error)
+	{
+		struct Entry
+		{
+			int tick;
+			int lane;
+			int group;
+			int k;
+			const std::string* enemy;
+		};
+		std::vector<Entry> entries;
+		for (int g = 0; g < static_cast<int>(wave.groups.size()); ++g)
+		{
+			const WaveGroupDefinition& group = wave.groups[g];
+			if (group.count < 1 || group.intervalTicks < 1 || group.firstSpawnTick < 0 || group.lanePattern.empty())
+			{
+				error = "Wave '" + wave.id + "': spawn group timing is invalid.";
+				return false;
+			}
+			for (int k = 0; k < group.count; ++k)
+				entries.push_back({ group.firstSpawnTick + k * group.intervalTicks,
+					group.lanePattern[k % group.lanePattern.size()], g, k, &group.enemyId });
+		}
+		std::sort(entries.begin(), entries.end(), [](const Entry& a, const Entry& b)
+		{
+			return std::tie(a.tick, a.lane, a.group, a.k) < std::tie(b.tick, b.lane, b.group, b.k);
+		});
+		out.clear();
+		for (const Entry& entry : entries) out.push_back({ entry.tick, entry.lane, *entry.enemy });
+		error.clear();
+		return true;
+	}
+
+	bool BuildWave(const AuthoredWave& wave, const std::vector<EnemyDefinition>& enemies, WaveDefinition& out, std::string& error)
+	{
+		std::vector<ScheduledSpawn> schedule;
+		if (!ScheduleWave(wave, schedule, error)) return false;
+		if (wave.id.empty() || wave.rewardScrap < 0)
+		{
+			error = "Wave ID is required and its reward cannot be negative.";
+			return false;
+		}
+		WaveDefinition built;
+		built.id = wave.id;
+		built.rewardScrap = wave.rewardScrap;
+		for (const ScheduledSpawn& spawn : schedule)
+		{
+			const auto enemy = std::find_if(enemies.begin(), enemies.end(), [&](const EnemyDefinition& e) { return e.id == spawn.enemyId; });
+			if (enemy == enemies.end())
+			{
+				error = "Wave '" + wave.id + "' references unknown enemy '" + spawn.enemyId + "'.";
+				return false;
+			}
+			CombatantStats stats;
+			stats.health = enemy->health;
+			stats.armor = enemy->armor;
+			stats.damage = enemy->damage;
+			stats.attackRangeMm = enemy->attackRangeMm;
+			stats.movementMmPerTick = enemy->movementMmPerTick;
+			stats.attackIntervalTicks = enemy->attackIntervalTicks;
+			stats.windupTicks = enemy->windupTicks;
+			stats.cleave = enemy->cleave;
+			if (!Combatant::ValidStats(1, spawn.lane, stats))
+			{
+				error = "Enemy '" + enemy->id + "' cannot spawn: its stats are outside the combat ranges.";
+				return false;
+			}
+			built.spawns.push_back({ spawn.tick, spawn.lane, stats });
+		}
+		std::stable_sort(built.spawns.begin(), built.spawns.end(), [](const WaveSpawnEvent& a, const WaveSpawnEvent& b)
+		{
+			return a.tick != b.tick ? a.tick < b.tick : a.lane < b.lane;
+		});
+		out = std::move(built);
+		error.clear();
+		return true;
+	}
+
+	CombatantStats GearOutputSystem::InfantryStats()
+	{
+		CombatantStats stats;
+		stats.health = 30;
+		stats.armor = 1;
+		stats.damage = 5;
+		stats.attackRangeMm = 250;
+		stats.movementMmPerTick = 40;
+		stats.attackIntervalTicks = 24;
+		return stats;
+	}
+
+	void GearOutputSystem::Tick(const GearBoard& board, const GearNetworkResult& network, CombatSimulation& combat)
+	{
+		std::vector<const GearNode*> ordered;
+		for (const GearNode& node : board.Nodes()) ordered.push_back(&node);
+		std::stable_sort(ordered.begin(), ordered.end(), [](const GearNode* a, const GearNode* b)
+		{
+			return a->y != b->y ? a->y < b->y : a->x < b->x;
+		});
+
+		std::vector<std::string> activeGearIds;
+		for (const GearNode* gear : ordered)
+		{
+			if (gear->kind != GearKind::Output || gear->outputKind == GearOutputKind::None) continue;
+			activeGearIds.push_back(gear->id);
+			auto [it, inserted] = clocks.try_emplace(gear->id);
+			GearOutputClock& clock = it->second;
+			if (inserted) clock.gearId = gear->id;
+
+			const GearNodeResult* state = network.Find(gear->id);
+			if (state == nullptr || state->state != NetworkState::Powered || state->effectiveIntervalTicks < 1)
+			{
+				clock.status = GearOutputStatus::Inactive;
+				continue;
+			}
+
+			if (!clock.pendingSpawn) ++clock.progressTicks;
+			if (!clock.pendingSpawn && clock.progressTicks < state->effectiveIntervalTicks)
+			{
+				clock.status = GearOutputStatus::Progressing;
+				continue;
+			}
+
+			if (gear->outputKind == GearOutputKind::FireProjectile)
+			{
+				// Turret: one projectile per cycle from the fortress line; holds while the projectile cap is reached.
+				if (!combat.FireProjectile(gear->targetLane, 0, gear->projectileSpeedMmPerTick, gear->projectileDamage))
+				{
+					clock.pendingSpawn = true;
+					clock.progressTicks = state->effectiveIntervalTicks;
+					clock.status = GearOutputStatus::UnitCapacityReached;
+					continue;
+				}
+				clock.pendingSpawn = false;
+				clock.progressTicks = 0;
+				clock.status = GearOutputStatus::Produced;
+				continue;
+			}
+
+			const auto friendlyInLane = std::count_if(combat.Combatants().begin(), combat.Combatants().end(), [&](const Combatant& unit)
+			{
+				return unit.IsAlive() && unit.faction == CombatFaction::Friendly && unit.lane == gear->targetLane;
+			});
+			if (friendlyInLane >= unitCapPerLane)
+			{
+				clock.pendingSpawn = true;
+				clock.progressTicks = state->effectiveIntervalTicks;
+				clock.status = GearOutputStatus::UnitCapacityReached;
+				continue;
+			}
+
+			combat.Add(Combatant(nextEntityId++, CombatFaction::Friendly, gear->targetLane, 0, InfantryStats()));
+			clock.pendingSpawn = false;
+			clock.progressTicks = 0;
+			clock.status = GearOutputStatus::Produced;
+		}
+
+		for (auto it = clocks.begin(); it != clocks.end();)
+		{
+			if (std::find(activeGearIds.begin(), activeGearIds.end(), it->first) == activeGearIds.end()) it = clocks.erase(it);
+			else ++it;
+		}
+	}
+
+	CombatantStats BattleSession::DefaultHeroStats()
+	{
+		CombatantStats stats;
+		stats.health = 100;
+		stats.armor = 2;
+		stats.damage = 12;
+		stats.attackRangeMm = 900;
+		stats.movementMmPerTick = 35;
+		stats.attackIntervalTicks = 18;
+		return stats;
+	}
+
+	BattleSession::BattleSession(GearBoard inBoard, GearNetworkResult inNetwork, std::vector<WaveDefinition> inWaves, BattleSessionOptions options)
+		: board(std::move(inBoard)), network(std::move(inNetwork)), waves(std::move(inWaves)), combat(std::move(options.combat)),
+		  outputs(std::move(options.outputs)), special(std::move(options.special)), heroId(options.heroId)
+	{
+		if (options.heroRecovers) recovery = options.recovery;
+		combatSeed = options.combatSeed.has_value() ? *options.combatSeed
+			: SeededRandom::SeedFromStableId(waves.empty() ? std::string_view() : std::string_view(waves.front().id));
+		if (combat.Find(heroId) == nullptr) combat.Add(Combatant(heroId, CombatFaction::Friendly, 1, 0, DefaultHeroStats()));
+	}
+
+	bool BattleSession::HeroAlive() const
+	{
+		const Combatant* hero = combat.Find(heroId);
+		return hero != nullptr && hero->IsAlive();
+	}
+
+	bool BattleSession::SpecialReady() const
+	{
+		return phase == BattlePhase::Combat && !specialQueued && heroSp >= special.spMax && HeroAlive();
+	}
+
+	bool BattleSession::UseHeroSpecial()
+	{
+		if (!SpecialReady()) return false;
+		specialQueued = true;
+		return true;
+	}
+
+	bool BattleSession::Start()
+	{
+		if (waves.empty()) return false;
+		if (phase == BattlePhase::Intermission)
+		{
+			++waveIndex;
+			nextSpawnIndex = 0;
+			waveStartTick = elapsedTicks;
+		}
+		else if (phase != BattlePhase::Preparation) return false;
+		phase = BattlePhase::Combat;
+		combat.ResetRandomSeed(SeededRandom::MixSeed32(combatSeed ^ SeededRandom::SeedFromStableId(CurrentWave().id)));
+		return true;
+	}
+
+	void BattleSession::Tick()
+	{
+		if (phase != BattlePhase::Combat) return;
+		const WaveDefinition& wave = CurrentWave();
+		while (nextSpawnIndex < static_cast<int>(wave.spawns.size()) && wave.spawns[nextSpawnIndex].tick <= elapsedTicks - waveStartTick)
+		{
+			const WaveSpawnEvent& spawn = wave.spawns[nextSpawnIndex++];
+			combat.Add(Combatant(nextEnemyId++, CombatFaction::Enemy, spawn.lane, combat.WorldLengthMm(), spawn.stats));
+		}
+
+		// Recovery comes after spawns and before the special and combat, in every engine.
+		if (heroRecoveryRemaining > 0)
+		{
+			--heroRecoveryRemaining;
+			if (heroRecoveryRemaining == 0) ReviveHero();
+		}
+
+		if (specialQueued)
+		{
+			specialQueued = false;
+			const Combatant* hero = combat.Find(heroId);
+			if (hero != nullptr && hero->IsAlive())
+			{
+				combat.AreaDamage(CombatFaction::Enemy, hero->lane, hero->positionMm, special.radiusMm, special.damage, special.knockbackMm, special.stunTicks);
+				heroSp = 0;
+			}
+		}
+
+		combat.Tick();
+		for (const auto& hit : combat.LastHits())
+			if (hit.first == heroId) heroSp = std::min(special.spMax, heroSp + special.spPerHit);
+		if (recovery.has_value() && heroRecoveryRemaining == 0)
+		{
+			const Combatant* hero = combat.Find(heroId);
+			if (hero != nullptr && !hero->IsAlive()) heroRecoveryRemaining = recovery->ticks;
+		}
+		outputs.Tick(board, network, combat);
+		++elapsedTicks;
+
+		const bool enemiesLeft = std::any_of(combat.Combatants().begin(), combat.Combatants().end(), [](const Combatant& unit)
+		{
+			return unit.IsAlive() && unit.faction == CombatFaction::Enemy;
+		});
+		if (combat.IsDefeated()) phase = BattlePhase::Defeat;
+		else if (nextSpawnIndex >= static_cast<int>(wave.spawns.size()) && !enemiesLeft)
+		{
+			lastWaveReward = wave.rewardScrap;
+			scrapReward += wave.rewardScrap;
+			if (IsFinalWave()) phase = BattlePhase::Victory;
+			else
+			{
+				phase = BattlePhase::Intermission;
+				const int keepId = heroId;
+				combat.Withdraw([keepId](const Combatant& unit) { return unit.faction == CombatFaction::Friendly && unit.id != keepId; });
+				// The hero returns to the fortress line, keeping health and lane.
+				if (Combatant* hero = combat.Find(heroId)) hero->positionMm = 0;
+				// A hero who is down recovers now rather than missing the next wave.
+				if (heroRecoveryRemaining > 0) ReviveHero();
+			}
+		}
+	}
+
+	void BattleSession::ReviveHero()
+	{
+		heroRecoveryRemaining = 0;
+		Combatant* hero = combat.Find(heroId);
+		if (hero == nullptr || hero->IsAlive() || !recovery.has_value()) return;
+		hero->health = recovery->HealthFor(hero->maxHealth);
+		hero->positionMm = 0;
+		hero->attackCooldownTicks = 0;
+		hero->windupRemaining = 0;
+		hero->state = CombatState::Idle;
+	}
+}
