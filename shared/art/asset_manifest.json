@@ -2062,14 +2062,14 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
-   "provenance": "Built-in image_gen, 2026-12-01; no reference images; full prompt at assets-source/characters/rivetguard/prompts/chr_rivetguard_concept_v001.md",
+   "license": "Built-in image_gen terms confirmed by project owner on 2026-12-01; the cutout remains an unapproved concept",
+   "provenance": "Built-in image_gen, 2026-12-01 character study and 2026-12-02 review cutout (generation exec-b6f4b61d-981e-4745-8c8a-d4a731c37c13); source cutout at assets-source/characters/rivetguard/review/chr_rivetguard_review_cutout_v001.png; prompt at assets-source/characters/rivetguard/review/chr_rivetguard_review_cutout_v001.md; transparent crop/downscale preview at flutter/assets/review_only/art_benchmarks/characters/rivetguard.png",
    "revision": 1,
    "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "First character concept study for the P0 Wayfarer melee infantry: three-quarter, front and side views plus a silhouette thumbnail. It is not a full character master, layered source, approved design or ART-B evidence. Spawned by gear unit.rivetguard; there is no separate unit definition."
+   "notes": "First character concept study for the P0 Wayfarer melee infantry: three-quarter, front and side views plus a silhouette thumbnail. A separate unrigged cutout is shown only in the ART-B review scene. Neither image is a full character master, layered source or production-approved art. Spawned by gear unit.rivetguard; there is no separate unit definition."
   },
   {
    "assetId": "chr_rivetguard_parts",
@@ -2257,14 +2257,14 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
-   "provenance": "Built-in image_gen, 2026-11-30; style reference assets-source/style-bible/style_material_library_v001.png; full prompt at assets-source/enemies/prompts/chr_raider_basic_concept_v001.md",
+   "license": "Built-in image_gen terms confirmed by project owner on 2026-12-01; the cutout remains an unapproved concept",
+   "provenance": "Built-in image_gen, 2026-11-30 concept sheet and 2026-12-02 review cutout (generation exec-142c2d43-8494-4aef-a4f6-66adbde7d3c0); source cutout at assets-source/enemies/review_only/chr_raider_basic_review_cutout_v001.png; prompts at assets-source/enemies/prompts/chr_raider_basic_concept_v001.md and assets-source/enemies/prompts/chr_raider_basic_review_cutout_v001.md; transparent crop/downscale preview at flutter/assets/review_only/art_benchmarks/characters/raider_basic.png",
    "revision": 1,
    "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "Provisional front, right three-quarter and right-side Scrap Raider exploration with lean wedge build, jagged scrap shoulder plate and Enemy Crimson rag scarf. Hands are unarmed; no weapon is decided. Identity and outfit details remain subject to owner review; not a rig source or runtime asset."
+   "notes": "Provisional front, right three-quarter and right-side Scrap Raider exploration with lean wedge build, jagged scrap shoulder plate and Enemy Crimson rag scarf. Hands are unarmed; no weapon is decided. An unrigged cutout is shown only in the ART-B review scene; character identity remains open and it is not production-ready."
   },
   {
    "assetId": "chr_raider_basic_parts",
@@ -3037,14 +3037,14 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
-   "provenance": "Built-in image_gen, 2026-11-30; full prompt at assets-source/enemies/prompts/chr_raider_bruiser_concept_v001.md",
+   "license": "Built-in image_gen terms confirmed by project owner on 2026-12-01; the cutout remains an unapproved concept",
+   "provenance": "Built-in image_gen, 2026-11-30 concept sheet and 2026-12-02 review cutout (generation exec-91c8c33e-4e5d-42dc-bc8e-0ce4759c5787); source cutout at assets-source/enemies/review_only/chr_raider_bruiser_review_cutout_v001.png; prompts at assets-source/enemies/prompts/chr_raider_bruiser_concept_v001.md and assets-source/enemies/prompts/chr_raider_bruiser_review_cutout_v001.md; transparent crop/downscale preview at flutter/assets/review_only/art_benchmarks/characters/raider_bruiser.png",
    "revision": 1,
    "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "Provisional front, right three-quarter and right-side Slagback Bruiser study with a broad low center, heavy slab back armor and oversized empty fists. Owner review remains open; not a rig source or runtime asset."
+   "notes": "Provisional front, right three-quarter and right-side Slagback Bruiser study with a broad low center, heavy slab back armor and oversized empty fists. An unrigged cutout is shown only in the ART-B review scene; owner review remains open and it is not production-ready."
   },
   {
    "assetId": "chr_raider_bruiser_parts",
@@ -3232,14 +3232,14 @@
    "colorSpace": "sRGB",
    "animationReference": null,
    "drawOrder": null,
-   "license": "Generated concept; confirm applicable image tool terms before approved_concept",
-   "provenance": "Built-in image_gen, 2026-11-30; full prompt at assets-source/bosses/prompts/chr_scrapmaw_concept_v001.md",
+   "license": "Built-in image_gen terms confirmed by project owner on 2026-12-01; the cutout remains an unapproved concept",
+   "provenance": "Built-in image_gen, 2026-11-30 concept sheet and 2026-12-02 review cutout (generation exec-25028dac-04ca-41fe-b2e6-3cc3bb4407f6); source cutout at assets-source/bosses/review_only/chr_scrapmaw_review_cutout_v001.png; prompts at assets-source/bosses/prompts/chr_scrapmaw_concept_v001.md and assets-source/bosses/prompts/chr_scrapmaw_review_cutout_v001.md; transparent crop/downscale preview at flutter/assets/review_only/art_benchmarks/characters/scrapmaw.png",
    "revision": 1,
    "status": "concept",
    "reviewer": null,
    "acceptanceEvidence": [],
    "priority": "P0",
-   "notes": "Provisional boss sheet with four neutral turnaround views and one raised-scoop wind-up pose. Display name Scrapmaw is standardized across boss.scrapmaw and route node copperwash-05 (ART-ID-01, resolved 2026-12-01); the concept remains unapproved."
+   "notes": "Provisional boss sheet with four neutral turnaround views and one raised-scoop wind-up pose. Display name Scrapmaw is standardized across boss.scrapmaw and route node copperwash-05 (ART-ID-01, resolved 2026-12-01). An unrigged cutout is shown only in the ART-B review scene; the concept remains unapproved."
   },
   {
    "assetId": "chr_scrapmaw_parts",

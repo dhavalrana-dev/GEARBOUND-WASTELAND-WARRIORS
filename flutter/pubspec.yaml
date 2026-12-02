@@ -30,6 +30,7 @@ flutter:
     - assets/review_only/art_benchmarks/
     - assets/review_only/art_benchmarks/copperwash/
     - assets/review_only/art_benchmarks/gears/
+    - assets/review_only/art_benchmarks/characters/
     - assets/shared/configs/
     - assets/shared/gears/
     - assets/shared/enemies/

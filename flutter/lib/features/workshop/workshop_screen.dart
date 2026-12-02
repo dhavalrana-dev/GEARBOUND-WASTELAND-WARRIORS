@@ -665,7 +665,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       ),
       const SizedBox(width: 12),
       SizedBox(
-        width: 300,
+        width: 272,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

@@ -111,6 +111,16 @@ class GearboundGame extends FlameGame {
       for (final pose in ['idle', 'run', 'attack']) {
         _reviewImages['rivet_$pose'] = await _art.load('rivet/$pose.png');
       }
+      for (final character in [
+        'rivetguard',
+        'raider_basic',
+        'raider_bruiser',
+        'scrapmaw',
+      ]) {
+        _reviewImages['character_$character'] = await _art.load(
+          'characters/$character.png',
+        );
+      }
       for (final layer in [
         'sky',
         'distant_silhouettes',
@@ -846,26 +856,56 @@ class WorkshopBoardView extends PositionComponent
               : unit.state == CombatState.moving
               ? 'run'
               : 'idle'}'];
-      if (game?.reviewArtwork == true && isHero && rivetPose != null) {
+      final characterKey = isHero
+          ? null
+          : unit.faction == CombatFaction.enemy
+          ? unit.maxHealth >= 100
+                ? 'character_scrapmaw'
+                : unit.maxHealth >= 50
+                ? 'character_raider_bruiser'
+                : 'character_raider_basic'
+          : 'character_rivetguard';
+      final characterImage = characterKey == null
+          ? null
+          : game?._reviewImages[characterKey];
+      final actorImage = isHero ? rivetPose : characterImage;
+      final actorWidth = isHero
+          ? radius * 3.4
+          : unit.faction == CombatFaction.enemy
+          ? unit.maxHealth >= 100
+                ? radius * 5.5
+                : unit.maxHealth >= 50
+                ? radius * 4.0
+                : radius * 3.3
+          : radius * 3.4;
+      final actorHeight = isHero
+          ? radius * 4.4
+          : unit.faction == CombatFaction.enemy
+          ? unit.maxHealth >= 100
+                ? radius * 4.6
+                : radius * 4.8
+          : radius * 4.4;
+      final hasActorImage = game?.reviewArtwork == true && actorImage != null;
+      if (hasActorImage) {
         canvas.drawImageRect(
-          rivetPose,
+          actorImage,
           ui.Rect.fromLTWH(
             0,
             0,
-            rivetPose.width.toDouble(),
-            rivetPose.height.toDouble(),
+            actorImage.width.toDouble(),
+            actorImage.height.toDouble(),
           ),
           ui.Rect.fromCenter(
-            center: ui.Offset(x, y),
-            width: radius * 3.4,
-            height: radius * 4.4,
+            center: ui.Offset(x, y - radius * 0.7),
+            width: actorWidth,
+            height: actorHeight,
           ),
           ui.Paint()..filterQuality = ui.FilterQuality.low,
         );
       } else {
         canvas.drawCircle(ui.Offset(x, y), radius, ui.Paint()..color = color);
       }
-      if (game?.reviewArtwork != true || !isHero || rivetPose == null) {
+      if (!hasActorImage) {
         canvas.drawCircle(
           ui.Offset(x + radius * 0.22, y - radius * 0.1),
           radius * 0.13,
@@ -873,9 +913,12 @@ class WorkshopBoardView extends PositionComponent
         );
       }
       final barWidth = radius * 2.5;
+      final actorBottom = hasActorImage
+          ? y - radius * 0.7 + actorHeight / 2
+          : y + radius;
       final barRect = ui.Rect.fromLTWH(
         x - barWidth / 2,
-        y + radius + 3,
+        actorBottom + 3,
         barWidth,
         3,
       );
