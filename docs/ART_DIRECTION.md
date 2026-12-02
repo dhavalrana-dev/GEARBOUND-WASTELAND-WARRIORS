@@ -3,7 +3,7 @@
 **Document version:** 3.0 (2026-11-28). It replaces v2.0, "Industrial Comic 2.5D".
 **Official visual identity: TACTILE INDUSTRIAL COMIC 2.5D.**
 **Status:** the owner approved the Tactile Industrial Comic 2.5D direction on 2026-11-30, and on 2026-12-01 approved the ART-01 package (reference board, mood board, portrait/landscape compositions, material sheet v002) and the ART-02 Rivet master; those records are `approved_concept` design references. No production art or ART-B benchmark has been approved. Starter-gear, enemy, Copperwash, fortress, Rivetguard and Scrapstorm studies remain concepts; layered gear masters and in-engine benchmark evidence are still open.
-**Platforms:** Android and iOS. **Rendering:** Unity 6.3 LTS (reference) and Flutter/Flame.
+**Platforms:** Android and iOS. **Target rendering runtime:** Unreal Engine 5.8. Flutter/Flame remains the current prototype; Unity-specific production instructions below are legacy migration references. See `ENGINE_MIGRATION_UNREAL.md` before engine integration.
 
 > **Repository reconciliation** (2026-11-27, still current):
 > - Runtime IDs come from shared JSON.
@@ -126,7 +126,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 | 11 | Produce individual production assets | ART-03/04/05 | 05 | Blocked on ART-B |
 | 12 | Assemble character skeletons | ART-03 | 05 | Blocked |
 | 13 | Create animation sets | ART-03 | 05 | Blocked |
-| 14 | Integrate artwork into Unity | ART-06 | 06 | Blocked; Unity has no gameplay client (GB-046) |
+| 14 | Integrate artwork into Unreal | ART-06 | 06 | Blocked until the Unreal project and ART-B are verified (GB-085–087) |
 | 15 | Integrate equivalent artwork into Flutter | ART-B, then ART-06 | 05 | Blocked; the Flame sprite pipeline is GB-045 |
 | 16 | Validate actual gameplay presentation | ART-06 | 05/06 | Blocked |
 | 17 | Measure device performance | — | 15 | Blocked; needs a physical phone |
@@ -145,7 +145,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 | ART-03 Rig and animation | Skeleton, pivots, P0 clips, metadata | No gaps, draw-order errors or detached weapons; events aligned | Not started |
 | ART-04 Mechanical and environment | Full starter gears, board, Copperwash, fortress, units | Coherent battlefield at production scale | Tier 1 icon concepts exist for the five starter gears and provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher, Scrapmaw, Copperwash and Wayfarer studies; production masters and ART-B remain open |
 | ART-05 UI and engagement | Map, workshop, HUD, events, rewards, shop, responsive layouts | Readable game and progression | Not started |
-| ART-06 Cross-engine | Unity and Flutter slices, paired captures, profiling | Approved art works in both engines | Not started |
+| ART-06 Target/client parity | Unreal and Flutter prototype slices, paired captures, profiling | Approved art works in the Unreal target and remains consistent in the prototype client | Not started; Unreal implementation pending |
 
 ## 9. Asset directories, naming and manifest
 
@@ -160,8 +160,8 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 - `audio/`, `marketing/`, `licenses/`
 
 **Runtime:**
-- `unity/Assets/Game/Art/` and `flutter/assets/art/`, created with the first integrated asset.
-- Engine-specific exports are produced separately where needed: atlas formats, compression, the Unity import settings.
+- `unreal/Content/Art/` and `flutter/assets/art/`, created with the first integrated asset; the Unreal project is not created yet.
+- Engine-specific exports are produced separately where needed: atlases, compression and Unreal import settings. Unity import notes below describe legacy work only.
 
 **Shared metadata:** `shared/art/`.
 - `asset_manifest.json` exists (schema enforced, 342 records: 278 planned and 64 concepts as of 2026-12-01).

@@ -1,0 +1,126 @@
+13:39:13
+	Temperature{mValue=34.9, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.321, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=39.6, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=39.1, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 349
+  Capacity level: -1
+13:40:13
+	Temperature{mValue=34.5, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=36.535, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=38.4, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=38.0, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 346
+  Capacity level: -1
+13:41:13
+	Temperature{mValue=34.6, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.218, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=43.8, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=45.7, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 345
+  Capacity level: -1
+13:42:14
+	Temperature{mValue=34.9, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.52, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.5, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=42.6, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 348
+  Capacity level: -1
+13:43:14
+	Temperature{mValue=34.8, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.351, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.1, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=41.8, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 348
+  Capacity level: -1
+13:44:14
+	Temperature{mValue=34.8, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.285, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.9, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=44.2, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 348
+  Capacity level: -1
+13:45:15
+	Temperature{mValue=34.8, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.224, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.1, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=41.1, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 348
+  Capacity level: -1
+13:46:15
+	Temperature{mValue=34.9, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.369, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.9, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=42.2, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 349
+  Capacity level: -1
+13:47:16
+	Temperature{mValue=34.8, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.176, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.1, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=41.1, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 348
+  Capacity level: -1
+13:48:16
+	Temperature{mValue=34.7, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.078, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.1, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=41.1, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 347
+  Capacity level: -1
+13:49:16
+	Temperature{mValue=34.7, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.151, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.5, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=41.8, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 347
+  Capacity level: -1
+13:50:17
+	Temperature{mValue=34.7, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.035, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=41.1, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=41.8, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 347
+  Capacity level: -1
+13:51:17
+	Temperature{mValue=34.6, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=36.919, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=40.7, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=41.8, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 346
+  Capacity level: -1
+13:52:18
+	Temperature{mValue=34.7, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=37.127, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=39.6, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=39.9, mType=0, mName=CPU7, mStatus=0}
+Thermal Status: 0
+  level: 100
+  temperature: 347
+  Capacity level: -1

@@ -2,19 +2,20 @@
 
 ## Overview
 
-GEARBOUND keeps one rules core described by shared JSON and implemented twice: Unity C# (the reference runtime) and Dart (inside the Flutter/Flame client). Shared fixtures prove the two implementations agree, so either client can present the same game. This document summarizes the design; the detail lives in the linked docs.
+GEARBOUND keeps one rules contract described by shared JSON. **Unreal Engine 5.8 is now the target runtime**; the owner is installing it on D:. The existing Unity C# core and Flutter/Flame client remain migration references until Unreal C++ replays the shared fixtures. This document summarizes the design; the detail lives in the linked docs and `docs/ENGINE_MIGRATION_UNREAL.md`.
 
 ## Architecture
 
 ```
 shared/ (versioned JSON: rules, content, fixtures)
-   │                         │
-   ▼                         ▼
-Unity Gearbound.Core,     Flutter lib/mechanical, combat,
-Economy, Workshop (C#)    economy, features/workshop (Dart)
-   │                         │
-   ▼                         ▼
-(no client yet, GB-046)   Flame board and battlefield + Flutter screens
+       │                         │
+       ▼                         ▼
+Unreal C++ (planned)       Flutter/Dart (existing prototype)
+deterministic core         workshop, campaign, presentation
+       ▲                         ▲
+       └── Python reference + shared fixtures ──┘
+
+unity/ (legacy C# parity runner; migration reference only)
 ```
 
 - **Simulation:** 30 Hz fixed ticks, stable IDs, `xorshift32-v1` randomness. See `docs/MECHANICAL_ENGINE.md` and `docs/COMBAT_ENGINE.md`.
@@ -27,20 +28,20 @@ Economy, Workshop (C#)    economy, features/workshop (Dart)
 
 ## Components and Interfaces
 
-| Component | Unity | Flutter | Shared proof |
-|---|---|---|---|
-| RNG and seeds | `SeededRandom`, `MixSeed32` | `seeded_random.dart` | `random_vectors.json`, `workshop_cases.json` |
-| Gear network | `GearNetwork.cs` | `gear_network.dart` | `network_cases.json` |
-| Shop | `GearShop.cs` | `shared_rules.dart` | `shop_cases.json` |
-| Waves | `WaveDirector.cs` | `scheduleWave` / `buildWave` | `mission_001_spawns.json` |
-| Combat | `CombatSimulation.cs`, `BattleSession.cs` | `combat/` | `combat_traces.json` (8 scenarios) |
-| Workshop | `WorkshopController.cs` | `workshop_controller.dart` | `workshop_cases.json` |
-| Wallet | `Wallet.cs` | `wallet.dart` | `reward_transaction_cases.json` |
-| Ad policy | `AdPolicy.cs` | `ad_policy.dart` | `ad_policy_cases.json` |
-| Boss Hunt scheduler (planned) | Core simulation | combat/ | boss encounter and trace fixtures |
-| Hero progression (planned) | Economy/progression | progression/economy | hero, inventory and effective-stat fixtures |
+| Component | Unreal target | Flutter prototype | Legacy Unity reference | Shared proof |
+|---|---|---|---|---|
+| RNG and seeds | Pending C++ port | `seeded_random.dart` | `SeededRandom`, `MixSeed32` | `random_vectors.json`, `workshop_cases.json` |
+| Gear network | Pending C++ port | `gear_network.dart` | `GearNetwork.cs` | `network_cases.json` |
+| Shop | Pending C++ port | `shared_rules.dart` | `GearShop.cs` | `shop_cases.json` |
+| Waves | Pending C++ port | `scheduleWave` / `buildWave` | `WaveDirector.cs` | `mission_001_spawns.json` |
+| Combat | Pending C++ port | `combat/` | `CombatSimulation.cs`, `BattleSession.cs` | `combat_traces.json` |
+| Workshop | Pending C++ port | `workshop_controller.dart` | `WorkshopController.cs` | `workshop_cases.json` |
+| Wallet | Pending Unreal service | `wallet.dart` | `Wallet.cs` | `reward_transaction_cases.json` |
+| Ad policy | Pending Unreal service | `ad_policy.dart` | `AdPolicy.cs` | `ad_policy_cases.json` |
+| Boss Hunt scheduler (planned) | Unreal C++ after vertical slice | `combat/` | Legacy core reference | boss encounter and trace fixtures |
+| Hero progression (planned) | Unreal service after vertical slice | `progression/economy` | Legacy economy reference | hero, inventory and effective-stat fixtures |
 
-The full matrix is in `docs/CROSS_ENGINE_PARITY.md`.
+The full legacy parity matrix is in `docs/CROSS_ENGINE_PARITY.md`; Unreal parity is not yet implemented.
 
 ## Data Models
 
@@ -55,8 +56,8 @@ The schemas live in `shared/schemas/`. The main documents are `gear_rules.json`,
 
 ## Testing Strategy
 
-- Mirrored rule tests in both engines for every rule change.
-- Shared fixtures: Python-generated (`reference_rules.py`), C#-generated (combat traces) and Dart-generated (workshop cases), each replayed by the other engine.
+- Unreal C++ and Flutter/Dart must replay the same fixtures for target parity; legacy C# tests are a migration cross-check only.
+- Shared fixtures: Python-generated (`reference_rules.py`), legacy C#-generated combat traces and Dart-generated workshop cases. Add an Unreal runner and verify it against the Python/Dart outputs before claiming target parity.
 - Flutter widget tests for screens, layouts and lifecycle; headless balance probes become guard tests.
 - Device: `integration_test/baseline_device_test.dart` replays the fixtures on Android (emulator, debug and AOT) and checks the app opens on the route. Not yet done: a physical phone and performance measurements; never claim either without evidence.
 

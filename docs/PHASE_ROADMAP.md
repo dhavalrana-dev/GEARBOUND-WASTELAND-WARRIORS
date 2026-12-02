@@ -1,13 +1,15 @@
 # GEARBOUND: Wasteland Warriors — Production and Development Roadmap
 
 **Document version:** 2.0 (replaces the five-phase v1 and the A–J extension table; mapping in §25)
-**Updated:** 2026-11-30
+**Updated:** 2026-12-02
 **Delivery strategy:** Incremental, test-driven, vertical-slice-first
-**Engines:** Unity 6.3 LTS and Flutter/Flame — **Platforms:** Android and iOS
+**Target engine:** Unreal Engine 5.8 (installation reported in progress on D:) — **Prototype:** Flutter/Flame — **Platforms:** Android and iOS. Unity C# is legacy migration reference only. See `ENGINE_MIGRATION_UNREAL.md`.
 
 ---
 
 ## 1. Vision
+
+**Engine decision (2026-12-02):** Unreal Engine 5.8 replaces Unity as the target runtime. Existing Unity/Flutter parity and Flutter device captures are historical/prototype evidence; they do not satisfy Unreal build, ART-B, or device-performance acceptance. The Unreal project and Android build are still pending installation verification.
 
 Deliver one complete, polished, original mobile game that combines:
 - Gear Fight!-style mechanical construction and automatic armies.
@@ -21,11 +23,9 @@ The goal is a finished game, not an oversized unfinished prototype.
 
 Updated 2026-12-02.
 
-**Branches:**
-- `main` = `a34f9ed` (PRs #1–#13 merged, the last being GB-037 turret projectiles).
-- `feature/unity-workshop-controller` holds uncommitted work: GB-036/GB-049 (Unity workshop rules and `mixSeed32`), GB-024 (all route nodes on shared data) and a `flutter/windows/` desktop runner for local review.
+**Repository state:** Branch names, commits and local modifications change frequently; inspect `git status` for the current checkout. Do not rely on this historical roadmap for live Git state.
 
-**Technical foundation (implemented, both engines):**
+**Technical foundation (implemented in the legacy Unity C# core and Flutter/Dart prototype; Unreal port pending):**
 - Fixed 30 Hz simulation on a 5×5 board with reciprocal ports, graph traversal, rotation parity, merge, output clocks and lane combat.
 - Multi-wave `BattleSession` with intermission, hero special (Wrench Quake), boss wind-up and cleave, and turret projectiles.
 - Wave director, seeded shop, workshop controller rules, shared JSON with validator, an independent Python fixture generator, and the Dart-generated workshop fixture.
@@ -42,18 +42,18 @@ Updated 2026-12-02.
 - Save v3 with v1/v2 migration, two-slot recovery and a clock-rollback guard.
 - Shared ad policy in Dart and C#, plus a mock rewarded provider. Ads are disabled.
 
-**Recorded verification** (latest run in `DEVELOPMENT_STATUS.md`; re-run before every merge):
+**Recorded verification** (Unity/Flutter results below are historical; see `DEVELOPMENT_STATUS.md` for the latest run and do not treat these as Unreal verification):
 
 | Check | Result |
 |---|---|
-| Unity EditMode | 57/57 |
-| Flutter tests | 182/182 |
+| Unity EditMode (legacy) | 57/57 (2026-11-30 snapshot) |
+| Flutter tests | 182/182 (2026-11-30 snapshot) |
 | Flutter analyze | Clean |
 | Validator, reference fixtures, asset sync, combat traces, workshop cases | Clean |
 
 **Limitations:**
 - No production art.
-- Unity is a simulation and rules library only, with no playable client or UI.
+- No Unreal project, C++ port or Unreal playable client exists yet; Unity is legacy migration material only.
 - Route nodes 2–12 are single-wave (GB-051).
 - No status effects or knockback. Hero recovery after a knockout exists since session 25 (GB-067).
 - No ad SDK, consent, IAP or backend.
@@ -74,12 +74,12 @@ Updated 2026-12-02.
 | Phase | Focus | Status |
 |---|---|---|
 | 00 | Repository and simulation foundation | **Complete** (2026-11-28): schemas enforced; baseline identical on the Dart VM, Windows AOT, and the Android emulator in debug and AOT |
-| 01 | Toolchain and build readiness | Partial (7/9): Flutter debug and profile APKs and the Unity IL2CPP baseline APK run on the emulator; Windows runner (GB-059); `cmdline-tools` (owner) and iOS (macOS) remain; a physical phone is Phase 15 |
-| 02 | Complete mechanical workshop | **Implemented in Flutter** (shop, drag, move, undo, previews); workshop rules ported to Unity C# with a shared fixture (GB-036); device test and Unity UI pending |
+| 01 | Toolchain and build readiness | Historical Flutter and Unity baselines exist; Unreal 5.8 project, Android build and device launch are pending (GB-085) |
+| 02 | Complete mechanical workshop | **Implemented in Flutter prototype** (shop, drag, move, undo, previews); legacy Unity C# rules have shared fixtures; the Unreal C++ core replays the shop and workshop fixtures (GB-086, 2026-12-02); Unreal workshop UI pending |
 | 03 | Combat and multi-wave mission flow | In progress: multi-wave, intermission, lifecycle, checkpoints, hero special, boss telegraphs, turret projectiles, hero recovery and Wrench Quake stun/knockback done; hero-action evaluation recorded; critical rolls and final feedback remain |
 | 04 | Visual preproduction | In progress: v3 specifications, diagram board and illustrated mood-board study at concept; ART-01 approval, painted material sheet and illustrated compositions pending |
 | 05 | Production vertical slice | Planned |
-| 06 | Unity and Flutter playable parity | Partial: simulation, workshop rules, economy and ad-policy parity; no Unity client (GB-046) |
+| 06 | Unreal target and Flutter prototype parity | Migration not started: project, C++ port and target client pending (GB-085–089) |
 | 07 | Campaign content | Partial: all 12 nodes on shared mission data (GB-024); nodes 2–12 single-wave until GB-051 |
 | 08 | Expanded gamification | Partial: streak, star chests, Supply Log, Vanguard Drop, daily contracts; data-driven pools pending (GB-032) |
 | 09 | LiveOps events | Partial (Scrapstorm offline) |
@@ -235,15 +235,15 @@ Updated 2026-12-02.
 - Gear visuals match the simulation state.
 - A full mission is playable from prep to reward, and visual quality is approved before content expands.
 
-## Phase 06 — Unity and Flutter playable parity
-**P0** · GB-008, 010, 022, 036, 046 · Depends on Phase 05 standards
+## Phase 06 — Unreal target and Flutter prototype parity
+**P0** · GB-008, 010, 022, 036, GB-085–089 · Depends on Phase 05 standards
 
-- **Unity:** boot flow, campaign, workshop, battle presentation, gear, character and environment views, input, responsive layout, results. Core assemblies stay presentation-free.
-- **Flutter:** replace canvas primitives with Flame sprite, character, environment, animation, shadow and VFX components.
-- **Shared:** same rules, IDs, configuration, missions, rewards and visual metadata, with equivalent outcomes. Rendering internals may differ.
-- **Exit:** both clients complete the same mission with equivalent simulation outcomes, in both orientations, with consistent visual identity. ART-06 passes on real runtimes.
+- **Unreal:** establish the 5.8 project and Android build; port deterministic simulation/economy rules to C++; build boot flow, campaign, workshop, battle presentation, input, responsive layout and results.
+- **Flutter:** retain as the existing playable prototype and parity client; migrate fixture coverage as the Unreal port lands.
+- **Shared:** same rules, IDs, configuration, missions and rewards, with equivalent outcomes. Rendering internals may differ.
+- **Exit:** Unreal and Flutter complete the same mission with equivalent simulation outcomes, in both orientations. Unreal ART-B and ART-06 pass on the real target runtime.
 
-**Status (2026-11-28):** simulation, combat traces, wallet, ad policy and workshop rules match (GB-036, GB-049). Unity has no client; Flutter still draws canvas primitives.
+**Status (2026-12-02):** target switch recorded; no Unreal project, C++ port or Unreal build is verified. Existing shared-rule parity was proven against legacy Unity and Flutter only. Unreal setup and migration tasks GB-085–GB-089 are open.
 
 ## Phase 07 — Campaign content
 **P1** · GB-013, 015, 021, 024, 072–076

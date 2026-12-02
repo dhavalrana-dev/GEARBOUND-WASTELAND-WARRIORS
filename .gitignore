@@ -21,3 +21,9 @@ Reference APK/
 unity/Assets/Generated/
 unity/Assets/Generated.meta
 unity/.utmp/
+unreal/Binaries/
+unreal/Intermediate/
+unreal/Saved/
+unreal/DerivedDataCache/
+unreal/.vs/
+unreal/*.code-workspace

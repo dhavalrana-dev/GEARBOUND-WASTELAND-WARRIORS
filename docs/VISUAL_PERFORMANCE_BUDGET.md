@@ -1,6 +1,7 @@
 # Visual performance budget
 
 **Version:** 1.0 (2026-11-28). It replaces art direction v2 §31.
+**Target engine update (2026-12-02):** Unreal Engine 5.8 is the target runtime. Existing Unity-specific budgets below are provisional starting points, not verified Unreal limits. Re-baseline them with the Unreal ART-B vertical slice on the target device before claiming performance compliance. See `ENGINE_MIGRATION_UNREAL.md`.
 **Status: every number here is a target, not a measurement.** Nothing has been measured on a phone. The emulator results from sessions 18 and 20 are functional checks, not performance evidence. A target becomes a claim only with a recorded device capture (`ASSET_VALIDATION_GUIDE.md` §7).
 
 ## 1. Frame rate

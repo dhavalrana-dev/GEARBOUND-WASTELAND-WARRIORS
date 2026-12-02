@@ -8,13 +8,13 @@ GEARBOUND: Wasteland Warriors is built in 19 phases (00–18, `docs/PHASE_ROADMA
 
 ### Requirement 0: Repository and simulation foundation
 
-**User Story:** As the developer, I want a deterministic shared rules core, so that both engines produce the same game.
+**User Story:** As the developer, I want a deterministic shared rules core, so that the Unreal target and the retained Flutter prototype produce the same game.
 
 #### Acceptance Criteria
 1. THE simulation SHALL run at 30 fixed integer ticks per second with stable IDs and ID-ordered tie breaks.
 2. WHEN a component touches more than one core or contains an odd-parity gear loop, THE network SHALL mark it conflicted or jammed and inactive.
 3. THE shared JSON SHALL be versioned, schema-described and checked by the validator.
-4. WHEN the same scenario runs in Unity and Flutter, THE combat traces SHALL match tick for tick.
+4. WHEN the same scenario runs in Unreal and Flutter, THE combat traces SHALL match tick for tick. Existing Unity/Dart parity is migration evidence only.
 
 ### Requirement 1: Toolchain and build readiness
 
@@ -22,7 +22,7 @@ GEARBOUND: Wasteland Warriors is built in 19 phases (00–18, `docs/PHASE_ROADMA
 
 #### Acceptance Criteria
 1. THE Flutter project SHALL build a debug APK that launches on an Android device or emulator.
-2. THE Unity project SHALL open without compilation errors and run its EditMode tests.
+2. THE Unreal Engine 5.8 project SHALL open without compilation errors and run its automation tests.
 3. WHEN a license must be accepted, THE agent SHALL leave the acceptance to the owner.
 4. THE build steps and blockers SHALL be recorded in `docs/TOOLCHAIN_REPORT.md`.
 
@@ -67,13 +67,14 @@ GEARBOUND: Wasteland Warriors is built in 19 phases (00–18, `docs/PHASE_ROADMA
 2. THE gear visuals SHALL match the simulation state.
 3. THE player SHALL play a full mission from preparation to reward with production art.
 
-### Requirement 6: Unity and Flutter playable parity
+### Requirement 6: Unreal target and Flutter prototype parity
 
-**User Story:** As the developer, I want both clients playable, so that Unity stays the reference runtime.
+**User Story:** As the developer, I want the Unreal target to reproduce the existing Flutter prototype, so that Unreal becomes the reference runtime without losing verified gameplay behavior.
 
 #### Acceptance Criteria
-1. WHEN the same mission is played in Unity and Flutter, THE simulation outcomes SHALL be equivalent.
-2. THE clients SHALL work in portrait and landscape with a consistent visual identity.
+1. WHEN the same mission is played in Unreal and Flutter, THE simulation outcomes SHALL be equivalent.
+2. THE Unreal client SHALL work in portrait and landscape with a consistent visual identity.
+3. THE Unreal project SHALL build for the agreed Android test device before mobile performance or readiness is claimed.
 
 ### Requirement 7: Campaign content
 

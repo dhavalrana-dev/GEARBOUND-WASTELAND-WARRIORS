@@ -608,6 +608,14 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       const SizedBox(height: 8),
       _shopPanel(),
       _loadout(),
+    ];
+  }
+
+  /// Wave, lane and special controls stay pinned below the scrolling shop so
+  /// START WAVE is never pushed off a short phone screen by the offer list.
+  List<Widget> _pinnedActions() {
+    if (_pauseMenuOpen || _game.simulationPaused) return const [];
+    return [
       const SizedBox(height: 8),
       _Actions(
         onLaneDown: () => _moveHero(-1),
@@ -650,11 +658,20 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       const SizedBox(height: 10),
       Flexible(
         flex: 9,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: _controls(),
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: _controls(),
+                ),
+              ),
+            ),
+            ..._pinnedActions(),
+          ],
         ),
       ),
     ],
@@ -685,6 +702,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
                 ),
               ),
             ),
+            ..._pinnedActions(),
           ],
         ),
       ),

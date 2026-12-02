@@ -1,5 +1,7 @@
 # Cross-engine parity contract
 
+**Engine decision update (2026-12-02):** Unreal Engine 5.8 replaces Unity as the target runtime. The parity results and matrices in this document are historical Unity C#/Flutter evidence. Unreal C++ parity is not yet implemented; do not use these results as Unreal acceptance. See `ENGINE_MIGRATION_UNREAL.md`.
+
 Shared JSON under `shared/` is the source of truth. Both engines load the same `schemaVersion`, run integer ticks at 30 Hz, and use the same stable identifiers.
 
 ## Fixture pipeline
@@ -69,4 +71,4 @@ The engines share **metadata and images, not rendering internals**: Unity shader
 | UI tokens and kit | `shared/art/ui_tokens.json` and the nine-slice images | Paired screenshots of the benchmark screens |
 | Gear states | `GearNetwork` state + gear layers | Paired captures of the same board in both engines |
 
-**Status:** none of these exist yet. Unity has no presentation layer, and Flutter draws canvas primitives. The first proof comes with the benchmark (GB-063) and GB-064.
+**Status:** none of these exist yet. Unreal has no presentation layer, and Flutter draws canvas primitives. The first proof comes with the benchmark (GB-063) and GB-064.
