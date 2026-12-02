@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show kDebugMode, kProfileMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -128,7 +128,7 @@ class _CampaignHubScreenState extends State<CampaignHubScreen> {
                 child: _HubHeader(scrap: progress.scrap),
               ),
             ),
-            if (kDebugMode)
+            if (kDebugMode || kProfileMode)
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
                 sliver: SliverToBoxAdapter(

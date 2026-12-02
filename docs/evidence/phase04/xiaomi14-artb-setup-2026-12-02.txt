@@ -1,0 +1,30 @@
+ART-B physical-device setup attempt
+Date: 2026-12-02 (Asia/Calcutta)
+
+Device discovered by ADB:
+- Manufacturer: Xiaomi
+- Model: 23127PN0CG (Xiaomi 14)
+- Android: 16
+- ABI: arm64-v8a
+- Physical display: 1200x2670
+- Density: 480 dpi
+- ADB state: device (authorized)
+
+Build:
+- Flutter: profile APK from the current checkout
+- Artifact: flutter/build/app/outputs/flutter-apk/app-profile.apk (untracked build output)
+- Size: 82,890,423 bytes
+- SHA-256: 9526E694F999A2CD523335F573A75CEE5F5334A3B4DCF04B6A6E9B22E9BEB6CC
+- Build result: successful (`assembleProfile`, 80.1 seconds)
+
+Install attempts:
+- `adb install -r`: failed with `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user`
+- After owner enabled USB install: same failure
+- `adb install --no-streaming -r`: same failure
+- Owner was ready to accept a handset prompt; install returned the same restriction immediately
+
+Initial result at session 111: the profile package was not installed; no on-device measurements were available at that point.
+
+Update at session 112:
+- A later retry installed the profile APK. The first APK (above) did not expose the review route in profile mode, so the route was enabled for profile builds and a new profile APK was built and attached with `flutter run --profile`.
+- See `xiaomi14-artb-profile-reading-2026-12-02.txt` for the successful-run captures, Flutter DevTools frame sample, memory readings, and remaining limitations.
