@@ -1,0 +1,10 @@
+Device: Xiaomi 14 (23127PN0CG), Android 16, ARM64, 1200x2670 at 480 dpi
+Build: Flutter profile APK from current PR branch; package com.gearbound.gearbound
+Route: Isolated Scrapmaw mission, preparation phase (no combat)
+Capture: xiaomi14-artb-current-screen-2026-12-02.png
+Sampling: 20 seconds idle after clearing gfxinfo counters
+Process memory: PSS 246965 KiB; RSS 348240 KiB; EGL mtrack 89432 KiB
+Frame statistics: zero additional rendered frames over the idle interval; no FPS or 1% low inferred
+Thermal/battery: thermal status 0; battery 100%, charging, 37.9 C; skin 40.92 C
+Input: ADB tap and key events did not activate the visible offer. UIAutomator hierarchy reports the offer as clickable and focusable. Scene remains at prep.
+Limit: prep-only snapshot, not active-combat performance or a sustained thermal run. ART-B acceptance remains 0/14.
