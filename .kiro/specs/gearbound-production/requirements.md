@@ -179,3 +179,27 @@ GEARBOUND: Wasteland Warriors is built in 19 phases (00–18, `docs/PHASE_ROADMA
 #### Acceptance Criteria
 1. THE stability, economy and events SHALL be monitored.
 2. THE social systems SHALL be added only with demonstrated demand.
+
+### Requirement 19: Offline Boss Hunt
+
+**User Story:** As a player, I want a dedicated boss challenge, so that I can learn and overcome a boss with the factory I build.
+
+#### Acceptance Criteria
+1. WHEN Boss Hunt is implemented, THE mode SHALL reuse the shared 30 Hz combat, workshop, wallet and deterministic rules; it SHALL NOT change the existing Copperwash campaign encounter.
+2. THE Scrapmaw attack and phase scheduler SHALL resolve from validated shared data in a fixed event order in Dart and C#.
+3. THE boss SHALL show an actionable warning before an attack that deals damage, and active attack timing SHALL never depend on visual animation playback.
+4. THE first-clear, repeatable and mastery rewards SHALL be separate, fixed or earned-table rewards, paid through idempotent transactions.
+5. THE mode SHALL remain playable offline; future bosses, Weekly Titan and Boss Rush SHALL wait until Scrapmaw passes its encounter, reward and device gates.
+
+### Requirement 20: Hero and gear collection progression
+
+**User Story:** As a player, I want to collect and improve heroes and gears, so that I can build different strategies across missions.
+
+#### Acceptance Criteria
+1. WHEN an existing save migrates, THE player SHALL receive Rivet ownership without cost, and initial Rivet combat SHALL match the existing traces.
+2. THE catalogue SHALL expose only implemented heroes, equipment and gear rewards; rarity SHALL be independent from rank.
+3. THE effective hero stats SHALL use shared integer rules and a validated mission-start snapshot; collection changes SHALL NOT mutate an active encounter.
+4. THE permanent gear collection SHALL remain separate from the in-match gear tier, ports, clocks and caps.
+5. THE wallet and typed inventory SHALL commit spend/grant operations atomically and idempotently; the UI SHALL not mutate balances or grant entitlements.
+6. THE offline acquisition path SHALL remain complete, paid randomized rewards SHALL be forbidden, and any paid reward SHALL have fixed visible contents or explicit player choice.
+7. WHEN migrating saves, THE system SHALL preserve campaign, rewards, checkpoints and wallet state, and SHALL never overwrite a newer save.

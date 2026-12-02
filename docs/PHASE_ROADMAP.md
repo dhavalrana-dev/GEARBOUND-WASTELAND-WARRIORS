@@ -19,7 +19,7 @@ The goal is a finished game, not an oversized unfinished prototype.
 
 ## 2. Current baseline (verified in this repository)
 
-Updated 2026-11-28.
+Updated 2026-12-02.
 
 **Branches:**
 - `main` = `a34f9ed` (PRs #1–#13 merged, the last being GB-037 turret projectiles).
@@ -246,7 +246,7 @@ Updated 2026-11-28.
 **Status (2026-11-28):** simulation, combat traces, wallet, ad policy and workshop rules match (GB-036, GB-049). Unity has no client; Flutter still draws canvas primitives.
 
 ## Phase 07 — Campaign content
-**P1** · GB-013, 015, 021, 024
+**P1** · GB-013, 015, 021, 024, 072–076
 
 | Step | Scope |
 |---|---|
@@ -255,11 +255,16 @@ Updated 2026-11-28.
 | 07.3 | Ironwood and Sunken after Copperwash passes review |
 | 07.4 | Illustrated map: nodes, path, stars, bosses, checkpoints, region transitions, lock states |
 | 07.5 | Balance through composition, timing, lane pressure, constraints, resources, roles and bosses; not stat inflation |
+| 07.6 | Add offline Boss Hunt as a separate mode after the vertical slice, reusing BattleSession, the workshop, deterministic combat and the wallet |
+| 07.7 | Implement Scrapmaw's configured three-phase attacks and support groups with cross-engine fixtures; keep the campaign encounter unchanged |
+| 07.8 | Add fixed rewards, per-boss mastery and the Boss Hunt UI only for implemented content |
 
 **Exit:** every normal mission has a no-purchase path; progress survives restart; stars and first-clear rewards follow the rules; no impossible unlocks; missions need distinct strategies.
 
+**Boss Hunt gate:** begin only after Phase 05's playable vertical slice. Scrapmaw is first; later bosses, Weekly Titan and Boss Rush wait for the offline mode to pass parity, reward-integrity and device review.
+
 ## Phase 08 — Expanded gamification
-**P1** · GB-014, 020, 023, 032
+**P1** · GB-014, 020, 023, 032, 077–084
 
 **Preserve:** daily contracts, Scrapstorm, streak, star chests, Supply Log, Vanguard Drop.
 
@@ -267,6 +272,10 @@ Updated 2026-11-28.
 - Data-driven daily pool, weekly contracts and completion chests.
 - Achievements, XP and levels, hero mastery, gear collection.
 - Region rewards, fixed cosmetics and more boosters.
+- A version-7+ save migration for hero ownership, fragments, training, rank, talents, equipment, typed inventory and loadouts.
+- Hero recruitment, gear collection and upgrades, and interruption-safe earned chest rewards.
+- Hero equipment/loadouts that resolve to an immutable mission-start combat snapshot.
+- A free Forge Pass first; an Elite track only after verified entitlement and purchase-delivery services exist.
 
 **Rules:**
 - Filter tasks by what's unlocked, and never offer impossible ones.
@@ -276,6 +285,8 @@ Updated 2026-11-28.
 **UI:** daily and weekly screens, achievements, profile, collection, reward track, booster inventory.
 
 **Exit:** documented resets; no double claims; missing a day loses nothing; offline campaign works; no paid actions required; migration is correct.
+
+**Character progression gate:** ART-B and Phase 05 production standards must pass before new roster art or a recruitment economy expands. Rivet remains owned for free after migration, and initial Rivet traces stay identical. Rarity, level, rank and permanent gear power are configured separately; paid random rewards remain forbidden.
 
 ## Phase 09 — LiveOps and rotating events
 **P1** · GB-033
