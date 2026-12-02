@@ -2,6 +2,12 @@
 
 Updated: 2026-12-02 (Asia/Calcutta)
 
+### 2026-12-02 session 114 (hero collection and Boss Hunt planning)
+- Reconciled the submitted character collection/progression and dedicated Boss Hunt proposals with the production spec, roadmap, monetization policy, save model and deterministic combat contract. Added design records in `HERO_COLLECTION_AND_PROGRESSION.md` and `BOSS_HUNT_MODE.md`, requirements 19–20, and planned tasks GB-072–GB-084.
+- This is planning only: no game code, runtime assets, shared gameplay data or save migration were implemented, and no build or test was run. The level/rank costs, thresholds, and boss timings remain unapproved tuning proposals.
+- Phase 04 remains 11/12 with ART-B at 0/14; Phase 05 remains gated. Boss Hunt is scheduled after the playable vertical slice, and collection implementation/art expansion is gated on ART-B and Phase 05 exit. No Phase 04 evidence or completion status changed.
+- Paid random rewards remain prohibited. Any later earned chest/recruitment system must use validated reward tables, and any paid offer must have fixed contents or explicit player choice.
+
 ## Workspace audit
 - Repository started empty; no existing game code, assets, Git metadata, or project instructions were present.
 - Unity Editor 6000.3.27f1 is installed.

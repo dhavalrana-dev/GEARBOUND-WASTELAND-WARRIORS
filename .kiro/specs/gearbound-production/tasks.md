@@ -18,8 +18,8 @@ After changing any box, update the progress table and run `python -I tools/build
 | 04 | Visual preproduction | 11/12 | 91% |
 | 05 | Production vertical slice | 0/9 | 0% |
 | 06 | Unity and Flutter playable parity | 4/9 | 44% |
-| 07 | Campaign content | 3/8 | 37% |
-| 08 | Expanded gamification | 2/7 | 28% |
+| 07 | Campaign content | 3/13 | 23% |
+| 08 | Expanded gamification | 2/15 | 13% |
 | 09 | LiveOps and rotating events | 1/3 | 33% |
 | 10 | Economy and persistence hardening | 3/5 | 60% |
 | 11 | Advertising integration | 2/6 | 33% |
@@ -30,7 +30,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **66/126** | **52%** |
+| **All** | | **66/139** | **47%** |
 <!-- progress:end -->
 
 Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtures pass; VM and AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. Overall progress: 62/126 tasks.
@@ -261,6 +261,14 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
   - [ ] 7.6 Mission objectives beyond survival (GB-057)
   - [ ] 7.7 Illustrated campaign map
   - [ ] 7.8 Ironwood and Sunken art records in the manifest
+  - [ ] 7.9 Offline Boss Hunt lifecycle and shared Scrapmaw encounter configuration (GB-072)
+    - Gate: start after Phase 05's playable vertical slice. Preserve the campaign Scrapmaw mission.
+  - [ ] 7.10 Deterministic Scrapmaw phases, attack scheduling and readable telegraphs (GB-073)
+    - Use fixed ticks, stable ordering and cross-engine fixtures; animation never resolves damage.
+  - [ ] 7.11 Bounded boss support groups and validated difficulty profiles (GB-074)
+  - [ ] 7.12 Idempotent boss rewards, mastery and safe encounter recovery (GB-075)
+  - [ ] 7.13 Boss Hunt hub, intelligence, preparation, combat and results UI (GB-076)
+    - Only list implemented bosses/rewards; portrait and landscape review required.
   - _Requirements: 7_
 
 - [ ] 8. Phase 08 — Expanded gamification
@@ -273,6 +281,17 @@ Last verified 2026-12-01 session 101: Unity EditMode 72/72; Dart workshop fixtur
     - Session 99: versioned achievement definitions, cosmetic badge progress, and deterministic weekly rule sets added to Flutter. Kept unchecked pending runtime verification.
   - [ ] 8.6 Loadout selection before a mission (GB-054)
   - [ ] 8.7 XP, levels, hero mastery and gear collection
+    - Session 114 design scope: preserve Rivet as the free starter and baseline; rarity is independent from rank; permanent gear levels do not change in-match tier or network rules. No implementation starts before ART-B and Phase 05 exit.
+  - [ ] 8.8 Hero catalogue, ownership and save migration with starter Rivet grant (GB-077)
+  - [ ] 8.9 Recruitment, hero fragments and duplicate conversion (GB-078)
+  - [ ] 8.10 Training, rank progression and deterministic effective stats (GB-079)
+  - [ ] 8.11 Talents, equipment and immutable mission loadout snapshots (GB-080)
+  - [ ] 8.12 Gear ownership and permanent upgrades, separate from board tier (GB-081)
+  - [ ] 8.13 Interruption-safe chest inventory and earned reward tables (GB-082)
+    - Paid chests use fixed contents or player choice; no paid randomness.
+  - [ ] 8.14 Free Forge Pass track and claim history (GB-083)
+    - Elite entitlement waits for verified purchase services in Phase 13; no client-side entitlement grants.
+  - [ ] 8.15 Cross-engine progression, save and reward parity (GB-084)
   - _Requirements: 8_
 
 - [ ] 9. Phase 09 — LiveOps and rotating events

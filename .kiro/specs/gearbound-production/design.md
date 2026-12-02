@@ -20,9 +20,9 @@ Economy, Workshop (C#)    economy, features/workshop (Dart)
 - **Simulation:** 30 Hz fixed ticks, stable IDs, `xorshift32-v1` randomness. See `docs/MECHANICAL_ENGINE.md` and `docs/COMBAT_ENGINE.md`.
 - **Gear network:** a 5×5 board with reciprocal orthogonal ports, one core per component, alternating rotation parity, jams on odd loops and conflicts on multiple cores, and boosters capped by config.
 - **Outputs:** fixed clocks spawn infantry (4 per lane) or fire turret projectiles (24 live), and hold one pending output when capped.
-- **Battle session:** waves from the wave director, intermissions with rewards and a rebuild, hero lane commands and the SP special, boss wind-up and cleave.
+- **Battle session:** waves from the wave director, intermissions with rewards and a rebuild, hero lane commands and the SP special, plus the existing boss wind-up and cleave. A separate Boss Hunt and phase scheduler are planned only after the validated vertical slice.
 - **Workshop:** a seeded shop (`mixSeed32` seed), mission-scoped battle scrap in a ledger wallet, and placement, drag, merge, sell and undo. See `docs/FLUTTER_ARCHITECTURE.md`.
-- **Economy and saves:** an idempotent ledger with separated currencies, save v3 with migration, two-slot recovery and a clock-rollback guard. See `docs/REWARD_TRANSACTION_SYSTEM.md` and `docs/SAVE_MIGRATION.md`.
+- **Economy and saves:** an idempotent ledger with separated currencies, current save v6 with migration, two-slot recovery and a clock-rollback guard. Hero ownership, fragments and typed inventory are proposed future schema additions. See `docs/REWARD_TRANSACTION_SYSTEM.md` and `docs/SAVE_MIGRATION.md`.
 - **Monetization:** a shared ad policy and a mock provider only. See `docs/MONETIZATION_STRATEGY.md`.
 
 ## Components and Interfaces
@@ -37,12 +37,14 @@ Economy, Workshop (C#)    economy, features/workshop (Dart)
 | Workshop | `WorkshopController.cs` | `workshop_controller.dart` | `workshop_cases.json` |
 | Wallet | `Wallet.cs` | `wallet.dart` | `reward_transaction_cases.json` |
 | Ad policy | `AdPolicy.cs` | `ad_policy.dart` | `ad_policy_cases.json` |
+| Boss Hunt scheduler (planned) | Core simulation | combat/ | boss encounter and trace fixtures |
+| Hero progression (planned) | Economy/progression | progression/economy | hero, inventory and effective-stat fixtures |
 
 The full matrix is in `docs/CROSS_ENGINE_PARITY.md`.
 
 ## Data Models
 
-The schemas live in `shared/schemas/`. The main documents are `gear_rules.json`, `starter_gears.json`, `enemies.json`, `heroes.json`, the `waves/*.json` missions, `campaign_route.json`, `shop.json`, `currencies.json`, `ad_policy.json`, `progression_rewards.json` and `art/asset_manifest.json`.
+The schemas live in `shared/schemas/`. The main documents are `gear_rules.json`, `starter_gears.json`, `enemies.json`, `heroes.json`, the `waves/*.json` missions, `campaign_route.json`, `shop.json`, `currencies.json`, `ad_policy.json`, `progression_rewards.json` and `art/asset_manifest.json`. Proposed feature contracts are summarized in `docs/HERO_COLLECTION_AND_PROGRESSION.md` and `docs/BOSS_HUNT_MODE.md`; they are not implemented schemas.
 
 ## Error Handling
 
