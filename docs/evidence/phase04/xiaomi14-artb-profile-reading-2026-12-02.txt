@@ -1,0 +1,34 @@
+ART-B physical-device profile reading
+Date: 2026-12-02 (Asia/Calcutta)
+
+Device and build
+- Xiaomi 14, model 23127PN0CG, Android 16, ARM64 (`arm64-v8a`), display 1200x2670 at 480 dpi.
+- Flutter 3.47.7 stable, profile mode, Impeller/Vulkan.
+- APK: `flutter/build/app/outputs/flutter-apk/app-profile.apk`, 76,647,670 bytes.
+- APK SHA-256: 029E929D8A3DC0BEBAB3A22F9721D726889182A2B2C714F0A2E0995413AB0A88
+- Flutter DevTools attached through `flutter run --profile --no-pub -d 3387ed81`.
+
+Captured device evidence
+- `xiaomi14-artb-mission-picker.png`: physical review route with the isolated mission selector open.
+- `xiaomi14-artb-live-portrait.png`: isolated live Copperwash mission in portrait.
+- `xiaomi14-artb-live-combat-portrait.png`: live combat/defeat state in portrait.
+- `xiaomi14-campaign-home-landscape.png`: campaign home in landscape; auto-rotation was restored after capture. The live-mission landscape image was observed during the session but overwritten before it could be preserved; repeat and save that capture.
+
+Short profile sample
+- Flutter DevTools showed 119 FPS average in the visible short frame-chart sample.
+- Selected Flutter frame 22: UI paint 2.1 ms; raster 14.8 ms, flagged by DevTools as raster jank.
+- The sample was brief and is not enough to calculate a reliable 1% low or sustained frame pacing.
+- DevTools memory view showed 10.7 MB Dart heap.
+- Android `dumpsys meminfo` at the campaign screen: total PSS 212,099 KiB; EGL mtrack 76,656 KiB. EGL mtrack is not a texture-memory measurement.
+- Android thermal status: 0 at the time read. No controlled 10-minute thermal run was performed. Battery sensor reported 35.7 in the Android thermalservice output.
+- Xiaomi 14 is a flagship device; this does not establish the target on the project’s mid-range reference class.
+
+Visual findings
+- The scene opened and rendered in portrait and landscape with the live workshop simulation.
+- Portrait combat used placeholder circular actors instead of the intended approved character art.
+- The live scene was viewed in landscape: the 5x5 board used the left pane, the battlefield was compressed in the center, and the HUD occupied the right pane. That live capture was overwritten by the campaign-home screen before it could be preserved; repeat and save the live-mission landscape review.
+- After the short encounter, the Wayfarer showed disabled at 0/100 fortress health. The run ended in defeat with 1/4 enemies cleared and 3 alive.
+- The ART-B matrix remains 0/14 accepted. This device reading does not pass the visual or performance gate.
+
+Not measured or validated
+- 1% low FPS, representative sustained average frame time, texture-only GPU memory, Unity rendering, compact-phone/tablet layouts, 10-minute thermal behavior, and the remaining animation/art approval criteria.
