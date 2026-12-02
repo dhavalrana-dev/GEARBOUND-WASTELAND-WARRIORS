@@ -853,3 +853,7 @@ Phase 04 art revision: victory v002 follows the selected Rivet mood-board refere
 ### 2026-12-02 Xiaomi security-input retry
 - The owner enabled Developer options → USB debugging (Security settings); the toggle was visibly on. After restarting ADB, keyboard navigation successfully reopened the ART-B review and isolated Scrapmaw prep route. The re-entry capture is `docs/evidence/phase04/xiaomi14-artb-scrapmaw-after-security-2026-12-02.png`.
 - Touch injection on the ART-B home entry and Rivetguard offer still did not change screens or battle scrap; UIAutomator located the offer but its click action failed. The scene remains at prep with 12 battle scrap and no placed unit. No combat FPS, active-combat capture or new performance sample was produced; ART-B remains 0/14 and task 4.12 remains open.
+
+### 2026-12-02 ART-B readiness matrix refresh
+- Added `assets-source/style-bible/artb_readiness_review_v002.html` to replace the stale “benchmark scene not assembled” message with current Flutter prototype evidence, Xiaomi portrait/landscape prep captures, the prep-only device reading and the unresolved input limitation. Kept all 14 acceptance rows open and linked the new page from the asset inventory, phase roadmap and Phase 04 review hub.
+- This documentation refresh does not validate or approve an asset, produce live-combat phone evidence, or advance Phase 04. Task 4.12 remains unchecked, Phase 04 stays 11/12 and Phase 05 stays gated.

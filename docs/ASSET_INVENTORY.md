@@ -35,7 +35,7 @@ Changed 2026-11-28: the Spark Turret's 7 gear records moved from P2 to P0 (it is
 
 ## Visual benchmark set (ART-B)
 
-The benchmark is built and approved **before** any mass production (`ART_DIRECTION.md` §6). It is the smallest set that proves every standard: character, material, environment, camera and UI. Each element is reviewed in portrait and landscape, in-engine in Flutter at least. `assets-source/style-bible/artb_readiness_review_v001.html` provides an offline readiness matrix for these 14 elements; it does not claim the scene has been assembled or approved.
+The benchmark is built and approved **before** any mass production (`ART_DIRECTION.md` §6). It is the smallest set that proves every standard: character, material, environment, camera and UI. Each element is reviewed in portrait and landscape, in-engine in Flutter at least. `assets-source/style-bible/artb_readiness_review_v002.html` records current prototype evidence and its remaining 14 acceptance gaps; the original `v001` is retained as the planning baseline. The prototype does not constitute approval.
 
 | Benchmark element | Records it needs | Minimum state for ART-B |
 |---|---|---|
