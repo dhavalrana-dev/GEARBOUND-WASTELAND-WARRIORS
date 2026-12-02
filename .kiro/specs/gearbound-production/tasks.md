@@ -17,7 +17,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
 | 04 | Visual preproduction | 11/12 | 91% |
 | 05 | Production vertical slice | 0/9 | 0% |
-| 06 | Unreal target and Flutter prototype parity | 5/11 | 45% |
+| 06 | Unreal target and Flutter prototype parity | 6/11 | 54% |
 | 07 | Campaign content | 3/13 | 23% |
 | 08 | Expanded gamification | 2/15 | 13% |
 | 09 | LiveOps and rotating events | 1/3 | 33% |
@@ -30,10 +30,10 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **67/141** | **47%** |
+| **All** | | **68/141** | **48%** |
 <!-- progress:end -->
 
-Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtures pass; VM/AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. These Unity results are legacy migration evidence, not Unreal acceptance. Engine switch recorded 2026-12-02; UE 5.8.4 is installed at `D:\Epic Games\UE_5.8` and the editor target builds with `Gearbound.Core.*` automation passing (session 119); the Unreal Android build remains unverified. Current checklist count is recalculated below.
+Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtures pass; VM/AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. These Unity results are legacy migration evidence, not Unreal acceptance. Engine switch recorded 2026-12-02; UE 5.8.4 is installed at `D:\Epic Games\UE_5.8`, the editor target builds with `Gearbound.Core.*` automation passing (session 119), and the Android ASTC Development APK built successfully using standalone JDK 21 (session 123). The Xiaomi 14 launch is recorded in session 121b; no performance metrics were taken. Current checklist count is recalculated below.
 
 ## Tasks
 
@@ -255,9 +255,13 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
   - [ ] 6.7 Replace prototype canvas primitives with reviewed runtime art after ART-B
   - [ ] 6.8 The same mission completed in Unreal and Flutter with equivalent outcomes (GB-088)
   - [ ] 6.9 Unreal campaign progress, rewards and saves (GB-089)
-  - [ ] 6.10 Unreal Engine 5.8 project and Android development build verified from D: (GB-085)
+  - [x] 6.10 Unreal Engine 5.8 project and Android development build verified from D: (GB-085)
+    - Session 122: the first package attempt after enabling the target platform compiled and cooked successfully but Gradle 8.13 failed under JDK 25 with `Unsupported class file major version 69`; this blocker was resolved with standalone JDK 21 in session 123.
     - Session 118: UE 5.8.4 is at `D:\Epic Games\UE_5.8`. `unreal/Gearbound.uproject` (modules `Gearbound` and `GearboundCore`) exists, but the first editor build stopped before compiling because UnrealBuildTool needs the .NET Framework 4.6+ SDK, which the VS 2026 Build Tools install lacks. No Unreal or Android build has succeeded.
     - Session 119: with the .NET Framework 4.8 SDK now installed, `GearboundEditor Win64 Development` builds with UE 5.8.4 (MSVC 14.51, a non-preferred version that UBT warns about). The Android development build is not attempted yet, so 6.10 stays open.
+    - Session 121: the first `BuildCookRun -platform=Android -clientconfig=Development` stopped before compiling with "Missing files required to build Android targets": the engine's optional Android target-platform component is not installed in the Epic Games Launcher. The host toolchain is in place (SDK `F:\Android\Sdk` with platform android-36, build-tools 36.0.0, CMake 3.22.1 and a license file; NDK r28c, inside Unreal's r27c–r29 range; JDK 25 from Android Studio's JBR at `E:\Android\Android Studio\jbr`). No Android build has succeeded, so 6.10 stays open.
+    - Session 121 (continued): after the Android target platform was installed through the Epic Games Launcher (2.037 GB download), `BuildCookRun` compiled 25 arm64 actions with NDK r28c, cooked and staged. Gradle 8.13 rejected JDK 25 ("Unsupported class file major version 69"); with JDK 17.0.18 the package step passed and produced `Gearbound-arm64.apk` (116.6 MB) plus a 67.5 MB OBB (`unreal/Saved/Logs/AndroidPackage-session121b.log`, `-session121c.log`). On the Xiaomi 14 the APK installed, Unreal initialized on Vulkan (`VULKAN_ES3_1_ANDROID`) in 2.41 s and loaded the engine's OpenWorld template map, because the project has no map yet. Evidence: [first launch](../../../docs/evidence/phase04/xiaomi14-unreal-first-launch-2026-12-02.png). The build uses the default package name `com.YourCompany.Gearbound`. No performance was measured.
+    - Session 123: installed standalone Temurin JDK 21.0.13.1+2 at `D:\Java\jdk-21` (archive SHA-256 verified; process-local `JAVA_HOME`). Full Android ASTC cook completed (585 packages, 6,318 shader jobs); Gradle 8.13 assembled the APK, package/archive succeeded, and AutomationTool exited 0. APK `unreal/Saved/Packages/Android_ASTC/Gearbound-arm64.apk` (116,615,802 bytes; SHA-256 `3F78FE042465BA9C5045BF3EDFBD6A7E343F27DA5FAC2366F0E4978B1635FEDD`), OBB 67,471,620 bytes. See `docs/DEVELOPMENT_STATUS.md`; 6.10 is complete.
   - [x] 6.11 Unreal C++ core replays deterministic shared fixtures (GB-086)
     - Session 118: `GearboundCore` ports the shared JSON reader, xorshift32 RNG, gear network, wave director, combat, gear outputs, battle session and combat scenario runner to plain C++20. Built standalone with MSVC 14.51 (`/W4 /WX`), `unreal/Tools/CoreParity/run_core_parity.ps1` passes 181 checks: random vectors, JSON strictness, network rules, mission_001 spawn schedules, the two shared wave-one outcomes, and all 9 combat traces with every checkpoint. The same checks are wrapped as `Gearbound.Core.*` automation tests, which have not run because the editor build is blocked. Shop, workshop, wallet, ad-policy, reward and save-migration fixtures are not ported yet.
     - Session 119: the six `Gearbound.Core.*` automation tests (CombatTraces, GearNetworkRules, JsonStrictness, RandomVectors, SharedWaveOne, WaveSchedules) pass in `UnrealEditor-Cmd` with `-nullrhi`. The remaining fixtures above are still unported, so 6.11 stays open.
