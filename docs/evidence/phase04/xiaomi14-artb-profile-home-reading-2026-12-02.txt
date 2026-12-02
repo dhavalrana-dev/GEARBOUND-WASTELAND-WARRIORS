@@ -1,0 +1,12 @@
+Device: Xiaomi 14 (23127PN0CG), Android 16, ARM64
+Display: 1200x2670, 480 dpi
+APK: Existing Flutter profile APK, installed 2026-12-02 11:39 Asia/Kolkata
+Scenario: Campaign hub after launch; ART-B review entry visible, but the review route did not open through ADB touch injection.
+Sample: Short, un-warmed home-screen snapshot only; not a gameplay or sustained performance run.
+TOTAL PSS: 221616 KiB
+TOTAL RSS: 360472 KiB
+Battery: 97%, status code 2 (charging), battery temperature 36.5 C
+Thermal service status: 0
+Reported CPU sensor range in the sample: 68.6-89.9 C
+Frame rate / 1% low: not captured
+ART-B mission screenshot: not captured
