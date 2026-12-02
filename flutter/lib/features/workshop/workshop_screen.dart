@@ -557,7 +557,13 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
             final wide = constraints.maxWidth > constraints.maxHeight;
             return Padding(
               padding: const EdgeInsets.all(12),
-              child: wide ? _buildLandscape() : _buildPortrait(),
+              child: wide
+                  ? _buildLandscape(
+                      (constraints.maxWidth * 0.38)
+                          .clamp(280.0, 380.0)
+                          .toDouble(),
+                    )
+                  : _buildPortrait(),
             );
           },
         ),
@@ -654,7 +660,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
     ],
   );
 
-  Widget _buildLandscape() => Row(
+  Widget _buildLandscape(double controlsWidth) => Row(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Expanded(
@@ -665,7 +671,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       ),
       const SizedBox(width: 12),
       SizedBox(
-        width: 272,
+        width: controlsWidth,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -825,8 +831,7 @@ class _StatusCard extends StatelessWidget {
         const SizedBox(height: 3),
         _HudMeter(
           label: 'RAIDERS',
-          valueLabel:
-              '$enemiesDefeated/$enemyCount cleared · $enemiesRemaining alive',
+          valueLabel: '$enemiesDefeated/$enemyCount · $enemiesRemaining alive',
           value: enemyCount == 0 ? 0 : enemiesDefeated / enemyCount,
           color: GbColors.energyYellow,
           semanticsLabel: 'Wave progress',
@@ -1143,98 +1148,123 @@ class _ShopPanel extends StatelessWidget {
         : workshop.allHeld
         ? 'All offers held: release one to reroll.'
         : 'Buy a gear, then tap or drag it onto the board. Hold an offer to keep it through rerolls and waves.';
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: GbColors.panel,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final stackOffers = constraints.maxWidth < 420;
+        return Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: GbColors.panel,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.recycling, color: GbColors.amber, size: 18),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  '$scrap battle scrap',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: GbColors.cream,
-                    fontWeight: FontWeight.bold,
+              Row(
+                children: [
+                  const Icon(Icons.recycling, color: GbColors.amber, size: 18),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      '$scrap battle scrap',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: GbColors.cream,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed:
+                        hand == null &&
+                            !workshop.allHeld &&
+                            scrap >= workshop.rerollPrice
+                        ? onReroll
+                        : null,
+                    icon: const Icon(Icons.refresh, size: 18),
+                    label: Text('REROLL ${workshop.rerollPrice}'),
+                  ),
+                ],
+              ),
+              if (stackOffers)
+                Column(
+                  children: [
+                    for (
+                      var slot = 0;
+                      slot < workshop.offers.length;
+                      slot++
+                    ) ...[
+                      if (slot > 0) const SizedBox(height: 4),
+                      _offerCard(slot, scrap, hand == null),
+                    ],
+                  ],
+                )
+              else
+                Row(
+                  children: [
+                    for (
+                      var slot = 0;
+                      slot < workshop.offers.length;
+                      slot++
+                    ) ...[
+                      if (slot > 0) const SizedBox(width: 6),
+                      Expanded(child: _offerCard(slot, scrap, hand == null)),
+                    ],
+                  ],
+                ),
+              const SizedBox(height: 6),
+              Text(
+                notice ?? hint,
+                style: TextStyle(
+                  color: notice == null ? Colors.white60 : GbColors.amber,
+                  fontSize: 11,
+                ),
+              ),
+              if (status != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(
+                    status!,
+                    style: const TextStyle(color: GbColors.cream, fontSize: 11),
                   ),
                 ),
-              ),
-              TextButton.icon(
-                onPressed:
-                    hand == null &&
-                        !workshop.allHeld &&
-                        scrap >= workshop.rerollPrice
-                    ? onReroll
-                    : null,
-                icon: const Icon(Icons.refresh, size: 18),
-                label: Text('REROLL ${workshop.rerollPrice}'),
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                runSpacing: 0,
+                children: [
+                  TextButton.icon(
+                    onPressed: workshop.canUndo ? onUndo : null,
+                    icon: const Icon(Icons.undo, size: 18),
+                    label: const Text('UNDO'),
+                  ),
+                  if (selected != null &&
+                      workshop.selectedDefinition!.ports.length < 4)
+                    TextButton.icon(
+                      onPressed: onRotate,
+                      icon: const Icon(Icons.rotate_right, size: 18),
+                      label: const Text('ROTATE 90°'),
+                    ),
+                  if (hand != null || selected != null)
+                    hand != null
+                        ? TextButton(
+                            onPressed: onCancel,
+                            child: Text('CANCEL (+${hand.cost})'),
+                          )
+                        : TextButton(
+                            onPressed: onSell,
+                            child: Text(
+                              'SELL (+${workshop.selectedSellValue})',
+                            ),
+                          ),
+                ],
               ),
             ],
           ),
-          Row(
-            children: [
-              for (var slot = 0; slot < workshop.offers.length; slot++) ...[
-                if (slot > 0) const SizedBox(width: 6),
-                Expanded(child: _offerCard(slot, scrap, hand == null)),
-              ],
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            notice ?? hint,
-            style: TextStyle(
-              color: notice == null ? Colors.white60 : GbColors.amber,
-              fontSize: 11,
-            ),
-          ),
-          if (status != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                status!,
-                style: const TextStyle(color: GbColors.cream, fontSize: 11),
-              ),
-            ),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: 8,
-            runSpacing: 0,
-            children: [
-              TextButton.icon(
-                onPressed: workshop.canUndo ? onUndo : null,
-                icon: const Icon(Icons.undo, size: 18),
-                label: const Text('UNDO'),
-              ),
-              if (selected != null &&
-                  workshop.selectedDefinition!.ports.length < 4)
-                TextButton.icon(
-                  onPressed: onRotate,
-                  icon: const Icon(Icons.rotate_right, size: 18),
-                  label: const Text('ROTATE 90°'),
-                ),
-              if (hand != null || selected != null)
-                hand != null
-                    ? TextButton(
-                        onPressed: onCancel,
-                        child: Text('CANCEL (+${hand.cost})'),
-                      )
-                    : TextButton(
-                        onPressed: onSell,
-                        child: Text('SELL (+${workshop.selectedSellValue})'),
-                      ),
-            ],
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
