@@ -264,9 +264,9 @@ void AGearboundBattlefield::DrawDynamicCards()
 	int32 Next = 0;
 	// Cards on the lanes, drawn back to front by the shared sort key (lane, ground y, role, entity id).
 	LaneCards.Reset();
-	auto AddLaneCard = [&](const FCardSpec& Spec, int Lane, int GroundY, RenderRole Role, int64 EntityId)
+	auto AddLaneCard = [&](const FCardSpec& Spec, int Lane, int GroundY, RenderRole CardRole, int64 EntityId)
 	{
-		const std::optional<int64_t> Key = Projection.SortKey(FMath::Clamp(Lane, 0, Projection.LaneCount() - 1), GroundY, Role, EntityId);
+		const std::optional<int64_t> Key = Projection.SortKey(FMath::Clamp(Lane, 0, Projection.LaneCount() - 1), GroundY, CardRole, EntityId);
 		if (Key) LaneCards.Emplace(*Key, Spec);
 	};
 
