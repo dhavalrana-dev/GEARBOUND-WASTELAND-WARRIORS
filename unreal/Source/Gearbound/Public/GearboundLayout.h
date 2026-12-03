@@ -1,6 +1,6 @@
 // Screen layout shared by the 3D battlefield view (the local player's view rectangle) and the UMG HUD.
 // The game is portrait only (owner decision, 2026-12-03): top bar, the 16:9 battlefield across the full
-// width, then the hero strip and the gear board. On a screen wider than a phone (a desktop window), the
+// width, then the hero strip, the workshop shop strip, the gear board and the action bar. On a screen wider than a phone (a desktop window), the
 // layout keeps a centred portrait column and the sides stay empty.
 // Every rectangle is in the units of the size passed in (pixels or Slate units), origin top-left.
 #pragma once
@@ -14,7 +14,11 @@ struct FGearboundLayout
 	FBox2D TopBar;
 	FBox2D Battlefield;
 	FBox2D HeroStrip;
+	/// Shop offers and reroll, between the hero strip and the board.
+	FBox2D ShopStrip;
 	FBox2D Board;
+	/// Workshop actions (sell, undo, start wave) at the bottom of the column.
+	FBox2D ActionBar;
 
 	/// Widest column, as width / height (a 9:19.5 phone).
 	static constexpr double MaxColumnAspect = 9.0 / 19.5;
@@ -32,10 +36,14 @@ struct FGearboundLayout
 		const double StripTop = L.Battlefield.Max.Y;
 		const double StripHeight = FMath::Max(64.0, H * 0.08);
 		L.HeroStrip = FBox2D(FVector2D(X, StripTop), FVector2D(X + W, StripTop + StripHeight));
-		const double Free = H - L.HeroStrip.Max.Y;
-		const double Side = FMath::Min(W * 0.92, Free * 0.92);
+		const double ShopHeight = FMath::Max(96.0, H * 0.105);
+		L.ShopStrip = FBox2D(FVector2D(X, L.HeroStrip.Max.Y), FVector2D(X + W, L.HeroStrip.Max.Y + ShopHeight));
+		const double ActionHeight = FMath::Max(56.0, H * 0.065);
+		L.ActionBar = FBox2D(FVector2D(X, H - ActionHeight), FVector2D(X + W, H));
+		const double Free = L.ActionBar.Min.Y - L.ShopStrip.Max.Y;
+		const double Side = FMath::Min(W * 0.92, Free * 0.96);
 		const double Left = X + (W - Side) * 0.5;
-		const double Top = L.HeroStrip.Max.Y + (Free - Side) * 0.35;
+		const double Top = L.ShopStrip.Max.Y + (Free - Side) * 0.5;
 		L.Board = FBox2D(FVector2D(Left, Top), FVector2D(Left + Side, Top + Side));
 		return L;
 	}

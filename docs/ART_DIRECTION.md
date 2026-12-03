@@ -165,7 +165,7 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 
 **Shared metadata:** `shared/art/`.
 - `asset_manifest.json` exists (schema enforced, 342 records: 278 planned and 64 concepts as of 2026-12-01).
-- `projection.json`, `character_rigs.json`, `animation_catalog.json`, `environment_layers.json`, `atlases.json` and `ui_tokens.json` are planned (`RENDERING_ARCHITECTURE.md` §2).
+- `projection.json` and `ui_tokens.json` exist (GB-064); `environment_layers.json` and `atlases.json` are planned; for `character_rigs.json` and `animation_catalog.json` see `RENDERING_ARCHITECTURE.md` §2.
 
 **Naming:**
 - Lowercase snake_case, with stable logical IDs independent of revision numbers. Examples: `chr_rivet_arm_near_upper_v001.png`, `gear_transmission_t01_wheel_v001.png`, `env_copperwash_bg_far_v001.png`, `ui_event_scrapstorm_banner_v001.png`, `fx_gear_merge_v001.png`.

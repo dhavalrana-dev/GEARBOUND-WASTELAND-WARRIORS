@@ -27,6 +27,7 @@ public:
 	virtual ~AGearboundBattlefield() override;
 
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void Tick(float DeltaSeconds) override;
 
 	/// Null until BeginPlay has loaded the mission. Read-only for the HUD except through its command methods.
@@ -35,6 +36,10 @@ public:
 	UGearboundArt* Art() const { return ArtLibrary; }
 
 private:
+	/// The app went to the background (Android onPause): combat pauses, as Flutter's onAppBackgrounded.
+	void HandleAppBackground();
+	FDelegateHandle BackgroundHandle;
+
 	struct FCardSpec
 	{
 		UTexture2D* Texture = nullptr;

@@ -1,5 +1,9 @@
 import 'package:flutter/painting.dart';
 
+import 'ui_tokens.g.dart';
+
+export 'ui_tokens.g.dart';
+
 /// Colors used by the current prototype UI, plus the spec's design tokens for
 /// the production restyle. Keep raw hex values out of feature code.
 abstract final class GbColors {
@@ -9,13 +13,13 @@ abstract final class GbColors {
   static const cream = Color(0xFFF2E4C9);
   static const amber = Color(0xFFFFA84A);
 
-  // Production palette from the specification (not yet applied).
-  static const deepSteel = Color(0xFF192531);
-  static const gunmetal = Color(0xFF344657);
-  static const brass = Color(0xFFD6AC63);
-  static const energyYellow = Color(0xFFF4BF4F);
-  static const technologyCyan = Color(0xFF35A7B5);
-  static const friendlyGreen = Color(0xFF63B77B);
-  static const enemyRed = Color(0xFFD65760);
-  static const specialPurple = Color(0xFF9B73D0);
+  // Production palette from shared/art/ui_tokens.json (not yet applied).
+  static const deepSteel = UiTokenColors.paletteDeepSteel;
+  static const gunmetal = UiTokenColors.paletteGunmetal;
+  static const brass = UiTokenColors.paletteBrass;
+  static const energyYellow = UiTokenColors.paletteEnergyYellow;
+  static const technologyCyan = UiTokenColors.paletteTechnologyCyan;
+  static const friendlyGreen = UiTokenColors.paletteFriendlyGreen;
+  static const enemyRed = UiTokenColors.paletteEnemyRed;
+  static const specialPurple = UiTokenColors.paletteSpecialPurple;
 }

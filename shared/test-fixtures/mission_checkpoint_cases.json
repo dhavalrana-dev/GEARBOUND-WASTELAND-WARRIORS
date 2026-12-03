@@ -1,0 +1,2031 @@
+{
+  "schemaVersion": 1,
+  "description": "MissionSnapshot JSON cases (flutter/lib/features/workshop/mission_snapshot.dart). Each engine encodes input as JSON text (or uses inputText), decodes it, and compares its re-encoded checkpoint with expect; a null expect means the decode must fail.",
+  "cases": [
+    {
+      "id": "intermission-round-trip",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      }
+    },
+    {
+      "id": "mid-wave-no-workshop",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 2,
+        "waveCount": 3,
+        "atIntermission": false,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [],
+        "usedVanguard": false,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": null
+      },
+      "expect": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 2,
+        "waveCount": 3,
+        "atIntermission": false,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [],
+        "usedVanguard": false,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": null
+      }
+    },
+    {
+      "id": "older-snapshot-defaults",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": false,
+        "poweredGearCount": 0,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      }
+    },
+    {
+      "id": "powered-gear-count-clamped",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 250,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 100,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      }
+    },
+    {
+      "id": "rotation-normalized",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": -3,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      }
+    },
+    {
+      "id": "turret-without-projectile",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 0,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "lane-out-of-range",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 3,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "tier-zero",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 0,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "other-schema-version",
+      "input": {
+        "schemaVersion": 2,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "missing-hero",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "wave-index-not-int",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": "1",
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "unknown-port-name",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "up"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "unknown-gear-kind",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "press",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": {
+          "note": "WorkshopController.toJson(); opaque to the snapshot",
+          "seed": 5
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "workshop-not-object",
+      "input": {
+        "schemaVersion": 1,
+        "levelId": "copperwash-01",
+        "levelIndex": 0,
+        "waveIndex": 1,
+        "waveCount": 3,
+        "atIntermission": true,
+        "fortressHealth": 82,
+        "hero": {
+          "lane": 2,
+          "health": 40,
+          "sp": 30
+        },
+        "scrapReward": 9,
+        "openingLanes": [
+          0,
+          2
+        ],
+        "usedVanguard": true,
+        "poweredGearCount": 4,
+        "board": [
+          {
+            "id": "core",
+            "definitionId": "core.wayfarer",
+            "kind": "core",
+            "x": 0,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 0,
+            "rotation": 0,
+            "tier": 1,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "starter",
+            "definitionId": "unit.rivetguard",
+            "kind": "output",
+            "x": 1,
+            "y": 2,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 90,
+            "rotation": 0,
+            "tier": 1,
+            "output": "spawnInfantry",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g3",
+            "definitionId": "drive.coupler",
+            "kind": "transmission",
+            "x": 0,
+            "y": 1,
+            "ports": [
+              "north",
+              "south"
+            ],
+            "interval": 0,
+            "rotation": 1,
+            "tier": 2,
+            "output": "none",
+            "lane": 1,
+            "projectileDamage": 0,
+            "projectileSpeed": 0
+          },
+          {
+            "id": "g4",
+            "definitionId": "turret.spark",
+            "kind": "output",
+            "x": 0,
+            "y": 3,
+            "ports": [
+              "east",
+              "north",
+              "south",
+              "west"
+            ],
+            "interval": 45,
+            "rotation": 0,
+            "tier": 1,
+            "output": "fireProjectile",
+            "lane": 2,
+            "projectileDamage": 8,
+            "projectileSpeed": 300
+          }
+        ],
+        "workshop": [
+          1
+        ]
+      },
+      "expect": null
+    },
+    {
+      "id": "not-json",
+      "inputText": "{\"schemaVersion\": 1,",
+      "expect": null
+    }
+  ]
+}

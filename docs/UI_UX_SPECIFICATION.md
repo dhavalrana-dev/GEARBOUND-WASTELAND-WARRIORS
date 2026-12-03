@@ -14,7 +14,7 @@
 - Large touch targets, short labels, high-contrast costs and clear scrap totals.
 - **Text and icon redundancy for every state**: color is never the only signal.
 - A **premium mechanical comic** look: illustrated industrial panels, angular frames, tactile buttons, mechanical gear slots, bold readable type and recognizable illustrated icons. **No standard Material Design styling in the final game.**
-- **The same components in Unity and Flutter**, built from one token set (`shared/art/ui_tokens.json`, planned) and one painted kit.
+- **The same components in Unity and Flutter**, built from one token set (`shared/art/ui_tokens.json`; benchmark values since 2026-12-03) and one painted kit.
 - **No misleading interaction patterns** (§7).
 
 ## 2. Layout

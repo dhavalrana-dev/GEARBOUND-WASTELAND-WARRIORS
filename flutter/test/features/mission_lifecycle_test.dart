@@ -273,6 +273,9 @@ void main() {
     game.onSessionChanged!();
     expect(progress.scrap, scrap);
     expect(progress.starsFor('copperwash-01'), 3);
+    // The result lists the ledger grants actually paid, never battle scrap.
+    await tester.pump();
+    expect(find.text('+6 SCRAP · FIRST CLEAR'), findsOneWidget);
   });
 
   testWidgets('Wrench Quake enables at full SP and fires through the session', (

@@ -65,10 +65,10 @@ The engines share **metadata and images, not rendering internals**: Unity shader
 
 | Visual contract | Shared source | Proof (planned) |
 |---|---|---|
-| Lane projection, scale and sort order | `shared/art/projection.json` | `projection_cases.json` evaluated by C# and Dart (GB-064) |
+| Lane projection, scale and sort order | `shared/art/projection.json` | `projection_cases.json` evaluated by Dart and Unreal C++ (GB-064, passing) |
 | Character parts, bones, sockets, draw order | `shared/art/character_rigs.json` | Pose snapshots at fixed clip times compared across engines |
 | Animation timing and events | `shared/art/animation_catalog.json` | Event ticks match the simulation events in both engines |
 | UI tokens and kit | `shared/art/ui_tokens.json` and the nine-slice images | Paired screenshots of the benchmark screens |
 | Gear states | `GearNetwork` state + gear layers | Paired captures of the same board in both engines |
 
-**Status:** none of these exist yet. Unreal has no presentation layer, and Flutter draws canvas primitives. The first proof comes with the benchmark (GB-063) and GB-064.
+**Status (2026-12-03):** the lane projection passes its golden cases in Dart and Unreal C++, and the Unreal battlefield uses it. `ui_tokens.json` drives the Unreal HUD and generates Flutter's token constants. The Flutter battlefield does not use the projection yet. Rigs, animation timing and gear-state captures have no cross-engine proof yet.

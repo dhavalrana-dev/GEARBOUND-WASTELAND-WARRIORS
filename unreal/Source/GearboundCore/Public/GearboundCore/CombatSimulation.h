@@ -95,6 +95,8 @@ namespace gearbound::core
 		int TickIndex() const { return tickIndex; }
 		int FortressHealth() const { return fortressHealth; }
 		int FortressMaxHealth() const { return fortressMaxHealth; }
+		/// Sets the fortress health when a mission checkpoint is restored (BattleSession::RestoreCheckpoint checks the range).
+		void RestoreFortressHealth(int value) { fortressHealth = value; }
 		int WorldLengthMm() const { return worldLengthMm; }
 		const CombatRules& Rules() const { return rules; }
 		uint32_t RandomState() const { return random.State(); }

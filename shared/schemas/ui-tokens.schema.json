@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gearbound.invalid/schemas/ui-tokens.schema.json",
+  "title": "Gearbound shared UI tokens",
+  "type": "object",
+  "required": ["schemaVersion", "status", "referenceColumnWidth", "colors", "typeScale", "spacing", "touch", "chamfer", "buttonStates"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "status": { "enum": ["benchmark", "approved"] },
+    "description": { "type": "string" },
+    "referenceColumnWidth": { "type": "integer", "minimum": 1 },
+    "colors": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^#[0-9A-F]{6}([0-9A-F]{2})?$" }
+    },
+    "typeScale": {
+      "type": "object",
+      "required": ["title", "body", "label", "minimum"],
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "spacing": {
+      "type": "object",
+      "required": ["xs", "s", "m", "l", "xl"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "touch": {
+      "type": "object",
+      "required": ["minTargetDp", "minGapDp"],
+      "properties": {
+        "minTargetDp": { "type": "integer", "minimum": 48 },
+        "minGapDp": { "type": "integer", "minimum": 8 }
+      },
+      "additionalProperties": false
+    },
+    "chamfer": {
+      "type": "object",
+      "required": ["panel", "button"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "buttonStates": {
+      "type": "object",
+      "required": ["pressedOffset", "disabledOpacityPercent"],
+      "properties": {
+        "pressedOffset": { "type": "integer", "minimum": 0 },
+        "disabledOpacityPercent": { "type": "integer", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

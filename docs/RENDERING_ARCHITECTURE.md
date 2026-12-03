@@ -17,12 +17,12 @@
 | File | Status | Content |
 |---|---|---|
 | `asset_manifest.json` | **Exists** (schema enforced) | Every asset's identity, paths, dimensions, pivots, trim, atlas, draw order, license, provenance, revision, status and evidence |
-| `projection.json` | Planned (benchmark) | Lane baselines, lane scales, apparent elevation, world-mm to screen mapping, shadow offset, sort-key formula, reference resolutions |
+| `projection.json` | **Exists** (schema, golden `projection_cases.json` checked in Dart and Unreal C++) | Lane baselines, lane scales, apparent elevation, world-mm to screen mapping, shadow offset, sort-key formula, reference resolutions |
 | `character_rigs.json` | Planned (ART-03) | Bones, parts, pivots, sockets, draw order (`CHARACTER_RIGGING_GUIDE.md` §6) |
 | `animation_catalog.json` | Planned (ART-03) | Clips, durations, loops, frame events aligned to simulation events |
 | `environment_layers.json` | Planned (ART-04) | Per region: layers, parallax factors, tiling, ambient emitters |
 | `atlases.json` | Planned (first export) | Atlas pages, sprite rectangles, trim offsets, pivots (one per engine export) |
-| `ui_tokens.json` | Planned (ART-05) | Colors, type scale, spacing, corner chamfers, button states |
+| `ui_tokens.json` | **Exists** (status `benchmark`; Unreal reads it at run time, Flutter generates `ui_tokens.g.dart`) | Colors, type scale, spacing, corner chamfers, button states |
 
 **Rules:**
 - Each file gets a schema in `shared/schemas/` and a validator entry when it is created. The validator already fails on schemas that describe no file.

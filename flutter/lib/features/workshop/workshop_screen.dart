@@ -10,6 +10,7 @@ import '../../game/gearbound_game.dart';
 import '../../mechanical/gear_network.dart';
 import '../../progression/campaign_progress.dart';
 import '../../progression/encounters.dart';
+import '../../progression/mission_grants.dart';
 import '../../progression/rewards.dart';
 import '../../design_system/tokens.dart';
 import 'mission_snapshot.dart';
@@ -64,6 +65,14 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
   ({int x, int y})? _dragFrom;
   String? _notice;
   bool _resultRecorded = false;
+
+  /// Wallet sequence when this mission (or its resume) began; ledger grants
+  /// after it are what the result lists.
+  late final int _missionWalletSequence;
+
+  /// The grants this mission actually paid, set once the result is recorded.
+  /// Battle scrap is spent inside the mission and is never listed.
+  List<String>? _resultGrantLines;
   bool _useVanguard = false;
   bool _usedVanguardThisMission = false;
   int _poweredGearCountForMission = 0;
@@ -72,6 +81,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
   @override
   void initState() {
     super.initState();
+    _missionWalletSequence = widget.progress.wallet.sequence;
     final content = widget.content;
     _waves = encounterWavesForLevel(widget.levelIndex, content: content);
     final resume = _validResume(widget.resume, content);
@@ -170,6 +180,14 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
         _resultRecorded = true;
         widget.progress.recordDefeat();
         unawaited(widget.onProgressSaved(widget.progress));
+      }
+      if (_resultRecorded &&
+          _resultGrantLines == null &&
+          (_session.phase == BattlePhase.victory ||
+              _session.phase == BattlePhase.defeat)) {
+        _resultGrantLines = missionGrantLines(
+          missionGrantsSince(widget.progress.wallet, _missionWalletSequence),
+        );
       }
       if (mounted) setState(() {});
     };
@@ -633,6 +651,17 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
       ),
       if (_session.phase == BattlePhase.victory ||
           _session.phase == BattlePhase.defeat) ...[
+        const SizedBox(height: 6),
+        for (final (i, line) in (_resultGrantLines ?? const <String>[]).indexed)
+          Text(
+            line,
+            key: ValueKey('result-grant-$i'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: GbColors.amber,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         const SizedBox(height: 6),
         OutlinedButton(
           onPressed: _returnToRoute,

@@ -994,7 +994,9 @@ class WorkshopBoardView extends PositionComponent
         'WAVE ${session.waveIndex + 1}/${session.waves.length} · TICK ${session.elapsedTicks}',
       BattlePhase.intermission =>
         'WAVE ${session.waveIndex + 1} CLEAR · +${session.lastWaveReward} SCRAP · REBUILD',
-      BattlePhase.victory => 'MISSION CLEAR · +${session.scrapReward} SCRAP',
+      // Battle scrap is spent inside the mission; the workshop screen lists
+      // the ledger grants actually paid (mission_grants.dart).
+      BattlePhase.victory => 'MISSION CLEAR',
       BattlePhase.defeat => 'WAYFARER DISABLED',
     };
     canvas.drawParagraph(
