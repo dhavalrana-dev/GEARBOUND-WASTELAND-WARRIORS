@@ -18,13 +18,13 @@ The owner’s Epic Games Launcher screenshot shows Unreal Engine 5.8 downloading
 1. After the owner’s install finishes, record the installed UE version and exact D: path. Verify the Android toolchain/components without changing SDK licenses on the owner’s behalf.
 2. Create the `unreal/` project and confirm that an empty Android development build opens on the Xiaomi 14. Record actual build output and limitations.
 3. Port deterministic gameplay and economy rules to presentation-free Unreal C++. Replay the existing network, workshop, reward, and combat fixtures. Keep frame rate, UObject lifecycle, rendering and UI out of simulation decisions.
-4. Build one portrait/landscape playable mission with campaign entry, workshop, deterministic combat, results, and local save/recovery.
+4. Build one portrait playable mission (the game is portrait only since 2026-12-03) with campaign entry, workshop, deterministic combat, results, and local save/recovery.
 5. Re-run the ART-B benchmark in Unreal. Flutter captures and the recent Xiaomi defeat screen are useful prototype/layout references, but they do not constitute Unreal visual approval or Unreal performance evidence.
 6. Only after the Unreal vertical slice and ART-B gate are accepted, expand production art, campaign content, Boss Hunt, collection progression, and monetization integrations.
 
 ## Current gates
 
-- No Unreal project, C++ port, Android package, or Unreal device run has been verified.
-- Phase 04 remains 11/12; ART-B remains 0/14 accepted. The gate must be reviewed in Unreal before Phase 05 production art proceeds.
+- Verified (2026-12-02/03): UE 5.8.4 at `D:\Epic Games\UE_5.8`; `unreal/Gearbound.uproject` builds; the `GearboundCore` C++ port passes every shared fixture (standalone runner and `Gearbound.Core.*` automation tests); an Android development APK installs and launches on the Xiaomi 14 (steps 1–3).
+- ART-B passed in Unreal (portrait) on 2026-12-03 with a first Xiaomi 14 reading, so Phase 04 is 12/12. The items not yet in the Unreal scene carry forward (`tasks.md` 4.12).
+- The owner asked for the ART-B benchmark scene in Unreal next (2026-12-03) and chose 3D cards + UMG (`RENDERING_ARCHITECTURE.md` §5a). Its battlefield and HUD are built ahead of the full step 4 mission, which still needs campaign entry, the workshop and save/recovery.
 - Existing Unity and Flutter test results are legacy evidence. They are not evidence that the Unreal project builds or matches fixtures.
-- Do not create a `.uproject` or claim Unreal setup is complete until the editor installation is available and its version/path are checked.

@@ -54,7 +54,7 @@ GEARBOUND: Wasteland Warriors is built in 19 phases (00–18, `docs/PHASE_ROADMA
 1. THE ART-01 style direction and ART-02 Rivet master SHALL be approved by the owner.
 2. THE identity, proportions, camera and lighting SHALL be locked and documented.
 3. THE project SHALL contain no proprietary reference assets.
-4. THE visual benchmark (ART-B) SHALL be approved in-engine in portrait and landscape before full-scale art production starts.
+4. THE visual benchmark (ART-B) SHALL be approved in-engine in portrait before full-scale art production starts. The game is portrait only on every device (owner decision, 2026-12-03).
 5. THE visual identity SHALL follow Tactile Industrial Comic 2.5D (`docs/ART_DIRECTION.md` v3), with an elevated side-view camera over the unchanged three-lane simulation.
 
 ### Requirement 5: Production vertical slice
@@ -73,7 +73,7 @@ GEARBOUND: Wasteland Warriors is built in 19 phases (00–18, `docs/PHASE_ROADMA
 
 #### Acceptance Criteria
 1. WHEN the same mission is played in Unreal and Flutter, THE simulation outcomes SHALL be equivalent.
-2. THE Unreal client SHALL work in portrait and landscape with a consistent visual identity.
+2. THE Unreal client SHALL run in portrait only on every device, with a consistent visual identity; wider screens show the portrait layout centred.
 3. THE Unreal project SHALL build for the agreed Android test device before mobile performance or readiness is claimed.
 
 ### Requirement 7: Campaign content

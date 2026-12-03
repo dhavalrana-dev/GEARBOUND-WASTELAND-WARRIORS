@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_turret_spark_t03_ground_shadow_title" data-asset-id="gear_turret_spark_t03_ground_shadow" data-gear-id="turret.spark">
+  <title id="gear_turret_spark_t03_ground_shadow_title">turret.spark tier 3 ground-shadow</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="ground-shadow" id="gear_turret_spark_t03_master_ground_shadow">
+    <ellipse cx="100" cy="157" rx="70" ry="17" fill="#090D12" opacity=".62" />
+  </g>
+</svg>

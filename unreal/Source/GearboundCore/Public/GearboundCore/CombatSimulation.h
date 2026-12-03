@@ -2,6 +2,8 @@
 // Each tick: move in entity ID order, then pick targets, then resolve hits by target ID and attacker ID.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include "GearboundCore/SeededRandom.h"
 #include "GearboundCore/SharedData.h"
 
@@ -16,9 +18,9 @@ namespace gearbound::core
 	enum class CombatState { Idle, Moving, AcquiringTarget, Attacking, Recovering, Stunned, KnockedBack, Dying, Dead };
 
 	/// Lowercase state name, as written into combat traces ("knockedback", "attacking", ...).
-	std::string_view CombatStateName(CombatState state);
+	GEARBOUNDCORE_API std::string_view CombatStateName(CombatState state);
 
-	struct CombatantStats
+	struct GEARBOUNDCORE_API CombatantStats
 	{
 		int health = 1;
 		int armor = 0;
@@ -34,7 +36,7 @@ namespace gearbound::core
 		bool cleave = false;
 	};
 
-	struct Combatant
+	struct GEARBOUNDCORE_API Combatant
 	{
 		Combatant(int inId, CombatFaction inFaction, int inLane, int inPositionMm, const CombatantStats& stats)
 			: id(inId), faction(inFaction), lane(inLane), positionMm(inPositionMm), health(stats.health), maxHealth(stats.health),
@@ -70,7 +72,7 @@ namespace gearbound::core
 	};
 
 	/// A friendly projectile travelling down a lane from the fortress line.
-	struct Projectile
+	struct GEARBOUNDCORE_API Projectile
 	{
 		int id;
 		int lane;
@@ -79,7 +81,7 @@ namespace gearbound::core
 		int damage;
 	};
 
-	class CombatSimulation
+	class GEARBOUNDCORE_API CombatSimulation
 	{
 	public:
 		explicit CombatSimulation(int fortressHealth = 100, int worldLengthMm = 20000,
@@ -116,9 +118,13 @@ namespace gearbound::core
 		/// Unit hits resolved during the most recent Tick, in resolution order (fortress hits excluded).
 		const std::vector<std::pair<int, int>>& LastHits() const { return lastHits; }
 		const std::vector<std::pair<int, int>>& LastCriticalHits() const { return lastCriticalHits; }
+		/// Attacks committed during the most recent Tick, as (attacker ID, target ID); target 0 is the fortress.
+		const std::vector<std::pair<int, int>>& LastAttackStarts() const { return lastAttackStarts; }
 
 		/// Damages every living combatant of the faction in the lane within the radius, in entity ID order.
 		int AreaDamage(CombatFaction faction, int lane, int centerMm, int radiusMm, int damage, int knockbackMm = 0, int stunTicks = 0);
+		/// Targets affected by the most recent AreaDamage call, in stable entity ID order.
+		const std::vector<int>& LastAreaDamageTargets() const { return lastAreaDamageTargets; }
 
 		void Tick();
 
@@ -141,6 +147,8 @@ namespace gearbound::core
 		std::vector<Projectile> projectiles;
 		std::vector<std::pair<int, int>> lastHits;
 		std::vector<std::pair<int, int>> lastCriticalHits;
+		std::vector<std::pair<int, int>> lastAttackStarts;
+		std::vector<int> lastAreaDamageTargets;
 		int nextProjectileId = 1;
 		int tickIndex = 0;
 		int fortressHealth;

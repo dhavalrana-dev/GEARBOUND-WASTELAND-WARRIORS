@@ -1,6 +1,6 @@
 # Animation specification
 
-**Version:** 1.0 (2026-11-28). It replaces art direction v2 §13 and §19, and adds gear, environment and UI motion. **Status:** proposed; no animation exists.
+**Version:** 1.1 (2026-12-03). It replaces art direction v2 §13 and §19, and adds gear, environment and UI motion. **Status:** first-pass Rivet clip timing and binding metadata exists; authored motion and runtime playback remain open.
 **Related:** `CHARACTER_RIGGING_GUIDE.md`, `RENDERING_ARCHITECTURE.md`, `VISUAL_PERFORMANCE_BUDGET.md`, `docs/COMBAT_ENGINE.md`, `docs/MECHANICAL_ENGINE.md`.
 
 ## 1. The rule that overrides everything
@@ -24,7 +24,7 @@
 | Projectile spawned or hit | Muzzle flash, projectile sprite and impact effect |
 | Wave cleared, victory, defeat | Celebration, defeat and result transitions |
 
-- **Events are the source.** Each engine exposes the simulation events (damage, spawn, wind-up start, special) to its renderer. A renderer may not reconstruct events by diffing pixels or guessing.
+- **Events are the source.** The shared C++ core now queues `BattlePresentationEvent` records for wave starts, wave spawns, attack starts, hits, defeats, hero lane changes, special queue/impact, wave clears, victory and defeat. `BattleSession::DrainPresentationEvents()` transfers the queued records to the presentation layer; rendering must not reconstruct events by diffing pixels or guessing. The Flutter bridge and Unreal animation consumer are still outstanding.
 - **Interpolation:** positions blend between the previous and current tick. Event-triggered animations start on the tick of their event; they are never pre-empted early.
 
 ## 3. Character animation set
@@ -57,7 +57,7 @@ These are visual timings. If a timing conflicts with the simulation, the simulat
 ## 4. Formats
 
 - **Authoring:** a skeletal 2D rig, with rigid parts by default (`CHARACTER_RIGGING_GUIDE.md`).
-- **Shared animation metadata** (`shared/art/animation_catalog.json`, planned): for each clip, its ID, character, duration, loop flag, and frame events (`impact`, `footstep`, `muzzle`, `windup_start`), each with the simulation event it aligns to.
+- **Shared animation metadata** (`shared/art/animation_catalog.json`): for each clip, its ID, character, duration, loop flag, pose keys and markers, each bound to observable simulation state or command data.
 - **Runtime:** Unity and Flutter may use different runtimes (`RENDERING_ARCHITECTURE.md` §4), but they play the same clips with the same events and timing.
 
 ## 5. Gear and machine motion
@@ -101,6 +101,10 @@ These are visual timings. If a timing conflicts with the simulation, the simulat
 - Event banner shine: one sweep in 600 ms, at most once every 4 s.
 
 ## 7. VFX timings
+
+### Rivet first pass (2026-12-03)
+
+`shared/art/animation_catalog.json` contains first-pass P0 timing plans for idle, walk, lane transition, light attack 1, hit, Wrench Quake, death and victory, plus rest-relative rotation/offset guides for the named poses. They use the fixed 30 Hz clock and reference existing core states/commands; the catalog does not invent simulation event names. For Wrench Quake, the core queues the accepted special and applies area damage on the next `BattleSession::Tick`, so the impact marker is tick 1. That leaves no meaningful pre-impact wind-up; the clip's longer duration is follow-through. Adding anticipation before damage would require a deliberate simulation timing change and parity review. Pose values are still rough guides: pivots, curves, runtime playback and Unreal articulation are unvalidated.
 
 | Effect | Duration |
 |---|---|

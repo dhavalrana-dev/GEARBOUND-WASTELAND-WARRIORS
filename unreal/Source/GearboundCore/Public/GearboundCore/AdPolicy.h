@@ -4,6 +4,8 @@
 // show an ad, and they never touch combat.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include <map>
 #include <optional>
 #include <set>
@@ -12,7 +14,7 @@
 
 namespace gearbound::core
 {
-	struct AdDecision
+	struct GEARBOUNDCORE_API AdDecision
 	{
 		bool allowed = false;
 		/// eligible, context_not_allowed, no_ads_entitlement, consent_not_ready, ad_free_onboarding, session_cap,
@@ -20,7 +22,7 @@ namespace gearbound::core
 		std::string reason;
 	};
 
-	struct InterstitialState
+	struct GEARBOUNDCORE_API InterstitialState
 	{
 		std::string context;
 		int nowSeconds = 0;
@@ -33,7 +35,7 @@ namespace gearbound::core
 		bool consentReady = false;
 	};
 
-	struct RewardedState
+	struct GEARBOUNDCORE_API RewardedState
 	{
 		int usedToday = 0;
 		int usedThisMission = 0;
@@ -42,7 +44,7 @@ namespace gearbound::core
 		bool consentReady = false;
 	};
 
-	class AdPolicy
+	class GEARBOUNDCORE_API AdPolicy
 	{
 	public:
 		/// Parses ad_policy.json; false with an error for malformed data or an unknown schema version.

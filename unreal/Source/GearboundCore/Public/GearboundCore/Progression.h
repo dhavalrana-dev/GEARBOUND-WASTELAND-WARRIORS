@@ -7,6 +7,8 @@
 // time, so rolling the device clock back cannot reopen daily or weekly claims.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include "GearboundCore/CampaignSave.h"
 
 #include <cstdint>
@@ -18,14 +20,14 @@
 
 namespace gearbound::core
 {
-	struct RewardBundle
+	struct GEARBOUNDCORE_API RewardBundle
 	{
 		int64_t scrap = 0;
 		/// Booster grants in shared JSON order.
 		OrderedIntMap boosters;
 	};
 
-	struct ContractDefinition
+	struct GEARBOUNDCORE_API ContractDefinition
 	{
 		std::string id;
 		std::string title;
@@ -35,7 +37,7 @@ namespace gearbound::core
 		int availableFromLevelIndex = 0;
 	};
 
-	struct AchievementDefinition
+	struct GEARBOUNDCORE_API AchievementDefinition
 	{
 		std::string id;
 		std::string eventType;
@@ -44,7 +46,7 @@ namespace gearbound::core
 		int availableFromLevelIndex = 0;
 	};
 
-	struct WeeklyRuleSetDefinition
+	struct GEARBOUNDCORE_API WeeklyRuleSetDefinition
 	{
 		std::string id;
 		std::string effect;
@@ -52,7 +54,7 @@ namespace gearbound::core
 		int64_t minimumPoweredGears = 0;
 	};
 
-	struct EventRewardTier
+	struct GEARBOUNDCORE_API EventRewardTier
 	{
 		int64_t points = 0;
 		int64_t scrap = 0;
@@ -60,7 +62,7 @@ namespace gearbound::core
 
 	/// Reward tuning from shared/events/progression_rewards.json plus the campaign route order from
 	/// shared/missions/campaign_route.json. A level's chapter is its id up to the last '-'.
-	struct ProgressionRules
+	struct GEARBOUNDCORE_API ProgressionRules
 	{
 		/// Booster stack caps in shared JSON order.
 		OrderedIntMap boosterMaxStack;
@@ -90,14 +92,14 @@ namespace gearbound::core
 	namespace progression_time
 	{
 		/// Parses an ISO-8601 time ("YYYY-MM-DD", optionally followed by "THH:MM[:SS[.fff]]" and "Z") as UTC milliseconds.
-		bool ParseIso(std::string_view text, int64_t& utcMs);
+		GEARBOUNDCORE_API bool ParseIso(std::string_view text, int64_t& utcMs);
 		/// Dart's DateTime.toIso8601String for a UTC time with millisecond precision, e.g. 2026-11-23T10:00:00.000Z.
-		std::string FormatIso(int64_t utcMs);
+		GEARBOUNDCORE_API std::string FormatIso(int64_t utcMs);
 		/// "YYYY-MM-DD" of the given milliseconds (already shifted to local time if needed).
-		std::string DateKey(int64_t ms);
+		GEARBOUNDCORE_API std::string DateKey(int64_t ms);
 	}
 
-	class CampaignProgress
+	class GEARBOUNDCORE_API CampaignProgress
 	{
 	public:
 		/// Wraps a loaded or fresh save. The rules must outlive this object.

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "description": "Lane projection for the battlefield. Screen values are integers in 1/10000 of the battlefield rectangle (x of its width, y of its height, from the top-left); scales are in 1/10000. Integer division truncates toward zero in every engine, so results match exactly. Visual scale never changes gameplay: reach, range and hits stay in simulation mm.",
+  "denominator": 10000,
+  "referenceResolutions": {
+    "battlefield": [1600, 900],
+    "portraitPhone": [1080, 2340]
+  },
+  "lanes": [
+    { "lane": 0, "baselineY": 4450, "startX": 1600, "endX": 8600, "scale": 8400 },
+    { "lane": 1, "baselineY": 5750, "startX": 1300, "endX": 8800, "scale": 9200 },
+    { "lane": 2, "baselineY": 7650, "startX": 1000, "endX": 9100, "scale": 10000 }
+  ],
+  "shadow": { "offsetX": 0, "offsetY": 60 },
+  "renderPriorities": { "shadow": 0, "body": 1, "attachedVfx": 2, "projectile": 3, "effect": 4 },
+  "sortKey": {
+    "formula": "((lane * laneStride + groundY) * priorityStride + renderPriority) * entityStride + entityId",
+    "laneStride": 10001,
+    "priorityStride": 8,
+    "entityStride": 1000000
+  }
+}

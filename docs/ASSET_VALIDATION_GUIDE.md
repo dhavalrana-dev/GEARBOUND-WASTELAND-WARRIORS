@@ -26,7 +26,7 @@
 |---|---|---|
 | ART-01 Visual direction | `style_*` (mood board, reference board, palette, material library, character/environment/UI style, compositions) → `approved_concept` | Owner |
 | ART-02 Rivet master | `chr_rivet_concept_*` → `approved_concept` | Owner |
-| ART-B Visual benchmark | The benchmark set (`ASSET_INVENTORY.md` ("Visual benchmark set")) → `runtime_integrated` in Flutter at least, reviewed in portrait and landscape | Owner |
+| ART-B Visual benchmark | The benchmark set (`ASSET_INVENTORY.md` ("Visual benchmark set")) → `runtime_integrated` in Flutter at least, reviewed in portrait (portrait only since 2026-12-03) | Owner |
 | ART-03 Rig and animation | Rivet parts, rig and clips → `animated` | Owner after the extreme-pose test |
 | ART-04 Mechanical and environment | Gears, board, Copperwash, fortress, units → `qa_passed` | Owner |
 | ART-05 UI and engagement | UI kit, map, events, rewards, shop → `qa_passed` | Owner |
@@ -61,7 +61,7 @@
 ## 6. In-engine check (both engines where the asset is used)
 
 - **Capture the scene:** the asset in the benchmark scene, at gameplay scale.
-- **Orientations and sizes:** portrait 1080 × 1920 and landscape 1920 × 1080, plus a compact phone (360 dp wide) and a tablet.
+- **Orientation and sizes:** portrait only (owner decision, 2026-12-03): 1080 × 1920, plus a compact phone (360 dp wide) and a tablet in portrait.
 - **Readability:**
   - The 3:1 actor-to-lane contrast is sampled.
   - Telegraphs and projectiles stay visible under the effects and the foreground.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" version="1.1" role="img" aria-labelledby="ui_board_selection_highlight_title" data-asset-id="ui_board_selection_highlight">
+  <title id="ui_board_selection_highlight_title">Selected cell highlight</title>
+  <desc>Teal corner brackets mark a selected cell without obscuring its gear.</desc>
+  <g id="ui_board_selection_highlight_art" data-layer="illustration">
+    <g>
+      <path d="M42 76V48q0-9 9-9h28M177 39h28q9 0 9 9v28M214 180v28q0 9-9 9h-28M79 217H51q-9 0-9-9v-28" fill="none" stroke="#A4D75B" stroke-width="9" stroke-linecap="round" />
+      <circle cx="128" cy="128" r="7" fill="#F4BF4F" />
+    </g>
+  </g>
+</svg>

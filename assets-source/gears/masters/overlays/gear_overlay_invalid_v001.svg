@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="gear_overlay_invalid_title" data-asset-id="gear_overlay_invalid">
+  <title id="gear_overlay_invalid_title">Gear state overlay: invalid</title>
+  <desc>Transparent state treatment to be composited over the gear master by runtime UI.</desc>
+  <g id="gear_overlay_invalid_state" data-layer="state-overlay">
+    <path d="M26 40L42 25M158 40l16-15M26 160l16 15m116-15 16 15" stroke="#D65760" stroke-width="8" />
+    <path d="M151 45l27 27m0-27-27 27" stroke="#D65760" stroke-width="8" stroke-linecap="round" />
+  </g>
+</svg>

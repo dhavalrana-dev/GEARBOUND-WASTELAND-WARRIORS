@@ -3,6 +3,8 @@
 // unreal/Tools/CoreParity both call these, so the two can never disagree about what is checked.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include <functional>
 #include <string>
 #include <vector>
@@ -12,7 +14,7 @@ namespace gearbound::core
 	/// Reads a file under the repository's shared/ folder, e.g. "test-fixtures/random_vectors.json".
 	using SharedFileReader = std::function<bool(const std::string& relativePath, std::string& text)>;
 
-	struct ParityReport
+	struct GEARBOUNDCORE_API ParityReport
 	{
 		int checks = 0;
 		std::vector<std::string> failures;
@@ -25,7 +27,7 @@ namespace gearbound::core
 		bool Passed() const { return failures.empty(); }
 	};
 
-	struct ParityCheck
+	struct GEARBOUNDCORE_API ParityCheck
 	{
 		const char* name;
 		void (*run)(const SharedFileReader& read, ParityReport& report);
@@ -33,5 +35,5 @@ namespace gearbound::core
 
 	/// Every check, in a stable order: random vectors, JSON strictness, gear network rules, wave schedules,
 	/// shared wave one outcomes, combat traces, shop rolls, workshop cases, reward transactions, ad policy and save migration.
-	const std::vector<ParityCheck>& AllParityChecks();
+	GEARBOUNDCORE_API const std::vector<ParityCheck>& AllParityChecks();
 }

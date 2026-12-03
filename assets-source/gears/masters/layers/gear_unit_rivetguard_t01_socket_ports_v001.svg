@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_unit_rivetguard_t01_socket_ports_title" data-asset-id="gear_unit_rivetguard_t01_socket_ports" data-gear-id="unit.rivetguard">
+  <title id="gear_unit_rivetguard_t01_socket_ports_title">unit.rivetguard tier 1 socket-ports</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="socket-ports" stroke="#6FA9B6" stroke-width="6" stroke-linecap="round" id="gear_unit_rivetguard_t01_master_socket_ports">
+    <path d="M100 25v9M100 162v9M27 98h9M164 98h9" />
+  </g>
+</svg>

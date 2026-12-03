@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "description": "Shared, engine-neutral character rig metadata. Coordinates and pivots are provisional until the registered parts are assembled and validated in Unreal.",
+  "rigs": [
+    {
+      "rigId": "chr_rivet_rig",
+      "characterId": "hero.rivet",
+      "revision": 1,
+      "status": "concept",
+      "coordinateSystem": {
+        "unit": "normalized_character_height",
+        "upAxis": "y",
+        "forwardAxis": "x",
+        "facing": "right_three_quarter",
+        "height": 1.0,
+        "groundOrigin": [0.0, 0.0],
+        "canvas": [2048, 2048],
+        "pixelsPerUnit": 2048
+      },
+      "skeleton": [
+        { "id": "root", "parent": null, "position": [0.0, 0.0], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-15.0, 15.0] },
+        { "id": "pelvis", "parent": "root", "position": [0.0, 0.31], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-18.0, 18.0] },
+        { "id": "torso_lower", "parent": "pelvis", "position": [0.0, 0.11], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-22.0, 22.0] },
+        { "id": "torso_upper", "parent": "torso_lower", "position": [0.0, 0.16], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-28.0, 28.0] },
+        { "id": "neck", "parent": "torso_upper", "position": [0.0, 0.19], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-24.0, 24.0] },
+        { "id": "head", "parent": "neck", "position": [0.0, 0.07], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-30.0, 30.0] },
+        { "id": "hair_back", "parent": "head", "position": [0.0, 0.0], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-10.0, 10.0] },
+        { "id": "hair_front", "parent": "head", "position": [0.0, 0.0], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-10.0, 10.0] },
+        { "id": "goggles", "parent": "head", "position": [0.0, 0.0], "rotationDeg": 0.0, "depth": "center", "anatomicalSide": "center", "limitsDeg": [-10.0, 10.0] },
+        { "id": "thigh_far", "parent": "pelvis", "position": [-0.035, -0.015], "rotationDeg": 0.0, "depth": "far", "anatomicalSide": "left", "limitsDeg": [-75.0, 55.0] },
+        { "id": "shin_far", "parent": "thigh_far", "position": [0.0, -0.19], "rotationDeg": 0.0, "depth": "far", "anatomicalSide": "left", "limitsDeg": [-8.0, 115.0] },
+        { "id": "foot_far", "parent": "shin_far", "position": [0.015, -0.17], "rotationDeg": 0.0, "depth": "far", "anatomicalSide": "left", "limitsDeg": [-35.0, 35.0] },
+        { "id": "thigh_near", "parent": "pelvis", "position": [0.035, -0.015], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [-75.0, 55.0] },
+        { "id": "shin_near", "parent": "thigh_near", "position": [0.0, -0.19], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [-8.0, 115.0] },
+        { "id": "foot_near", "parent": "shin_near", "position": [0.015, -0.17], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [-35.0, 35.0] },
+        { "id": "shoulder_far", "parent": "torso_upper", "position": [-0.055, 0.12], "rotationDeg": 0.0, "depth": "far", "anatomicalSide": "left", "limitsDeg": [-105.0, 90.0] },
+        { "id": "upper_arm_far", "parent": "shoulder_far", "position": [0.0, -0.045], "rotationDeg": 0.0, "depth": "far", "anatomicalSide": "left", "limitsDeg": [-125.0, 125.0] },
+        { "id": "forearm_far", "parent": "upper_arm_far", "position": [0.0, -0.12], "rotationDeg": 0.0, "depth": "far", "anatomicalSide": "left", "limitsDeg": [-5.0, 145.0] },
+        { "id": "hand_far", "parent": "forearm_far", "position": [0.0, -0.105], "rotationDeg": 0.0, "depth": "far", "anatomicalSide": "left", "limitsDeg": [-35.0, 35.0] },
+        { "id": "shoulder_near", "parent": "torso_upper", "position": [0.055, 0.12], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [-105.0, 90.0] },
+        { "id": "upper_arm_near", "parent": "shoulder_near", "position": [0.0, -0.045], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [-125.0, 125.0] },
+        { "id": "forearm_near", "parent": "upper_arm_near", "position": [0.0, -0.12], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [-5.0, 145.0] },
+        { "id": "hand_near", "parent": "forearm_near", "position": [0.0, -0.105], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [-35.0, 35.0] },
+        { "id": "weapon_socket_near", "parent": "hand_near", "position": [0.06, -0.02], "rotationDeg": 0.0, "depth": "near", "anatomicalSide": "right", "limitsDeg": [0.0, 0.0] }
+      ],
+      "parts": [
+        { "assetId": "chr_rivet_head_base", "bone": "head", "atlasAssetId": "chr_rivet_modular_part_sheet", "atlasGrid": [5, 2], "cell": [0, 0], "pivot": null, "drawOrder": 60, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_hair_back", "bone": "hair_back", "atlasAssetId": "chr_rivet_modular_part_sheet", "atlasGrid": [5, 2], "cell": [1, 0], "pivot": null, "drawOrder": 31, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_hair_front", "bone": "hair_front", "atlasAssetId": "chr_rivet_modular_part_sheet", "atlasGrid": [5, 2], "cell": [2, 0], "pivot": null, "drawOrder": 65, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_goggles", "bone": "goggles", "atlasAssetId": "chr_rivet_modular_part_sheet", "atlasGrid": [5, 2], "cell": [3, 0], "pivot": null, "drawOrder": 66, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_torso_upper", "bone": "torso_upper", "atlasAssetId": null, "atlasGrid": null, "cell": null, "pivot": null, "drawOrder": 45, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_torso_lower", "bone": "torso_lower", "atlasAssetId": "chr_rivet_modular_part_sheet", "atlasGrid": [5, 2], "cell": [4, 1], "pivot": null, "drawOrder": 40, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_arm_far_upper", "bone": "upper_arm_far", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [0, 0], "pivot": null, "drawOrder": 20, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_arm_far_fore", "bone": "forearm_far", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [1, 0], "pivot": null, "drawOrder": 21, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_hand_far", "bone": "hand_far", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [2, 0], "pivot": null, "drawOrder": 22, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_leg_far_thigh", "bone": "thigh_far", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [0, 1], "pivot": null, "drawOrder": 10, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_leg_far_shin", "bone": "shin_far", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [1, 1], "pivot": null, "drawOrder": 11, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_foot_far", "bone": "foot_far", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [2, 1], "pivot": null, "drawOrder": 12, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_leg_near_thigh", "bone": "thigh_near", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [3, 2], "pivot": null, "drawOrder": 50, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_leg_near_shin", "bone": "shin_near", "atlasAssetId": "chr_rivet_equipment_parts_sheet", "atlasGrid": [5, 2], "cell": [0, 0], "pivot": null, "drawOrder": 51, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_foot_near", "bone": "foot_near", "atlasAssetId": "chr_rivet_equipment_parts_sheet", "atlasGrid": [5, 2], "cell": [1, 0], "pivot": null, "drawOrder": 52, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_arm_near_upper", "bone": "upper_arm_near", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [0, 2], "pivot": null, "drawOrder": 53, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_arm_near_fore", "bone": "forearm_near", "atlasAssetId": "chr_rivet_limb_parts_sheet", "atlasGrid": [4, 3], "cell": [1, 2], "pivot": null, "drawOrder": 54, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_hand_near", "bone": "hand_near", "atlasAssetId": "chr_rivet_equipment_parts_sheet", "atlasGrid": [5, 2], "cell": [3, 0], "pivot": null, "drawOrder": 55, "fitStatus": "unfitted" },
+        { "assetId": "chr_rivet_weapon_wrench_hammer", "bone": "weapon_socket_near", "atlasAssetId": "chr_rivet_equipment_parts_sheet", "atlasGrid": [5, 2], "cell": [0, 1], "pivot": null, "drawOrder": 70, "fitStatus": "unfitted" }
+      ],
+      "sockets": [
+        { "id": "weapon_socket_near", "bone": "weapon_socket_near", "offset": [0.0, 0.0] },
+        { "id": "head_indicator", "bone": "head", "offset": [0.0, 0.12] },
+        { "id": "ground_shadow", "bone": "root", "offset": [0.0, 0.0] },
+        { "id": "hit_effect_center", "bone": "torso_upper", "offset": [0.0, 0.0] },
+        { "id": "backpack", "bone": "torso_upper", "offset": [-0.08, 0.03] }
+      ],
+      "attachmentRules": {
+        "weaponHand": "hand_near",
+        "weaponAssetId": "chr_rivet_weapon_wrench_hammer",
+        "farPartsAreMirrored": false,
+        "unfittedPivotsRemainNull": true
+      },
+      "validation": {
+        "sourceAssetsAreConceptOnly": true,
+        "requiredExtremePoses": ["arms_raised", "arm_fully_extended", "deep_crouch", "full_attack_swing", "knocked_down", "wrench_quake"],
+        "openChecks": ["registered_part_extraction", "pivot_fit", "overlap_gaps", "far_near_readability", "weapon_attachment", "Unreal_articulated_preview"]
+      }
+    }
+  ]
+}

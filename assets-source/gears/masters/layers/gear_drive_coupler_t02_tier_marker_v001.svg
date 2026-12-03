@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_drive_coupler_t02_tier_marker_title" data-asset-id="gear_drive_coupler_t02_tier_marker" data-gear-id="drive.coupler">
+  <title id="gear_drive_coupler_t02_tier_marker_title">drive.coupler tier 2 tier-marker</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="tier-marker" id="gear_drive_coupler_t02_master_tier_marker" data-runtime-value-slot="tier-number" aria-label="Tier number is drawn by runtime UI">
+    <rect x="136" y="137" width="40" height="34" rx="9" fill="#171D24" stroke="#C99A4E" stroke-width="4" />
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_turret_spark_t01_stationary_base_title" data-asset-id="gear_turret_spark_t01_stationary_base" data-gear-id="turret.spark">
+  <title id="gear_turret_spark_t01_stationary_base_title">turret.spark tier 1 stationary-base</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="stationary-base" id="gear_turret_spark_t01_master_stationary_base">
+    <circle cx="100" cy="98" r="67" fill="#252D36" stroke="#111820" stroke-width="8" />
+    <circle cx="100" cy="98" r="57" fill="#4E7896" stroke="#17212A" stroke-width="4" />
+    <circle cx="100" cy="98" r="48" fill="#252D36" stroke="#8A98A6" stroke-width="4" />
+  </g>
+</svg>

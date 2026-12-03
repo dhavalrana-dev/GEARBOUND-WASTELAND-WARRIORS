@@ -3,6 +3,8 @@
 // combat, SP gain, knockout check, gear outputs, then phase change.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include "GearboundCore/CombatSimulation.h"
 #include "GearboundCore/GearNetwork.h"
 #include "GearboundCore/SharedData.h"
@@ -16,25 +18,38 @@
 namespace gearbound::core
 {
 	enum class BattlePhase { Preparation, Combat, Intermission, Victory, Defeat };
+	enum class BattlePresentationEventType { WaveStarted, UnitSpawned, AttackStarted, HitLanded, UnitDefeated, HeroLaneChanged, HeroSpecialQueued, HeroSpecialImpact, WaveCleared, BattleVictory, BattleDefeat };
+
+	/// Presentation-only notification emitted at its authoritative simulation tick. It never feeds back into combat.
+	struct GEARBOUNDCORE_API BattlePresentationEvent
+	{
+		BattlePresentationEventType type;
+		int tick;
+		int subjectId;
+		int targetId;
+		int lane;
+		int positionMm;
+		int amount;
+	};
 
 	/// Lowercase phase name, as written into combat traces.
-	std::string_view BattlePhaseName(BattlePhase phase);
+	GEARBOUNDCORE_API std::string_view BattlePhaseName(BattlePhase phase);
 
-	struct ScheduledSpawn
+	struct GEARBOUNDCORE_API ScheduledSpawn
 	{
 		int tick;
 		int lane;
 		std::string enemyId;
 	};
 
-	struct WaveSpawnEvent
+	struct GEARBOUNDCORE_API WaveSpawnEvent
 	{
 		int tick;
 		int lane;
 		CombatantStats stats;
 	};
 
-	struct WaveDefinition
+	struct GEARBOUNDCORE_API WaveDefinition
 	{
 		std::string id;
 		/// Ordered by tick, then lane.
@@ -44,13 +59,13 @@ namespace gearbound::core
 
 	/// Spawn k of a group fires at firstSpawnTick + k * intervalTicks in lanePattern[k % length].
 	/// Order is tick, lane, group index, then k. Returns false when a group's timing is invalid.
-	bool ScheduleWave(const AuthoredWave& wave, std::vector<ScheduledSpawn>& out, std::string& error);
+	GEARBOUNDCORE_API bool ScheduleWave(const AuthoredWave& wave, std::vector<ScheduledSpawn>& out, std::string& error);
 
 	/// Resolves archetype stats so the battle session receives a playable wave.
-	bool BuildWave(const AuthoredWave& wave, const std::vector<EnemyDefinition>& enemies, WaveDefinition& out, std::string& error);
+	GEARBOUNDCORE_API bool BuildWave(const AuthoredWave& wave, const std::vector<EnemyDefinition>& enemies, WaveDefinition& out, std::string& error);
 
 	/// A hero's special ability, from shared/heroes/heroes.json.
-	struct HeroSpecial
+	struct GEARBOUNDCORE_API HeroSpecial
 	{
 		std::string id;
 		int spMax;
@@ -65,7 +80,7 @@ namespace gearbound::core
 	};
 
 	/// How a knocked-out hero comes back, from shared/heroes/heroes.json ("recovery").
-	struct HeroRecovery
+	struct GEARBOUNDCORE_API HeroRecovery
 	{
 		/// Combat ticks the hero stays out after a knockout.
 		int ticks;
@@ -80,7 +95,7 @@ namespace gearbound::core
 
 	enum class GearOutputStatus { Inactive, Progressing, UnitCapacityReached, Produced };
 
-	struct GearOutputClock
+	struct GEARBOUNDCORE_API GearOutputClock
 	{
 		std::string gearId;
 		int progressTicks = 0;
@@ -89,7 +104,7 @@ namespace gearbound::core
 	};
 
 	/// Fixed-tick output clocks: infantry presses spawn soldiers up to the lane cap, turrets fire projectiles.
-	class GearOutputSystem
+	class GEARBOUNDCORE_API GearOutputSystem
 	{
 	public:
 		explicit GearOutputSystem(int inUnitCapPerLane = 4, int firstEntityId = 100000)
@@ -108,7 +123,7 @@ namespace gearbound::core
 		int nextEntityId;
 	};
 
-	struct BattleSessionOptions
+	struct GEARBOUNDCORE_API BattleSessionOptions
 	{
 		int heroId = 1;
 		/// Used as the session's combat simulation; its world length and rules carry over.
@@ -122,7 +137,7 @@ namespace gearbound::core
 		std::optional<uint32_t> combatSeed;
 	};
 
-	class BattleSession
+	class GEARBOUNDCORE_API BattleSession
 	{
 	public:
 		/// waves must hold at least one wave; the first is fought first.
@@ -148,13 +163,15 @@ namespace gearbound::core
 		const std::vector<WaveDefinition>& Waves() const { return waves; }
 		const WaveDefinition& CurrentWave() const { return waves[waveIndex]; }
 		bool IsFinalWave() const { return waveIndex == static_cast<int>(waves.size()) - 1; }
+		/// Events remain queued until the renderer drains them; draining cannot alter gameplay state.
+		std::vector<BattlePresentationEvent> DrainPresentationEvents();
 
 		bool SpecialReady() const;
 		/// Accepted only in combat with a full SP bar and a living hero. Applies at the start of the next Tick,
 		/// after spawns and before combat, so every engine resolves it identically.
 		bool UseHeroSpecial();
 		void RefreshNetwork() { network = RebuildNetwork(board); }
-		bool MoveHeroToLane(int lane) { return combat.MoveLane(heroId, lane); }
+		bool MoveHeroToLane(int lane);
 		/// Starts the first wave from preparation, or the next wave from an intermission.
 		bool Start();
 		void Tick();
@@ -183,6 +200,7 @@ namespace gearbound::core
 		int heroRecoveryRemaining = 0;
 		int heroSp = 0;
 		bool specialQueued = false;
+		std::vector<BattlePresentationEvent> presentationEvents;
 		int scrapReward = 0;
 		int lastWaveReward = 0;
 		int waveIndex = 0;

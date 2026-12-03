@@ -1,6 +1,6 @@
 # Development status
 
-Updated: 2026-12-02 (Asia/Calcutta)
+Updated: 2026-12-03 (Asia/Calcutta)
 
 ### 2026-12-02 session 123 (standalone JDK 21 Android package)
 - Installed Eclipse Temurin JDK 21.0.13.1+2 at `D:\Java\jdk-21` from the official Adoptium API. Verified the downloaded ZIP against its published SHA-256; `java -version` reports 21.0.13.1. JDK selection was process-local (`JAVA_HOME` and `PATH`); machine-wide Java settings were not changed.
@@ -10,6 +10,26 @@ Updated: 2026-12-02 (Asia/Calcutta)
 ### 2026-12-02 session 122 (Android package attempt after enabling target platform)
 - With Unreal's Android target-platform component available, `RunUAT BuildCookRun -platform=Android -cookflavor=ASTC -clientconfig=Development -build -cook -stage -package -pak -archive` compiled all 25 arm64 actions and linked `Gearbound-arm64.so`; the Android cook completed (585 packages). Packaging then failed in Gradle 8.13 before producing an APK: `Unsupported class file major version 69` while Gradle ran with Android Studio JBR / JDK 25 (`E:\Android\Android Studio\jbr`). This is consistent with the Java 25 class-file version being unsupported by the build's Gradle/Groovy tooling.
 - Checked common installed JDK locations and the Gradle JDK cache; the only `java.exe` found was that JDK 25. No APK or device launch was produced. 6.10 stays open pending a compatible JDK and successful package; log `unreal/Saved/Logs/AndroidPackage-session121b.log`.
+
+### 2026-12-03 session 123 (ART-B benchmark scene in Unreal, portrait only)
+- The owner chose **3D cards + UMG** for Unreal (`RENDERING_ARCHITECTURE.md` §5a). Mid-session the owner made the game **portrait only on every device**. `AGENTS.md`, the requirements, tasks 4.12 and 5.7, `ART_DIRECTION.md` and `ASSET_VALIDATION_GUIDE.md` now say so. Android is locked to `Orientation=Portrait`, and desktop windows keep a centred portrait column.
+- New `unreal/Source/Gearbound` code:
+  - `GearboundArt` decodes staged PNGs into transient textures with CPU-built mips.
+  - `GearboundBattleState` runs the benchmark board and the `copperwash_01` waves on the C++ `BattleSession` at 30 Hz. A demo driver starts waves, steers the hero and loops the mission.
+  - `GearboundBattlefield` draws unlit procedural-mesh cards under a fixed orthographic camera with no tone curve, exposure, bloom or vignette.
+  - `GearboundHud` is the UMG HUD, built in C++.
+  - `GearboundViewportClient` and `GearboundLayout` handle the portrait layout and the 16:9 battlefield view rectangle.
+  - `GearboundGameMode` logs a frame-stat line every 10 s and has an optional timed capture.
+- `tools/build/sync_unreal_runtime.py` (with `--check`) copies the shared JSON and review art into the gitignored `unreal/Content/RuntimeData`, using ffmpeg for WebP. The files ship as raw pak files, so review art is never cooked.
+- `unreal/Tools/ArtBenchmark/create_card_material.py` generates `/Game/ArtBenchmark/M_Card`. The first version failed to compile because a vector parameter's default output is RGB only; it was fixed and regenerated.
+- The core headers gained `GEARBOUNDCORE_API` (`Export.h`, empty in the standalone runner), because the modular editor build links the game module against the core DLL.
+- Checks:
+  - The editor build passes, and all 12 `Gearbound.Core.*` automation tests report `Success` (`unreal/Saved/Logs/AutomationRun-artb.log`).
+  - `run_core_parity.ps1` passes.
+  - The Android development package builds (`unreal/Saved/Logs/AndroidPackage-artb.log`).
+- Device reading (Xiaomi 14, Vulkan): 210 s on screen at 60 fps average (16.60–16.67 ms per 10-s window), worst frame 41.08 ms; battery from 35.3 °C to 35.8 °C. The details and limits are in task 4.12.
+- A first reading attempt was discarded: the phone was in use, so the game was not on screen and the captures showed other apps. Those captures and that log were deleted. The capture script now only saves a screenshot while the game is the app on screen, and reads only the game's own `UE` log lines.
+- 4.12 is ticked: the owner approved the Unreal portrait ART-B scene on 2026-12-03, as captured in session 123 (owner's words: "Approve, close 4.12"). The approval covers the scene as it stands and its first device reading. These items carry forward and are not approved: the shop, board drag/merge, the victory screen, the campaign map, the event card, the reward chest, effects beyond the 3-frame strips, full-resolution rendering (the 3D view is 576 x 1280 on the Xiaomi 14), compressed textures, and a reading on a mid-range reference phone. Asset manifest states are unchanged: each asset still reaches `approved` only through its own validation. Phase 04 is 12/12. The Android package still uses the template name `com.YourCompany.Gearbound`.
 
 ### 2026-12-03 session 122 (campaign progress rules in Unreal C++)
 - Ported the claim and progress rules from `flutter/lib/progression/campaign_progress.dart` and `rewards.dart` to `unreal/Source/GearboundCore` (`Progression.h/.cpp`, plain C++20). It covers the Supply Log, star chests, first-clear scrap, the Overclock Streak, daily and weekly contracts with the FNV period selection, the weekly completion chest, Scrapstorm tiers, weekly rule-set bonuses, achievements and idempotent booster use. Every payout goes through the wallet ledger with the same keys as Dart, and the clock is monotonic so rolling it back cannot reopen claims. Tuning comes from `shared/events/progression_rewards.json`, and the level order from `shared/missions/campaign_route.json`.
@@ -921,3 +941,24 @@ Phase 04 art revision: victory v002 follows the selected Rivet mood-board refere
 ### 2026-12-02 ART-B readiness matrix refresh
 - Added `assets-source/style-bible/artb_readiness_review_v002.html` to replace the stale “benchmark scene not assembled” message with current Flutter prototype evidence, Xiaomi portrait/landscape prep captures, the prep-only device reading and the unresolved input limitation. Kept all 14 acceptance rows open and linked the new page from the asset inventory, phase roadmap and Phase 04 review hub.
 - This documentation refresh does not validate or approve an asset, produce live-combat phone evidence, or advance Phase 04. Task 4.12 remains unchecked, Phase 04 stays 11/12 and Phase 05 stays gated.
+### 2026-12-03 Session 124 — Phase 05.1 Rivet rig and animation metadata
+- Added provisional engine-neutral Rivet rig metadata: a near/far bone hierarchy, part-to-bone and atlas-cell assignments, draw ordering, sockets, attachment rules and extreme-pose validation checklist. Added a P0 clip catalog for idle, walk, lane transition, light attack, hit, Wrench Quake, death and victory using the fixed 30 Hz clock and existing combat state/command APIs.
+- Added schemas for both shared files and registered them in `tools/data-validation/validate_shared.py`. Updated the rigging and animation guides with first-pass assumptions and limitations.
+- This is metadata/preproduction only. The generated PNGs are concept atlases rather than registered transparent part exports; pivots are null, all parts are unfitted, and the pose rotations are rough rest-relative guides without interpolation curves or runtime playback. There is no Unreal articulated preview or event-time synchronization. Wrench Quake damage resolves one tick after command acceptance; a longer pre-impact wind-up would change simulation timing and needs a parity decision. No validation command or build was run in this session. Phase 05.1 stays unchecked; 5.2–5.9 are not started.
+- Phase gate context: Phase 04.12 is checked in the task tracker following the owner's 2026-12-03 approval of the Unreal portrait ART-B and Xiaomi 14 reading (session 123). The ART-B limitations recorded under task 4.12 carry forward.
+
+### 2026-12-03 Session 125 — Phase 05.1 pose guides
+- Expanded `shared/art/animation_catalog.json` with rough rest-relative rotation and offset guides for every named Rivet P0 pose. Added schema coverage for the pose library and documented that Wrench Quake resolves damage on the tick after command acceptance, leaving no meaningful gameplay wind-up.
+- JSON files and schemas parse, and `git diff --check` passes. The shared-data validator, Unreal build, and device review were not run. Pose values and pivots are still unvalidated; Phase 05.1 remains open.
+
+### 2026-12-03 Session 126 — Phase 05.1 simulation presentation events
+- Added `BattlePresentationEvent` records to the engine-independent core and a drain API. The core emits tick-stamped wave start/spawn/clear, attack start, hit, defeat, hero lane-change, special queue/impact, victory and defeat events. `CombatSimulation` supplies stable attack-start and area-damage target lists; events are output-only and do not feed back into combat decisions.
+- Updated the animation specification and catalog bindings to name these events. Runtime animation playback is not connected. The Unreal Editor build is pending; no test or parity suite was run for this change. Phase 05.1 remains open.
+
+### 2026-12-03 Session 127 — Unreal build mutex
+- Tried the documented Unreal Editor build. `Build.bat` reported that another script was already running and waited at `-WaitMutex`; no local UnrealBuildTool, MSBuild or dotnet process was visible. Stopped this waiting invocation without terminating another process. The C++ change is therefore uncompiled; retry after the existing Unreal build releases the mutex. No tests were run.
+
+### 2026-12-03 Session 128 — Phase 05.2 gear and board source pack
+- Added a repeatable source packager at `tools/art/build_phase05_gear_sources.py`. It packages 15 reviewed gear variants as editable SVG masters with explicit layer IDs and code-driven tier slots, exports 120 isolated SVG component layers, and packages all 11 reviewed state overlays. The review records remain `approved_concept`; no production-approved status was assigned.
+- Authored 9 board SVG components (including a recessed cell, port and selection cues, drag ghost, shop card, cost badge, reroll/sell/undo controls) and added the offline gallery `assets-source/gears/gear_source_pack_review_v001.html`. Updated manifest source paths and added component/board records.
+- Parsed all 155 generated SVG sources as XML, confirmed all 155 gear/board manifest source paths exist, found no baked tier text in the 15 masters, and `git diff --check` passes. The gear readability, board layout, runtime export and Unreal integration have not been reviewed; GB-043 and Phase 05.2 remain open. No tests or build were run for this art task.

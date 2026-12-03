@@ -1,5 +1,12 @@
 # Toolchain report (Phase 01, GB-038)
 
+## Unreal Android build (2026-12-02)
+
+- Unreal Engine 5.8.4 is installed on `D:\Epic Games\UE_5.8`; its Android target-platform component is installed. Android SDK is `F:\Android\Sdk`, NDK r28c is `F:\Android\Sdk\ndk\28.2.13676358`, and ARM64 uses Android API 26 with clang 19.0.1.
+- Standalone Eclipse Temurin JDK 21.0.13.1+2 is installed at `D:\Java\jdk-21`. Download SHA-256 was checked against the official Adoptium release metadata. Use it per build process (`JAVA_HOME=D:\Java\jdk-21` and prepend its `bin` to `PATH`); global Java settings remain unchanged. JDK 25 caused Gradle 8.13 to fail with `Unsupported class file major version 69`.
+- `RunUAT BuildCookRun -project=F:\Working\Gearbound\unreal\Gearbound.uproject -noP4 -platform=Android -cookflavor=ASTC -clientconfig=Development -build -cook -stage -package -pak -archive -archivedirectory=F:\Working\Gearbound\unreal\Saved\Packages -unattended -utf8output` succeeds with JDK 21. The 2026-12-02 run completed in 847.86 s, cooked 585 packages, assembled `Gearbound-arm64.apk` (116,615,802 bytes) and an OBB (67,471,620 bytes), and exited 0. APK SHA-256: `3F78FE042465BA9C5045BF3EDFBD6A7E343F27DA5FAC2366F0E4978B1635FEDD`.
+- The Xiaomi 14 install/launch from the earlier build is recorded in `docs/DEVELOPMENT_STATUS.md` (session 121b). The project still has no default Gearbound map and uses the default package name `com.YourCompany.Gearbound`; this build is not evidence of frame rate, memory or thermal performance.
+
 ## Current state (2026-11-28, sessions 18 and 20)
 
 | Tool | Status | Evidence |

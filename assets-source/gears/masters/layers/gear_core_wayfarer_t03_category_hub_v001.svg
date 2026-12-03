@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_core_wayfarer_t03_category_hub_title" data-asset-id="gear_core_wayfarer_t03_category_hub" data-gear-id="core.wayfarer">
+  <title id="gear_core_wayfarer_t03_category_hub_title">core.wayfarer tier 3 category-hub</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="category-hub" id="gear_core_wayfarer_t03_master_category_hub">
+    <circle cx="100" cy="100" r="29" fill="#6FA9B6" stroke="#17212A" stroke-width="6" />
+    <circle cx="100" cy="100" r="17" fill="#F4BF4F" stroke="#17212A" stroke-width="5" />
+    <path d="M100 78v13m0 18v13m-22-22h13m18 0h13" stroke="#FFF3C4" stroke-width="4" />
+  </g>
+</svg>

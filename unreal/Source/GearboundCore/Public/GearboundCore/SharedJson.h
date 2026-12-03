@@ -2,6 +2,8 @@
 // Pure C++ with no Unreal headers, so the deterministic core stays engine-independent.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -13,7 +15,7 @@ namespace gearbound::core
 {
 	/// A parsed JSON value. Integers stay int64; other numbers are double.
 	/// Object members keep their source order; duplicate keys are rejected while parsing.
-	struct JsonValue
+	struct GEARBOUNDCORE_API JsonValue
 	{
 		enum class Type { Null, Bool, Integer, Number, String, Array, Object };
 
@@ -44,17 +46,17 @@ namespace gearbound::core
 	};
 
 	/// Parses a whole document. Rejects trailing commas, duplicate keys, missing separators and trailing content.
-	bool ParseJson(std::string_view text, JsonValue& out, std::string& error);
+	GEARBOUNDCORE_API bool ParseJson(std::string_view text, JsonValue& out, std::string& error);
 
 	/// Compact JSON in member order. Strings escape '"', '\' and control characters only, like the C# writer.
-	std::string WriteJson(const JsonValue& value);
+	GEARBOUNDCORE_API std::string WriteJson(const JsonValue& value);
 
 	/// Structural equality: object member order is ignored, integers and numbers compare by type and value.
-	bool JsonEquals(const JsonValue& a, const JsonValue& b);
+	GEARBOUNDCORE_API bool JsonEquals(const JsonValue& a, const JsonValue& b);
 
 	/// Typed field access that records the first failure instead of throwing, so loaders read a whole
 	/// object and then check Ok() once. Failed reads return 0, false or an empty value.
-	class JsonReader
+	class GEARBOUNDCORE_API JsonReader
 	{
 	public:
 		int Int(const JsonValue& obj, std::string_view key);

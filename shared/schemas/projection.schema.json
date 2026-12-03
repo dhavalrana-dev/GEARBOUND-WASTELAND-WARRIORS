@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gearbound.invalid/schemas/projection.schema.json",
+  "title": "Gearbound shared lane projection",
+  "type": "object",
+  "required": ["schemaVersion", "denominator", "referenceResolutions", "lanes", "shadow", "renderPriorities", "sortKey"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "description": { "type": "string" },
+    "denominator": { "const": 10000 },
+    "referenceResolutions": {
+      "type": "object",
+      "required": ["battlefield", "portraitPhone"],
+      "properties": {
+        "battlefield": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 1 } },
+        "portraitPhone": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 1 } }
+      },
+      "additionalProperties": false
+    },
+    "lanes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["lane", "baselineY", "startX", "endX", "scale"],
+        "properties": {
+          "lane": { "type": "integer", "minimum": 0 },
+          "baselineY": { "type": "integer", "minimum": 0, "maximum": 10000 },
+          "startX": { "type": "integer", "minimum": 0, "maximum": 10000 },
+          "endX": { "type": "integer", "minimum": 0, "maximum": 10000 },
+          "scale": { "type": "integer", "minimum": 1, "maximum": 20000 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "shadow": {
+      "type": "object",
+      "required": ["offsetX", "offsetY"],
+      "properties": { "offsetX": { "type": "integer" }, "offsetY": { "type": "integer" } },
+      "additionalProperties": false
+    },
+    "renderPriorities": {
+      "type": "object",
+      "required": ["shadow", "body", "attachedVfx", "projectile", "effect"],
+      "properties": {
+        "shadow": { "type": "integer", "minimum": 0 },
+        "body": { "type": "integer", "minimum": 0 },
+        "attachedVfx": { "type": "integer", "minimum": 0 },
+        "projectile": { "type": "integer", "minimum": 0 },
+        "effect": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "sortKey": {
+      "type": "object",
+      "required": ["formula", "laneStride", "priorityStride", "entityStride"],
+      "properties": {
+        "formula": { "type": "string" },
+        "laneStride": { "type": "integer", "minimum": 10001 },
+        "priorityStride": { "type": "integer", "minimum": 1 },
+        "entityStride": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

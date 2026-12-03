@@ -2,13 +2,15 @@
 // Verified against shared/test-fixtures/random_vectors.json.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include <cstdint>
 #include <string_view>
 
 namespace gearbound::core
 {
 	/// Shifts are 13/17/5, a zero seed is replaced by ZeroSeedReplacement, and every call consumes exactly one draw.
-	class SeededRandom
+	class GEARBOUNDCORE_API SeededRandom
 	{
 	public:
 		static constexpr uint32_t ZeroSeedReplacement = 0x9E3779B9u;

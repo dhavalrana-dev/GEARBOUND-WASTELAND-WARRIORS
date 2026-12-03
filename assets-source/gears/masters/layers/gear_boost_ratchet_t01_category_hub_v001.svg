@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_boost_ratchet_t01_category_hub_title" data-asset-id="gear_boost_ratchet_t01_category_hub" data-gear-id="boost.ratchet">
+  <title id="gear_boost_ratchet_t01_category_hub_title">boost.ratchet tier 1 category-hub</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="category-hub" id="gear_boost_ratchet_t01_master_category_hub">
+    <path d="M100 100L129 72Q143 69 143 84L120 108" fill="none" stroke="#C26A3E" stroke-width="13" stroke-linecap="round" />
+    <path d="M140 86c15 6 15 14 0 20s-15 14 0 20" fill="none" stroke="#C99A4E" stroke-width="6" />
+    <circle cx="100" cy="100" r="16" fill="#252D36" stroke="#F1D894" stroke-width="5" />
+  </g>
+</svg>

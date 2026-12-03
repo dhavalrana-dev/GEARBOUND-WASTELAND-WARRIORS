@@ -5,6 +5,8 @@
 // cheapest gear of that category; the guarantee consumes no randomness.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include "GearboundCore/SeededRandom.h"
 #include "GearboundCore/SharedData.h"
 
@@ -20,12 +22,12 @@ namespace gearbound::core
 
 	/// Rolls offers. unlockedIds == nullptr means every gear is unlocked; lockedOffers, when given, must hold
 	/// config.offerCount slots and its non-empty slots are kept as they are.
-	std::vector<ShopOffer> RollShop(SeededRandom& rng, const std::vector<GearDefinition>& catalog, const ShopConfig& config,
+	GEARBOUNDCORE_API std::vector<ShopOffer> RollShop(SeededRandom& rng, const std::vector<GearDefinition>& catalog, const ShopConfig& config,
 		const std::unordered_set<std::string>* unlockedIds = nullptr, const std::vector<ShopOffer>* lockedOffers = nullptr,
 		bool boardHasGuaranteedCategory = true);
 
 	/// Price of the next reroll after rerollsTaken rerolls this shop.
-	int RerollCost(const ShopConfig& config, int rerollsTaken);
+	GEARBOUNDCORE_API int RerollCost(const ShopConfig& config, int rerollsTaken);
 
 	/// Sale value of one tier-1 copy; rounds down.
 	inline int SellValue(const ShopConfig& config, const GearDefinition& gear) { return gear.cost * config.sellRefundPercent / 100; }

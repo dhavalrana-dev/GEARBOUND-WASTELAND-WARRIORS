@@ -15,7 +15,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 01 | Toolchain and build readiness | 7/9 | 77% |
 | 02 | Complete mechanical workshop | 12/13 | 92% |
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
-| 04 | Visual preproduction | 11/12 | 91% |
+| 04 | Visual preproduction | 12/12 | 100% |
 | 05 | Production vertical slice | 0/9 | 0% |
 | 06 | Unreal target and Flutter prototype parity | 6/11 | 54% |
 | 07 | Campaign content | 3/13 | 23% |
@@ -30,7 +30,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **68/141** | **48%** |
+| **All** | | **69/141** | **48%** |
 <!-- progress:end -->
 
 Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtures pass; VM/AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. These Unity results are legacy migration evidence, not Unreal acceptance. Engine switch recorded 2026-12-02; UE 5.8.4 is installed at `D:\Epic Games\UE_5.8`, the editor target builds with `Gearbound.Core.*` automation passing (session 119), and the Android ASTC Development APK built successfully using standalone JDK 21 (session 123). The Xiaomi 14 launch is recorded in session 121b; no performance metrics were taken. Current checklist count is recalculated below.
@@ -116,7 +116,7 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
     - Session 101: started the isolated mission's first wave on the Android 17 emulator. Combat advanced to a Wave 1 defeat: the HUD reported Fortress 0/100 and 1/3 raiders cleared, 2 alive. This first wave showed no boss telegraph, and no Spark Turret was available, so neither target feel was assessed. The combat capture is `artifacts/gearbound-emulator-wave1-later.png`; physical-phone timing/feel review remains open.
   - _Requirements: 3_
 
-- [ ] 4. Phase 04 — Visual preproduction
+- [x] 4. Phase 04 — Visual preproduction
   - [x] 4.1 Art direction v2 style bible (`docs/ART_DIRECTION.md`)
   - [x] 4.2 Asset manifest, schema and validator rules: 371 records: 278 `planned`, 52 `concept`, 41 `approved_concept`
     - Session 69: Copperwash gameplay-ground concept added at `concept` with measured 1672×941 canvas and prompt/provenance; no phase approval task completed.
@@ -206,7 +206,10 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
     - All five gear families and three tiers are visible at 48 dp in docs/evidence/phase04/phase04-gear-review.png. Owner approved all 15 gear variants and 11 overlays on 2026-12-01.
     - Session 40: the five Tier 1 catalogue-icon records are at `concept`; this does not create the separate rotating wheel, stationary base, hub, badges, tier variants, state overlays or an approved in-engine master.
     - Session 102: added `assets-source/gears/gear_master_review_v001.html`, an editable SVG review study for the five shared starter gear IDs at tiers 1–3, with layer labels and selectable gameplay states. It is not a set of accepted source masters; icon distinctness, state behavior, gameplay-scale readability, engine integration and owner approval remain open.
-  - [ ] 4.12 Visual benchmark ART-B approved in Unreal Engine in portrait and landscape, with a first device reading (GB-063)
+  - [x] 4.12 Visual benchmark ART-B approved in Unreal Engine in portrait, with a first device reading (GB-063)
+    - Approved: the owner approved the Unreal portrait ART-B scene on 2026-12-03, as captured in session 123 (owner's words: "Approve, close 4.12"). The approval covers the scene as it stands and its first device reading. These items carry forward and are not approved: the shop, board drag/merge, the victory screen, the campaign map, the event card, the reward chest, effects beyond the 3-frame strips, full-resolution rendering (the 3D view is 576 x 1280 on the Xiaomi 14), compressed textures, and a reading on a mid-range reference phone. Asset manifest states are unchanged: each asset still reaches `approved` only through its own validation.
+    - 2026-12-03: the owner made the game portrait only on every device, so ART-B is reviewed in portrait only. Earlier landscape captures below are historical.
+    - Session 123 (Unreal, 3D cards + UMG): the portrait ART-B scene runs in UE 5.8 with live `GearboundCore::BattleSession` state at 30 Hz. It shows the Copperwash layers, props, Rivet poses, Rivetguards, raiders, Scrapmaw, projectiles, health bars, three-frame effects, a UMG HUD with lane and special commands, and the live gear board. First device reading on the Xiaomi 14 (Android development build, Vulkan, device profile `Android_Adreno7xx_Vulkan`): 210 s of unattended play with the game on screen the whole time. Average frame time was 16.60–16.67 ms in each of 21 ten-second windows (60 fps, at the display's vsync cap). The worst single frame was 41.08 ms, and at most 4 frames per window went over 20 ms. Battery went from 35.3 °C to 35.8 °C. Captures: `docs/evidence/phase04/xiaomi14-unreal-artb-portrait-2026-12-03.png` and `-210s-2026-12-03.png`; Windows: `unreal-artb-windows-portrait-2026-12-03.png`. Limits: the 3D view renders at 576 × 1280 and is scaled to the 1200 × 2670 screen; the review art is uncompressed; the Xiaomi 14 is a flagship, not the mid-range reference phone; the shop, drag/merge, victory screen, campaign map, event card and reward chest are not in the Unreal scene yet. Owner approval is still pending, so this box stays open.
     - Emulator combat evidence in docs/evidence/phase04: combat-portrait-sequence.png (ticks 41, 159, 274) and combat-landscape.png (tick 86). Actor movement and live HUD observed. Boss wind-up, final effects and physical-device review remain open.
     - The updated Android build displays the isolated Scrapmaw preparation board in portrait and landscape. Both captures are in docs/evidence/phase04/. Full benchmark approval and physical-phone measurement remain open.
     - The live emulator capture in docs/evidence/phase04/scrapmaw-windup.png shows onset, peak, release and clearance of the boss warning.
@@ -235,12 +238,17 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
 
 - [ ] 5. Phase 05 — Production vertical slice
   - [ ] 5.1 Rivet skeletal parts, rig and P0 animations (GB-042)
+    - Session 124: generated concept atlases are recorded in the asset manifest. Added first-pass shared rig hierarchy/part-cell assignments (`shared/art/character_rigs.json`) and 30 Hz P0 clip timing, state-binding and rough rest-relative pose guides (`shared/art/animation_catalog.json`), with schemas registered in the shared-data validator. Atlas cells remain unregistered, pivots and interpolation curves are unvalidated, and no Unreal articulated preview or event synchronization exists; GB-042 remains open.
+    - Session 125: expanded the animation catalog with rough rest-relative rotation/offset guidance for the named P0 poses, and tightened the Wrench Quake note: core damage resolves on the tick after accepted command, so the current simulation provides no meaningful pre-impact wind-up. JSON syntax and whitespace checks pass; shared-data validation and Unreal build remain unrun. GB-042 remains open.
+    - Session 126: added deterministic presentation-event records to the shared C++ battle core for attack commits, hits, defeats, hero lane commands, queued specials and impacts, wave starts/spawns/clears, victory and defeat. The consumer drains records without affecting simulation; animation playback is not wired yet. Unreal Editor build is the next check; Phase 05.1 stays open.
+    - Session 127: the Unreal Editor build did not start compiling; Build.bat reported an existing script and waited on `-WaitMutex` with no visible local UnrealBuildTool/MSBuild process. Stopped only this waiting invocation. No build result is claimed; retry after the other build releases the Unreal mutex.
   - [ ] 5.2 Starter gear and board art (GB-043)
+    - Session 128: packaged the owner-approved gear geometry as 15 editable layered SVG masters, 120 isolated component layers and 11 separate state overlays; added 9 original board UI source pieces. The generator updates the asset manifest, keeps reviewed gear at `approved_concept`, and records new board/layer sources at `concept`. XML and source-path checks pass; runtime export, layout integration, gameplay-scale review and Unreal validation remain, so GB-043 stays open.
   - [ ] 5.3 Copperwash environment, fortress, units, enemies and Scrapmaw (GB-044)
   - [ ] 5.4 Flame sprite rendering pipeline with depth sort and VFX pooling (GB-045)
   - [ ] 5.5 Combat visuals: animation playback, shadows, projectiles, hits, defeat
   - [ ] 5.6 Final workshop, HUD, result and reward screens
-  - [ ] 5.7 Review captures: portrait, landscape, compact phone, tablet
+  - [ ] 5.7 Review captures: portrait on a standard phone, a compact phone and a tablet (portrait only since 2026-12-03)
   - [ ] 5.8 Shared art metadata: `projection.json` with cross-engine golden cases, then `ui_tokens.json` (GB-064)
   - [ ] 5.9 Slice performance measured on representative devices against `VISUAL_PERFORMANCE_BUDGET.md`
   - _Requirements: 5_
