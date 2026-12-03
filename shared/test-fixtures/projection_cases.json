@@ -1,0 +1,1340 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "flutter/tool/projection_cases.dart",
+  "projection": "art/projection.json",
+  "rules": "Integer math, division truncates toward zero. x = startX + (endX - startX) * clamp(positionMm, 0, worldLengthMm) / worldLengthMm; y = baselineY - elevation * scale / 10000; shadowX = x + shadow.offsetX * scale / 10000; shadowY = baselineY + shadow.offsetY * scale / 10000. expected is null for an unknown lane, a non-positive world length or a negative elevation. scaled = size * scale / 10000. sortKey follows projection.json sortKey.formula with groundY = the lane baseline; scene.order lists items back to front by ascending sortKey. invalidSortKeys must be rejected.",
+  "points": [
+    {
+      "lane": 0,
+      "positionMm": -500,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 1600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 0,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 1600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 1,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 1600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 2500,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 3350,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 3350,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 3333,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 3933,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 3933,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 5000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 5100,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 5100,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 6667,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 6266,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 6266,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 9999,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 8599,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8599,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 10000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 8600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 12000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 8600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 1600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 1600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 1600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 1600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 1600,
+        "y": 4171,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 1600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 1600,
+        "y": 3400,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 1600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 2783,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 2783,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 2783,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 2783,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 2783,
+        "y": 4171,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 2783,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 2783,
+        "y": 3400,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 2783,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 8599,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8599,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 8599,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8599,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 8599,
+        "y": 4171,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8599,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 8599,
+        "y": 3400,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8599,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 8600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 8600,
+        "y": 4450,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 8600,
+        "y": 4171,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 0,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 8600,
+        "y": 3400,
+        "groundY": 4450,
+        "scale": 8400,
+        "shadowX": 8600,
+        "shadowY": 4500
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": -500,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1300,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 1300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 0,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1300,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 1300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 1,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1300,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 1300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 2500,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 3175,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 3175,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 3333,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 3799,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 3799,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 5000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 5050,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 5050,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 6667,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 6300,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 6300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 9999,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 8799,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8799,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 10000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 8800,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8800,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 12000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 8800,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8800,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 1300,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 1300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 1300,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 1300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 1300,
+        "y": 5444,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 1300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 1300,
+        "y": 4600,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 1300,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 2567,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 2567,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 2567,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 2567,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 2567,
+        "y": 5444,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 2567,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 2567,
+        "y": 4600,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 2567,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 8798,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8798,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 8798,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8798,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 8798,
+        "y": 5444,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8798,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 8798,
+        "y": 4600,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8798,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 8800,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8800,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 8800,
+        "y": 5750,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8800,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 8800,
+        "y": 5444,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8800,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 1,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 8800,
+        "y": 4600,
+        "groundY": 5750,
+        "scale": 9200,
+        "shadowX": 8800,
+        "shadowY": 5805
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": -500,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1000,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 1000,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 0,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1000,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 1000,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 1,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 1000,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 1000,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 2500,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 3025,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 3025,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 3333,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 3699,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 3699,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 5000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 5050,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 5050,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 6667,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 6400,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 6400,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 9999,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 9099,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9099,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 10000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 9100,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9100,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 12000,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": {
+        "x": 9100,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9100,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 1000,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 1000,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 1000,
+        "y": 7649,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 1000,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 1000,
+        "y": 7317,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 1000,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 0,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 1000,
+        "y": 6400,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 1000,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 2369,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 2369,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 2369,
+        "y": 7649,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 2369,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 2369,
+        "y": 7317,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 2369,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 1234,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 2369,
+        "y": 6400,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 2369,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 9098,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9098,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 9098,
+        "y": 7649,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9098,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 9098,
+        "y": 7317,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9098,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7299,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 9098,
+        "y": 6400,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9098,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 0,
+      "expected": {
+        "x": 9100,
+        "y": 7650,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9100,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 1,
+      "expected": {
+        "x": 9100,
+        "y": 7649,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9100,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 333,
+      "expected": {
+        "x": 9100,
+        "y": 7317,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9100,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 2,
+      "positionMm": 7300,
+      "worldLengthMm": 7300,
+      "elevation": 1250,
+      "expected": {
+        "x": 9100,
+        "y": 6400,
+        "groundY": 7650,
+        "scale": 10000,
+        "shadowX": 9100,
+        "shadowY": 7710
+      }
+    },
+    {
+      "lane": 3,
+      "positionMm": 100,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": null
+    },
+    {
+      "lane": -1,
+      "positionMm": 100,
+      "worldLengthMm": 10000,
+      "elevation": 0,
+      "expected": null
+    },
+    {
+      "lane": 1,
+      "positionMm": 100,
+      "worldLengthMm": 0,
+      "elevation": 0,
+      "expected": null
+    },
+    {
+      "lane": 1,
+      "positionMm": 100,
+      "worldLengthMm": -5,
+      "elevation": 0,
+      "expected": null
+    },
+    {
+      "lane": 2,
+      "positionMm": 100,
+      "worldLengthMm": 10000,
+      "elevation": -1,
+      "expected": null
+    }
+  ],
+  "sizes": [
+    {
+      "lane": 0,
+      "size": 0,
+      "expected": 0
+    },
+    {
+      "lane": 0,
+      "size": 1,
+      "expected": 0
+    },
+    {
+      "lane": 0,
+      "size": 96,
+      "expected": 80
+    },
+    {
+      "lane": 0,
+      "size": 1467,
+      "expected": 1232
+    },
+    {
+      "lane": 0,
+      "size": 10000,
+      "expected": 8400
+    },
+    {
+      "lane": 1,
+      "size": 0,
+      "expected": 0
+    },
+    {
+      "lane": 1,
+      "size": 1,
+      "expected": 0
+    },
+    {
+      "lane": 1,
+      "size": 96,
+      "expected": 88
+    },
+    {
+      "lane": 1,
+      "size": 1467,
+      "expected": 1349
+    },
+    {
+      "lane": 1,
+      "size": 10000,
+      "expected": 9200
+    },
+    {
+      "lane": 2,
+      "size": 0,
+      "expected": 0
+    },
+    {
+      "lane": 2,
+      "size": 1,
+      "expected": 1
+    },
+    {
+      "lane": 2,
+      "size": 96,
+      "expected": 96
+    },
+    {
+      "lane": 2,
+      "size": 1467,
+      "expected": 1467
+    },
+    {
+      "lane": 2,
+      "size": 10000,
+      "expected": 10000
+    }
+  ],
+  "scene": {
+    "items": [
+      {
+        "entityId": 7,
+        "lane": 2,
+        "role": "body",
+        "positionMm": 4200,
+        "sortKey": 221217000007
+      },
+      {
+        "entityId": 3,
+        "lane": 0,
+        "role": "body",
+        "positionMm": 8100,
+        "sortKey": 35601000003
+      },
+      {
+        "entityId": 7,
+        "lane": 2,
+        "role": "shadow",
+        "positionMm": 4200,
+        "sortKey": 221216000007
+      },
+      {
+        "entityId": 12,
+        "lane": 1,
+        "role": "projectile",
+        "positionMm": 3000,
+        "sortKey": 126011000012
+      },
+      {
+        "entityId": 3,
+        "lane": 0,
+        "role": "shadow",
+        "positionMm": 8100,
+        "sortKey": 35600000003
+      },
+      {
+        "entityId": 1,
+        "lane": 1,
+        "role": "body",
+        "positionMm": 900,
+        "sortKey": 126009000001
+      },
+      {
+        "entityId": 9,
+        "lane": 2,
+        "role": "effect",
+        "positionMm": 4300,
+        "sortKey": 221220000009
+      },
+      {
+        "entityId": 1,
+        "lane": 1,
+        "role": "attachedVfx",
+        "positionMm": 900,
+        "sortKey": 126010000001
+      },
+      {
+        "entityId": 2,
+        "lane": 1,
+        "role": "body",
+        "positionMm": 900,
+        "sortKey": 126009000002
+      },
+      {
+        "entityId": 4,
+        "lane": 0,
+        "role": "body",
+        "positionMm": 7000,
+        "sortKey": 35601000004
+      },
+      {
+        "entityId": 7,
+        "lane": 2,
+        "role": "attachedVfx",
+        "positionMm": 4200,
+        "sortKey": 221218000007
+      },
+      {
+        "entityId": 5,
+        "lane": 2,
+        "role": "body",
+        "positionMm": 4200,
+        "sortKey": 221217000005
+      }
+    ],
+    "order": [
+      "shadow:3",
+      "body:3",
+      "body:4",
+      "body:1",
+      "body:2",
+      "attachedVfx:1",
+      "projectile:12",
+      "shadow:7",
+      "body:5",
+      "body:7",
+      "attachedVfx:7",
+      "effect:9"
+    ]
+  },
+  "invalidSortKeys": [
+    {
+      "lane": 3,
+      "groundY": 0,
+      "role": "body",
+      "entityId": 1
+    },
+    {
+      "lane": 0,
+      "groundY": 0,
+      "role": "body",
+      "entityId": -1
+    },
+    {
+      "lane": 0,
+      "groundY": 0,
+      "role": "body",
+      "entityId": 1000000
+    },
+    {
+      "lane": 0,
+      "groundY": 10001,
+      "role": "body",
+      "entityId": 1
+    }
+  ]
+}
