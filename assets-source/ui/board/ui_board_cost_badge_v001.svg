@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 120" version="1.1" role="img" aria-labelledby="ui_board_cost_badge_title" data-asset-id="ui_board_cost_badge">
+  <title id="ui_board_cost_badge_title">Scrap cost badge</title>
+  <desc>Warm brass-edged badge with a bolt token well and blank value slot.</desc>
+  <g id="ui_board_cost_badge_art" data-layer="illustration">
+    <g>
+      <path d="M32 12h190l22 22v52l-22 22H32L10 86V34z" fill="#3F4B57" stroke="#111820" stroke-width="8" />
+      <path d="M39 20h176l16 16v48l-16 16H39L23 84V36z" fill="#C99A4E" stroke="#F4BF4F" stroke-width="4" />
+      <circle cx="55" cy="60" r="23" fill="#171D24" stroke="#F2E6D1" stroke-width="4" />
+      <path d="M55 43v34m-12-17h24" stroke="#F4BF4F" stroke-width="5" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

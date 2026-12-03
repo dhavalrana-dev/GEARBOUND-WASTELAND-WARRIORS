@@ -87,6 +87,7 @@ namespace gearbound::core
 
 	int CombatSimulation::AreaDamage(CombatFaction faction, int lane, int centerMm, int radiusMm, int damage, int knockbackMm, int stunTicks)
 	{
+		lastAreaDamageTargets.clear();
 		if (knockbackMm < 0 || stunTicks < 0) return 0;
 		std::vector<int> targetIds;
 		for (const Combatant& unit : combatants)
@@ -95,6 +96,7 @@ namespace gearbound::core
 		for (const int targetId : targetIds)
 		{
 			Combatant& target = *Find(targetId);
+			lastAreaDamageTargets.push_back(targetId);
 			ApplyDamage(target, damage);
 			if (target.health <= 0) target.state = CombatState::Dead;
 			else ApplyControlEffect(target, centerMm, knockbackMm, stunTicks);
@@ -108,6 +110,7 @@ namespace gearbound::core
 		++tickIndex;
 		lastHits.clear();
 		lastCriticalHits.clear();
+		lastAttackStarts.clear();
 
 		// Combatants are kept in ID order, so this list is already sorted by entity ID.
 		std::vector<Combatant*> living;
@@ -199,6 +202,7 @@ namespace gearbound::core
 			{
 				if (unit.attackCooldownTicks == 0)
 				{
+					lastAttackStarts.emplace_back(unit.id, target->id);
 					if (unit.windupTicks > 0) unit.windupRemaining = unit.windupTicks;
 					else events.push_back({ target->id, unit.id, unit.damage });
 					unit.attackCooldownTicks = unit.attackIntervalTicks;
@@ -210,6 +214,7 @@ namespace gearbound::core
 			{
 				if (unit.attackCooldownTicks == 0)
 				{
+					lastAttackStarts.emplace_back(unit.id, 0);
 					if (unit.windupTicks > 0) unit.windupRemaining = unit.windupTicks;
 					else events.push_back({ 0, unit.id, unit.damage });
 					unit.attackCooldownTicks = unit.attackIntervalTicks;

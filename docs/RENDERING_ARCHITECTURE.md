@@ -1,6 +1,6 @@
 # Rendering architecture
 
-**Version:** 1.0 (2026-11-28), updated 2026-12-02. **Engine note:** Unreal Engine 5.8 is now the target runtime; the Unreal rendering pipeline is not selected or verified yet. Unity-specific sections below are historical migration references and do not define the target. Flutter still draws canvas primitives in `flutter/lib/game/gearbound_game.dart`. Follow `docs/ENGINE_MIGRATION_UNREAL.md` for current gates.
+**Version:** 1.0 (2026-11-28), updated 2026-12-03. **Engine note:** Unreal Engine 5.8 is now the target runtime. The owner chose the Unreal pipeline on 2026-12-03 (3D cards + UMG, §5a); it is not verified on a device yet. Unity-specific sections below are historical migration references and do not define the target. Flutter still draws canvas primitives in `flutter/lib/game/gearbound_game.dart`. Follow `docs/ENGINE_MIGRATION_UNREAL.md` for current gates.
 **Related:** `VISUAL_STYLE_BIBLE.md`, `CHARACTER_RIGGING_GUIDE.md`, `ANIMATION_SPECIFICATION.md`, `VISUAL_PERFORMANCE_BUDGET.md`, `CROSS_ENGINE_PARITY.md`.
 
 ## 1. Principles
@@ -51,6 +51,18 @@
 - **A** for characters, **D** for VFX and very small units.
 - **C** is evaluated only if A cannot reach the animation quality bar.
 - The decision is recorded at ART-03 (GB-045). Adding packages follows `AGENTS.md`: a justified use, compatible with Unity 6.3 and with the installed Flutter SDK.
+
+## 5a. Unreal rendering plan (decided 2026-12-03)
+
+The owner chose **3D cards + UMG** for Unreal Engine 5.8:
+
+- **Battlefield:** flat textured cards (quads) in a 3D scene, seen by one fixed orthographic camera. The camera does not move during play, so the painted environment layers keep their authored composition. Depth along the view axis only orders the cards: environment layers at the back, then props, lanes, actors, effects and the foreground frame.
+- **Card material:** one unlit translucent material with a texture, a tint and a frame rectangle (`Frame` = UV scale and offset), so flipbook strips and mirrored actors need no extra assets. The look stays in the artwork (principle 3); the camera turns off the filmic tone curve, auto exposure, bloom and vignette so the cards show the painted colors.
+- **UI:** UMG for the HUD, gear board, shop, menus and result screens. The board's drag, drop and merge are UMG input, not world picking.
+- **Effects:** card flipbooks first (the review strips are 3 frames each). Niagara is an option for later accents, not a requirement.
+- **Layout:** the game is portrait only (owner decision, 2026-12-03). The battlefield renders into a 16:9 rectangle (the local player's view rectangle) across the full width under the top bar; UMG draws the hero strip and the gear board below. Screens wider than a 9:19.5 phone (desktop windows) keep a centred portrait column. Android is locked to portrait (`Orientation=Portrait`).
+- **Simulation:** the C++ `GearboundCore::BattleSession` runs at the fixed 30 Hz tick; the renderer reads its state and the hits of the last tick and never writes gameplay state.
+- **ART-B review art:** until production imports exist, the review PNG/WebP files from `flutter/assets/review_only/art_benchmarks/` are copied to PNG by `tools/build/sync_unreal_runtime.py` and decoded at run time. That keeps review-only art out of cooked assets, but it is also uncompressed (no ASTC), so it is not the production texture path or a final memory reading.
 
 ## 5. Unity rendering plan (GB-046)
 

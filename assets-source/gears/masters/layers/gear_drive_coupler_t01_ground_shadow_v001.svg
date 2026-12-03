@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_drive_coupler_t01_ground_shadow_title" data-asset-id="gear_drive_coupler_t01_ground_shadow" data-gear-id="drive.coupler">
+  <title id="gear_drive_coupler_t01_ground_shadow_title">drive.coupler tier 1 ground-shadow</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="ground-shadow" id="gear_drive_coupler_t01_master_ground_shadow">
+    <ellipse cx="100" cy="157" rx="70" ry="17" fill="#090D12" opacity=".62" />
+  </g>
+</svg>

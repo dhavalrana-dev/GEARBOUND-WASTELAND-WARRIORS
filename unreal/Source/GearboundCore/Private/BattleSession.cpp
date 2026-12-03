@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <tuple>
+#include <utility>
 
 namespace gearbound::core
 {
@@ -218,7 +219,29 @@ namespace gearbound::core
 	{
 		if (!SpecialReady()) return false;
 		specialQueued = true;
+		const Combatant* hero = combat.Find(heroId);
+		presentationEvents.push_back({ BattlePresentationEventType::HeroSpecialQueued, elapsedTicks, heroId, 0,
+			hero == nullptr ? 0 : hero->lane, hero == nullptr ? 0 : hero->positionMm, 0 });
 		return true;
+	}
+
+	bool BattleSession::MoveHeroToLane(int lane)
+	{
+		const Combatant* hero = combat.Find(heroId);
+		if (hero == nullptr) return false;
+		const int previousLane = hero->lane;
+		const int positionMm = hero->positionMm;
+		if (!combat.MoveLane(heroId, lane)) return false;
+		if (lane != previousLane)
+			presentationEvents.push_back({ BattlePresentationEventType::HeroLaneChanged, elapsedTicks, heroId, 0, lane, positionMm, 0 });
+		return true;
+	}
+
+	std::vector<BattlePresentationEvent> BattleSession::DrainPresentationEvents()
+	{
+		std::vector<BattlePresentationEvent> events = std::move(presentationEvents);
+		presentationEvents.clear();
+		return events;
 	}
 
 	bool BattleSession::Start()
@@ -233,6 +256,7 @@ namespace gearbound::core
 		else if (phase != BattlePhase::Preparation) return false;
 		phase = BattlePhase::Combat;
 		combat.ResetRandomSeed(SeededRandom::MixSeed32(combatSeed ^ SeededRandom::SeedFromStableId(CurrentWave().id)));
+		presentationEvents.push_back({ BattlePresentationEventType::WaveStarted, elapsedTicks, 0, 0, 0, 0, waveIndex });
 		return true;
 	}
 
@@ -243,7 +267,9 @@ namespace gearbound::core
 		while (nextSpawnIndex < static_cast<int>(wave.spawns.size()) && wave.spawns[nextSpawnIndex].tick <= elapsedTicks - waveStartTick)
 		{
 			const WaveSpawnEvent& spawn = wave.spawns[nextSpawnIndex++];
-			combat.Add(Combatant(nextEnemyId++, CombatFaction::Enemy, spawn.lane, combat.WorldLengthMm(), spawn.stats));
+			const int spawnedId = nextEnemyId++;
+			if (combat.Add(Combatant(spawnedId, CombatFaction::Enemy, spawn.lane, combat.WorldLengthMm(), spawn.stats)))
+				presentationEvents.push_back({ BattlePresentationEventType::UnitSpawned, elapsedTicks, spawnedId, 0, spawn.lane, combat.WorldLengthMm(), 0 });
 		}
 
 		// Recovery comes after spawns and before the special and combat, in every engine.
@@ -259,14 +285,43 @@ namespace gearbound::core
 			const Combatant* hero = combat.Find(heroId);
 			if (hero != nullptr && hero->IsAlive())
 			{
-				combat.AreaDamage(CombatFaction::Enemy, hero->lane, hero->positionMm, special.radiusMm, special.damage, special.knockbackMm, special.stunTicks);
+				const int affected = combat.AreaDamage(CombatFaction::Enemy, hero->lane, hero->positionMm, special.radiusMm, special.damage, special.knockbackMm, special.stunTicks);
+				presentationEvents.push_back({ BattlePresentationEventType::HeroSpecialImpact, elapsedTicks, heroId, 0, hero->lane, hero->positionMm, affected });
+				for (const int targetId : combat.LastAreaDamageTargets())
+				{
+					const Combatant* target = combat.Find(targetId);
+					if (target == nullptr) continue;
+					presentationEvents.push_back({ BattlePresentationEventType::HitLanded, elapsedTicks, heroId, targetId,
+						target->lane, target->positionMm, 0 });
+					if (!target->IsAlive())
+						presentationEvents.push_back({ BattlePresentationEventType::UnitDefeated, elapsedTicks, heroId, targetId,
+							target->lane, target->positionMm, 0 });
+				}
 				heroSp = 0;
 			}
 		}
 
 		combat.Tick();
+		for (const auto& attack : combat.LastAttackStarts())
+		{
+			const Combatant* attacker = combat.Find(attack.first);
+			presentationEvents.push_back({ BattlePresentationEventType::AttackStarted, elapsedTicks, attack.first, attack.second,
+				attacker == nullptr ? 0 : attacker->lane, attacker == nullptr ? 0 : attacker->positionMm, 0 });
+		}
+		std::vector<int> defeatedThisTick;
 		for (const auto& hit : combat.LastHits())
+		{
+			const Combatant* target = combat.Find(hit.second);
+			presentationEvents.push_back({ BattlePresentationEventType::HitLanded, elapsedTicks, hit.first, hit.second,
+				target == nullptr ? 0 : target->lane, target == nullptr ? 0 : target->positionMm, 0 });
+			if (target != nullptr && !target->IsAlive() && std::find(defeatedThisTick.begin(), defeatedThisTick.end(), target->id) == defeatedThisTick.end())
+			{
+				defeatedThisTick.push_back(target->id);
+				presentationEvents.push_back({ BattlePresentationEventType::UnitDefeated, elapsedTicks, hit.first, target->id,
+					target->lane, target->positionMm, 0 });
+			}
 			if (hit.first == heroId) heroSp = std::min(special.spMax, heroSp + special.spPerHit);
+		}
 		if (recovery.has_value() && heroRecoveryRemaining == 0)
 		{
 			const Combatant* hero = combat.Find(heroId);
@@ -279,12 +334,21 @@ namespace gearbound::core
 		{
 			return unit.IsAlive() && unit.faction == CombatFaction::Enemy;
 		});
-		if (combat.IsDefeated()) phase = BattlePhase::Defeat;
+		if (combat.IsDefeated())
+		{
+			phase = BattlePhase::Defeat;
+			presentationEvents.push_back({ BattlePresentationEventType::BattleDefeat, elapsedTicks - 1, 0, 0, 0, 0, 0 });
+		}
 		else if (nextSpawnIndex >= static_cast<int>(wave.spawns.size()) && !enemiesLeft)
 		{
 			lastWaveReward = wave.rewardScrap;
 			scrapReward += wave.rewardScrap;
-			if (IsFinalWave()) phase = BattlePhase::Victory;
+			presentationEvents.push_back({ BattlePresentationEventType::WaveCleared, elapsedTicks - 1, 0, 0, 0, 0, waveIndex });
+			if (IsFinalWave())
+			{
+				phase = BattlePhase::Victory;
+				presentationEvents.push_back({ BattlePresentationEventType::BattleVictory, elapsedTicks - 1, 0, 0, 0, 0, waveIndex });
+			}
 			else
 			{
 				phase = BattlePhase::Intermission;

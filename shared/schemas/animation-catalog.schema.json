@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gearbound.invalid/schemas/animation-catalog.schema.json",
+  "title": "Gearbound shared animation catalog",
+  "type": "object",
+  "required": ["schemaVersion", "tickRate", "poseLibrary", "clips"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "tickRate": { "const": 30 },
+    "description": { "type": "string" },
+    "poseLibrary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["poseId", "transforms"],
+        "properties": {
+          "poseId": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+          "transforms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["bone", "rotationDeg", "offset"],
+              "properties": {
+                "bone": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+                "rotationDeg": { "type": "number" },
+                "offset": { "type": "array", "minItems": 2, "items": { "type": "number" } }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["clipId", "characterId", "rigId", "priority", "durationTicks", "loop", "trigger", "observedFrom", "markers", "poseKeys"],
+        "properties": {
+          "clipId": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+          "characterId": { "type": "string" }, "rigId": { "type": "string" },
+          "priority": { "enum": ["P0", "P1", "P2"] },
+          "durationTicks": { "type": "integer", "minimum": 1 }, "loop": { "type": "boolean" },
+          "trigger": { "type": "string" }, "observedFrom": { "type": "string" },
+          "markers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "tick", "alignment"],
+              "properties": { "name": { "type": "string" }, "tick": { "type": "integer", "minimum": 0 }, "alignment": { "type": "string" } },
+              "additionalProperties": false
+            }
+          },
+          "poseKeys": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["tick", "pose"],
+              "properties": { "tick": { "type": "integer", "minimum": 0 }, "pose": { "type": "string" } },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

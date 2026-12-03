@@ -29,3 +29,4 @@ unreal/.vs/
 unreal/*.code-workspace
 unreal/Build/Android/src/
 unreal/Build/*/FileOpenOrder/
+unreal/Content/RuntimeData/

@@ -1,6 +1,6 @@
 # Character rigging guide
 
-**Version:** 1.0 (2026-11-28). It replaces art direction v2 §10–12. **Status:** proposed; no rig exists.
+**Version:** 1.1 (2026-12-03). It replaces art direction v2 §10–12. **Status:** first-pass shared rig metadata exists; pivots, registered parts and runtime articulation remain unvalidated.
 **Order:** an approved master turnaround (ART-02), then individual parts, then the skeleton. Parts are never drawn before the turnaround is approved.
 **Related:** `CHARACTER_DESIGN.md`, `ANIMATION_SPECIFICATION.md`, `RENDERING_ARCHITECTURE.md`, `ASSET_VALIDATION_GUIDE.md`.
 
@@ -103,7 +103,7 @@ root
 
 Animations may override the order for a key range, for example a weapon crossing the torso. Overrides are keyed in the animation data, never by hand-editing sprites.
 
-## 6. Rig metadata (`shared/art/character_rigs.json`, planned)
+## 6. Rig metadata (`shared/art/character_rigs.json`)
 
 The metadata is shared by both engines and written to a schema in `shared/schemas/` when the first rig exists. Per character it records:
 
@@ -118,6 +118,10 @@ The metadata is shared by both engines and written to a schema in `shared/schema
 | `meshWeights` | Only if a deforming mesh is adopted (Unity 2D Animation); otherwise rigid parts |
 
 Rigid parts are the default. Mesh deformation is used only where it adds clear value (cloth or a belly) and only if Flutter can reproduce it (`RENDERING_ARCHITECTURE.md` §4).
+
+### Rivet first pass (2026-12-03)
+
+`shared/art/character_rigs.json` declares the provisional Rivet hierarchy, near/far depth labels, part-to-bone and atlas-cell assignments, default draw order, sockets, and extreme-pose checks. The figure uses normalized-height coordinates with a ground origin. Pivots are intentionally `null` and all parts are `unfitted`: the concept atlas cells are not registered cutouts, and the generated PNGs do not yet provide reliable per-part canvas coordinates. This file is a rigging plan, not an assembled or validated rig. The atlas upper-torso cell includes a pauldron; the standalone torso remains the intended body source.
 
 ## 7. Exports
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="gear_overlay_conflicted_title" data-asset-id="gear_overlay_conflicted">
+  <title id="gear_overlay_conflicted_title">Gear state overlay: conflicted</title>
+  <desc>Transparent state treatment to be composited over the gear master by runtime UI.</desc>
+  <g id="gear_overlay_conflicted_state" data-layer="state-overlay">
+    <path d="M158 18l26 26-26 26-26-26z" fill="#D65760" stroke="#17212A" stroke-width="4" />
+    <path d="M158 31v16m0 7v2" stroke="#FFF0CB" stroke-width="4" stroke-linecap="round" />
+    <path d="M31 31l22 22m0-22L31 53" stroke="#D65760" stroke-width="6" />
+  </g>
+</svg>

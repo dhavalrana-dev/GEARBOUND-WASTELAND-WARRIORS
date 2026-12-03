@@ -70,6 +70,9 @@ SCHEMA_FOR = {
     "events/progression_rewards.json": "progression-rewards.schema.json",
     "missions/campaign_route.json": "campaign-route.schema.json",
     "art/asset_manifest.json": "asset-manifest.schema.json",
+    "art/character_rigs.json": "character-rigs.schema.json",
+    "art/animation_catalog.json": "animation-catalog.schema.json",
+    "art/projection.json": "projection.schema.json",
 }
 WAVE_SCHEMA = "wave.schema.json"
 
@@ -422,7 +425,34 @@ def main() -> int:
         if points != sorted(set(points)):
             fail(where, "weekly event tiers must have strictly increasing points")
 
+    check_projection(rules)
     return report()
+
+
+def check_projection(rules) -> None:
+    """Lanes cover every combat lane in order, far to near, inside the battlefield."""
+    projection = load("art/projection.json")
+    if projection is None:
+        return
+    where = "art/projection.json"
+    lanes = projection["lanes"]
+    if [lane["lane"] for lane in lanes] != list(range(len(lanes))):
+        fail(where, "lanes must be listed in order from 0 (far) with no gaps")
+    used = set(rules.get("workshop", {}).get("outputLaneByRow", []))
+    if used and max(used) >= len(lanes):
+        fail(where, f"projection has {len(lanes)} lanes but the workshop outputs to lane {max(used)}")
+    for previous, lane in zip(lanes, lanes[1:]):
+        if lane["baselineY"] <= previous["baselineY"] or lane["scale"] < previous["scale"]:
+            fail(where, "nearer lanes must sit lower on screen and never be smaller")
+    for lane in lanes:
+        if lane["startX"] >= lane["endX"]:
+            fail(where, f"lane {lane['lane']} must run left to right (startX < endX)")
+    stride = projection["sortKey"]
+    if stride["priorityStride"] <= max(projection["renderPriorities"].values()):
+        fail(where, "sortKey.priorityStride must exceed every render priority")
+    largest = ((len(lanes) * stride["laneStride"]) * stride["priorityStride"]) * stride["entityStride"]
+    if largest >= 2 ** 53:
+        fail(where, "sort keys must stay below 2^53 so every engine holds them exactly")
 
 
 def report() -> int:

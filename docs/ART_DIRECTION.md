@@ -102,8 +102,8 @@ GEARBOUND is an original mechanical strategy and action game set in a colorful i
 The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benchmark set".
 
 **Exit criteria:**
-- **Orientations:** validated in **portrait and landscape** on a phone-sized viewport, plus the compact and tablet checks in `ASSET_VALIDATION_GUIDE.md` §6.
-- **Engine:** running in Flutter with live simulation state. Unity follows in Phase 06.
+- **Orientation:** validated in **portrait** on a phone-sized viewport, plus the compact and tablet checks in `ASSET_VALIDATION_GUIDE.md` §6. The game is portrait only (owner decision, 2026-12-03); the approved ART-01 landscape composition is no longer a target.
+- **Engine:** running in **Unreal Engine 5.8** with live simulation state (3D cards + UMG, `RENDERING_ARCHITECTURE.md` §5a). The Flutter prototype is a layout reference only.
 - **Standards:** character, material, environment, camera and UI standards are approved by the owner, using this scene.
 - **Performance:** a first device performance reading on a mid-range phone (`VISUAL_PERFORMANCE_BUDGET.md` §6). This is not the final optimization, but it shows the budget is realistic before production scales.
 
@@ -141,9 +141,9 @@ The records and minimum states are listed in `ASSET_INVENTORY.md` §"Visual benc
 |---|---|---|---|
 | ART-01 Visual direction | Reference board, illustrated mood board, palette, material sheet, character/environment/UI style, compositions | One coherent direction, approved by the owner | **Passed 2026-12-01** (owner): board, mood board, material sheet v002 and portrait/landscape compositions are `approved_concept` |
 | ART-02 Rivet master | Turnaround, near/far limb sheet, proportions, color, weapon, expressions | Identity, anatomy and perspective consistent | **Passed 2026-12-01** (owner): ten Rivet sheets `approved_concept`; Rivet is a woman |
-| ART-B Visual benchmark | The §6 scene in portrait and landscape, in-engine | Standards approved; first device reading | Not passed; the debug review route now launches the existing live Flutter mission, but the complete 14-element scene is not assembled or approved and no first physical-device reading exists |
-| ART-03 Rig and animation | Skeleton, pivots, P0 clips, metadata | No gaps, draw-order errors or detached weapons; events aligned | Not started |
-| ART-04 Mechanical and environment | Full starter gears, board, Copperwash, fortress, units | Coherent battlefield at production scale | Tier 1 icon concepts exist for the five starter gears and provisional Scrap Raider, Rustrunner, Slagback Bruiser, Cinder Skirmisher, Spoke Dasher, Scrapmaw, Copperwash and Wayfarer studies; production masters and ART-B remain open |
+| ART-B Visual benchmark | The §6 scene in portrait, in-engine | Standards approved; first device reading | **Passed** 2026-12-03 in Unreal (portrait; Xiaomi 14 reading in `tasks.md` 4.12). Open items carried forward: shop, drag/merge, victory, campaign map, event card, reward chest, final effects, full-resolution rendering, mid-range reading. Earlier note: the debug review route now launches the existing live Flutter mission, but the complete 14-element scene is not assembled or approved and no first physical-device reading exists |
+| ART-03 Rig and animation | Skeleton, pivots, P0 clips, metadata | No gaps, draw-order errors or detached weapons; events aligned | In progress 2026-12-03: provisional rig and clip metadata exist; registered parts, pivots, authored curves, Unreal preview and event synchronization remain open |
+| ART-04 Mechanical and environment | Full starter gears, board, Copperwash, fortress, units | Coherent battlefield at production scale | In progress 2026-12-03: 15 editable gear masters, 120 source layers, 11 state overlays and 9 board component concepts are packaged; runtime export and gameplay-scale/Unreal review remain. Copperwash, fortress and unit production are still open |
 | ART-05 UI and engagement | Map, workshop, HUD, events, rewards, shop, responsive layouts | Readable game and progression | Not started |
 | ART-06 Target/client parity | Unreal and Flutter prototype slices, paired captures, profiling | Approved art works in the Unreal target and remains consistent in the prototype client | Not started; Unreal implementation pending |
 
@@ -183,7 +183,7 @@ The fields and lifecycle are in `ASSET_VALIDATION_GUIDE.md` §1.
 
 Do not generate production art at random:
 1. Approve the direction (ART-01) and Rivet's master (ART-02).
-2. Build and approve the one benchmark scene (ART-B) in portrait and landscape.
+2. Build and approve the one benchmark scene (ART-B) in portrait (the game is portrait only).
 3. Then expand through the pipeline: parts, rigs, animation, Unity and Flutter integration, device measurement, slice approval, and only then campaign and LiveOps art.
 
 Never mark art or integration complete without verified evidence.

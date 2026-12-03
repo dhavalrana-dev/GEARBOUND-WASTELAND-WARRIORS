@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="gear_overlay_producing_title" data-asset-id="gear_overlay_producing">
+  <title id="gear_overlay_producing_title">Gear state overlay: producing</title>
+  <desc>Transparent state treatment to be composited over the gear master by runtime UI.</desc>
+  <g id="gear_overlay_producing_state" data-layer="state-overlay">
+    <circle cx="100" cy="100" r="44" fill="none" stroke="#A4D75B" stroke-width="7" stroke-dasharray="155 135" transform="rotate(-90 100 100)" />
+    <path d="M100 49v10" stroke="#A4D75B" stroke-width="6" />
+  </g>
+</svg>

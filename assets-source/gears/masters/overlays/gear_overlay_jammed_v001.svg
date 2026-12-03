@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="gear_overlay_jammed_title" data-asset-id="gear_overlay_jammed">
+  <title id="gear_overlay_jammed_title">Gear state overlay: jammed</title>
+  <desc>Transparent state treatment to be composited over the gear master by runtime UI.</desc>
+  <g id="gear_overlay_jammed_state" data-layer="state-overlay">
+    <path d="M159 27l20 36h-40z" fill="#D98A2B" stroke="#17212A" stroke-width="4" />
+    <path d="M159 38v13m0 6v2" stroke="#17212A" stroke-width="4" stroke-linecap="round" />
+    <path d="M30 100h22m96 0h22" stroke="#D98A2B" stroke-width="8" stroke-dasharray="7 6" />
+  </g>
+</svg>

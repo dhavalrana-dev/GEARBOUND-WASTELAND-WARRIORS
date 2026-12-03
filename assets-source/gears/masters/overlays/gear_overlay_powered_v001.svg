@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="gear_overlay_powered_title" data-asset-id="gear_overlay_powered">
+  <title id="gear_overlay_powered_title">Gear state overlay: powered</title>
+  <desc>Transparent state treatment to be composited over the gear master by runtime UI.</desc>
+  <g id="gear_overlay_powered_state" data-layer="state-overlay">
+    <circle cx="100" cy="100" r="38" fill="none" stroke="#F4BF4F" stroke-width="7" />
+    <circle cx="100" cy="100" r="7" fill="#FFF3C4" />
+  </g>
+</svg>

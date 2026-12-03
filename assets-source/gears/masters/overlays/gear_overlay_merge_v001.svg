@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="gear_overlay_merge_title" data-asset-id="gear_overlay_merge">
+  <title id="gear_overlay_merge_title">Gear state overlay: merge</title>
+  <desc>Transparent state treatment to be composited over the gear master by runtime UI.</desc>
+  <g id="gear_overlay_merge_state" data-layer="state-overlay">
+    <path d="M27 88h28l-9-9m9 9-9 9m105-9h28l-9-9m9 9-9 9" fill="none" stroke="#A4D75B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

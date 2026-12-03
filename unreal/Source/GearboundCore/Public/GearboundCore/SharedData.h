@@ -2,6 +2,8 @@
 // Ported from unity/Assets/Game/Core/SharedData.cs.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include "GearboundCore/GearNetwork.h"
 
 #include <string>
@@ -12,7 +14,7 @@
 namespace gearbound::core
 {
 	/// Shared combat tuning from "simulation" in shared/configs/gear_rules.json.
-	struct CombatRules
+	struct GEARBOUNDCORE_API CombatRules
 	{
 		int criticalChancePercent = 0;
 		int criticalDamageMultiplier = 1;
@@ -20,7 +22,7 @@ namespace gearbound::core
 		static CombatRules Disabled() { return {}; }
 	};
 
-	struct EnemyDefinition
+	struct GEARBOUNDCORE_API EnemyDefinition
 	{
 		std::string id;
 		std::string name;
@@ -36,7 +38,7 @@ namespace gearbound::core
 		bool cleave = false;
 	};
 
-	struct WaveGroupDefinition
+	struct GEARBOUNDCORE_API WaveGroupDefinition
 	{
 		std::string enemyId;
 		int count = 0;
@@ -45,7 +47,7 @@ namespace gearbound::core
 		std::vector<int> lanePattern;
 	};
 
-	struct AuthoredWave
+	struct GEARBOUNDCORE_API AuthoredWave
 	{
 		std::string id;
 		int rewardScrap = 0;
@@ -53,7 +55,7 @@ namespace gearbound::core
 		std::vector<WaveGroupDefinition> groups;
 	};
 
-	struct MissionDefinition
+	struct GEARBOUNDCORE_API MissionDefinition
 	{
 		std::string missionId;
 		std::vector<AuthoredWave> waves;
@@ -67,7 +69,7 @@ namespace gearbound::core
 	};
 
 	/// A gear from shared/gears/starter_gears.json.
-	struct GearDefinition
+	struct GEARBOUNDCORE_API GearDefinition
 	{
 		std::string id;
 		std::string name;
@@ -97,7 +99,7 @@ namespace gearbound::core
 	};
 
 	/// Preparation-phase shop tuning from shared/economy/shop.json.
-	struct ShopConfig
+	struct GEARBOUNDCORE_API ShopConfig
 	{
 		int offerCount = 3;
 		int maxCopiesPerOffer = 2;
@@ -122,9 +124,9 @@ namespace gearbound::core
 
 	/// Each loader returns false with an error message on malformed data, unknown schema versions,
 	/// out-of-range stats or duplicate IDs.
-	bool LoadGears(std::string_view json, std::vector<GearDefinition>& out, std::string& error);
-	bool LoadShop(std::string_view json, ShopConfig& out, std::string& error);
-	bool LoadCombatRules(std::string_view json, CombatRules& out, std::string& error);
-	bool LoadEnemies(std::string_view json, std::vector<EnemyDefinition>& out, std::string& error);
-	bool LoadMission(std::string_view json, MissionDefinition& out, std::string& error);
+	GEARBOUNDCORE_API bool LoadGears(std::string_view json, std::vector<GearDefinition>& out, std::string& error);
+	GEARBOUNDCORE_API bool LoadShop(std::string_view json, ShopConfig& out, std::string& error);
+	GEARBOUNDCORE_API bool LoadCombatRules(std::string_view json, CombatRules& out, std::string& error);
+	GEARBOUNDCORE_API bool LoadEnemies(std::string_view json, std::vector<EnemyDefinition>& out, std::string& error);
+	GEARBOUNDCORE_API bool LoadMission(std::string_view json, MissionDefinition& out, std::string& error);
 }

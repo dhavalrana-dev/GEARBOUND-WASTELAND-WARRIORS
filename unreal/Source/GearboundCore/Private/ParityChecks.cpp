@@ -5,6 +5,8 @@
 #include "GearboundCore/CampaignSave.h"
 #include "GearboundCore/CombatScenario.h"
 #include "GearboundCore/GearNetwork.h"
+#include "GearboundCore/Progression.h"
+#include "GearboundCore/Projection.h"
 #include "GearboundCore/SeededRandom.h"
 #include "GearboundCore/SharedData.h"
 #include "GearboundCore/SharedJson.h"
@@ -774,6 +776,249 @@ namespace gearbound::core
 		}
 	}
 
+	namespace
+	{
+		JsonValue IdList(const std::vector<ContractDefinition>& contracts)
+		{
+			JsonValue list = JsonValue::MakeArray();
+			for (const ContractDefinition& c : contracts) list.Push(JsonValue::Str(c.id));
+			return list;
+		}
+
+		JsonValue ProgressSnapshot(const CampaignProgress& p, JsonValue result)
+		{
+			JsonValue boosters = JsonValue::MakeObject();
+			for (const auto& entry : p.Boosters()) boosters.Set(entry.first, JsonValue::Int(entry.second));
+			JsonValue snapshot = JsonValue::MakeObject();
+			snapshot.Set("result", std::move(result))
+				.Set("scrap", JsonValue::Int(p.Scrap()))
+				.Set("boosters", std::move(boosters))
+				.Set("winStreak", JsonValue::Int(p.Save().winStreak))
+				.Set("loginStep", JsonValue::Int(p.Save().loginStep))
+				.Set("totalStars", JsonValue::Int(p.TotalStars()))
+				.Set("unlockedLevelIndex", JsonValue::Int(p.UnlockedLevelIndex()))
+				.Set("eventPoints", JsonValue::Int(p.Save().eventPoints))
+				.Set("dayKey", JsonValue::Str(p.Save().dayKey))
+				.Set("weekKey", JsonValue::Str(p.Save().weekKey))
+				.Set("clockRollbackDetected", JsonValue::Boolean(p.ClockRollbackDetected()));
+			return snapshot;
+		}
+
+		void CheckProgressionCases(const SharedFileReader& read, ParityReport& report)
+		{
+			std::string rewardsText;
+			std::string routeText;
+			std::string currencies;
+			JsonValue fixture;
+			if (!ReadShared(read, "events/progression_rewards.json", rewardsText, report) || !ReadShared(read, "missions/campaign_route.json", routeText, report)
+				|| !ReadShared(read, "economy/currencies.json", currencies, report) || !LoadFixture(read, "test-fixtures/progression_cases.json", fixture, report))
+				return;
+			ProgressionRules rules;
+			AssetRules assetRules;
+			std::string error;
+			if (!ProgressionRules::Load(rewardsText, routeText, rules, error) || !LoadAssetRules(currencies, rules.BoosterMaxStackMap(), assetRules, error))
+			{
+				report.Expect(false, "progression rules load: " + error);
+				return;
+			}
+			JsonReader reader;
+
+			std::string expectedLevels;
+			for (const JsonValue& id : reader.Arr(fixture, "campaignLevels")) expectedLevels += id.string + ",";
+			std::string actualLevels;
+			for (const std::string& id : rules.levelIds) actualLevels += id + ",";
+			report.Expect(actualLevels == expectedLevels, "campaign_route.json order matches the Dart campaign levels: " + actualLevels);
+
+			const JsonValue& selections = reader.Obj(fixture, "selections", "selections");
+			for (const JsonValue& s : reader.Arr(selections, "contracts"))
+			{
+				const int unlocked = reader.Int(s, "unlockedLevelIndex");
+				const std::string key = reader.Str(s, "periodKey");
+				const std::string where = "contracts for level " + std::to_string(unlocked) + " on " + key;
+				report.Expect(JsonEquals(IdList(rules.DailyFor(unlocked, key)), *s.Find("daily")), where + " (daily)");
+				report.Expect(JsonEquals(IdList(rules.WeeklyFor(unlocked, key)), *s.Find("weekly")), where + " (weekly)");
+			}
+			for (const JsonValue& s : reader.Arr(selections, "weeklyRules"))
+			{
+				const WeeklyRuleSetDefinition* rule = rules.WeeklyRuleFor(reader.Str(s, "weekKey"));
+				const JsonValue actual = rule != nullptr ? JsonValue::Str(rule->id) : JsonValue::Null();
+				report.Expect(JsonEquals(actual, *s.Find("rule")), "weekly rule for '" + reader.Str(s, "weekKey") + "'");
+			}
+
+			for (const JsonValue& c : reader.Arr(fixture, "cases"))
+			{
+				const std::string id = reader.Str(c, "id");
+				CampaignProgress p = CampaignProgress::Fresh(rules, assetRules);
+				const auto& ops = reader.Arr(c, "ops");
+				const auto& steps = reader.Arr(c, "steps");
+				report.Expect(ops.size() == steps.size(), id + ": one step per op");
+				if (ops.size() != steps.size()) continue;
+				bool ok = true;
+				for (size_t i = 0; i < ops.size() && ok; ++i)
+				{
+					const JsonValue& op = ops[i];
+					const std::string name = reader.Str(op, "op");
+					int64_t at = 0;
+					if (const JsonValue* atJson = op.Find("at"))
+						if (!progression_time::ParseIso(atJson->string, at)) report.Expect(false, id + ": bad time " + atJson->string);
+					auto optInt = [&](std::string_view key) { const JsonValue* v = op.Find(key); return v != nullptr ? v->integer : int64_t{ 0 }; };
+					JsonValue result;
+					if (name == "claimLogin") result = JsonValue::Boolean(p.ClaimLogin(at));
+					else if (name == "canClaimLogin") result = JsonValue::Boolean(p.CanClaimLogin(at));
+					else if (name == "claimStarChest") result = JsonValue::Boolean(p.ClaimStarChest(optInt("stars"), at));
+					else if (name == "victory")
+					{
+						const JsonValue* vanguard = op.Find("vanguard");
+						result = JsonValue::Boolean(p.RecordVictory(reader.Str(op, "level"), optInt("stars"), at, optInt("powered"), vanguard != nullptr && vanguard->boolean, optInt("merges")));
+					}
+					else if (name == "defeat") p.RecordDefeat();
+					else if (name == "abandon") p.RecordAbandon();
+					else if (name == "setup") p.RecordSetup(optInt("powered"), at);
+					else if (name == "laneCommand") p.RecordLaneCommand(at);
+					else if (name == "claimEventTier") result = JsonValue::Boolean(p.ClaimEventTier(optInt("points"), at));
+					else if (name == "claimWeeklyChest") result = JsonValue::Boolean(p.ClaimWeeklyCompletionChest(at));
+					else if (name == "consumeBooster")
+					{
+						const JsonValue* attempt = op.Find("attempt");
+						result = JsonValue::Boolean(p.ConsumeBooster(reader.Str(op, "id"), attempt != nullptr ? std::optional<std::string>(attempt->string) : std::nullopt, at));
+					}
+					else if (name == "daily") result = IdList(p.DailyContracts(at));
+					else if (name == "weekly") result = IdList(p.WeeklyContracts(at));
+					else if (name == "weeklyRule")
+					{
+						const WeeklyRuleSetDefinition* rule = p.WeeklyRule(at);
+						result = rule != nullptr ? JsonValue::Str(rule->id) : JsonValue::Null();
+					}
+					else if (name == "refresh") p.RefreshPeriods(at);
+					else if (name == "save")
+					{
+						// C++ must save what Dart saved, then continue from Dart's JSON.
+						const JsonValue* dart = steps[i].Find("save");
+						JsonValue mine;
+						const std::string written = WriteJson(p.Save().ToJson());
+						report.Expect(dart != nullptr && ParseJson(written, mine, error) && JsonEquals(*dart, mine),
+							id + " step " + std::to_string(i) + ": save differs from Dart's: " + written);
+						CampaignSave loaded;
+						if (dart == nullptr || !CampaignSave::FromJson(*dart, assetRules, loaded, error)) { report.Expect(false, id + ": load failed: " + error); break; }
+						p = CampaignProgress(rules, std::move(loaded));
+						result = JsonValue::Str("saved");
+					}
+					else report.Expect(false, id + ": unknown op " + name);
+
+					JsonValue expected = steps[i];
+					expected.members.erase(std::remove_if(expected.members.begin(), expected.members.end(), [](const auto& m) { return m.first == "save"; }), expected.members.end());
+					const JsonValue actual = ProgressSnapshot(p, std::move(result));
+					ok = JsonEquals(actual, expected);
+					report.Expect(ok, id + " step " + std::to_string(i) + " (" + WriteJson(op) + "):\n      expected " + WriteJson(expected) + "\n      got      " + WriteJson(actual));
+				}
+				if (ok)
+				{
+					const JsonValue* expectedFinal = c.Find("final");
+					report.Expect(expectedFinal != nullptr && JsonEquals(p.Save().ToJson(), *expectedFinal),
+						id + ": final save differs from Dart's: " + WriteJson(p.Save().ToJson()));
+				}
+			}
+
+			// The clock offset moves day boundaries: 23:30 UTC is already the next day at UTC+05:30.
+			CampaignProgress local = CampaignProgress::Fresh(rules, assetRules, 330);
+			int64_t lateMonday = 0;
+			progression_time::ParseIso("2026-11-23T23:30:00.000Z", lateMonday);
+			local.RefreshPeriods(lateMonday);
+			report.Expect(local.Save().dayKey == "2026-11-24" && local.Save().weekKey == "2026-11-23", "a UTC offset shifts the day key: " + local.Save().dayKey);
+			report.Expect(progression_time::FormatIso(lateMonday) == "2026-11-23T23:30:00.000Z", "ISO time round trip");
+			report.Expect(reader.Ok(), "progression_cases.json shape: " + reader.Error());
+		}
+	}
+
+	namespace
+	{
+		/// projection_cases.json, generated by flutter/tool/projection_cases.dart: every value must match exactly.
+		void CheckProjectionCases(const SharedFileReader& read, ParityReport& report)
+		{
+			std::string projectionText;
+			JsonValue fixture;
+			if (!ReadShared(read, "art/projection.json", projectionText, report) || !LoadFixture(read, "test-fixtures/projection_cases.json", fixture, report))
+				return;
+			LaneProjection projection;
+			std::string error;
+			if (!LaneProjection::Load(projectionText, projection, error))
+			{
+				report.Expect(false, "projection.json load: " + error);
+				return;
+			}
+			JsonReader reader;
+			for (const JsonValue& point : reader.Arr(fixture, "points"))
+			{
+				const int lane = reader.Int(point, "lane");
+				const int64_t position = reader.Long(point, "positionMm");
+				const int64_t world = reader.Long(point, "worldLengthMm");
+				const int elevation = reader.Int(point, "elevation");
+				const std::string where = "point lane " + std::to_string(lane) + " at " + std::to_string(position) + "/" + std::to_string(world)
+					+ " elevation " + std::to_string(elevation);
+				const JsonValue* expected = point.Find("expected");
+				const std::optional<ProjectedPoint> actual = projection.Project(lane, position, world, elevation);
+				if (expected == nullptr || expected->IsNull())
+				{
+					report.Expect(!actual.has_value(), where + " is rejected");
+					continue;
+				}
+				if (!actual)
+				{
+					report.Expect(false, where + " projects");
+					continue;
+				}
+				const bool same = actual->x == reader.Int(*expected, "x") && actual->y == reader.Int(*expected, "y")
+					&& actual->groundY == reader.Int(*expected, "groundY") && actual->scale == reader.Int(*expected, "scale")
+					&& actual->shadowX == reader.Int(*expected, "shadowX") && actual->shadowY == reader.Int(*expected, "shadowY");
+				report.Expect(same, where + " matches: x " + std::to_string(actual->x) + " y " + std::to_string(actual->y) + " shadow "
+					+ std::to_string(actual->shadowX) + "," + std::to_string(actual->shadowY));
+			}
+			for (const JsonValue& size : reader.Arr(fixture, "sizes"))
+			{
+				const int lane = reader.Int(size, "lane");
+				const int64_t value = reader.Long(size, "size");
+				const int64_t actual = projection.Scaled(lane, value);
+				report.Expect(actual == reader.Long(size, "expected"), "size " + std::to_string(value) + " in lane " + std::to_string(lane) + " scales to " + std::to_string(actual));
+			}
+
+			const JsonValue& scene = reader.Obj(fixture, "scene", "projection_cases scene");
+			std::vector<std::pair<int64_t, std::string>> keyed;
+			for (const JsonValue& item : reader.Arr(scene, "items"))
+			{
+				RenderRole role;
+				const std::string roleName = reader.Str(item, "role");
+				if (!ParseRenderRole(roleName, role))
+				{
+					report.Expect(false, "scene role " + roleName + " is known");
+					continue;
+				}
+				const int lane = reader.Int(item, "lane");
+				const int64_t entityId = reader.Long(item, "entityId");
+				const std::optional<ProjectedPoint> point = projection.Project(lane, reader.Long(item, "positionMm"), 10000);
+				const std::optional<int64_t> key = point ? projection.SortKey(lane, point->groundY, role, entityId) : std::nullopt;
+				const std::string label = roleName + ":" + std::to_string(entityId);
+				report.Expect(key.has_value() && *key == reader.Long(item, "sortKey"), "sort key of " + label);
+				if (key) keyed.emplace_back(*key, label);
+			}
+			std::sort(keyed.begin(), keyed.end());
+			std::string actualOrder;
+			for (const auto& entry : keyed) actualOrder += entry.second + ",";
+			std::string expectedOrder;
+			for (const JsonValue& label : reader.Arr(scene, "order")) expectedOrder += label.string + ",";
+			report.Expect(actualOrder == expectedOrder, "scene draws back to front as " + expectedOrder + " (got " + actualOrder + ")");
+
+			for (const JsonValue& input : reader.Arr(fixture, "invalidSortKeys"))
+			{
+				RenderRole role = RenderRole::Body;
+				ParseRenderRole(reader.Str(input, "role"), role);
+				const std::optional<int64_t> key = projection.SortKey(reader.Int(input, "lane"), reader.Int(input, "groundY"), role, reader.Long(input, "entityId"));
+				report.Expect(!key.has_value(), "invalid sort key input lane " + std::to_string(reader.Int(input, "lane")) + " entity "
+					+ std::to_string(reader.Long(input, "entityId")) + " is rejected");
+			}
+			report.Expect(reader.Ok(), "projection_cases.json reads: " + reader.Error());
+		}
+	}
+
 	const std::vector<ParityCheck>& AllParityChecks()
 	{
 		static const std::vector<ParityCheck> checks = {
@@ -788,6 +1033,8 @@ namespace gearbound::core
 			{ "RewardTransactions", &CheckRewardTransactions },
 			{ "AdPolicy", &CheckAdPolicy },
 			{ "SaveMigration", &CheckSaveMigration },
+			{ "ProgressionCases", &CheckProgressionCases },
+			{ "ProjectionCases", &CheckProjectionCases },
 		};
 		return checks;
 	}

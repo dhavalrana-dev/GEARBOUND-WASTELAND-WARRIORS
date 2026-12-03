@@ -4,6 +4,8 @@
 // Every balance change in the game goes through Apply with an idempotency key; UI code never edits balances.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include "GearboundCore/SharedJson.h"
 
 #include <cstdint>
@@ -18,9 +20,9 @@ namespace gearbound::core
 	enum class TxnStatus { Applied, Duplicate, Rejected };
 	enum class TxnVerification { Local, Verified };
 
-	std::string_view TxnStatusName(TxnStatus status);
+	GEARBOUNDCORE_API std::string_view TxnStatusName(TxnStatus status);
 
-	struct AssetRules
+	struct GEARBOUNDCORE_API AssetRules
 	{
 		std::map<std::string, int64_t> currencyMax;
 		std::set<std::string> premiumCurrencies;
@@ -30,15 +32,15 @@ namespace gearbound::core
 	};
 
 	/// Currency caps and premium flags from shared/economy/currencies.json, with the given booster stack caps.
-	bool LoadAssetRules(std::string_view currenciesJson, const std::map<std::string, int64_t>& boosterMaxStack, AssetRules& out, std::string& error);
+	GEARBOUNDCORE_API bool LoadAssetRules(std::string_view currenciesJson, const std::map<std::string, int64_t>& boosterMaxStack, AssetRules& out, std::string& error);
 
-	struct TxnDelta
+	struct GEARBOUNDCORE_API TxnDelta
 	{
 		std::string asset;
 		int64_t amount = 0;
 	};
 
-	struct TxnRequest
+	struct GEARBOUNDCORE_API TxnRequest
 	{
 		std::string idempotencyKey;
 		std::string type;
@@ -48,7 +50,7 @@ namespace gearbound::core
 		std::vector<TxnDelta> deltas;
 	};
 
-	struct LedgerEntry
+	struct GEARBOUNDCORE_API LedgerEntry
 	{
 		std::string transactionId;
 		std::string idempotencyKey;
@@ -63,14 +65,14 @@ namespace gearbound::core
 		std::string createdAtUtc;
 	};
 
-	struct TxnResult
+	struct GEARBOUNDCORE_API TxnResult
 	{
 		TxnStatus status = TxnStatus::Rejected;
 		std::string reason;
 		std::vector<LedgerEntry> entries;
 	};
 
-	class Wallet
+	class GEARBOUNDCORE_API Wallet
 	{
 	public:
 		/// Ledger entries kept in the save; balances and processed keys are kept in full,

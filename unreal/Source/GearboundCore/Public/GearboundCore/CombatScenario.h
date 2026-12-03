@@ -4,6 +4,8 @@
 // Results must equal shared/test-fixtures/combat_traces.json exactly.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -11,7 +13,7 @@
 
 namespace gearbound::core
 {
-	struct CombatScenarioResult
+	struct GEARBOUNDCORE_API CombatScenarioResult
 	{
 		std::string id;
 		std::string phase;
@@ -25,6 +27,6 @@ namespace gearbound::core
 	};
 
 	/// Runs every scenario in combat_scenarios.json against the given mission, enemies and gear rules.
-	bool RunCombatScenarios(std::string_view scenariosJson, std::string_view missionJson, std::string_view enemiesJson,
+	GEARBOUNDCORE_API bool RunCombatScenarios(std::string_view scenariosJson, std::string_view missionJson, std::string_view enemiesJson,
 		std::string_view gearRulesJson, std::vector<CombatScenarioResult>& out, std::string& error);
 }

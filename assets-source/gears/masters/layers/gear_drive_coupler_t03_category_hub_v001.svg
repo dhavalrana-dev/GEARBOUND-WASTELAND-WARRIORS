@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" version="1.1" role="img" aria-labelledby="gear_drive_coupler_t03_category_hub_title" data-asset-id="gear_drive_coupler_t03_category_hub" data-gear-id="drive.coupler">
+  <title id="gear_drive_coupler_t03_category_hub_title">drive.coupler tier 3 category-hub</title>
+  <desc>Transparent isolated layer exported from the owner-approved gear master study.</desc>
+  <g data-layer="category-hub" id="gear_drive_coupler_t03_master_category_hub">
+    <circle cx="100" cy="100" r="20" fill="#252D36" stroke="#8A98A6" stroke-width="5" />
+    <circle cx="100" cy="100" r="8" fill="#F2E6D1" />
+  </g>
+</svg>

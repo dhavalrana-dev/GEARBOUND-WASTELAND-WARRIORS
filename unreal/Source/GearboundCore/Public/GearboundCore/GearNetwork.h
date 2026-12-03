@@ -2,6 +2,8 @@
 // Graph rules only: orthogonal links need reciprocal ports, one core per component, odd loops jam.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include <map>
 #include <string>
 #include <utility>
@@ -16,7 +18,7 @@ namespace gearbound::core
 
 	inline constexpr Direction AllDirections[] = { Direction::North, Direction::East, Direction::South, Direction::West };
 
-	struct GearNode
+	struct GEARBOUNDCORE_API GearNode
 	{
 		std::string id;
 		std::string definitionId;
@@ -39,7 +41,7 @@ namespace gearbound::core
 	};
 
 	/// Options for MakeGear; mirrors the optional arguments of the C# GearNode constructor.
-	struct GearOptions
+	struct GEARBOUNDCORE_API GearOptions
 	{
 		int baseIntervalTicks = 0;
 		int rotationQuarterTurns = 0;
@@ -52,13 +54,13 @@ namespace gearbound::core
 	};
 
 	/// Builds a gear. Returns false with an error when tier, lane or projectile stats are invalid.
-	bool MakeGear(const std::string& id, GearKind kind, int x, int y, const std::vector<Direction>& ports,
+	GEARBOUNDCORE_API bool MakeGear(const std::string& id, GearKind kind, int x, int y, const std::vector<Direction>& ports,
 		const GearOptions& options, GearNode& out, std::string& error);
 
 	/// A tier-1 gear with all four ports and no output, for tests and scenario boards.
-	GearNode MakeOpenGear(const std::string& id, GearKind kind, int x, int y, int baseIntervalTicks = 0);
+	GEARBOUNDCORE_API GearNode MakeOpenGear(const std::string& id, GearKind kind, int x, int y, int baseIntervalTicks = 0);
 
-	class GearBoard
+	class GEARBOUNDCORE_API GearBoard
 	{
 	public:
 		explicit GearBoard(int inWidth = 5, int inHeight = 5, int inMaxCores = 1)
@@ -86,7 +88,7 @@ namespace gearbound::core
 		std::vector<GearNode> nodes;
 	};
 
-	struct GearNodeResult
+	struct GEARBOUNDCORE_API GearNodeResult
 	{
 		std::string id;
 		NetworkState state = NetworkState::Unpowered;
@@ -95,7 +97,7 @@ namespace gearbound::core
 		int effectiveIntervalTicks = 0;
 	};
 
-	struct GearNetworkResult
+	struct GEARBOUNDCORE_API GearNetworkResult
 	{
 		std::map<std::string, GearNodeResult> nodes;
 		std::vector<std::pair<std::string, std::string>> edges;
@@ -108,5 +110,5 @@ namespace gearbound::core
 	};
 
 	/// Rebuilds connectivity, power state, rotation parity and boosted output intervals. Booster values must be non-negative.
-	GearNetworkResult RebuildNetwork(const GearBoard& board, int boosterEachPercent = 10, int boosterCapPercent = 30);
+	GEARBOUNDCORE_API GearNetworkResult RebuildNetwork(const GearBoard& board, int boosterEachPercent = 10, int boosterCapPercent = 30);
 }

@@ -5,6 +5,8 @@
 // through the ledger. Buys and rerolls are not undoable: Cancel refunds an unplaced buy.
 #pragma once
 
+#include "GearboundCore/Export.h"
+
 #include "GearboundCore/GearNetwork.h"
 #include "GearboundCore/GearShop.h"
 #include "GearboundCore/SeededRandom.h"
@@ -21,7 +23,7 @@
 
 namespace gearbound::core
 {
-	struct StarterGear
+	struct GEARBOUNDCORE_API StarterGear
 	{
 		std::string definitionId;
 		int x = 0;
@@ -29,7 +31,7 @@ namespace gearbound::core
 	};
 
 	/// Workshop tuning from shared/configs/gear_rules.json ("merge" and "workshop").
-	struct WorkshopRules
+	struct GEARBOUNDCORE_API WorkshopRules
 	{
 		int maxTier = 1;
 		std::vector<int> intervalPercentByTier;
@@ -51,10 +53,10 @@ namespace gearbound::core
 	};
 
 	/// camelCase name used by the shared fixtures ("ok", "insufficientScrap", ...).
-	std::string_view WorkshopActionName(WorkshopAction action);
+	GEARBOUNDCORE_API std::string_view WorkshopActionName(WorkshopAction action);
 
 	/// What would happen if a gear were placed or moved to a cell.
-	struct PlacementPreview
+	struct GEARBOUNDCORE_API PlacementPreview
 	{
 		/// False when the cell is occupied by a gear that cannot merge.
 		bool valid = false;
@@ -69,14 +71,14 @@ namespace gearbound::core
 	/// Supplies the ledger timestamp (UTC ISO-8601 with milliseconds) for each wallet transaction.
 	using WorkshopClock = std::function<std::string()>;
 
-	struct WorkshopData
+	struct GEARBOUNDCORE_API WorkshopData
 	{
 		std::vector<GearDefinition> catalog;
 		ShopConfig shop;
 		WorkshopRules rules;
 	};
 
-	class WorkshopController
+	class GEARBOUNDCORE_API WorkshopController
 	{
 	public:
 		static constexpr const char* BattleScrap = "battle_scrap";

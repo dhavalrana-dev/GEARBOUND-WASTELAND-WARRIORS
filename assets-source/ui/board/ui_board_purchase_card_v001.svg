@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" version="1.1" role="img" aria-labelledby="ui_board_purchase_card_title" data-asset-id="ui_board_purchase_card">
+  <title id="ui_board_purchase_card_title">Gear shop offer card</title>
+  <desc>Layered metal card with blank name, art and price slots for localized UI text.</desc>
+  <g id="ui_board_purchase_card_art" data-layer="illustration">
+    <g>
+      <path d="M32 13h192l18 20v190l-18 20H32l-18-20V33z" fill="#252D36" stroke="#111820" stroke-width="10" />
+      <path d="M35 25h186l9 10v35H26V35z" fill="#3F4B57" stroke="#6FA9B6" stroke-width="4" />
+      <rect x="43" y="85" width="170" height="103" rx="18" fill="#171D24" stroke="#4E7896" stroke-width="5" />
+      <path d="M51 206h154" stroke="#6FA9B6" stroke-width="5" />
+      <rect x="146" y="192" width="70" height="42" rx="12" fill="#C99A4E" stroke="#111820" stroke-width="5" />
+      <circle cx="59" cy="213" r="10" fill="#F4BF4F" stroke="#111820" stroke-width="4" />
+      <circle cx="219" cy="50" r="4" fill="#F2E6D1" />
+    </g>
+  </g>
+</svg>

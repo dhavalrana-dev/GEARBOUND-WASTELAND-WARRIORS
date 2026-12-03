@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 144" version="1.1" role="img" aria-labelledby="ui_board_reroll_button_title" data-asset-id="ui_board_reroll_button">
+  <title id="ui_board_reroll_button_title">Offer reroll control</title>
+  <desc>Compact riveted metal button with a brass circular-arrows symbol; label stays code-rendered.</desc>
+  <g id="ui_board_reroll_button_art" data-layer="illustration">
+    <g>
+      <path d="M38 12h180l24 24v72l-24 24H38l-24-24V36z" fill="#252D36" stroke="#111820" stroke-width="8" />
+      <path d="M48 24h160l16 16v64l-16 16H48l-16-16V40z" fill="#3F4B57" stroke="#6FA9B6" stroke-width="4" />
+      <path d="M97 57a29 29 0 0 1 49-15l8-8 4 28-28-3 8-8a18 18 0 0 0-30 10m15 22a29 29 0 0 1-49 15l-8 8-4-28 28 3-8 8a18 18 0 0 0 30-10" fill="#F4BF4F" stroke="#111820" stroke-width="4" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>
