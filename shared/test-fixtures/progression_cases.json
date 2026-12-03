@@ -1,0 +1,2976 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "flutter/tool/progression_cases.dart",
+  "rules": "Replay ops on a fresh CampaignProgress with the contract rules in shared/events/progression_rewards.json. steps[i] is the state after ops[i]; result is the op return value (bool, contract ids, a rule id, or null). A save step also holds the saved JSON, and play continues from that JSON. final is the save JSON after the last op. Times are UTC; campaign levels and chapters follow shared/missions/campaign_route.json ids, chapter = id up to the last \"-\".",
+  "campaignLevels": [
+    "copperwash-01",
+    "copperwash-02",
+    "copperwash-03",
+    "copperwash-04",
+    "copperwash-05",
+    "ironwood-01",
+    "ironwood-02",
+    "ironwood-03",
+    "ironwood-04",
+    "ironwood-05",
+    "sunken-01",
+    "sunken-02"
+  ],
+  "selections": {
+    "contracts": [
+      {
+        "unlockedLevelIndex": 0,
+        "periodKey": "2026-11-23",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-power",
+          "weekly-wins"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 0,
+        "periodKey": "2026-11-24",
+        "daily": [
+          "daily-power",
+          "daily-win"
+        ],
+        "weekly": [
+          "weekly-command",
+          "weekly-power"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 0,
+        "periodKey": "2026-12-31",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-command",
+          "weekly-power"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 0,
+        "periodKey": "2027-01-01",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-power",
+          "weekly-wins"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 4,
+        "periodKey": "2026-11-23",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-power",
+          "weekly-wins"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 4,
+        "periodKey": "2026-11-24",
+        "daily": [
+          "daily-power",
+          "daily-win"
+        ],
+        "weekly": [
+          "weekly-command",
+          "weekly-power"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 4,
+        "periodKey": "2026-12-31",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-command",
+          "weekly-power"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 4,
+        "periodKey": "2027-01-01",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-power",
+          "weekly-wins"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 11,
+        "periodKey": "2026-11-23",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-power",
+          "weekly-wins"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 11,
+        "periodKey": "2026-11-24",
+        "daily": [
+          "daily-power",
+          "daily-win"
+        ],
+        "weekly": [
+          "weekly-command",
+          "weekly-power"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 11,
+        "periodKey": "2026-12-31",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-command",
+          "weekly-power"
+        ]
+      },
+      {
+        "unlockedLevelIndex": 11,
+        "periodKey": "2027-01-01",
+        "daily": [
+          "daily-win",
+          "daily-command"
+        ],
+        "weekly": [
+          "weekly-power",
+          "weekly-wins"
+        ]
+      }
+    ],
+    "weeklyRules": [
+      {
+        "weekKey": "2026-01-05",
+        "rule": "weekly-rule.power-grid"
+      },
+      {
+        "weekKey": "2026-01-12",
+        "rule": "weekly-rule.supply-discipline"
+      },
+      {
+        "weekKey": "2025-12-29",
+        "rule": "weekly-rule.supply-discipline"
+      },
+      {
+        "weekKey": "2025-12-22",
+        "rule": "weekly-rule.power-grid"
+      },
+      {
+        "weekKey": "2026-11-23",
+        "rule": "weekly-rule.power-grid"
+      },
+      {
+        "weekKey": "2026-11-30",
+        "rule": "weekly-rule.supply-discipline"
+      },
+      {
+        "weekKey": "not-a-date",
+        "rule": "weekly-rule.power-grid"
+      },
+      {
+        "weekKey": "",
+        "rule": "weekly-rule.power-grid"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "supply-log-and-clock-rollback",
+      "ops": [
+        {
+          "op": "canClaimLogin",
+          "at": "2026-11-23T10:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-23T10:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-23T23:59:59.000Z"
+        },
+        {
+          "op": "canClaimLogin",
+          "at": "2026-11-24T00:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-24T08:30:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-20T09:00:00.000Z"
+        },
+        {
+          "op": "canClaimLogin",
+          "at": "2026-11-21T09:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-26T07:00:00.000Z"
+        },
+        {
+          "op": "save"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-27T07:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-28T07:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-29T07:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-11-30T07:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-12-01T07:00:00.000Z"
+        },
+        {
+          "op": "claimLogin",
+          "at": "2026-12-02T07:00:00.000Z"
+        }
+      ],
+      "steps": [
+        {
+          "result": true,
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "",
+          "weekKey": "",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 3,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 1,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 3,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 1,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 3,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 1,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 3,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 0,
+          "loginStep": 2,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 3,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 0,
+          "loginStep": 2,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": true
+        },
+        {
+          "result": false,
+          "scrap": 3,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 0,
+          "loginStep": 2,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": true
+        },
+        {
+          "result": true,
+          "scrap": 8,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 0,
+          "loginStep": 3,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-26",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": true
+        },
+        {
+          "result": "saved",
+          "scrap": 8,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 0,
+          "loginStep": 3,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-26",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false,
+          "save": {
+            "saveVersion": 6,
+            "campaign": {
+              "bestStars": {},
+              "winStreak": 0,
+              "claimedStarChests": [],
+              "achievementProgress": {},
+              "completedAchievements": [],
+              "loginStep": 3,
+              "lastLoginClaimDay": "2026-11-26"
+            },
+            "periods": {
+              "dayKey": "2026-11-26",
+              "contractProgress": {},
+              "claimedContracts": [],
+              "activeDailyContractIds": [],
+              "weekKey": "2026-11-23",
+              "eventPoints": 0,
+              "claimedEventTiers": [],
+              "weeklyBestStars": {},
+              "weeklyContractProgress": {},
+              "claimedWeeklyContracts": [],
+              "activeWeeklyContractIds": [],
+              "activeWeeklyRuleSetId": "",
+              "weeklyCompletionChestClaimed": false
+            },
+            "wallet": {
+              "profileId": "local",
+              "sequence": 3,
+              "balances": {
+                "workshop_scrap": 8,
+                "booster.vanguard": 1
+              },
+              "processedKeys": [
+                "supply_log:0",
+                "supply_log:1",
+                "supply_log:2"
+              ],
+              "ledger": [
+                {
+                  "txn": "txn-1",
+                  "key": "supply_log:0",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 3,
+                  "type": "grant",
+                  "source": "supply_log",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T10:00:00.000Z"
+                },
+                {
+                  "txn": "txn-2",
+                  "key": "supply_log:1",
+                  "profile": "local",
+                  "asset": "booster.vanguard",
+                  "amount": 1,
+                  "type": "grant",
+                  "source": "supply_log",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-24T08:30:00.000Z"
+                },
+                {
+                  "txn": "txn-3",
+                  "key": "supply_log:2",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "supply_log",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-26T07:00:00.000Z"
+                }
+              ]
+            },
+            "clock": {
+              "lastObservedUtc": "2026-11-26T07:00:00.000Z"
+            }
+          }
+        },
+        {
+          "result": true,
+          "scrap": 13,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 0,
+          "loginStep": 4,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-27",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 13,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 0,
+          "loginStep": 5,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-28",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 21,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 0,
+          "loginStep": 6,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-29",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 25,
+          "boosters": {
+            "booster.vanguard": 4
+          },
+          "winStreak": 0,
+          "loginStep": 7,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-30",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 28,
+          "boosters": {
+            "booster.vanguard": 4
+          },
+          "winStreak": 0,
+          "loginStep": 8,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-12-01",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 28,
+          "boosters": {
+            "booster.vanguard": 5
+          },
+          "winStreak": 0,
+          "loginStep": 9,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-12-02",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        }
+      ],
+      "final": {
+        "saveVersion": 6,
+        "campaign": {
+          "bestStars": {},
+          "winStreak": 0,
+          "claimedStarChests": [],
+          "achievementProgress": {},
+          "completedAchievements": [],
+          "loginStep": 9,
+          "lastLoginClaimDay": "2026-12-02"
+        },
+        "periods": {
+          "dayKey": "2026-12-02",
+          "contractProgress": {},
+          "claimedContracts": [],
+          "activeDailyContractIds": [],
+          "weekKey": "2026-11-30",
+          "eventPoints": 0,
+          "claimedEventTiers": [],
+          "weeklyBestStars": {},
+          "weeklyContractProgress": {},
+          "claimedWeeklyContracts": [],
+          "activeWeeklyContractIds": [],
+          "activeWeeklyRuleSetId": "",
+          "weeklyCompletionChestClaimed": false
+        },
+        "wallet": {
+          "profileId": "local",
+          "sequence": 10,
+          "balances": {
+            "workshop_scrap": 28,
+            "booster.vanguard": 5
+          },
+          "processedKeys": [
+            "supply_log:0",
+            "supply_log:1",
+            "supply_log:2",
+            "supply_log:3",
+            "supply_log:4",
+            "supply_log:5",
+            "supply_log:6",
+            "supply_log:7",
+            "supply_log:8"
+          ],
+          "ledger": [
+            {
+              "txn": "txn-1",
+              "key": "supply_log:0",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 3,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T10:00:00.000Z"
+            },
+            {
+              "txn": "txn-2",
+              "key": "supply_log:1",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": 1,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-24T08:30:00.000Z"
+            },
+            {
+              "txn": "txn-3",
+              "key": "supply_log:2",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-26T07:00:00.000Z"
+            },
+            {
+              "txn": "txn-4",
+              "key": "supply_log:3",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-27T07:00:00.000Z"
+            },
+            {
+              "txn": "txn-5",
+              "key": "supply_log:4",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": 1,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-28T07:00:00.000Z"
+            },
+            {
+              "txn": "txn-6",
+              "key": "supply_log:5",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 8,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-29T07:00:00.000Z"
+            },
+            {
+              "txn": "txn-7",
+              "key": "supply_log:6",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-30T07:00:00.000Z"
+            },
+            {
+              "txn": "txn-8",
+              "key": "supply_log:6",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": 2,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-30T07:00:00.000Z"
+            },
+            {
+              "txn": "txn-9",
+              "key": "supply_log:7",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 3,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-12-01T07:00:00.000Z"
+            },
+            {
+              "txn": "txn-10",
+              "key": "supply_log:8",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": 1,
+              "type": "grant",
+              "source": "supply_log",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-12-02T07:00:00.000Z"
+            }
+          ]
+        },
+        "clock": {
+          "lastObservedUtc": "2026-12-02T07:00:00.000Z"
+        }
+      }
+    },
+    {
+      "id": "clears-chests-streak-and-events",
+      "ops": [
+        {
+          "op": "victory",
+          "level": "copperwash-03",
+          "stars": 3,
+          "at": "2026-11-23T12:00:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-01",
+          "stars": 4,
+          "at": "2026-11-23T12:00:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-99",
+          "stars": 1,
+          "at": "2026-11-23T12:00:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-01",
+          "stars": 2,
+          "powered": 4,
+          "at": "2026-11-23T12:00:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-01",
+          "stars": 3,
+          "merges": 2,
+          "at": "2026-11-23T12:05:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-01",
+          "stars": 1,
+          "at": "2026-11-23T12:10:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-02",
+          "stars": 3,
+          "vanguard": true,
+          "at": "2026-11-23T12:20:00.000Z"
+        },
+        {
+          "op": "defeat"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-03",
+          "stars": 3,
+          "merges": 3,
+          "at": "2026-11-23T12:30:00.000Z"
+        },
+        {
+          "op": "abandon"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-04",
+          "stars": 2,
+          "powered": 5,
+          "at": "2026-11-23T12:40:00.000Z"
+        },
+        {
+          "op": "claimStarChest",
+          "stars": 12,
+          "at": "2026-11-23T12:41:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-05",
+          "stars": 3,
+          "at": "2026-11-23T12:50:00.000Z"
+        },
+        {
+          "op": "claimStarChest",
+          "stars": 6,
+          "at": "2026-11-23T12:51:00.000Z"
+        },
+        {
+          "op": "claimStarChest",
+          "stars": 12,
+          "at": "2026-11-23T12:51:00.000Z"
+        },
+        {
+          "op": "claimStarChest",
+          "stars": 12,
+          "at": "2026-11-23T12:52:00.000Z"
+        },
+        {
+          "op": "claimStarChest",
+          "stars": 7,
+          "at": "2026-11-23T12:52:00.000Z"
+        },
+        {
+          "op": "claimStarChest",
+          "stars": 18,
+          "at": "2026-11-23T12:52:00.000Z"
+        },
+        {
+          "op": "claimEventTier",
+          "points": 3,
+          "at": "2026-11-23T13:00:00.000Z"
+        },
+        {
+          "op": "claimEventTier",
+          "points": 3,
+          "at": "2026-11-23T13:00:00.000Z"
+        },
+        {
+          "op": "claimEventTier",
+          "points": 4,
+          "at": "2026-11-23T13:00:00.000Z"
+        },
+        {
+          "op": "claimEventTier",
+          "points": 6,
+          "at": "2026-11-23T13:00:00.000Z"
+        },
+        {
+          "op": "claimEventTier",
+          "points": 10,
+          "at": "2026-11-23T13:00:00.000Z"
+        },
+        {
+          "op": "consumeBooster",
+          "id": "booster.vanguard",
+          "attempt": "attempt-1",
+          "at": "2026-11-23T13:10:00.000Z"
+        },
+        {
+          "op": "consumeBooster",
+          "id": "booster.vanguard",
+          "attempt": "attempt-1",
+          "at": "2026-11-23T13:10:00.000Z"
+        },
+        {
+          "op": "consumeBooster",
+          "id": "booster.vanguard",
+          "at": "2026-11-23T13:11:00.000Z"
+        },
+        {
+          "op": "consumeBooster",
+          "id": "booster.vanguard",
+          "attempt": "attempt-2",
+          "at": "2026-11-23T13:12:00.000Z"
+        },
+        {
+          "op": "consumeBooster",
+          "id": "booster.vanguard",
+          "attempt": "attempt-3",
+          "at": "2026-11-23T13:13:00.000Z"
+        },
+        {
+          "op": "save"
+        },
+        {
+          "op": "victory",
+          "level": "ironwood-01",
+          "stars": 1,
+          "at": "2026-11-30T09:00:00.000Z"
+        },
+        {
+          "op": "claimEventTier",
+          "points": 3,
+          "at": "2026-11-30T09:01:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-01",
+          "stars": 2,
+          "at": "2026-11-30T09:10:00.000Z"
+        },
+        {
+          "op": "claimEventTier",
+          "points": 3,
+          "at": "2026-11-30T09:11:00.000Z"
+        }
+      ],
+      "steps": [
+        {
+          "result": false,
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 14,
+          "boosters": {},
+          "winStreak": 1,
+          "loginStep": 0,
+          "totalStars": 2,
+          "unlockedLevelIndex": 1,
+          "eventPoints": 2,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 14,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 3,
+          "unlockedLevelIndex": 1,
+          "eventPoints": 3,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 14,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 3,
+          "unlockedLevelIndex": 1,
+          "eventPoints": 3,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 36,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 6,
+          "unlockedLevelIndex": 2,
+          "eventPoints": 6,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 36,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 6,
+          "unlockedLevelIndex": 2,
+          "eventPoints": 6,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 42,
+          "boosters": {},
+          "winStreak": 1,
+          "loginStep": 0,
+          "totalStars": 9,
+          "unlockedLevelIndex": 3,
+          "eventPoints": 9,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 42,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 9,
+          "unlockedLevelIndex": 3,
+          "eventPoints": 9,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 51,
+          "boosters": {},
+          "winStreak": 1,
+          "loginStep": 0,
+          "totalStars": 11,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 11,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 51,
+          "boosters": {},
+          "winStreak": 1,
+          "loginStep": 0,
+          "totalStars": 11,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 11,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 57,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 67,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 82,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 82,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 82,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 82,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 87,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 87,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 87,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 95,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 107,
+          "boosters": {
+            "booster.vanguard": 2
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 107,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 107,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 107,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 107,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 107,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": "saved",
+          "scrap": 107,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 14,
+          "unlockedLevelIndex": 5,
+          "eventPoints": 14,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false,
+          "save": {
+            "saveVersion": 6,
+            "campaign": {
+              "bestStars": {
+                "copperwash-01": 3,
+                "copperwash-02": 3,
+                "copperwash-03": 3,
+                "copperwash-04": 2,
+                "copperwash-05": 3
+              },
+              "winStreak": 2,
+              "claimedStarChests": [
+                6,
+                12
+              ],
+              "achievementProgress": {
+                "achievement.first-victory": 1,
+                "achievement.perfect-defenses": 3,
+                "achievement.gearwright": 5,
+                "achievement.chapter-one": 1
+              },
+              "completedAchievements": [
+                "achievement.chapter-one",
+                "achievement.first-victory",
+                "achievement.gearwright",
+                "achievement.perfect-defenses"
+              ],
+              "loginStep": 0,
+              "lastLoginClaimDay": ""
+            },
+            "periods": {
+              "dayKey": "2026-11-23",
+              "contractProgress": {
+                "daily-win": 1
+              },
+              "claimedContracts": [
+                "daily-win"
+              ],
+              "activeDailyContractIds": [
+                "daily-win",
+                "daily-command"
+              ],
+              "weekKey": "2026-11-23",
+              "eventPoints": 14,
+              "claimedEventTiers": [
+                3,
+                6,
+                10
+              ],
+              "weeklyBestStars": {
+                "copperwash-01": 3,
+                "copperwash-02": 3,
+                "copperwash-03": 3,
+                "copperwash-04": 2,
+                "copperwash-05": 3
+              },
+              "weeklyContractProgress": {
+                "weekly-wins": 4
+              },
+              "claimedWeeklyContracts": [
+                "weekly-wins"
+              ],
+              "activeWeeklyContractIds": [
+                "weekly-power",
+                "weekly-wins"
+              ],
+              "activeWeeklyRuleSetId": "weekly-rule.power-grid",
+              "weeklyCompletionChestClaimed": false
+            },
+            "wallet": {
+              "profileId": "local",
+              "sequence": 18,
+              "balances": {
+                "workshop_scrap": 107
+              },
+              "processedKeys": [
+                "booster_use:attempt-1:booster.vanguard",
+                "booster_use:auto-17:booster.vanguard",
+                "contract:2026-11-23:daily-win",
+                "first_clear:copperwash-01",
+                "first_clear:copperwash-02",
+                "first_clear:copperwash-03",
+                "first_clear:copperwash-04",
+                "first_clear:copperwash-05",
+                "scrapstorm:2026-11-23:10",
+                "scrapstorm:2026-11-23:3",
+                "scrapstorm:2026-11-23:6",
+                "star_chest:12",
+                "star_chest:6",
+                "weekly_contract:2026-11-23:weekly-wins",
+                "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01",
+                "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-04"
+              ],
+              "ledger": [
+                {
+                  "txn": "txn-1",
+                  "key": "first_clear:copperwash-01",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "campaign",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:00:00.000Z"
+                },
+                {
+                  "txn": "txn-2",
+                  "key": "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 4,
+                  "type": "grant",
+                  "source": "weekly_rule_set",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:00:00.000Z"
+                },
+                {
+                  "txn": "txn-3",
+                  "key": "contract:2026-11-23:daily-win",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "daily_contract",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:00:00.000Z"
+                },
+                {
+                  "txn": "txn-4",
+                  "key": "first_clear:copperwash-02",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 6,
+                  "type": "grant",
+                  "source": "campaign",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:20:00.000Z"
+                },
+                {
+                  "txn": "txn-5",
+                  "key": "weekly_contract:2026-11-23:weekly-wins",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 16,
+                  "type": "grant",
+                  "source": "weekly_contract",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:20:00.000Z"
+                },
+                {
+                  "txn": "txn-6",
+                  "key": "first_clear:copperwash-03",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 6,
+                  "type": "grant",
+                  "source": "campaign",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:30:00.000Z"
+                },
+                {
+                  "txn": "txn-7",
+                  "key": "first_clear:copperwash-04",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "campaign",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:40:00.000Z"
+                },
+                {
+                  "txn": "txn-8",
+                  "key": "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-04",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 4,
+                  "type": "grant",
+                  "source": "weekly_rule_set",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:40:00.000Z"
+                },
+                {
+                  "txn": "txn-9",
+                  "key": "first_clear:copperwash-05",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 6,
+                  "type": "grant",
+                  "source": "campaign",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:50:00.000Z"
+                },
+                {
+                  "txn": "txn-10",
+                  "key": "star_chest:6",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 10,
+                  "type": "grant",
+                  "source": "star_chest",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:51:00.000Z"
+                },
+                {
+                  "txn": "txn-11",
+                  "key": "star_chest:6",
+                  "profile": "local",
+                  "asset": "booster.vanguard",
+                  "amount": 1,
+                  "type": "grant",
+                  "source": "star_chest",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:51:00.000Z"
+                },
+                {
+                  "txn": "txn-12",
+                  "key": "star_chest:12",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 15,
+                  "type": "grant",
+                  "source": "star_chest",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:51:00.000Z"
+                },
+                {
+                  "txn": "txn-13",
+                  "key": "star_chest:12",
+                  "profile": "local",
+                  "asset": "booster.vanguard",
+                  "amount": 1,
+                  "type": "grant",
+                  "source": "star_chest",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T12:51:00.000Z"
+                },
+                {
+                  "txn": "txn-14",
+                  "key": "scrapstorm:2026-11-23:3",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "scrapstorm",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T13:00:00.000Z"
+                },
+                {
+                  "txn": "txn-15",
+                  "key": "scrapstorm:2026-11-23:6",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 8,
+                  "type": "grant",
+                  "source": "scrapstorm",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T13:00:00.000Z"
+                },
+                {
+                  "txn": "txn-16",
+                  "key": "scrapstorm:2026-11-23:10",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 12,
+                  "type": "grant",
+                  "source": "scrapstorm",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T13:00:00.000Z"
+                },
+                {
+                  "txn": "txn-17",
+                  "key": "booster_use:attempt-1:booster.vanguard",
+                  "profile": "local",
+                  "asset": "booster.vanguard",
+                  "amount": -1,
+                  "type": "spend",
+                  "source": "mission_start",
+                  "ref": "attempt-1",
+                  "verification": "local",
+                  "at": "2026-11-23T13:10:00.000Z"
+                },
+                {
+                  "txn": "txn-18",
+                  "key": "booster_use:auto-17:booster.vanguard",
+                  "profile": "local",
+                  "asset": "booster.vanguard",
+                  "amount": -1,
+                  "type": "spend",
+                  "source": "mission_start",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T13:11:00.000Z"
+                }
+              ]
+            },
+            "clock": {
+              "lastObservedUtc": "2026-11-23T13:00:00.000Z"
+            }
+          }
+        },
+        {
+          "result": true,
+          "scrap": 120,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 15,
+          "unlockedLevelIndex": 6,
+          "eventPoints": 1,
+          "dayKey": "2026-11-30",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 120,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 15,
+          "unlockedLevelIndex": 6,
+          "eventPoints": 1,
+          "dayKey": "2026-11-30",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 124,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 15,
+          "unlockedLevelIndex": 6,
+          "eventPoints": 3,
+          "dayKey": "2026-11-30",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 129,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 15,
+          "unlockedLevelIndex": 6,
+          "eventPoints": 3,
+          "dayKey": "2026-11-30",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        }
+      ],
+      "final": {
+        "saveVersion": 6,
+        "campaign": {
+          "bestStars": {
+            "copperwash-01": 3,
+            "copperwash-02": 3,
+            "copperwash-03": 3,
+            "copperwash-04": 2,
+            "copperwash-05": 3,
+            "ironwood-01": 1
+          },
+          "winStreak": 3,
+          "claimedStarChests": [
+            6,
+            12
+          ],
+          "achievementProgress": {
+            "achievement.first-victory": 1,
+            "achievement.perfect-defenses": 3,
+            "achievement.gearwright": 5,
+            "achievement.chapter-one": 1
+          },
+          "completedAchievements": [
+            "achievement.chapter-one",
+            "achievement.first-victory",
+            "achievement.gearwright",
+            "achievement.perfect-defenses"
+          ],
+          "loginStep": 0,
+          "lastLoginClaimDay": ""
+        },
+        "periods": {
+          "dayKey": "2026-11-30",
+          "contractProgress": {
+            "daily-win": 1
+          },
+          "claimedContracts": [
+            "daily-win"
+          ],
+          "activeDailyContractIds": [
+            "daily-power",
+            "daily-win"
+          ],
+          "weekKey": "2026-11-30",
+          "eventPoints": 3,
+          "claimedEventTiers": [
+            3
+          ],
+          "weeklyBestStars": {
+            "ironwood-01": 1,
+            "copperwash-01": 2
+          },
+          "weeklyContractProgress": {},
+          "claimedWeeklyContracts": [],
+          "activeWeeklyContractIds": [
+            "weekly-command",
+            "weekly-power"
+          ],
+          "activeWeeklyRuleSetId": "weekly-rule.supply-discipline",
+          "weeklyCompletionChestClaimed": false
+        },
+        "wallet": {
+          "profileId": "local",
+          "sequence": 23,
+          "balances": {
+            "workshop_scrap": 129
+          },
+          "processedKeys": [
+            "booster_use:attempt-1:booster.vanguard",
+            "booster_use:auto-17:booster.vanguard",
+            "contract:2026-11-23:daily-win",
+            "contract:2026-11-30:daily-win",
+            "first_clear:copperwash-01",
+            "first_clear:copperwash-02",
+            "first_clear:copperwash-03",
+            "first_clear:copperwash-04",
+            "first_clear:copperwash-05",
+            "first_clear:ironwood-01",
+            "scrapstorm:2026-11-23:10",
+            "scrapstorm:2026-11-23:3",
+            "scrapstorm:2026-11-23:6",
+            "scrapstorm:2026-11-30:3",
+            "star_chest:12",
+            "star_chest:6",
+            "weekly_contract:2026-11-23:weekly-wins",
+            "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01",
+            "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-04",
+            "weekly_rule:2026-11-30:weekly-rule.supply-discipline:copperwash-01",
+            "weekly_rule:2026-11-30:weekly-rule.supply-discipline:ironwood-01"
+          ],
+          "ledger": [
+            {
+              "txn": "txn-1",
+              "key": "first_clear:copperwash-01",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:00:00.000Z"
+            },
+            {
+              "txn": "txn-2",
+              "key": "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "weekly_rule_set",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:00:00.000Z"
+            },
+            {
+              "txn": "txn-3",
+              "key": "contract:2026-11-23:daily-win",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "daily_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:00:00.000Z"
+            },
+            {
+              "txn": "txn-4",
+              "key": "first_clear:copperwash-02",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 6,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:20:00.000Z"
+            },
+            {
+              "txn": "txn-5",
+              "key": "weekly_contract:2026-11-23:weekly-wins",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 16,
+              "type": "grant",
+              "source": "weekly_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:20:00.000Z"
+            },
+            {
+              "txn": "txn-6",
+              "key": "first_clear:copperwash-03",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 6,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:30:00.000Z"
+            },
+            {
+              "txn": "txn-7",
+              "key": "first_clear:copperwash-04",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:40:00.000Z"
+            },
+            {
+              "txn": "txn-8",
+              "key": "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-04",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "weekly_rule_set",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:40:00.000Z"
+            },
+            {
+              "txn": "txn-9",
+              "key": "first_clear:copperwash-05",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 6,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:50:00.000Z"
+            },
+            {
+              "txn": "txn-10",
+              "key": "star_chest:6",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 10,
+              "type": "grant",
+              "source": "star_chest",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:51:00.000Z"
+            },
+            {
+              "txn": "txn-11",
+              "key": "star_chest:6",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": 1,
+              "type": "grant",
+              "source": "star_chest",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:51:00.000Z"
+            },
+            {
+              "txn": "txn-12",
+              "key": "star_chest:12",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 15,
+              "type": "grant",
+              "source": "star_chest",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:51:00.000Z"
+            },
+            {
+              "txn": "txn-13",
+              "key": "star_chest:12",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": 1,
+              "type": "grant",
+              "source": "star_chest",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T12:51:00.000Z"
+            },
+            {
+              "txn": "txn-14",
+              "key": "scrapstorm:2026-11-23:3",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "scrapstorm",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T13:00:00.000Z"
+            },
+            {
+              "txn": "txn-15",
+              "key": "scrapstorm:2026-11-23:6",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 8,
+              "type": "grant",
+              "source": "scrapstorm",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T13:00:00.000Z"
+            },
+            {
+              "txn": "txn-16",
+              "key": "scrapstorm:2026-11-23:10",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 12,
+              "type": "grant",
+              "source": "scrapstorm",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T13:00:00.000Z"
+            },
+            {
+              "txn": "txn-17",
+              "key": "booster_use:attempt-1:booster.vanguard",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": -1,
+              "type": "spend",
+              "source": "mission_start",
+              "ref": "attempt-1",
+              "verification": "local",
+              "at": "2026-11-23T13:10:00.000Z"
+            },
+            {
+              "txn": "txn-18",
+              "key": "booster_use:auto-17:booster.vanguard",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": -1,
+              "type": "spend",
+              "source": "mission_start",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T13:11:00.000Z"
+            },
+            {
+              "txn": "txn-19",
+              "key": "first_clear:ironwood-01",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-30T09:00:00.000Z"
+            },
+            {
+              "txn": "txn-20",
+              "key": "weekly_rule:2026-11-30:weekly-rule.supply-discipline:ironwood-01",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "weekly_rule_set",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-30T09:00:00.000Z"
+            },
+            {
+              "txn": "txn-21",
+              "key": "contract:2026-11-30:daily-win",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "daily_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-30T09:00:00.000Z"
+            },
+            {
+              "txn": "txn-22",
+              "key": "weekly_rule:2026-11-30:weekly-rule.supply-discipline:copperwash-01",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "weekly_rule_set",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-30T09:10:00.000Z"
+            },
+            {
+              "txn": "txn-23",
+              "key": "scrapstorm:2026-11-30:3",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "scrapstorm",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-30T09:11:00.000Z"
+            }
+          ]
+        },
+        "clock": {
+          "lastObservedUtc": "2026-11-30T09:11:00.000Z"
+        }
+      }
+    },
+    {
+      "id": "contracts-and-weekly-chest",
+      "ops": [
+        {
+          "op": "daily",
+          "at": "2026-11-23T08:00:00.000Z"
+        },
+        {
+          "op": "weekly",
+          "at": "2026-11-23T08:00:00.000Z"
+        },
+        {
+          "op": "weeklyRule",
+          "at": "2026-11-23T08:00:00.000Z"
+        },
+        {
+          "op": "setup",
+          "powered": 2,
+          "at": "2026-11-23T08:05:00.000Z"
+        },
+        {
+          "op": "setup",
+          "powered": 1,
+          "at": "2026-11-23T08:06:00.000Z"
+        },
+        {
+          "op": "setup",
+          "powered": 6,
+          "at": "2026-11-23T08:07:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-23T08:10:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-23T08:11:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-23T08:12:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-01",
+          "stars": 3,
+          "powered": 4,
+          "at": "2026-11-23T08:20:00.000Z"
+        },
+        {
+          "op": "claimWeeklyChest",
+          "at": "2026-11-23T08:21:00.000Z"
+        },
+        {
+          "op": "daily",
+          "at": "2026-11-24T08:00:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-02",
+          "stars": 2,
+          "at": "2026-11-24T08:20:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-24T08:21:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-24T08:22:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-24T08:23:00.000Z"
+        },
+        {
+          "op": "save"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-03",
+          "stars": 1,
+          "at": "2026-11-25T08:20:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-25T08:21:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-25T08:22:00.000Z"
+        },
+        {
+          "op": "laneCommand",
+          "at": "2026-11-25T08:23:00.000Z"
+        },
+        {
+          "op": "victory",
+          "level": "copperwash-04",
+          "stars": 1,
+          "at": "2026-11-26T08:20:00.000Z"
+        },
+        {
+          "op": "claimWeeklyChest",
+          "at": "2026-11-26T08:21:00.000Z"
+        },
+        {
+          "op": "claimWeeklyChest",
+          "at": "2026-11-26T08:22:00.000Z"
+        },
+        {
+          "op": "weekly",
+          "at": "2026-11-30T08:00:00.000Z"
+        },
+        {
+          "op": "weeklyRule",
+          "at": "2026-11-30T08:00:00.000Z"
+        },
+        {
+          "op": "refresh",
+          "at": "2026-12-07T08:00:00.000Z"
+        },
+        {
+          "op": "weeklyRule",
+          "at": "2026-12-07T08:00:00.000Z"
+        }
+      ],
+      "steps": [
+        {
+          "result": [
+            "daily-win",
+            "daily-command"
+          ],
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": [
+            "weekly-power",
+            "weekly-wins"
+          ],
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": "weekly-rule.power-grid",
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 0,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 12,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 12,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 12,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 16,
+          "boosters": {},
+          "winStreak": 0,
+          "loginStep": 0,
+          "totalStars": 0,
+          "unlockedLevelIndex": 0,
+          "eventPoints": 0,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 31,
+          "boosters": {},
+          "winStreak": 1,
+          "loginStep": 0,
+          "totalStars": 3,
+          "unlockedLevelIndex": 1,
+          "eventPoints": 3,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 31,
+          "boosters": {},
+          "winStreak": 1,
+          "loginStep": 0,
+          "totalStars": 3,
+          "unlockedLevelIndex": 1,
+          "eventPoints": 3,
+          "dayKey": "2026-11-23",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": [
+            "daily-power",
+            "daily-win"
+          ],
+          "scrap": 31,
+          "boosters": {},
+          "winStreak": 1,
+          "loginStep": 0,
+          "totalStars": 3,
+          "unlockedLevelIndex": 1,
+          "eventPoints": 3,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 41,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 5,
+          "unlockedLevelIndex": 2,
+          "eventPoints": 5,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 41,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 5,
+          "unlockedLevelIndex": 2,
+          "eventPoints": 5,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 41,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 5,
+          "unlockedLevelIndex": 2,
+          "eventPoints": 5,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 41,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 5,
+          "unlockedLevelIndex": 2,
+          "eventPoints": 5,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": "saved",
+          "scrap": 41,
+          "boosters": {},
+          "winStreak": 2,
+          "loginStep": 0,
+          "totalStars": 5,
+          "unlockedLevelIndex": 2,
+          "eventPoints": 5,
+          "dayKey": "2026-11-24",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false,
+          "save": {
+            "saveVersion": 6,
+            "campaign": {
+              "bestStars": {
+                "copperwash-01": 3,
+                "copperwash-02": 2
+              },
+              "winStreak": 2,
+              "claimedStarChests": [],
+              "achievementProgress": {
+                "achievement.first-victory": 1,
+                "achievement.perfect-defenses": 1
+              },
+              "completedAchievements": [
+                "achievement.first-victory"
+              ],
+              "loginStep": 0,
+              "lastLoginClaimDay": ""
+            },
+            "periods": {
+              "dayKey": "2026-11-24",
+              "contractProgress": {
+                "daily-win": 1
+              },
+              "claimedContracts": [
+                "daily-win"
+              ],
+              "activeDailyContractIds": [
+                "daily-power",
+                "daily-win"
+              ],
+              "weekKey": "2026-11-23",
+              "eventPoints": 5,
+              "claimedEventTiers": [],
+              "weeklyBestStars": {
+                "copperwash-01": 3,
+                "copperwash-02": 2
+              },
+              "weeklyContractProgress": {
+                "weekly-power": 4,
+                "weekly-wins": 2
+              },
+              "claimedWeeklyContracts": [
+                "weekly-power"
+              ],
+              "activeWeeklyContractIds": [
+                "weekly-power",
+                "weekly-wins"
+              ],
+              "activeWeeklyRuleSetId": "weekly-rule.power-grid",
+              "weeklyCompletionChestClaimed": false
+            },
+            "wallet": {
+              "profileId": "local",
+              "sequence": 7,
+              "balances": {
+                "workshop_scrap": 41
+              },
+              "processedKeys": [
+                "contract:2026-11-23:daily-command",
+                "contract:2026-11-23:daily-win",
+                "contract:2026-11-24:daily-win",
+                "first_clear:copperwash-01",
+                "first_clear:copperwash-02",
+                "weekly_contract:2026-11-23:weekly-power",
+                "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01"
+              ],
+              "ledger": [
+                {
+                  "txn": "txn-1",
+                  "key": "weekly_contract:2026-11-23:weekly-power",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 12,
+                  "type": "grant",
+                  "source": "weekly_contract",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T08:07:00.000Z"
+                },
+                {
+                  "txn": "txn-2",
+                  "key": "contract:2026-11-23:daily-command",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 4,
+                  "type": "grant",
+                  "source": "daily_contract",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T08:12:00.000Z"
+                },
+                {
+                  "txn": "txn-3",
+                  "key": "first_clear:copperwash-01",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 6,
+                  "type": "grant",
+                  "source": "campaign",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T08:20:00.000Z"
+                },
+                {
+                  "txn": "txn-4",
+                  "key": "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 4,
+                  "type": "grant",
+                  "source": "weekly_rule_set",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T08:20:00.000Z"
+                },
+                {
+                  "txn": "txn-5",
+                  "key": "contract:2026-11-23:daily-win",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "daily_contract",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-23T08:20:00.000Z"
+                },
+                {
+                  "txn": "txn-6",
+                  "key": "first_clear:copperwash-02",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "campaign",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-24T08:20:00.000Z"
+                },
+                {
+                  "txn": "txn-7",
+                  "key": "contract:2026-11-24:daily-win",
+                  "profile": "local",
+                  "asset": "workshop_scrap",
+                  "amount": 5,
+                  "type": "grant",
+                  "source": "daily_contract",
+                  "ref": "",
+                  "verification": "local",
+                  "at": "2026-11-24T08:20:00.000Z"
+                }
+              ]
+            },
+            "clock": {
+              "lastObservedUtc": "2026-11-24T08:23:00.000Z"
+            }
+          }
+        },
+        {
+          "result": true,
+          "scrap": 45,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 6,
+          "unlockedLevelIndex": 3,
+          "eventPoints": 6,
+          "dayKey": "2026-11-25",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 45,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 6,
+          "unlockedLevelIndex": 3,
+          "eventPoints": 6,
+          "dayKey": "2026-11-25",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 45,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 6,
+          "unlockedLevelIndex": 3,
+          "eventPoints": 6,
+          "dayKey": "2026-11-25",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 49,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 6,
+          "unlockedLevelIndex": 3,
+          "eventPoints": 6,
+          "dayKey": "2026-11-25",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 74,
+          "boosters": {},
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 7,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 7,
+          "dayKey": "2026-11-26",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": true,
+          "scrap": 99,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 7,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 7,
+          "dayKey": "2026-11-26",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": false,
+          "scrap": 99,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 7,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 7,
+          "dayKey": "2026-11-26",
+          "weekKey": "2026-11-23",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": [
+            "weekly-command",
+            "weekly-power"
+          ],
+          "scrap": 99,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 7,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 0,
+          "dayKey": "2026-11-30",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": "weekly-rule.supply-discipline",
+          "scrap": 99,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 7,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 0,
+          "dayKey": "2026-11-30",
+          "weekKey": "2026-11-30",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": null,
+          "scrap": 99,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 7,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 0,
+          "dayKey": "2026-12-07",
+          "weekKey": "2026-12-07",
+          "clockRollbackDetected": false
+        },
+        {
+          "result": "weekly-rule.power-grid",
+          "scrap": 99,
+          "boosters": {
+            "booster.vanguard": 1
+          },
+          "winStreak": 3,
+          "loginStep": 0,
+          "totalStars": 7,
+          "unlockedLevelIndex": 4,
+          "eventPoints": 0,
+          "dayKey": "2026-12-07",
+          "weekKey": "2026-12-07",
+          "clockRollbackDetected": false
+        }
+      ],
+      "final": {
+        "saveVersion": 6,
+        "campaign": {
+          "bestStars": {
+            "copperwash-01": 3,
+            "copperwash-02": 2,
+            "copperwash-03": 1,
+            "copperwash-04": 1
+          },
+          "winStreak": 3,
+          "claimedStarChests": [],
+          "achievementProgress": {
+            "achievement.first-victory": 1,
+            "achievement.perfect-defenses": 1
+          },
+          "completedAchievements": [
+            "achievement.first-victory"
+          ],
+          "loginStep": 0,
+          "lastLoginClaimDay": ""
+        },
+        "periods": {
+          "dayKey": "2026-12-07",
+          "contractProgress": {},
+          "claimedContracts": [],
+          "activeDailyContractIds": [],
+          "weekKey": "2026-12-07",
+          "eventPoints": 0,
+          "claimedEventTiers": [],
+          "weeklyBestStars": {},
+          "weeklyContractProgress": {},
+          "claimedWeeklyContracts": [],
+          "activeWeeklyContractIds": [],
+          "activeWeeklyRuleSetId": "weekly-rule.power-grid",
+          "weeklyCompletionChestClaimed": false
+        },
+        "wallet": {
+          "profileId": "local",
+          "sequence": 14,
+          "balances": {
+            "workshop_scrap": 99,
+            "booster.vanguard": 1
+          },
+          "processedKeys": [
+            "contract:2026-11-23:daily-command",
+            "contract:2026-11-23:daily-win",
+            "contract:2026-11-24:daily-win",
+            "contract:2026-11-25:daily-command",
+            "contract:2026-11-26:daily-win",
+            "first_clear:copperwash-01",
+            "first_clear:copperwash-02",
+            "first_clear:copperwash-03",
+            "first_clear:copperwash-04",
+            "weekly_completion_chest:2026-11-23",
+            "weekly_contract:2026-11-23:weekly-power",
+            "weekly_contract:2026-11-23:weekly-wins",
+            "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01"
+          ],
+          "ledger": [
+            {
+              "txn": "txn-1",
+              "key": "weekly_contract:2026-11-23:weekly-power",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 12,
+              "type": "grant",
+              "source": "weekly_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T08:07:00.000Z"
+            },
+            {
+              "txn": "txn-2",
+              "key": "contract:2026-11-23:daily-command",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "daily_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T08:12:00.000Z"
+            },
+            {
+              "txn": "txn-3",
+              "key": "first_clear:copperwash-01",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 6,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-4",
+              "key": "weekly_rule:2026-11-23:weekly-rule.power-grid:copperwash-01",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "weekly_rule_set",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-5",
+              "key": "contract:2026-11-23:daily-win",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "daily_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-23T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-6",
+              "key": "first_clear:copperwash-02",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-24T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-7",
+              "key": "contract:2026-11-24:daily-win",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "daily_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-24T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-8",
+              "key": "first_clear:copperwash-03",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-25T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-9",
+              "key": "contract:2026-11-25:daily-command",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "daily_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-25T08:23:00.000Z"
+            },
+            {
+              "txn": "txn-10",
+              "key": "first_clear:copperwash-04",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 4,
+              "type": "grant",
+              "source": "campaign",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-26T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-11",
+              "key": "contract:2026-11-26:daily-win",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 5,
+              "type": "grant",
+              "source": "daily_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-26T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-12",
+              "key": "weekly_contract:2026-11-23:weekly-wins",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 16,
+              "type": "grant",
+              "source": "weekly_contract",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-26T08:20:00.000Z"
+            },
+            {
+              "txn": "txn-13",
+              "key": "weekly_completion_chest:2026-11-23",
+              "profile": "local",
+              "asset": "workshop_scrap",
+              "amount": 25,
+              "type": "grant",
+              "source": "weekly_contract_chest",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-26T08:21:00.000Z"
+            },
+            {
+              "txn": "txn-14",
+              "key": "weekly_completion_chest:2026-11-23",
+              "profile": "local",
+              "asset": "booster.vanguard",
+              "amount": 1,
+              "type": "grant",
+              "source": "weekly_contract_chest",
+              "ref": "",
+              "verification": "local",
+              "at": "2026-11-26T08:21:00.000Z"
+            }
+          ]
+        },
+        "clock": {
+          "lastObservedUtc": "2026-12-07T08:00:00.000Z"
+        }
+      }
+    }
+  ]
+}

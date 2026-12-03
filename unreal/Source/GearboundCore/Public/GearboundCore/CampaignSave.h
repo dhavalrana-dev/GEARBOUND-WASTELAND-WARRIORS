@@ -2,8 +2,7 @@
 // flutter/lib/progression/campaign_progress.dart. Checked by shared/test-fixtures/save_migration_cases.json.
 // Versions 1 and 2 were flat maps whose "scrap" and "boosters" become ledger-backed balances; every reward paid
 // before the ledger existed is marked processed so it can never be paid again. Values are sanitized on load.
-// The claim flows (contracts, events, Supply Log, star chests) are not ported yet: they belong to the Unreal
-// campaign progress work (task 6.9).
+// The claim flows (contracts, events, Supply Log, star chests) live in GearboundCore/Progression.h.
 #pragma once
 
 #include "GearboundCore/SharedJson.h"
