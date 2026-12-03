@@ -2,10 +2,9 @@
 ///
 /// Every value is an integer: screen positions are 1/10000 of the battlefield
 /// rectangle (x of its width, y of its height, from the top-left) and scales are
-/// 1/10000. Integer division truncates toward zero, as in the Unreal C++ port
-/// (`GearboundCore/Projection.h`) is planned but not implemented yet. The
-/// shared fixture is the target for cross-engine parity. Visual scale never
-/// changes gameplay: reach, range and hits stay in simulation mm.
+/// 1/10000. Integer division truncates toward zero, as in the Unreal C++ port.
+/// Its shared fixture is registered with Unreal parity checks but has not yet
+/// been run. Visual scale never changes gameplay: reach, range and hits stay in mm.
 library;
 
 /// One lane strip of the battlefield ground.

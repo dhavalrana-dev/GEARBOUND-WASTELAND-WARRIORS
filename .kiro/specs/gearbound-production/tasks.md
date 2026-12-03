@@ -250,7 +250,7 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
   - [ ] 5.6 Final workshop, HUD, result and reward screens
   - [ ] 5.7 Review captures: portrait on a standard phone, a compact phone and a tablet (portrait only since 2026-12-03)
   - [ ] 5.8 Shared art metadata: `projection.json` with cross-engine golden cases, then `ui_tokens.json` (GB-064)
-    - Session 129: added `shared/art/projection.json`, its schema, a Flutter integer lane projector, and a golden-case generator/fixture. The Unreal C++ evaluator and both-engine parity check are still missing, and `ui_tokens.json` remains unstarted; GB-064 stays open.
+    - Session 129: added `shared/art/projection.json`, its schema, Flutter and Unreal C++ integer projectors, and a golden-case generator/fixture registered in Unreal parity checks. Neither parity suite has been run; UI integration and `ui_tokens.json` remain; GB-064 stays open.
   - [ ] 5.9 Slice performance measured on representative devices against `VISUAL_PERFORMANCE_BUDGET.md`
   - _Requirements: 5_
 

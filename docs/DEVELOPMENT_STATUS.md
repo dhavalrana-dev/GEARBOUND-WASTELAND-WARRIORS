@@ -964,5 +964,5 @@ Phase 04 art revision: victory v002 follows the selected Rivet mood-board refere
 - Parsed all 155 generated SVG sources as XML, confirmed all 155 gear/board manifest source paths exist, found no baked tier text in the 15 masters, and `git diff --check` passes. The gear readability, board layout, runtime export and Unreal integration have not been reviewed; GB-043 and Phase 05.2 remain open. No tests or build were run for this art task.
 
 ### 2026-12-03 Session 129 — Phase 05.8 projection metadata (partial)
-- Added the shared integer projection contract and schema, a Flutter lane-projection implementation, and a generator plus shared golden fixture for projected points, scales and draw sorting. Corrected the Flutter source note to state that the Unreal evaluator is planned, not present.
-- GB-064 remains open: Unreal C++ parity evaluation, executed Dart/C++ checks, screen integration and `ui_tokens.json` are not done. No projection checks were run in this session.
+- Added the shared integer projection contract and schema, Flutter and Unreal C++ projectors, and a generator plus shared golden fixture for projected points, scales and draw sorting. Registered the C++ fixture replay as `ProjectionCases` and corrected the Flutter source note to describe the unrun parity check accurately.
+- GB-064 remains open: neither the Dart fixture check nor Unreal C++ parity check was run; screen integration and `ui_tokens.json` are not done. The new Unreal source remains uncompiled because the editor build was blocked on the build mutex.

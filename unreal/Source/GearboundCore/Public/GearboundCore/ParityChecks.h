@@ -34,6 +34,6 @@ namespace gearbound::core
 	};
 
 	/// Every check, in a stable order: random vectors, JSON strictness, gear network rules, wave schedules,
-	/// shared wave one outcomes, combat traces, shop rolls, workshop cases, reward transactions, ad policy and save migration.
+	/// shared wave one outcomes, combat traces, shop rolls, workshop cases, reward transactions, ad policy, save migration, progression cases and lane projection cases.
 	GEARBOUNDCORE_API const std::vector<ParityCheck>& AllParityChecks();
 }
