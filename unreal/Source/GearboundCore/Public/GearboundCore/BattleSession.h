@@ -171,7 +171,15 @@ namespace gearbound::core
 		/// after spawns and before combat, so every engine resolves it identically.
 		bool UseHeroSpecial();
 		void RefreshNetwork() { network = RebuildNetwork(board); }
+		/// Takes the board the workshop edited, before a wave starts. Flutter's session and workshop share one
+		/// board object; the C++ workshop keeps its own, so the client hands it over here. Refused (false) during
+		/// combat and after the mission ends, so a wave always runs on the board it started with.
+		bool ReplaceBoard(GearBoard edited);
 		bool MoveHeroToLane(int lane);
+		/// Applies a wave-boundary checkpoint to a fresh session (Dart restoreCheckpoint; see MissionCheckpoint). At an
+		/// intermission the session waits to start the wave after waveIndex; otherwise it is back in preparation for
+		/// waveIndex itself. False when the session already started or the values do not fit this mission.
+		bool RestoreCheckpoint(int checkpointWaveIndex, bool atIntermission, int fortressHealth, int heroLane, int heroHealth, int checkpointHeroSp, int checkpointScrapReward);
 		/// Starts the first wave from preparation, or the next wave from an intermission.
 		bool Start();
 		void Tick();

@@ -225,6 +225,14 @@ namespace gearbound::core
 		return true;
 	}
 
+	bool BattleSession::ReplaceBoard(GearBoard edited)
+	{
+		if (phase != BattlePhase::Preparation && phase != BattlePhase::Intermission) return false;
+		board = std::move(edited);
+		network = RebuildNetwork(board);
+		return true;
+	}
+
 	bool BattleSession::MoveHeroToLane(int lane)
 	{
 		const Combatant* hero = combat.Find(heroId);
@@ -242,6 +250,31 @@ namespace gearbound::core
 		std::vector<BattlePresentationEvent> events = std::move(presentationEvents);
 		presentationEvents.clear();
 		return events;
+	}
+
+	bool BattleSession::RestoreCheckpoint(int checkpointWaveIndex, bool atIntermission, int fortressHealth, int heroLane, int heroHealth, int checkpointHeroSp, int checkpointScrapReward)
+	{
+		if (phase != BattlePhase::Preparation || elapsedTicks != 0) return false;
+		const int waveCount = static_cast<int>(waves.size());
+		if (checkpointWaveIndex < 0 || checkpointWaveIndex >= waveCount) return false;
+		if (atIntermission && checkpointWaveIndex == waveCount - 1) return false;
+		if (fortressHealth < 1 || fortressHealth > combat.FortressMaxHealth()) return false;
+		if (heroLane < 0 || heroLane > 2) return false;
+		Combatant* hero = combat.Find(heroId);
+		// A knocked-out hero (health 0) stays knocked out after a resume.
+		if (hero == nullptr || heroHealth < 0 || heroHealth > hero->maxHealth) return false;
+		waveIndex = checkpointWaveIndex;
+		phase = atIntermission ? BattlePhase::Intermission : BattlePhase::Preparation;
+		combat.RestoreFortressHealth(fortressHealth);
+		hero->lane = heroLane;
+		hero->health = heroHealth;
+		hero->positionMm = 0;
+		hero->state = heroHealth == 0 ? CombatState::Dead : CombatState::Idle;
+		// A checkpoint saved with the hero down restarts the recovery timer.
+		heroRecoveryRemaining = heroHealth == 0 && recovery.has_value() ? recovery->ticks : 0;
+		heroSp = std::clamp(checkpointHeroSp, 0, special.spMax);
+		scrapReward = checkpointScrapReward < 0 ? 0 : checkpointScrapReward;
+		return true;
 	}
 
 	bool BattleSession::Start()

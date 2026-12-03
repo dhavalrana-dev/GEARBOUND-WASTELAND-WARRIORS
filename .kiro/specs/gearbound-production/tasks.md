@@ -16,7 +16,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 02 | Complete mechanical workshop | 12/13 | 92% |
 | 03 | Combat and multi-wave mission flow | 10/12 | 83% |
 | 04 | Visual preproduction | 12/12 | 100% |
-| 05 | Production vertical slice | 0/9 | 0% |
+| 05 | Production vertical slice | 1/9 | 11% |
 | 06 | Unreal target and Flutter prototype parity | 6/11 | 54% |
 | 07 | Campaign content | 3/13 | 23% |
 | 08 | Expanded gamification | 2/15 | 13% |
@@ -30,7 +30,7 @@ After changing any box, update the progress table and run `python -I tools/build
 | 16 | Closed testing and soft launch | 0/3 | 0% |
 | 17 | Commercial release | 0/3 | 0% |
 | 18 | Post-launch operations | 0/2 | 0% |
-| **All** | | **69/141** | **48%** |
+| **All** | | **70/141** | **49%** |
 <!-- progress:end -->
 
 Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtures pass; VM/AOT baselines 58/58; shared-data, reference-rule, asset-sync, combat-trace and phase-progress checks pass. Flutter 199/199 and analysis clean were recorded in session 100. These Unity results are legacy migration evidence, not Unreal acceptance. Engine switch recorded 2026-12-02; UE 5.8.4 is installed at `D:\Epic Games\UE_5.8`, the editor target builds with `Gearbound.Core.*` automation passing (session 119), and the Android ASTC Development APK built successfully using standalone JDK 21 (session 123). The Xiaomi 14 launch is recorded in session 121b; no performance metrics were taken. Current checklist count is recalculated below.
@@ -242,6 +242,7 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
     - Session 125: expanded the animation catalog with rough rest-relative rotation/offset guidance for the named P0 poses, and tightened the Wrench Quake note: core damage resolves on the tick after accepted command, so the current simulation provides no meaningful pre-impact wind-up. JSON syntax and whitespace checks pass; shared-data validation and Unreal build remain unrun. GB-042 remains open.
     - Session 126: added deterministic presentation-event records to the shared C++ battle core for attack commits, hits, defeats, hero lane commands, queued specials and impacts, wave starts/spawns/clears, victory and defeat. The consumer drains records without affecting simulation; animation playback is not wired yet. Unreal Editor build is the next check; Phase 05.1 stays open.
     - Session 127: the Unreal Editor build did not start compiling; Build.bat reported an existing script and waited on `-WaitMutex` with no visible local UnrealBuildTool/MSBuild process. Stopped only this waiting invocation. No build result is claimed; retry after the other build releases the Unreal mutex.
+    - Session 135 (review aid): added `tools/art/build_rivet_rig_review.py` and `assets-source/characters/rivet/rig_fit_review_v001.html`, an offline atlas-cell and clip-timing review generated from the shared rig, animation and asset metadata. It validates unique/linked bones, manifest parts, pose limits and clip timing. The page covers 24 bones, 19 parts and 8 clips; all 19 pivots are still unset. It does not validate an articulated rig or animation playback, so GB-042 remains open.
   - [ ] 5.2 Starter gear and board art (GB-043)
     - Session 128: packaged the owner-approved gear geometry as 15 editable layered SVG masters, 120 isolated component layers and 11 separate state overlays; added 9 original board UI source pieces. The generator updates the asset manifest, keeps reviewed gear at `approved_concept`, and records new board/layer sources at `concept`. XML and source-path checks pass; runtime export, layout integration, gameplay-scale review and Unreal validation remain, so GB-043 stays open.
   - [ ] 5.3 Copperwash environment, fortress, units, enemies and Scrapmaw (GB-044)
@@ -249,8 +250,9 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
   - [ ] 5.5 Combat visuals: animation playback, shadows, projectiles, hits, defeat
   - [ ] 5.6 Final workshop, HUD, result and reward screens
   - [ ] 5.7 Review captures: portrait on a standard phone, a compact phone and a tablet (portrait only since 2026-12-03)
-  - [ ] 5.8 Shared art metadata: `projection.json` with cross-engine golden cases, then `ui_tokens.json` (GB-064)
-    - Sessions 129–130: added `shared/art/projection.json`, its schema, Flutter and Unreal C++ integer projectors, and a golden-case generator/fixture registered in Unreal parity checks. Unreal battle loading now reads the shared projection and the battlefield orders lane cards by the shared sort contract; the staging script includes the projection JSON. Neither parity suite nor the Unreal build has been run for this integration; UI-token integration and `ui_tokens.json` remain; GB-064 stays open.
+  - [x] 5.8 Shared art metadata: `projection.json` with cross-engine golden cases, then `ui_tokens.json` (GB-064)
+    - Sessions 129–130: added `shared/art/projection.json`, its schema, Flutter and Unreal C++ integer projectors, and a golden-case generator/fixture registered in Unreal parity checks. Unreal battle loading now reads the shared projection and the battlefield orders lane cards by the shared sort contract; the staging script includes the projection JSON. Verified 2026-12-03: `dart run tool/projection_cases.dart --check` and `dart analyze lib tool` are clean; `run_core_parity.ps1` passes all 13 checks, with ProjectionCases at 116 (a mutated fixture copy fails it, on both a position and the draw order); the editor build succeeds; all 13 `Gearbound.Core.*` automation tests report Success (`unreal/Saved/Logs/AutomationRun-projection.log`); and a Windows portrait game run shows actors on their lane strips, far lanes smaller and behind near ones. Not yet done: the Flutter renderer still uses its own lane layout, Unreal draws no ground shadows yet, and `ui_tokens.json` is not started, so GB-064 stays open.
+    - Session 131: added `shared/art/ui_tokens.json` (status `benchmark`) with `ui-tokens.schema.json` and validator checks: the ART-B HUD, board and battle-bar colors, the specification's production palette, the type scale, spacing, touch targets, provisional chamfers and button states. Unreal reads it at run time through the core `GearboundCore::UiTokens` (a `UiTokens` parity check, 34 checks) and `GearboundUi::Color`; the HUD and battlefield no longer hold hex literals. Flutter generates `lib/design_system/ui_tokens.g.dart` with `dart run tool/ui_tokens.dart` (`--check` passes), and `GbColors`' production palette now points at it. Verified 2026-12-03: `run_core_parity.ps1` passes all 14 checks; the editor build succeeds; 14/14 `Gearbound.Core.*` automation tests report Success (`unreal/Saved/Logs/AutomationRun-uitokens.log`); `dart analyze lib tool` is clean. A Windows portrait capture at the same moment as the projection capture is pixel-identical outside the battlefield. Inside it, the only differences are frame timing of moving actors. Carried forward, not part of this box: the Flutter battlefield still uses its own lane layout and the Material scaffold (GB-045, 6.6), Unreal draws no ground shadows yet (5.5), and the chamfers wait for the ART-05 painted kit.
   - [ ] 5.9 Slice performance measured on representative devices against `VISUAL_PERFORMANCE_BUDGET.md`
   - _Requirements: 5_
 
@@ -260,10 +262,23 @@ Historical verification (session 101): Unity EditMode 72/72; Dart workshop fixtu
   - [x] 6.3 Workshop rules parity (GB-036)
   - [x] 6.4 Every route mission loads from shared data; legacy C# probe/build evidence is retained (GB-024)
   - [ ] 6.5 Unreal playable client: boot, campaign, workshop, battle (GB-087; supersedes Unity client target GB-046)
+    - Session 132 (first slice, not complete): the loop runs in portrait on Windows: campaign route → workshop (shop, hold, reroll, tap to place, select, merge, sell, undo) → three waves → result → campaign unlock. `BattleSession::ReplaceBoard` hands the board over, with parity checks. A `-GearboundAutoplay` run through the viewport tap path cleared Copperwash 01 with 3 stars and unlocked node 2 (`unreal/Saved/Screenshots/autoplay-*.png`). Open:
+      - Saves: local slots since session 136 and mission checkpoints since session 137; claim UI is open (6.9).
+      - Session 138 added a pause menu: MENU during a mission, after a mid-wave resume, and on Android backgrounding. It was verified on Windows, except the background pause, which needs a device.
+      - Drag and drag-merge.
+      - Opening soldiers and the Vanguard booster.
+      - Real-click and Android touch checks, with device captures.
+    - Session 134 (partial): added press/release routing for workshop board cells. Releasing on a different cell calls the existing `WorkshopController::Drop`, which moves a gear or merges a matching gear; a same-cell release retains tap-to-select/place. The editor build remained blocked at the existing Build.bat mutex, and no mouse or device interaction was verified, so 6.5 stays open.
   - [ ] 6.6 Unreal responsive presentation and input (GB-008)
   - [ ] 6.7 Replace prototype canvas primitives with reviewed runtime art after ART-B
   - [ ] 6.8 The same mission completed in Unreal and Flutter with equivalent outcomes (GB-088)
   - [ ] 6.9 Unreal campaign progress, rewards and saves (GB-089)
+    - Session 136 (partial): new core `CampaignStore` (two slots, highest valid sequence wins, corrupt-slot fallback, newer-version write block), with parity (8 checks) and `Gearbound.Core.CampaignStore` (15/15 automation tests pass). The client loads at boot and saves at setup, result and abandon. Windows autoplay showed progress surviving a restart and a truncated primary recovering from the backup. Open:
+      - Claim UI.
+      - A blocked-save notice.
+      - An Android restart check.
+    - Session 137 (partial): mission checkpoint and resume. Core `MissionCheckpoint` in the Flutter format and `BattleSession::RestoreCheckpoint`, checked against the shared `mission_checkpoint_cases.json` in Dart and C++ (parity 33 checks; 16/16 automation tests). The client checkpoints at wave start and intermission and clears at result or abandon; the campaign offers RESUME and ABANDON. A Windows autoplay quit mid-wave 2 and the next launch resumed it on the same board, then won. Open: an intermission resume checked in the running client, and opening soldiers and Vanguard in checkpoints. (Session 138 added the pause after a mid-wave resume.)
+    - Session 139: the end-of-mission grants (first clear, contracts, weekly bonus) were already paid by the core through the ledger. The Unreal result screen now lists exactly those grants instead of the unspent battle-scrap total, and a replay shows NO NEW REWARDS (verified on Windows; the 42 granted equals the saved balance).
     - Session 122: the campaign progress rules are ported to the engine-independent C++ core (`GearboundCore/Progression`): Supply Log, star chests, first clears, Overclock Streak, daily and weekly contracts, the Scrapstorm event, weekly rule sets, achievements, booster use and the rollback-safe clock, on top of the session 120 save format. New fixture `shared/test-fixtures/progression_cases.json` (generated by `flutter/tool/progression_cases.dart`, 3 cases, 76 steps, 3 save round trips, contract and weekly-rule selection vectors) passes all 121 checks standalone and as `Gearbound.Core.ProgressionCases` in `UnrealEditor-Cmd`. Still open: an Unreal save store that survives an app restart, and wiring progress into the Unreal client (GB-087).
   - [x] 6.10 Unreal Engine 5.8 project and Android development build verified from D: (GB-085)
     - Session 122: the first package attempt after enabling the target platform compiled and cooked successfully but Gradle 8.13 failed under JDK 25 with `Unsupported class file major version 69`; this blocker was resolved with standalone JDK 21 in session 123.

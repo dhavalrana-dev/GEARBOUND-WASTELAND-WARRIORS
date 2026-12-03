@@ -10,6 +10,9 @@
 #include "GearboundCore/SeededRandom.h"
 #include "GearboundCore/SharedData.h"
 #include "GearboundCore/SharedJson.h"
+#include "GearboundCore/CampaignStore.h"
+#include "GearboundCore/MissionCheckpoint.h"
+#include "GearboundCore/UiTokens.h"
 #include "GearboundCore/Wallet.h"
 #include "GearboundCore/Workshop.h"
 
@@ -235,7 +238,7 @@ namespace gearbound::core
 			report.Expect(reader.Ok(), "mission_001_spawns.json shape: " + reader.Error());
 		}
 
-		BattlePhase PlaySharedWaveOne(const MissionDefinition& mission, const std::vector<EnemyDefinition>& enemies, const std::vector<int>& pressLanes)
+		GearBoard PressBoard(const std::vector<int>& pressLanes)
 		{
 			GearBoard board;
 			board.TryPlace(MakeOpenGear("core", GearKind::Core, 2, 2));
@@ -252,12 +255,33 @@ namespace gearbound::core
 				MakeGear("press-" + std::to_string(i), GearKind::Output, cells[i][0], cells[i][1], ports, press, node, error);
 				board.TryPlace(node);
 			}
+			return board;
+		}
+
+		/// Plays wave one on a board of presses. With handoverLanes, the session starts on the first board and
+		/// receives the second through ReplaceBoard before the wave, as the Unreal client hands over the workshop board.
+		BattlePhase PlaySharedWaveOne(const MissionDefinition& mission, const std::vector<EnemyDefinition>& enemies, const std::vector<int>& pressLanes,
+			const std::vector<int>* handoverLanes = nullptr, ParityReport* report = nullptr)
+		{
+			GearBoard board = PressBoard(pressLanes);
 			WaveDefinition wave;
 			std::string error;
 			BuildWave(mission.waves[0], enemies, wave, error);
 			GearNetworkResult network = RebuildNetwork(board);
 			BattleSession session(std::move(board), std::move(network), { std::move(wave) });
+			if (handoverLanes != nullptr)
+			{
+				const GearBoard edited = PressBoard(*handoverLanes);
+				const bool accepted = session.ReplaceBoard(edited);
+				if (report != nullptr)
+				{
+					report->Expect(accepted && session.Board().Nodes().size() == edited.Nodes().size(), "ReplaceBoard is accepted in preparation");
+					report->Expect(session.Network().edges == RebuildNetwork(edited).edges, "ReplaceBoard rebuilds the network");
+				}
+			}
 			session.Start();
+			if (report != nullptr && handoverLanes != nullptr)
+				report->Expect(!session.ReplaceBoard(PressBoard({})), "ReplaceBoard is refused during combat");
 			for (int tick = 0; tick < 30 * 120 && session.Phase() == BattlePhase::Combat; ++tick) session.Tick();
 			return session.Phase();
 		}
@@ -278,6 +302,9 @@ namespace gearbound::core
 			// Design pressure: one press plus an idle hero cannot cover three lanes.
 			report.Expect(PlaySharedWaveOne(mission, enemies, { 1 }) == BattlePhase::Defeat, "wave one is lost with undefended side lanes");
 			report.Expect(PlaySharedWaveOne(mission, enemies, { 0, 2 }) == BattlePhase::Victory, "wave one is won when presses cover the side lanes");
+			const std::vector<int> covered = { 0, 2 };
+			report.Expect(PlaySharedWaveOne(mission, enemies, { 1 }, &covered, &report) == BattlePhase::Victory,
+				"a board handed over before the wave decides it: covering the side lanes wins");
 		}
 
 		void CheckCombatTraces(const SharedFileReader& read, ParityReport& report)
@@ -1019,6 +1046,148 @@ namespace gearbound::core
 		}
 	}
 
+	namespace
+	{
+		/// ui_tokens.json loads with every color the HUD reads; the color parser rejects malformed values.
+		/// The save slot rules of flutter/lib/progression/campaign_store.dart: highest valid sequence wins, a corrupt
+		/// slot falls back to the other, a newer save version blocks persistence, and the envelope round-trips.
+		void CheckCampaignStore(const SharedFileReader& read, ParityReport& report)
+		{
+			std::string currencies;
+			JsonValue fixture;
+			if (!ReadShared(read, "economy/currencies.json", currencies, report) || !LoadFixture(read, "test-fixtures/save_migration_cases.json", fixture, report)) return;
+			AssetRules rules;
+			std::string error;
+			if (!LoadAssetRules(currencies, CampaignSave::DefaultBoosterMaxStack(), rules, error)) { report.Expect(false, error); return; }
+			JsonReader reader;
+			const std::vector<JsonValue>& cases = reader.Arr(fixture, "cases");
+			CampaignSave sample;
+			if (cases.empty() || !CampaignSave::FromJson(reader.Obj(cases.back(), "save", "save"), rules, sample, error)) { report.Expect(false, "sample save loads: " + error); return; }
+			const JsonValue sampleJson = sample.ToJson();
+			using Slot = std::optional<std::string>;
+
+			const CampaignSlotLoad none = CampaignStore::Load(Slot(), Slot(), rules);
+			report.Expect(!none.save && none.source == SaveLoadSource::Fresh && !none.persistenceBlocked, "no slots: fresh");
+
+			const CampaignSlotLoad primary = CampaignStore::Load(CampaignStore::Encode(3, sample), Slot(), rules);
+			report.Expect(primary.save && primary.source == SaveLoadSource::Primary && primary.sequence == 3, "primary only: primary, sequence 3");
+			report.Expect(primary.save && JsonEquals(primary.save->ToJson(), sampleJson), "the envelope round-trips the save");
+
+			const CampaignSlotLoad newer = CampaignStore::Load(CampaignStore::Encode(3, sample), CampaignStore::Encode(4, sample), rules);
+			report.Expect(newer.source == SaveLoadSource::Backup && newer.sequence == 4, "a backup with a higher sequence wins");
+
+			const CampaignSlotLoad tie = CampaignStore::Load(CampaignStore::Encode(5, sample), CampaignStore::Encode(5, sample), rules);
+			report.Expect(tie.source == SaveLoadSource::Primary, "equal sequences: primary wins");
+
+			const CampaignSlotLoad corrupt = CampaignStore::Load(std::string("{\"sequence\": 9, \"save\": "), CampaignStore::Encode(2, sample), rules);
+			report.Expect(corrupt.source == SaveLoadSource::Backup && corrupt.corruptSlots == std::vector<std::string>{ "primary" } && !corrupt.persistenceBlocked,
+				"a corrupt primary falls back to the backup and is reported");
+
+			JsonValue future = JsonValue::MakeObject();
+			future.Set("sequence", JsonValue::Int(7));
+			JsonValue futureSave = sampleJson;
+			for (auto& [key, value] : futureSave.members)
+				if (key == "saveVersion") value = JsonValue::Int(CampaignSave::SaveVersion + 1);
+			future.Set("save", futureSave);
+			const CampaignSlotLoad blocked = CampaignStore::Load(WriteJson(future), CampaignStore::Encode(1, sample), rules);
+			report.Expect(blocked.persistenceBlocked && blocked.corruptSlots.empty(), "a newer save version blocks persistence and is not called corrupt");
+			report.Expect(blocked.source == SaveLoadSource::Backup && blocked.sequence == 1, "the readable older slot still loads while blocked");
+		}
+
+		/// mission_checkpoint_cases.json (decoded the same way by flutter/test/features/mission_checkpoint_test.dart) and
+		/// the Dart BattleSession.restoreCheckpoint rules.
+		void CheckMissionCheckpoint(const SharedFileReader& read, ParityReport& report)
+		{
+			JsonValue fixture;
+			std::string missionText;
+			std::string enemiesText;
+			if (!LoadFixture(read, "test-fixtures/mission_checkpoint_cases.json", fixture, report) || !ReadShared(read, "waves/mission_001.json", missionText, report)
+				|| !ReadShared(read, "enemies/enemies.json", enemiesText, report))
+				return;
+			JsonReader reader;
+			for (const JsonValue& c : reader.Arr(fixture, "cases"))
+			{
+				const std::string id = reader.Str(c, "id");
+				const JsonValue* inputText = c.Find("inputText");
+				const JsonValue* input = c.Find("input");
+				const std::string text = inputText != nullptr ? inputText->string : input != nullptr ? WriteJson(*input) : std::string();
+				MissionCheckpoint decoded;
+				const bool ok = MissionCheckpoint::TryDecode(text, decoded);
+				const JsonValue* expected = c.Find("expect");
+				if (expected == nullptr || expected->IsNull())
+				{
+					report.Expect(!ok, id + ": decode is refused");
+					continue;
+				}
+				report.Expect(ok, id + ": decodes");
+				JsonValue reencoded;
+				std::string error;
+				report.Expect(ok && ParseJson(decoded.Encode(), reencoded, error) && JsonEquals(reencoded, *expected), id + ": re-encodes as expected");
+			}
+			report.Expect(reader.Ok(), "mission_checkpoint_cases.json shape: " + reader.Error());
+
+			MissionDefinition mission;
+			std::vector<EnemyDefinition> enemies;
+			std::string error;
+			if (!LoadMission(missionText, mission, error) || !LoadEnemies(enemiesText, enemies, error) || mission.waves.empty()) { report.Expect(false, "mission_001 loads: " + error); return; }
+			WaveDefinition wave;
+			BuildWave(mission.waves[0], enemies, wave, error);
+			auto Fresh = [&]()
+			{
+				GearBoard board = PressBoard({ 0, 2 });
+				GearNetworkResult network = RebuildNetwork(board);
+				return BattleSession(std::move(board), std::move(network), { wave, wave, wave });
+			};
+
+			BattleSession atIntermission = Fresh();
+			const int heroMax = atIntermission.Combat().Find(atIntermission.HeroId())->maxHealth;
+			report.Expect(atIntermission.RestoreCheckpoint(1, true, 82, 2, heroMax / 2, 500, 9), "an intermission checkpoint restores");
+			const Combatant* hero = atIntermission.Combat().Find(atIntermission.HeroId());
+			report.Expect(atIntermission.Phase() == BattlePhase::Intermission && atIntermission.WaveIndex() == 1 && atIntermission.Combat().FortressHealth() == 82
+				&& hero->lane == 2 && hero->health == heroMax / 2 && atIntermission.HeroSp() == atIntermission.Special().spMax && atIntermission.ScrapReward() == 9,
+				"restored values: intermission after wave 2, fortress 82, hero lane 2, SP clamped to the maximum, scrap 9");
+			report.Expect(atIntermission.Start() && atIntermission.Phase() == BattlePhase::Combat && atIntermission.WaveIndex() == 2,
+				"starting from a restored intermission fights the next wave");
+
+			BattleSession midWave = Fresh();
+			report.Expect(midWave.RestoreCheckpoint(2, false, 50, 0, 0, 10, 4) && midWave.Phase() == BattlePhase::Preparation && midWave.WaveIndex() == 2,
+				"a mid-wave checkpoint returns to preparation for that wave");
+			report.Expect(midWave.Combat().Find(midWave.HeroId())->state == CombatState::Dead && midWave.HeroRecoveryRemaining() == HeroRecovery::Rivet().ticks,
+				"a checkpoint with the hero down keeps the hero down and restarts the recovery timer");
+			report.Expect(midWave.Start() && midWave.WaveIndex() == 2, "the restored wave restarts");
+
+			BattleSession refused = Fresh();
+			report.Expect(!refused.RestoreCheckpoint(2, true, 50, 0, 1, 0, 0), "an intermission after the final wave is refused");
+			report.Expect(!refused.RestoreCheckpoint(3, false, 50, 0, 1, 0, 0), "a wave index past the mission is refused");
+			report.Expect(!refused.RestoreCheckpoint(0, false, 0, 0, 1, 0, 0), "a fortress at 0 is refused");
+			report.Expect(!refused.RestoreCheckpoint(0, false, 50, 3, 1, 0, 0), "a hero lane outside 0-2 is refused");
+			report.Expect(!refused.RestoreCheckpoint(0, false, 50, 0, heroMax + 1, 0, 0), "hero health above the maximum is refused");
+			refused.Start();
+			report.Expect(!refused.RestoreCheckpoint(0, false, 50, 0, 1, 0, 0), "a started session refuses a checkpoint");
+		}
+
+		void CheckUiTokens(const SharedFileReader& read, ParityReport& report)
+		{
+			std::string text;
+			if (!ReadShared(read, "art/ui_tokens.json", text, report)) return;
+			UiTokens tokens;
+			std::string error;
+			report.Expect(UiTokens::Load(text, tokens, error), "ui_tokens.json loads: " + error);
+			for (const std::string& name : UiTokens::RequiredColors()) report.Expect(tokens.HasColor(name), "ui_tokens.json has " + name);
+			const UiColor primary = tokens.Color("hud.textPrimary");
+			report.Expect(primary.r == 0xFF && primary.g == 0xE8 && primary.b == 0xC8 && primary.a == 0xFF, "hud.textPrimary reads #FFE8C8 as opaque");
+			const UiColor shadow = tokens.Color("hud.textShadow");
+			report.Expect(shadow.r == 0 && shadow.a == 0x99, "hud.textShadow keeps its alpha byte");
+			const UiColor unknown = tokens.Color("hud.noSuchToken");
+			report.Expect(unknown.r == 255 && unknown.g == 0 && unknown.b == 255, "an unknown token shows magenta");
+			report.Expect(tokens.TypeSize("title") > tokens.TypeSize("minimum") && tokens.minTargetDp >= 48, "type scale and touch target hold");
+			UiColor parsed;
+			for (const char* bad : { "#12345", "#ffe8c8", "FFE8C8", "#FFE8C8A", "#GGGGGG", "" })
+				report.Expect(!ParseUiColor(bad, parsed), std::string("color '") + bad + "' is rejected");
+			report.Expect(ParseUiColor("#0A0B0C0D", parsed) && parsed.r == 10 && parsed.g == 11 && parsed.b == 12 && parsed.a == 13, "#0A0B0C0D parses");
+		}
+	}
+
 	const std::vector<ParityCheck>& AllParityChecks()
 	{
 		static const std::vector<ParityCheck> checks = {
@@ -1035,6 +1204,9 @@ namespace gearbound::core
 			{ "SaveMigration", &CheckSaveMigration },
 			{ "ProgressionCases", &CheckProgressionCases },
 			{ "ProjectionCases", &CheckProjectionCases },
+			{ "UiTokens", &CheckUiTokens },
+			{ "CampaignStore", &CheckCampaignStore },
+			{ "MissionCheckpoint", &CheckMissionCheckpoint },
 		};
 		return checks;
 	}

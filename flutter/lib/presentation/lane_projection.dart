@@ -89,8 +89,9 @@ class LaneProjection {
     }
     int read(Map<String, Object?> map, String key) {
       final value = map[key];
-      if (value is! int)
+      if (value is! int) {
         throw FormatException('projection.json: $key must be an integer');
+      }
       return value;
     }
 

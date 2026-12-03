@@ -7,7 +7,9 @@
 #include "GameFramework/PlayerController.h"
 #include "GearboundArt.h"
 #include "GearboundBattleState.h"
+#include "GearboundUiTokens.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/CoreDelegates.h"
 #include "ProceduralMeshComponent.h"
 
 #include <cmath>
@@ -50,13 +52,6 @@ namespace
 		return Placement;
 	}
 
-	FLinearColor Hex(uint32 Rgb, float Alpha = 1.f)
-	{
-		FLinearColor Color = FLinearColor(FColor((Rgb >> 16) & 0xFF, (Rgb >> 8) & 0xFF, Rgb & 0xFF));
-		Color.A = Alpha;
-		return Color;
-	}
-
 	/// Frame K of an N-frame horizontal strip.
 	FVector4 StripFrame(int K, int N) { return FVector4(1.0 / N, 1, double(K) / N, 0); }
 
@@ -79,9 +74,21 @@ AGearboundBattlefield::AGearboundBattlefield()
 
 AGearboundBattlefield::~AGearboundBattlefield() = default;
 
+void AGearboundBattlefield::HandleAppBackground()
+{
+	if (BattleState) BattleState->PauseIfCombat();
+}
+
+void AGearboundBattlefield::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	FCoreDelegates::ApplicationWillEnterBackgroundDelegate.Remove(BackgroundHandle);
+	Super::EndPlay(EndPlayReason);
+}
+
 void AGearboundBattlefield::BeginPlay()
 {
 	Super::BeginPlay();
+	BackgroundHandle = FCoreDelegates::ApplicationWillEnterBackgroundDelegate.AddUObject(this, &AGearboundBattlefield::HandleAppBackground);
 	ArtLibrary = NewObject<UGearboundArt>(this);
 	CardMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/ArtBenchmark/M_Card.M_Card"));
 	if (CardMaterial == nullptr)
@@ -93,10 +100,10 @@ void AGearboundBattlefield::BeginPlay()
 
 	BattleState = MakeShared<FGearboundBattleState>();
 	std::string LoadErrorText;
-	if (!BattleState->Load(LoadErrorText) || !BattleState->Restart(LoadErrorText))
+	if (!BattleState->Load(LoadErrorText) || (BattleState->bDemo && !BattleState->Restart(LoadErrorText)))
 	{
 		Error = UTF8_TO_TCHAR(LoadErrorText.c_str());
-		UE_LOG(LogGearboundBattlefield, Error, TEXT("ART-B mission failed to load: %s"), *Error);
+		UE_LOG(LogGearboundBattlefield, Error, TEXT("Gearbound data failed to load: %s"), *Error);
 		BattleState.Reset();
 	}
 
@@ -258,6 +265,13 @@ void AGearboundBattlefield::BuildStaticCards()
 
 void AGearboundBattlefield::DrawDynamicCards()
 {
+	if (!BattleState->Session)
+	{
+		// The campaign screen: an empty battlefield behind the route list.
+		for (int32 I = 0; I < UsedDynamicCards; ++I) DynamicCards[I]->SetVisibility(false);
+		UsedDynamicCards = 0;
+		return;
+	}
 	const BattleSession& Session = *BattleState->Session;
 	const CombatSimulation& Combat = Session.Combat();
 	const LaneProjection& Projection = BattleState->Projection;
@@ -315,7 +329,7 @@ void AGearboundBattlefield::DrawDynamicCards()
 		Actor.Size = FVector2D(Width, Height);
 		Actor.Center = FVector2D(Feet.X, Feet.Y + Height / 2);
 		Actor.Depth = Lane.Depth;
-		if (Unit.state == CombatState::Stunned) Actor.Tint = Hex(0xB8C8FF);
+		if (Unit.state == CombatState::Stunned) Actor.Tint = GearboundUi::Color("battle.stunTint");
 		AddLaneCard(Actor, Unit.lane, Lane.GroundY, RenderRole::Body, Unit.id);
 
 		// Telegraphed wind-up: the boss-warning strip over the attacker, advancing as the hit approaches.
@@ -341,7 +355,7 @@ void AGearboundBattlefield::DrawDynamicCards()
 		Back.Center = BarCenter;
 		Back.Depth = 40;
 		Back.Sort = SortBars;
-		Back.Tint = Hex(0x111719, 0.85f);
+		Back.Tint = GearboundUi::Color("battle.barBack");
 		ShowCard(Next++, Back);
 		const double Fill = FMath::Clamp(double(Unit.health) / FMath::Max(1, Unit.maxHealth), 0.0, 1.0);
 		FCardSpec Bar = Back;
@@ -349,7 +363,7 @@ void AGearboundBattlefield::DrawDynamicCards()
 		Bar.Center = FVector2D(BarCenter.X - BarWidth * (1 - Fill) / 2, BarCenter.Y);
 		Bar.Depth = 39;
 		Bar.Sort = SortBars + 1;
-		Bar.Tint = bEnemy ? Hex(0xD96E52) : bHero ? Hex(0xFFB447) : Hex(0x9CDD74);
+		Bar.Tint = GearboundUi::Color(bEnemy ? "battle.barEnemy" : bHero ? "battle.barHero" : "battle.barAlly");
 		ShowCard(Next++, Bar);
 	}
 
@@ -364,7 +378,7 @@ void AGearboundBattlefield::DrawDynamicCards()
 		Streak.Size = FVector2D(46, 7) * Lane.Scale;
 		Streak.Center = FVector2D(Feet.X - Streak.Size.X / 2, Feet.Y + 52 * Lane.Scale);
 		Streak.Depth = Lane.Depth - 10;
-		Streak.Tint = Hex(0xF4BF4F);
+		Streak.Tint = GearboundUi::Color("battle.projectile");
 		AddLaneCard(Streak, Shot.lane, Lane.GroundY, RenderRole::Projectile, Shot.id);
 	}
 

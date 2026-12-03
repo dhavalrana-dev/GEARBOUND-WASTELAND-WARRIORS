@@ -146,8 +146,9 @@ void main(List<String> args) {
       role: RenderRole.values.byName(input['role']! as String),
       entityId: input['entityId']! as int,
     );
-    if (key != null)
+    if (key != null) {
       throw StateError('invalid sort key input was accepted: $input');
+    }
   }
 
   final fixture = {

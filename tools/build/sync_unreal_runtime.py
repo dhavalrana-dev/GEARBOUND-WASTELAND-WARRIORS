@@ -30,11 +30,26 @@ MANIFEST = TARGET / "manifest.json"
 
 SHARED_FILES = [
     "art/projection.json",
+    "art/ui_tokens.json",
     "configs/gear_rules.json",
     "gears/starter_gears.json",
     "enemies/enemies.json",
+    "economy/shop.json",
+    "economy/currencies.json",
+    "events/progression_rewards.json",
+    "missions/campaign_route.json",
     "waves/copperwash_01.json",
 ]
+
+
+def route_missions() -> list[str]:
+    """Every mission file shared/missions/campaign_route.json plays, in route order, without repeats."""
+    route = json.loads((SHARED / "missions" / "campaign_route.json").read_text(encoding="utf-8"))
+    seen: list[str] = []
+    for node in route["nodes"]:
+        if node["mission"] not in seen and node["mission"] not in SHARED_FILES:
+            seen.append(node["mission"])
+    return seen
 
 ART_DIRS = ["characters", "copperwash", "gears", "rivet"]
 ART_GLOBS = ["fx_*.png"]
@@ -42,7 +57,7 @@ ART_GLOBS = ["fx_*.png"]
 
 def sources() -> list[tuple[Path, str]]:
     """(source, path relative to TARGET) in a stable order."""
-    items = [(SHARED / name, "shared/" + name) for name in SHARED_FILES]
+    items = [(SHARED / name, "shared/" + name) for name in SHARED_FILES + route_missions()]
     art: list[Path] = []
     for folder in ART_DIRS:
         art += sorted(p for p in (ART / folder).iterdir() if p.suffix in (".png", ".webp"))

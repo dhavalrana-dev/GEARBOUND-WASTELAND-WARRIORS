@@ -73,6 +73,7 @@ SCHEMA_FOR = {
     "art/character_rigs.json": "character-rigs.schema.json",
     "art/animation_catalog.json": "animation-catalog.schema.json",
     "art/projection.json": "projection.schema.json",
+    "art/ui_tokens.json": "ui-tokens.schema.json",
 }
 WAVE_SCHEMA = "wave.schema.json"
 
@@ -426,7 +427,29 @@ def main() -> int:
             fail(where, "weekly event tiers must have strictly increasing points")
 
     check_projection(rules)
+    check_ui_tokens()
     return report()
+
+
+UI_TOKEN_NAME = re.compile(r"^[a-z]+\.[a-z][A-Za-z0-9]*$")
+
+
+def check_ui_tokens() -> None:
+    """Token names are group.camelCase (engines turn them into identifiers); type sizes respect the minimum."""
+    tokens = load("art/ui_tokens.json")
+    if tokens is None:
+        return
+    where = "art/ui_tokens.json"
+    for name in tokens["colors"]:
+        if not UI_TOKEN_NAME.match(name):
+            fail(where, f"color token {name!r} must be group.camelCase")
+    scale = tokens["typeScale"]
+    for name, size in scale.items():
+        if size < scale["minimum"]:
+            fail(where, f"typeScale.{name} is below typeScale.minimum")
+    spacing = [tokens["spacing"][k] for k in ("xs", "s", "m", "l", "xl")]
+    if spacing != sorted(spacing):
+        fail(where, "spacing must grow from xs to xl")
 
 
 def check_projection(rules) -> None:

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flame/game.dart';
@@ -41,6 +42,31 @@ void main() {
   final rules = WorkshopRules.fromJson(_shared('configs/gear_rules.json'));
 
   group('snapshot and controller state', () {
+    test(
+      'shared mission_checkpoint_cases.json decodes like the Unreal core',
+      () {
+        final fixture = jsonDecode(
+          _shared('test-fixtures/mission_checkpoint_cases.json'),
+        ) as Map<String, Object?>;
+        for (final c
+            in (fixture['cases'] as List).cast<Map<String, Object?>>()) {
+          final text = c['inputText'] as String? ?? jsonEncode(c['input']);
+          final decoded = MissionSnapshot.tryDecode(text);
+          final expected = c['expect'];
+          if (expected == null) {
+            expect(decoded, isNull, reason: c['id'] as String);
+          } else {
+            expect(decoded, isNotNull, reason: c['id'] as String);
+            expect(
+              jsonDecode(decoded!.encode()),
+              expected,
+              reason: c['id'] as String,
+            );
+          }
+        }
+      },
+    );
+
     test('MissionSnapshot round-trips through JSON', () {
       final board = GearBoard();
       final w = WorkshopController(
