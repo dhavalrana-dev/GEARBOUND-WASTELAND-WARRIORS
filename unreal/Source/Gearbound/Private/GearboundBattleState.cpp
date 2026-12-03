@@ -38,8 +38,9 @@ namespace
 
 bool FGearboundBattleState::Load(std::string& Error)
 {
-	std::string GearsJson, RulesJson, EnemiesJson, MissionJson;
-	if (!UGearboundArt::LoadShared(TEXT("gears/starter_gears.json"), GearsJson)
+	std::string GearsJson, RulesJson, EnemiesJson, MissionJson, ProjectionJson;
+	if (!UGearboundArt::LoadShared(TEXT("art/projection.json"), ProjectionJson)
+		|| !UGearboundArt::LoadShared(TEXT("gears/starter_gears.json"), GearsJson)
 		|| !UGearboundArt::LoadShared(TEXT("configs/gear_rules.json"), RulesJson)
 		|| !UGearboundArt::LoadShared(TEXT("enemies/enemies.json"), EnemiesJson)
 		|| !UGearboundArt::LoadShared(TEXT("waves/copperwash_01.json"), MissionJson))
@@ -49,7 +50,7 @@ bool FGearboundBattleState::Load(std::string& Error)
 	}
 	std::vector<EnemyDefinition> Enemies;
 	MissionDefinition Mission;
-	if (!LoadGears(GearsJson, Gears, Error) || !WorkshopRules::Load(RulesJson, Rules, Error)
+	if (!gearbound::core::LaneProjection::Load(ProjectionJson, Projection, Error) || !LoadGears(GearsJson, Gears, Error) || !WorkshopRules::Load(RulesJson, Rules, Error)
 		|| !LoadCombatRules(RulesJson, CombatRules, Error) || !LoadEnemies(EnemiesJson, Enemies, Error)
 		|| !LoadMission(MissionJson, Mission, Error))
 		return false;
@@ -61,7 +62,17 @@ bool FGearboundBattleState::Load(std::string& Error)
 		if (!BuildWave(Authored, Enemies, Wave, Error)) return false;
 		Waves.push_back(std::move(Wave));
 	}
-	return !Waves.empty() || (Error = "The mission has no waves.", false);
+	if (Waves.empty())
+	{
+		Error = "The mission has no waves.";
+		return false;
+	}
+	if (Projection.LaneCount() < 3)
+	{
+		Error = "projection.json needs a lane for every combat lane.";
+		return false;
+	}
+	return true;
 }
 
 bool FGearboundBattleState::Restart(std::string& Error)

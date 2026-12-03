@@ -75,4 +75,6 @@ private:
 	TSharedPtr<FGearboundBattleState> BattleState;
 	FString Error;
 	int32 UsedDynamicCards = 0;
+	/// Reused each frame: lane cards keyed by the shared projection sort key.
+	TArray<TPair<int64, FCardSpec>> LaneCards;
 };

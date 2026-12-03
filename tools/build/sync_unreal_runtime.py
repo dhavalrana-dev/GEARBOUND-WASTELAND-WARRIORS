@@ -29,6 +29,7 @@ TARGET = ROOT / "unreal" / "Content" / "RuntimeData"
 MANIFEST = TARGET / "manifest.json"
 
 SHARED_FILES = [
+    "art/projection.json",
     "configs/gear_rules.json",
     "gears/starter_gears.json",
     "enemies/enemies.json",

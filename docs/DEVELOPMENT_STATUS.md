@@ -966,3 +966,7 @@ Phase 04 art revision: victory v002 follows the selected Rivet mood-board refere
 ### 2026-12-03 Session 129 — Phase 05.8 projection metadata (partial)
 - Added the shared integer projection contract and schema, Flutter and Unreal C++ projectors, and a generator plus shared golden fixture for projected points, scales and draw sorting. Registered the C++ fixture replay as `ProjectionCases` and corrected the Flutter source note to describe the unrun parity check accurately.
 - GB-064 remains open: neither the Dart fixture check nor Unreal C++ parity check was run; screen integration and `ui_tokens.json` are not done. The new Unreal source remains uncompiled because the editor build was blocked on the build mutex.
+
+### 2026-12-03 Session 130 — Unreal battlefield projection integration (partial)
+- Unreal battle state now loads the shared projection JSON, validates that all three combat lanes are present, and derives lane position, ground scale, and card order from the shared projection contract. The Unreal runtime staging script now includes `art/projection.json`.
+- `git diff --check` passed. The Unreal runtime staging check, Unreal build, and projection parity suites were not run. GB-064 remains open; UI integration and `ui_tokens.json` remain.

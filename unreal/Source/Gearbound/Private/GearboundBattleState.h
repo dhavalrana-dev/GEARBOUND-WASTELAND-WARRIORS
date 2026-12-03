@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GearboundCore/BattleSession.h"
 #include "GearboundCore/GearNetwork.h"
+#include "GearboundCore/Projection.h"
 #include "GearboundCore/SharedData.h"
 #include "GearboundCore/Workshop.h"
 
@@ -35,6 +36,8 @@ struct FGearboundBattleState
 	gearbound::core::CombatRules CombatRules;
 	std::vector<gearbound::core::WaveDefinition> Waves;
 	std::string MissionId;
+	/// Lane projection from shared/art/projection.json, the same contract Flutter uses.
+	gearbound::core::LaneProjection Projection;
 	std::unique_ptr<gearbound::core::BattleSession> Session;
 
 	/// Seconds of simulation not yet stepped; also the interpolation alpha between the last two ticks.

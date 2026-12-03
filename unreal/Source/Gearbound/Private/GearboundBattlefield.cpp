@@ -24,30 +24,30 @@ namespace
 	/// Art fractions (0..1 from the top-left of the 16:9 Copperwash composition) to world Y/Z.
 	FVector2D ArtToWorld(double X, double Y) { return FVector2D(-FieldWidth / 2 + X * FieldWidth, FieldHeight / 2 - Y * FieldHeight); }
 
-	/// The three lane strips of the Copperwash ground, back to front, measured on battlefield_review.webp.
-	/// Lane 0 is the furthest strip, so its actors are drawn smaller and behind lane 1 and 2.
-	struct FLane
+	/// A lane placement from the shared projection (shared/art/projection.json), in world units. Lane 0 is
+	/// the furthest strip, so its actors are drawn smaller and behind lanes 1 and 2.
+	struct FLanePlacement
 	{
-		double FeetY;
-		double Left;
-		double Right;
-		double Scale;
-		float Depth;
-	};
-	constexpr FLane Lanes[3] = {
-		{ 0.445, 0.16, 0.86, 0.84, 330 },
-		{ 0.575, 0.13, 0.88, 0.92, 260 },
-		{ 0.765, 0.10, 0.91, 1.00, 190 },
+		FVector2D Feet = FVector2D::ZeroVector;
+		double Scale = 1;
+		int GroundY = 0;
+		/// Card depth along X; the translucent sort priority from the sort key decides the real order.
+		float Depth = 0;
 	};
 
-	const FLane& LaneOf(int Lane) { return Lanes[FMath::Clamp(Lane, 0, 2)]; }
-
-	/// World position of the feet at a lane position.
-	FVector2D LanePoint(int Lane, double PositionMm)
+	FLanePlacement Place(const LaneProjection& Projection, int Lane, double PositionMm)
 	{
-		const FLane& L = LaneOf(Lane);
-		const double Progress = FMath::Clamp(PositionMm / FGearboundBattleState::WorldLengthMm, 0.0, 1.0);
-		return ArtToWorld(L.Left + (L.Right - L.Left) * Progress, L.FeetY);
+		const int Clamped = FMath::Clamp(Lane, 0, Projection.LaneCount() - 1);
+		const std::optional<ProjectedPoint> Point =
+			Projection.Project(Clamped, FMath::RoundToInt64(PositionMm), FGearboundBattleState::WorldLengthMm);
+		FLanePlacement Placement;
+		if (!Point) return Placement;
+		constexpr double Unit = 1.0 / LaneProjection::Denominator;
+		Placement.Feet = ArtToWorld(Point->x * Unit, Point->y * Unit);
+		Placement.Scale = Point->scale * Unit;
+		Placement.GroundY = Point->groundY;
+		Placement.Depth = 330.f - 70.f * Clamped;
+		return Placement;
 	}
 
 	FLinearColor Hex(uint32 Rgb, float Alpha = 1.f)
@@ -60,16 +60,14 @@ namespace
 	/// Frame K of an N-frame horizontal strip.
 	FVector4 StripFrame(int K, int N) { return FVector4(1.0 / N, 1, double(K) / N, 0); }
 
-	// Translucent sort order, back to front.
+	// Translucent sort order, back to front. Lane cards take SortLane + their rank by projection sort key.
 	enum ESort : int32
 	{
 		SortEnvironment = 0,
 		SortProps = 10,
-		SortLane = 20,
-		SortProjectile = 40,
-		SortEffect = 45,
-		SortForeground = 50,
-		SortBars = 60,
+		SortLane = 1000,
+		SortForeground = 900000,
+		SortBars = 900010,
 	};
 }
 
@@ -262,12 +260,20 @@ void AGearboundBattlefield::DrawDynamicCards()
 {
 	const BattleSession& Session = *BattleState->Session;
 	const CombatSimulation& Combat = Session.Combat();
+	const LaneProjection& Projection = BattleState->Projection;
 	int32 Next = 0;
+	// Cards on the lanes, drawn back to front by the shared sort key (lane, ground y, role, entity id).
+	LaneCards.Reset();
+	auto AddLaneCard = [&](const FCardSpec& Spec, int Lane, int GroundY, RenderRole Role, int64 EntityId)
+	{
+		const std::optional<int64_t> Key = Projection.SortKey(FMath::Clamp(Lane, 0, Projection.LaneCount() - 1), GroundY, Role, EntityId);
+		if (Key) LaneCards.Emplace(*Key, Spec);
+	};
 
 	for (const Combatant& Unit : Combat.Combatants())
 	{
 		if (!Unit.IsAlive()) continue;
-		const FLane& Lane = LaneOf(Unit.lane);
+		const FLanePlacement Lane = Place(Projection, Unit.lane, BattleState->InterpolatedPositionMm(Unit));
 		const bool bHero = Unit.id == Session.HeroId();
 		const bool bEnemy = Unit.faction == CombatFaction::Enemy;
 		FString Key;
@@ -305,14 +311,12 @@ void AGearboundBattlefield::DrawDynamicCards()
 		Actor.Texture = ArtLibrary->Get(Key);
 		if (Actor.Texture == nullptr) continue;
 		const double Width = Height * Actor.Texture->GetSizeX() / Actor.Texture->GetSizeY();
-		const FVector2D Feet = LanePoint(Unit.lane, BattleState->InterpolatedPositionMm(Unit));
+		const FVector2D Feet = Lane.Feet;
 		Actor.Size = FVector2D(Width, Height);
 		Actor.Center = FVector2D(Feet.X, Feet.Y + Height / 2);
-		// Later-spawned units in a lane draw over earlier ones; lanes nearer the camera draw over further ones.
 		Actor.Depth = Lane.Depth;
-		Actor.Sort = SortLane + Unit.lane * 4 + (bHero ? 2 : 1);
 		if (Unit.state == CombatState::Stunned) Actor.Tint = Hex(0xB8C8FF);
-		ShowCard(Next++, Actor);
+		AddLaneCard(Actor, Unit.lane, Lane.GroundY, RenderRole::Body, Unit.id);
 
 		// Telegraphed wind-up: the boss-warning strip over the attacker, advancing as the hit approaches.
 		if (bEnemy && Unit.windupRemaining > 0 && Unit.windupTicks > 0)
@@ -324,8 +328,7 @@ void AGearboundBattlefield::DrawDynamicCards()
 			Warning.Size = FVector2D(96, 96) * Lane.Scale;
 			Warning.Center = FVector2D(Feet.X, Feet.Y + Height * 0.55);
 			Warning.Depth = Lane.Depth - 5;
-			Warning.Sort = SortLane + Unit.lane * 4 + 3;
-			ShowCard(Next++, Warning);
+			AddLaneCard(Warning, Unit.lane, Lane.GroundY, RenderRole::AttachedVfx, Unit.id);
 		}
 
 		// Health bar above the head: green for the player's side, rust red for raiders.
@@ -353,24 +356,24 @@ void AGearboundBattlefield::DrawDynamicCards()
 	// Turret projectiles: short bright streaks travelling toward the raiders.
 	for (const Projectile& Shot : Combat.Projectiles())
 	{
-		const FLane& Lane = LaneOf(Shot.lane);
 		const double Position = Shot.positionMm + Shot.speedMmPerTick * FMath::Clamp(BattleState->Alpha(), 0.0, 1.0);
-		const FVector2D Feet = LanePoint(Shot.lane, Position);
+		const FLanePlacement Lane = Place(Projection, Shot.lane, Position);
+		const FVector2D Feet = Lane.Feet;
 		FCardSpec Streak;
 		Streak.Texture = ArtLibrary->White();
 		Streak.Size = FVector2D(46, 7) * Lane.Scale;
 		Streak.Center = FVector2D(Feet.X - Streak.Size.X / 2, Feet.Y + 52 * Lane.Scale);
 		Streak.Depth = Lane.Depth - 10;
-		Streak.Sort = SortProjectile;
 		Streak.Tint = Hex(0xF4BF4F);
-		ShowCard(Next++, Streak);
+		AddLaneCard(Streak, Shot.lane, Lane.GroundY, RenderRole::Projectile, Shot.id);
 	}
 
 	// Three-frame flipbook effects from the last ticks' hits, deploys and defeats.
+	int64 EffectIndex = 0;
 	for (const FGearboundEffect& Effect : BattleState->Effects)
 	{
-		const FLane& Lane = LaneOf(Effect.Lane);
-		const FVector2D Feet = LanePoint(Effect.Lane, Effect.PositionMm);
+		const FLanePlacement Lane = Place(Projection, Effect.Lane, Effect.PositionMm);
+		const FVector2D Feet = Lane.Feet;
 		FCardSpec Flash;
 		Flash.Texture = ArtLibrary->Get(TEXT("fx_") + FString(UTF8_TO_TCHAR(Effect.Kind.c_str())) + TEXT("_v001"));
 		Flash.Frame = StripFrame(FMath::Clamp(int(Effect.Progress() * 3), 0, 2), 3);
@@ -378,8 +381,15 @@ void AGearboundBattlefield::DrawDynamicCards()
 		Flash.Size = FVector2D(Side, Side);
 		Flash.Center = FVector2D(Feet.X, Feet.Y + 55 * Lane.Scale);
 		Flash.Depth = Lane.Depth - 20;
-		Flash.Sort = SortEffect;
-		ShowCard(Next++, Flash);
+		AddLaneCard(Flash, Effect.Lane, Lane.GroundY, RenderRole::Effect, EffectIndex++);
+	}
+
+	LaneCards.StableSort([](const TPair<int64, FCardSpec>& A, const TPair<int64, FCardSpec>& B) { return A.Key < B.Key; });
+	for (int32 Rank = 0; Rank < LaneCards.Num(); ++Rank)
+	{
+		FCardSpec& Spec = LaneCards[Rank].Value;
+		Spec.Sort = SortLane + Rank;
+		ShowCard(Next++, Spec);
 	}
 
 	for (int32 I = Next; I < UsedDynamicCards; ++I) DynamicCards[I]->SetVisibility(false);
