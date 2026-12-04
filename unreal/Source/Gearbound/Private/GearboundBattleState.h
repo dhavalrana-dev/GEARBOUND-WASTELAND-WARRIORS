@@ -63,6 +63,10 @@ struct FGearboundBattleState
 	std::unique_ptr<gearbound::core::BattleSession> Session;
 
 	bool bDemo = false;
+	/// Set before Load for tests: the campaign starts fresh in memory, and no save slot or checkpoint is read or written.
+	bool bInMemoryOnly = false;
+	/// Set for tests: the workshop seed of every mission started (otherwise the clock picks one).
+	std::optional<uint32_t> MissionSeed;
 	EGearboundScreen Screen = EGearboundScreen::Campaign;
 	std::vector<FGearboundLevel> Levels;
 	int LevelIndex = -1;
@@ -139,6 +143,31 @@ struct FGearboundBattleState
 	/// Ends the interrupted mission without playing it: it counts as an abandon; nothing else is lost.
 	void AbandonCheckpoint();
 
+	// Campaign rewards the player claims (Flutter _RewardsCard, _EventCard and the weekly chest): every claim is
+	// paid by the core progress through the wallet ledger with an idempotency key, then saved.
+	enum class EClaim
+	{
+		/// Supply Log: one reward per day.
+		Login,
+		/// The next unopened star chest.
+		StarChest,
+		/// The lowest unclaimed Scrapstorm tier.
+		EventTier,
+		/// Weekly completion chest, once every weekly contract is done.
+		WeeklyChest,
+	};
+	static constexpr int ClaimCount = 4;
+	struct FClaimRow
+	{
+		FString Label;
+		bool bReady = false;
+	};
+	FClaimRow ClaimRow(EClaim Claim);
+	/// Pays the claim, saves and sets a notice; false when it is not ready.
+	bool ClaimReward(EClaim Claim);
+	/// "+3 SCRAP", "+1 VANGUARD DROP" (Dart describeReward).
+	static FString DescribeReward(const gearbound::core::RewardBundle& Reward);
+
 	// Pause menu (Flutter _PausePanel): opened from MAP during a mission, after a mid-wave resume and when the app
 	// is sent to the background in combat. While paused no tick runs and no command is accepted.
 	bool bPaused = false;
@@ -155,20 +184,33 @@ struct FGearboundBattleState
 	void AbandonMission();
 	bool RetryMission() { return StartMission(LevelIndex); }
 
+	// Opening soldiers (Flutter _deployOpeningSoldiers): at wave 1 the Overclock Streak sends one free soldier per
+	// level, and an equipped Vanguard Drop (one booster, spent at wave start) one per lane.
+	/// The player's choice for this mission's wave 1; off for every new mission.
+	bool bUseVanguard = false;
+	int64 VanguardOwned() const;
+	int64 WinStreak() const { return Progress ? Progress->Save().winStreak : 0; }
+	/// False under the weekly rule that bans Vanguard.
+	bool VanguardAllowed();
+	/// Flips the choice; refused after wave 1 starts, without a booster or under the weekly ban.
+	bool ToggleVanguard();
+	/// Soldiers deployed at this mission's wave 1 (0 before it starts).
+	int OpeningSoldiers() const { return static_cast<int>(OpeningLanes.size()); }
+
 	// Workshop, while building (preparation or intermission).
 	bool CanEdit() const;
-	void Buy(int Slot) { Report(Workshop ? Workshop->Buy(Slot) : gearbound::core::WorkshopAction::Locked); }
-	void ToggleHold(int Slot) { Report(Workshop ? Workshop->ToggleHold(Slot) : gearbound::core::WorkshopAction::Locked); }
-	void Reroll() { Report(Workshop ? Workshop->Reroll() : gearbound::core::WorkshopAction::Locked); }
-	void TapCell(int X, int Y) { Report(Workshop ? Workshop->TapCell(X, Y) : gearbound::core::WorkshopAction::Locked); }
-	void DropCell(int FromX, int FromY, int ToX, int ToY)
+	gearbound::core::WorkshopAction Buy(int Slot) { return Report(Workshop ? Workshop->Buy(Slot) : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction ToggleHold(int Slot) { return Report(Workshop ? Workshop->ToggleHold(Slot) : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction Reroll() { return Report(Workshop ? Workshop->Reroll() : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction TapCell(int X, int Y) { return Report(Workshop ? Workshop->TapCell(X, Y) : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction DropCell(int FromX, int FromY, int ToX, int ToY)
 	{
-		Report(Workshop ? Workshop->Drop({FromX, FromY}, {ToX, ToY}) : gearbound::core::WorkshopAction::Locked);
+		return Report(Workshop ? Workshop->Drop({FromX, FromY}, {ToX, ToY}) : gearbound::core::WorkshopAction::Locked);
 	}
-	void SellSelected() { Report(Workshop ? Workshop->SellSelected() : gearbound::core::WorkshopAction::Locked); }
-	void Undo() { Report(Workshop ? Workshop->Undo() : gearbound::core::WorkshopAction::Locked); }
-	void CancelHand() { Report(Workshop ? Workshop->CancelHand() : gearbound::core::WorkshopAction::Locked); }
-	void RotateSelected() { Report(Workshop ? Workshop->RotateSelectedClockwise() : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction SellSelected() { return Report(Workshop ? Workshop->SellSelected() : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction Undo() { return Report(Workshop ? Workshop->Undo() : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction CancelHand() { return Report(Workshop ? Workshop->CancelHand() : gearbound::core::WorkshopAction::Locked); }
+	gearbound::core::WorkshopAction RotateSelected() { return Report(Workshop ? Workshop->RotateSelectedClockwise() : gearbound::core::WorkshopAction::Locked); }
 	/// Locks the workshop, hands its board to the session and starts the next wave.
 	bool StartWave();
 	/// The board on screen: the workshop's while building, otherwise the session's.
@@ -186,10 +228,16 @@ private:
 	void DriveHero();
 	void AddEffect(const char* Kind, int Lane, int PositionMm);
 	void ResetPresentation();
-	void Report(gearbound::core::WorkshopAction Action);
+	/// Sets the notice for a workshop action and returns it.
+	gearbound::core::WorkshopAction Report(gearbound::core::WorkshopAction Action);
 	void RefreshDisplayNetwork();
 	void HandlePhaseChanges();
 
+	/// Lanes of this mission's opening soldiers, kept so a restarted wave 1 redeploys the same ones.
+	std::vector<int> OpeningLanes;
+	/// A Vanguard Drop was spent on this mission (a weekly rule bonus can require that it was not).
+	bool bUsedVanguard = false;
+	void DeployOpeningSoldiers(const std::vector<int>& Lanes);
 	int IntermissionsHandled = 0;
 	/// Powered gears when the first wave started; carried by checkpoints for the victory record.
 	int PoweredGearCount = 0;

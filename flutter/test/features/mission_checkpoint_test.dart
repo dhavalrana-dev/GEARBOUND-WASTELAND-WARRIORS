@@ -18,6 +18,7 @@ import 'package:gearbound/game/gearbound_game.dart';
 import 'package:gearbound/mechanical/gear_network.dart';
 import 'package:gearbound/progression/campaign_progress.dart';
 import 'package:gearbound/progression/campaign_store.dart';
+import 'package:gearbound/progression/rewards.dart';
 
 String _shared(String rel) => File('../shared/$rel').readAsStringSync();
 
@@ -66,6 +67,35 @@ void main() {
         }
       },
     );
+
+    test('opening soldiers match the shared fixture', () {
+      final fixture = jsonDecode(
+        _shared('test-fixtures/mission_checkpoint_cases.json'),
+      ) as Map<String, Object?>;
+      for (final c
+          in (fixture['openingSoldierLanes'] as List)
+              .cast<Map<String, Object?>>()) {
+        expect(
+          openingSoldierLanes(
+            streakLevel: c['streak'] as int,
+            vanguard: c['vanguard'] as bool,
+          ),
+          c['lanes'],
+          reason: '$c',
+        );
+      }
+      final stats = fixture['openingSoldier'] as Map<String, Object?>;
+      final soldier = openingSoldier(2, 1);
+      expect(soldier.id, (stats['firstId'] as int) + 2);
+      expect(soldier.faction, CombatFaction.friendly);
+      expect((soldier.lane, soldier.positionMm), (1, 0));
+      expect(soldier.health, stats['health']);
+      expect(soldier.armor, stats['armor']);
+      expect(soldier.damage, stats['damage']);
+      expect(soldier.attackRangeMm, stats['attackRangeMm']);
+      expect(soldier.movementMmPerTick, stats['movementMmPerTick']);
+      expect(soldier.attackIntervalTicks, stats['attackIntervalTicks']);
+    });
 
     test('MissionSnapshot round-trips through JSON', () {
       final board = GearBoard();

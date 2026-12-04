@@ -2,6 +2,7 @@
 
 #include "GearboundArt.h"
 #include "GearboundCore/CampaignStore.h"
+#include "GearboundCore/MissionFlow.h"
 #include "GearboundCore/SharedJson.h"
 #include "HAL/FileManager.h"
 #include "Misc/FileHelper.h"
@@ -68,9 +69,6 @@ namespace
 		}
 		return FString();
 	}
-
-	/// Star rating from the fortress health left, as flutter/lib/features/workshop/workshop_screen.dart.
-	int StarsFor(int FortressHealth) { return FortressHealth >= 75 ? 3 : FortressHealth >= 40 ? 2 : 1; }
 }
 
 bool FGearboundBattleState::Load(std::string& Error)
@@ -151,6 +149,8 @@ bool FGearboundBattleState::Load(std::string& Error)
 				Error = "Route node " + Level.Id + " has an unknown or invalid wave " + WaveId.string;
 				return false;
 			}
+			// Route missions use Flutter's wave IDs: combat seeds its random rolls from them.
+			Wave.id = RouteWaveId(Level.Id, static_cast<int>(Level.Waves.size()));
 			Level.Waves.push_back(std::move(Wave));
 		}
 		Levels.push_back(std::move(Level));
@@ -166,7 +166,7 @@ bool FGearboundBattleState::Load(std::string& Error)
 		return false;
 	}
 	Progress = std::make_unique<CampaignProgress>(CampaignProgress::Fresh(ProgressRules, ProgressAssets));
-	if (!bDemo)
+	if (!bDemo && !bInMemoryOnly)
 	{
 		// Autoplay runs keep their own slots so they never touch a player's save.
 		const bool bAutoplay = FParse::Param(FCommandLine::Get(), TEXT("GearboundAutoplay"));
@@ -233,6 +233,8 @@ void FGearboundBattleState::SaveCheckpoint(bool bAtIntermission, int WaveIndex)
 	Snapshot.heroHealth = Hero->health;
 	Snapshot.heroSp = Session->HeroSp();
 	Snapshot.scrapReward = Session->ScrapReward();
+	Snapshot.openingLanes = OpeningLanes;
+	Snapshot.usedVanguard = bUsedVanguard;
 	Snapshot.poweredGearCount = PoweredGearCount;
 	Snapshot.board = Workshop->Board().Nodes();
 	Snapshot.workshop = Workshop->ToJson();
@@ -298,10 +300,15 @@ bool FGearboundBattleState::ResumeMission()
 	bWaveStarted = true;
 	ResultStars = 0;
 	PoweredGearCount = Snapshot.poweredGearCount;
+	// An older checkpoint without the flag: more opening soldiers than the streak gives means a Vanguard was used.
+	bUsedVanguard = Snapshot.usedVanguard || static_cast<int64>(Snapshot.openingLanes.size()) > WinStreak();
+	bUseVanguard = bUsedVanguard;
+	OpeningLanes.clear();
 	ResetPresentation();
 	++Attempt;
 	if (Snapshot.atIntermission)
 	{
+		OpeningLanes = Snapshot.openingLanes;
 		IntermissionsHandled = Snapshot.waveIndex + 1;
 		Notice = FString::Printf(TEXT("Mission resumed. Rebuild, then start wave %d."), Snapshot.waveIndex + 2);
 	}
@@ -311,6 +318,8 @@ bool FGearboundBattleState::ResumeMission()
 		// their bearings (Flutter _applyResume).
 		IntermissionsHandled = Snapshot.waveIndex;
 		Workshop->Lock();
+		if (Snapshot.waveIndex == 0) DeployOpeningSoldiers(Snapshot.openingLanes);
+		else OpeningLanes = Snapshot.openingLanes;
 		Session->Start();
 		Pause();
 		Notice = FString::Printf(TEXT("Mission resumed: wave %d restarts."), Snapshot.waveIndex + 1);
@@ -382,7 +391,7 @@ bool FGearboundBattleState::StartMission(int Index)
 	AbandonCheckpoint();
 	std::string Error;
 	auto Created = std::make_unique<WorkshopController>();
-	const uint32_t Seed = static_cast<uint32_t>(FDateTime::UtcNow().GetTicks() & 0x7FFFFFFF);
+	const uint32_t Seed = MissionSeed ? *MissionSeed : static_cast<uint32_t>(FDateTime::UtcNow().GetTicks() & 0x7FFFFFFF);
 	if (!WorkshopController::Create(WorkshopSetup, Seed, &LedgerNow, *Created, Error))
 	{
 		Notice = FString(TEXT("The workshop failed to open: ")) + UTF8_TO_TCHAR(Error.c_str());
@@ -396,6 +405,9 @@ bool FGearboundBattleState::StartMission(int Index)
 	Screen = EGearboundScreen::Mission;
 	IntermissionsHandled = 0;
 	PoweredGearCount = 0;
+	OpeningLanes.clear();
+	bUsedVanguard = false;
+	bUseVanguard = false;
 	MissionWalletSequence = Progress ? Progress->Save().wallet.Sequence() : 0;
 	ResultGrants.Reset();
 	ResumePlay();
@@ -443,6 +455,118 @@ void FGearboundBattleState::CollectResultGrants()
 	}
 }
 
+FString FGearboundBattleState::DescribeReward(const RewardBundle& Reward)
+{
+	TArray<FString> Parts;
+	if (Reward.scrap > 0) Parts.Add(FString::Printf(TEXT("+%lld SCRAP"), static_cast<long long>(Reward.scrap)));
+	for (const auto& [Id, Count] : Reward.boosters)
+		if (Count > 0)
+			Parts.Add(FString::Printf(TEXT("+%lld %s"), static_cast<long long>(Count), Id == VanguardBoosterId ? TEXT("VANGUARD DROP") : *FString(UTF8_TO_TCHAR(Id.c_str())).ToUpper()));
+	return Parts.IsEmpty() ? FString(TEXT("NOTHING")) : FString::Join(Parts, TEXT(" "));
+}
+
+namespace
+{
+	const std::pair<int64_t, RewardBundle>* NextStarChest(const CampaignProgress& Progress, const ProgressionRules& Rules)
+	{
+		for (const auto& Chest : Rules.starChests)
+			if (!Progress.Save().claimedStarChests.contains(Chest.first)) return &Chest;
+		return nullptr;
+	}
+
+	const EventRewardTier* NextEventTier(const CampaignProgress& Progress, const ProgressionRules& Rules)
+	{
+		const EventRewardTier* Next = nullptr;
+		for (const EventRewardTier& Tier : Rules.eventTiers)
+			if (!Progress.Save().claimedEventTiers.contains(Tier.points) && (Next == nullptr || Tier.points < Next->points)) Next = &Tier;
+		return Next;
+	}
+}
+
+FGearboundBattleState::FClaimRow FGearboundBattleState::ClaimRow(EClaim Claim)
+{
+	FClaimRow Row;
+	if (!Progress || bDemo) return Row;
+	const int64 Now = NowUtcMs();
+	const TCHAR* Dot = TEXT("  ·  ");
+	switch (Claim)
+	{
+	case EClaim::Login:
+	{
+		Row.bReady = Progress->CanClaimLogin(Now);
+		const int64 Days = static_cast<int64>(ProgressRules.loginTrackDays.size());
+		const int64 Day = Days > 0 ? Progress->Save().loginStep % Days + 1 : 1;
+		Row.Label = FString::Printf(TEXT("SUPPLY LOG DAY %lld: %s%s%s"), Day, *DescribeReward(Progress->NextLoginReward()), Dot, Row.bReady ? TEXT("CLAIM") : TEXT("TOMORROW"));
+		break;
+	}
+	case EClaim::StarChest:
+	{
+		const auto* Chest = NextStarChest(*Progress, ProgressRules);
+		if (Chest == nullptr) { Row.Label = TEXT("ALL STAR CHESTS OPENED"); break; }
+		Row.bReady = Progress->CanClaimStarChest(Chest->first);
+		Row.Label = FString::Printf(TEXT("STAR CHEST %lld/%lld: %s%s%s"), static_cast<int64>(Progress->TotalStars()), static_cast<int64>(Chest->first), *DescribeReward(Chest->second), Dot,
+			Row.bReady ? TEXT("OPEN") : TEXT("LOCKED"));
+		break;
+	}
+	case EClaim::EventTier:
+	{
+		Progress->RefreshPeriods(Now);
+		const EventRewardTier* Tier = NextEventTier(*Progress, ProgressRules);
+		const int64 Points = Progress->Save().eventPoints;
+		if (Tier == nullptr) { Row.Label = FString::Printf(TEXT("SCRAPSTORM %lld PTS%sALL TIERS CLAIMED"), Points, Dot); break; }
+		Row.bReady = Points >= Tier->points;
+		Row.Label = FString::Printf(TEXT("SCRAPSTORM %lld/%lld PTS: +%lld SCRAP%s%s"), Points, static_cast<int64>(Tier->points), static_cast<int64>(Tier->scrap), Dot, Row.bReady ? TEXT("CLAIM") : TEXT("LOCKED"));
+		break;
+	}
+	case EClaim::WeeklyChest:
+	{
+		const bool bClaimed = Progress->Save().weeklyCompletionChestClaimed;
+		Row.bReady = !bClaimed && Progress->CanClaimWeeklyCompletionChest(Now);
+		Row.Label = FString::Printf(TEXT("WEEKLY CHEST: %s%s%s"), *DescribeReward(ProgressRules.weeklyCompletionChest), Dot,
+			bClaimed ? TEXT("CLAIMED") : Row.bReady ? TEXT("CLAIM") : TEXT("FINISH WEEKLY CONTRACTS"));
+		break;
+	}
+	}
+	return Row;
+}
+
+bool FGearboundBattleState::ClaimReward(EClaim Claim)
+{
+	if (!Progress || bDemo || Screen != EGearboundScreen::Campaign) return false;
+	const int64 Now = NowUtcMs();
+	bool bPaid = false;
+	FString What;
+	switch (Claim)
+	{
+	case EClaim::Login:
+		What = DescribeReward(Progress->NextLoginReward());
+		bPaid = Progress->CanClaimLogin(Now) && Progress->ClaimLogin(Now);
+		break;
+	case EClaim::StarChest:
+		if (const auto* Chest = NextStarChest(*Progress, ProgressRules))
+		{
+			What = DescribeReward(Chest->second);
+			bPaid = Progress->CanClaimStarChest(Chest->first) && Progress->ClaimStarChest(Chest->first, Now);
+		}
+		break;
+	case EClaim::EventTier:
+		if (const EventRewardTier* Tier = NextEventTier(*Progress, ProgressRules))
+		{
+			What = FString::Printf(TEXT("+%lld SCRAP"), static_cast<long long>(Tier->scrap));
+			bPaid = Progress->ClaimEventTier(Tier->points, Now);
+		}
+		break;
+	case EClaim::WeeklyChest:
+		What = DescribeReward(ProgressRules.weeklyCompletionChest);
+		bPaid = Progress->CanClaimWeeklyCompletionChest(Now) && Progress->ClaimWeeklyCompletionChest(Now);
+		break;
+	}
+	if (!bPaid) return false;
+	Notice = FString::Printf(TEXT("CLAIMED %s"), *What);
+	if (!PersistProgress()) Notice += TEXT("  ·  NOT SAVED");
+	return true;
+}
+
 bool FGearboundBattleState::MissionActive() const
 {
 	return Session && !bDemo && (Session->Phase() == BattlePhase::Combat || Session->Phase() == BattlePhase::Intermission);
@@ -478,12 +602,13 @@ bool FGearboundBattleState::CanEdit() const
 	return !bPaused && Workshop && Session && (Session->Phase() == BattlePhase::Preparation || Session->Phase() == BattlePhase::Intermission);
 }
 
-void FGearboundBattleState::Report(WorkshopAction Action)
+WorkshopAction FGearboundBattleState::Report(WorkshopAction Action)
 {
 	Notice = ActionNotice(Action);
 	if (Action == WorkshopAction::Ok && Workshop && Workshop->Hand())
 		Notice = TEXT("Tap an empty cell to place it, or a matching gear to merge.");
 	RefreshDisplayNetwork();
+	return Action;
 }
 
 void FGearboundBattleState::RefreshDisplayNetwork()
@@ -497,17 +622,49 @@ const GearBoard* FGearboundBattleState::DisplayBoard() const
 	return Session ? &Session->Board() : nullptr;
 }
 
+int64 FGearboundBattleState::VanguardOwned() const
+{
+	if (!Progress) return 0;
+	for (const auto& [Id, Count] : Progress->Boosters())
+		if (Id == VanguardBoosterId) return Count;
+	return 0;
+}
+
+bool FGearboundBattleState::VanguardAllowed()
+{
+	if (!Progress) return false;
+	const WeeklyRuleSetDefinition* Rule = Progress->WeeklyRule(NowUtcMs());
+	return Rule == nullptr || Rule->effect != "no_vanguard";
+}
+
+bool FGearboundBattleState::ToggleVanguard()
+{
+	if (!CanEdit() || Session->Phase() != BattlePhase::Preparation) return false;
+	if (!bUseVanguard && (VanguardOwned() <= 0 || !VanguardAllowed())) return false;
+	bUseVanguard = !bUseVanguard;
+	return true;
+}
+
+void FGearboundBattleState::DeployOpeningSoldiers(const std::vector<int>& Lanes)
+{
+	for (const Combatant& Soldier : mission_flow::DeployOpeningSoldiers(*Session, Lanes)) AddEffect("unit_deploy", Soldier.lane, Soldier.positionMm);
+	OpeningLanes = Lanes;
+}
+
 bool FGearboundBattleState::StartWave()
 {
 	if (!CanEdit()) return false;
 	const bool bFirst = Session->Phase() == BattlePhase::Preparation;
-	Workshop->Lock();
-	if (!Session->ReplaceBoard(Workshop->Board())) return false;
+	if (!mission_flow::HandOverBoard(*Workshop, *Session)) return false;
 	if (bFirst)
 	{
 		PoweredGearCount = 0;
 		for (const auto& [Id, Result] : Session->Network().nodes)
 			if (Result.state == NetworkState::Powered) ++PoweredGearCount;
+		// The booster is spent through the ledger before the wave, and only when it can apply (Flutter _startWave).
+		bUsedVanguard = Progress && bUseVanguard && VanguardAllowed() && Progress->ConsumeBooster(VanguardBoosterId, std::nullopt, NowUtcMs());
+		bUseVanguard = bUsedVanguard;
+		DeployOpeningSoldiers(OpeningSoldierLanes(WinStreak(), bUsedVanguard));
 	}
 	// The checkpoint names the wave about to start, so closing the app mid-wave restarts it on this locked board.
 	SaveCheckpoint(false, bFirst ? Session->WaveIndex() : Session->WaveIndex() + 1);
@@ -528,10 +685,8 @@ void FGearboundBattleState::HandlePhaseChanges()
 {
 	if (!Session || bDemo) return;
 	const BattlePhase Phase = Session->Phase();
-	if (Phase == BattlePhase::Intermission && IntermissionsHandled <= Session->WaveIndex())
+	if (Workshop && mission_flow::BeginIntermission(*Workshop, *Session, IntermissionsHandled))
 	{
-		IntermissionsHandled = Session->WaveIndex() + 1;
-		if (Workshop) Workshop->BeginIntermission(Session->WaveIndex() + 1, Session->LastWaveReward());
 		Notice = FString::Printf(TEXT("Wave %d cleared: +%d battle scrap. Rebuild, then start the next wave."), Session->WaveIndex() + 1, Session->LastWaveReward());
 		SaveCheckpoint(true, Session->WaveIndex());
 		RefreshDisplayNetwork();
@@ -542,10 +697,10 @@ void FGearboundBattleState::HandlePhaseChanges()
 		ClearCheckpoint();
 		if (Phase == BattlePhase::Victory)
 		{
-			ResultStars = StarsFor(Session->Combat().FortressHealth());
+			ResultStars = mission_flow::Stars(Phase, Session->Combat().FortressHealth());
 			// The powered count from the first wave start, like Flutter's _poweredGearCountForMission.
 			if (Progress)
-				Progress->RecordVictory(Levels[LevelIndex].Id, ResultStars, NowUtcMs(), PoweredGearCount, false, Workshop ? Workshop->MergesThisMission() : 0);
+				Progress->RecordVictory(Levels[LevelIndex].Id, ResultStars, NowUtcMs(), PoweredGearCount, bUsedVanguard, Workshop ? Workshop->MergesThisMission() : 0);
 		}
 		else
 		{

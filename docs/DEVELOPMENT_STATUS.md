@@ -136,6 +136,141 @@ Updated: 2026-12-03 (Asia/Calcutta)
   - The workshop, progression, projection and ui_tokens case checks are up to date, and `baseline_check.dart` passes (58 checks).
 - `dart format --set-exit-if-changed lib test` still flags three committed files this session did not touch (`combat_simulation.dart`, `seeded_random.dart`, `combat_scenario.dart`); left as they were.
 
+### 2026-12-04 session 148 (star chest and Vanguard through the client; a stale-binary correction)
+- New automation tests in `unreal/Source/Gearbound/Private/Tests/GearboundClientCampaignTest.cpp`. Both drive `FGearboundBattleState` in an in-memory campaign.
+- `Gearbound.Client.CampaignClaims`:
+  - With 0 stars, the 6-star chest shows `0/6 ... LOCKED` and pays nothing.
+  - With 6 stars it shows `OPEN`. It opens once for +10 scrap and +1 Vanguard Drop, then the row moves to `6/12`, and a second tap pays nothing.
+  - The notice says `CLAIMED +10 SCRAP` and ends `NOT SAVED`, because the campaign is in memory.
+  - The Supply Log pays once a day.
+  - A ready chest cannot be opened during a mission, and opens back on the campaign screen.
+- `Gearbound.Client.Vanguard`:
+  - With no Drop owned, Vanguard cannot be equipped.
+  - Under the `no_vanguard` weekly rule it cannot be equipped either, and the wave starts with no Drop spent and no soldiers.
+  - When the rule allows it, it toggles on, off and on again. Wave 1 spends exactly one Drop and deploys one soldier per lane. It cannot be changed once the wave has started.
+- These close the Windows gaps noted under 6.5 and 6.9: a star chest opening and the Vanguard path.
+- Correction to session 147:
+  - The session 147 client mutation was undone with `Copy-Item`, which keeps the backup's old modification time. UnrealBuildTool then skipped recompiling `GearboundBattleState.cpp`, so the editor binaries kept the mutant (Vanguard ignored when choosing opening lanes).
+  - The committed source was always correct. The 18/18 automation result in session 147 was measured before the mutation, but the later autoplay run used the mutant binary. That run did not use Vanguard, so its result is unaffected.
+  - This session's first test run failed for that reason. After a rebuild that recompiled the file, everything passes.
+  - Restore mutated sources with a tool that updates the modification time (`cp`, an editor), or touch the file before building.
+- Verified, after that rebuild:
+  - 20/20 automation tests pass (17 `Gearbound.Core`, `Gearbound.Client.MissionReplay`, `CampaignClaims`, `Vanguard`).
+  - A `-GearboundAutoplay` run cleared Copperwash 01 with 3 stars and checked a drag-move and a drag-merge.
+  - No `Saved/SaveGames/Campaign` folder was created.
+- Still open for 6.5 and 6.9: real OS mouse and Android touch input, the Android background pause, and the Android restart check.
+
+### 2026-12-04 session 147 (mission replay through the Unreal client class; 6.8 closed)
+- New automation test `Gearbound.Client.MissionReplay` (`unreal/Source/Gearbound/Private/Tests/GearboundClientReplayTest.cpp`) plays the four missions in `mission_replay_cases.json` through `FGearboundBattleState` itself:
+  - Workshop commands go through the methods the HUD calls (`Buy`, `TapCell`, `DropCell`, `Reroll`, `CancelHand`). These now return their `WorkshopAction` so the result can be compared.
+  - Waves start with `StartWave`. The client spends Vanguard through the ledger and derives the opening soldiers from the win streak.
+  - Combat runs through `Advance`, one 30 Hz tick per frame. Hero commands go through `CommandHeroLane` and `CommandSpecial` at the fixture's ticks.
+  - Every wave end, the result (phase, stars, merges, final board) and the campaign record (win streak, best stars, Vanguard spent) are compared.
+  - The end-of-wave state and board rows moved to core `mission_flow` (`PhaseName`, `WaveEndState`, `BoardRows`), so the core group and the client test compare the same fields.
+- Test hooks on the client:
+  - `bInMemoryOnly` starts a fresh campaign without reading or writing save slots or checkpoints.
+  - `MissionSeed` fixes the workshop seed.
+  - Each case sets its win streak, a Vanguard grant, earlier nodes cleared, and a weekly rule that allows Vanguard (weekly rules never change combat).
+- Verified:
+  - All four missions match Flutter through the client: two defeats; Copperwash 01 with streak 2 plus Vanguard, a 3-star victory; Copperwash 02, a 3-star victory.
+  - The automation run passes 18/18 (17 `Gearbound.Core` and the new client test), and core parity passes in all 17 groups.
+  - A client-only mutation (Vanguard ignored when choosing opening lanes) made the client test fail with 2 opening soldiers instead of 5. The core group cannot see that bug.
+  - No `Saved/SaveGames/Campaign` folder was created.
+  - The editor build passes, and a `-GearboundAutoplay` run still cleared Copperwash 01 with 3 stars. Runtime data sync and shared validation pass.
+- Task 6.8 is ticked on this evidence.
+- Not covered:
+  - The HUD's tap-to-method routing (`HandleTap` hit tests) is exercised only by the autoplay driver, not by the replay.
+  - The Dart side is the fixture generator over Flutter's game logic, not the Flutter widget tree.
+  - There is no Android run.
+
+### 2026-12-04 session 146 (mission flow moved into the Unreal core; 6.8 still open)
+- New core module `MissionFlow.h/.cpp` (`gearbound::core::mission_flow`) holds the mission steps that sat in `FGearboundBattleState`:
+  - `HandOverBoard`: only in preparation or an intermission; locks the workshop and hands its board to the battle session.
+  - `DeployOpeningSoldiers`: only in preparation; adds the streak and Vanguard soldiers for the given lanes and returns the ones added.
+  - `BeginIntermission`: pays the wave reward into the workshop once per wave and reopens it; nothing in other phases.
+  - `Stars`: 0 unless the mission was won; fortress 75+ gives 3, 40+ gives 2, otherwise 1.
+- The Unreal client (`StartWave`, `DeployOpeningSoldiers`, `HandlePhaseChanges`) and the `MissionReplay` parity group now call these same functions. The client's own `StarsFor` helper is gone.
+- `MissionReplay` adds direct checks of those rules: star thresholds, no payout in preparation, no hand-over or soldiers once combat has started, and a lost wave pays nothing and keeps the workshop locked. Paid intermissions are covered by the four replayed missions.
+- Verified:
+  - Core parity passes in all 17 groups (MissionReplay: 15 checks). A mutation check (every opening soldier sent to the first lane) made the Vanguard mission diverge at the end of wave 1.
+  - The editor build passes, and 17/17 `Gearbound.Core.*` automation tests pass.
+  - A `-GearboundAutoplay` run cleared Copperwash 01 with 3 stars and fortress 100. It deployed 3 opening soldiers (streak 3) and checked a drag-move and a drag-merge.
+- Not covered: the client's frame loop and the routing from taps to commands are still client code. The replay does not drive the client class, and there is still no Android check.
+
+### 2026-12-04 session 145 (Unreal and Flutter mission replay; route wave IDs fixed; 6.8 open)
+- Found a real divergence between the engines:
+  - Flutter names a route node's waves `wave-<node>`, `wave-<node>-2`, and so on. The Unreal client kept the authored IDs (`wave.1`, ...).
+  - The battle session seeds combat randomness (10% critical hits) from wave IDs. So the same mission with the same board and commands could play out differently in Unreal.
+  - Fix: one rule in both engines, Dart `routeWaveId` (`shared_rules.dart`, now used by `SharedContent`) and core `RouteWaveId` (`BattleSession.h`). The Unreal client now names route waves with it. The `-GearboundDemo` benchmark is not a route mission and keeps the authored IDs.
+- New shared fixture `mission_replay_cases.json`, generated by `flutter/tool/mission_replay_cases.dart`:
+  - Four whole missions: Copperwash 01 with a build, with 2 streak soldiers plus Vanguard, and on the starter board only; and Copperwash 02.
+  - Each case records every workshop command (buy, tap, drag-merge, reroll) and its result, and the hero lane and special commands keyed by the tick they were issued.
+  - The state when each wave ends: phase, wave, ticks, fortress, SP, scrap, and every living unit's lane, position and health. Then the result, stars, merges and final board.
+  - Outcomes covered: victories with 3 stars and defeats in wave 2.
+- Checks:
+  - Dart `test/features/mission_replay_test.dart` regenerates the fixture and compares it.
+  - The core parity group `MissionReplay` replays it with the Unreal client's glue (lock, `ReplaceBoard`, opening soldiers, start, intermission reward). All four missions match exactly.
+  - A mutation check confirmed that the group can fail: with the authored wave IDs, three of the four missions ended in a different state.
+- Verified:
+  - Core parity passes in all 17 groups, and 17/17 `Gearbound.Core.*` automation tests pass.
+  - Flutter 208/208 with no analyzer issues. Every shared, workshop, progression, projection, ui_tokens, combat-trace and baseline check passes.
+  - The editor build passes, and a `-GearboundAutoplay` run still cleared Copperwash 01 with 3 stars under the new wave IDs.
+- Not covered:
+  - The replay runs the core with glue that mirrors `FGearboundBattleState`, not the client class itself. A refactor that moves that glue into the core would let one code path serve both.
+  - Opening-soldier IDs are compared, but progression grants after the result are not part of this fixture; `progression_cases.json` covers them.
+
+(Unreal board drag verified on Windows; 6.5 open)
+- The session 134 drag input (press on a cell, release on another, which calls `WorkshopController::Drop`) had never been exercised. Autoplay now drives it through Slate with a press, four moves with the button held and a release (`AutoplayDrag`). This is the route a mouse drag takes, and the one touch takes through Slate.
+- Before wave 1, autoplay drags a gear to an empty cell and back, then compares a sorted board signature.
+- Merges are now done by dragging one twin onto the other, replacing select-then-tap.
+- Verified on Windows (`-GearboundAutoplay`, existing autoplay save):
+  - **Move.** `drag-move (1,2) -> (0,0): unit.rivetguard, source cell empty`. The move back matched the board before the drag. Screenshot `autoplay-drag-moved.png`: the press is at the top-left, selected and unpowered.
+  - **Drag-merge.** `unit.rivetguard t1 (1,2) onto (2,2): merges 0 -> 1, gears 7 -> 6`. As in the core rules, the merged gear keeps the top-left cell. The later run had no twin pair to merge, because shop rolls vary.
+  - The run with the drag-merge and a later run both cleared Copperwash 01 with 3 stars.
+- An earlier run merged between the move and the move back, then lost the mission. Fixed by doing the move check before merging. That defeat reset the autoplay save's streak; the save is test-only.
+- Not verified: a real OS mouse drag, and touch drags on Android. The synthetic events go through Slate, not the OS input queue.
+
+### 2026-12-04 session 143 (Unreal resume checks and blocked-save notice; 6.5 and 6.9 open)
+- `-GearboundAutoplayInterrupt` now takes a point: `=wave1`, `=intermission` or `=wave2`. A bare flag still means wave 2. The run quits there, as when the OS closes the app, and the next launch resumes the checkpoint.
+- Verified on Windows, two launches per case, on the existing autoplay save:
+  - **Intermission.** The first launch quit after wave 1 with the intermission checkpoint saved (fortress 100, 3 gears, 9 scrap). The next launch offered RESUME, reopened the rebuild phase with the same fortress, gears and scrap and with editing allowed, then won. Screenshot `autoplay-resumed-intermission.png`.
+  - **Wave 1 with opening soldiers.** The first launch quit during wave 1 with 3 streak soldiers deployed. The resumed wave restarted paused at tick 0 with all 3 opening soldiers back on the field. The pause and abandon-confirmation checks held the tick at 0, and the mission was won.
+- Blocked save:
+  - When a slot holds a newer save version, the campaign title reads `NEWER SAVE FOUND: PROGRESS NOT SAVED`.
+  - Verified by temporarily changing the autoplay primary slot to `saveVersion` 99. The client loaded the backup slot and logged the block. It wrote no slot and no checkpoint: the primary file's MD5 was unchanged after a full mission. The title showed the notice, and the original save was restored afterwards.
+- The campaign title now shrinks long notices to fit the column (`FitText`, never below the minimum type size). Before, the notice overflowed the column.
+- The editor build passes. No core or Flutter code changed in this session.
+
+### 2026-12-03 session 142 (Unreal claim UI; 6.9 open)
+- The Unreal campaign screen now has a REWARDS section under the route list. It mirrors Flutter's rewards and event cards and the weekly chest:
+  - The header shows the Overclock Streak level and the Vanguard Drops owned.
+  - Four claim rows: Supply Log (daily), the next star chest, the lowest unclaimed Scrapstorm tier, and the weekly completion chest. Each shows its reward and state (`CLAIM`, `OPEN`, `TOMORROW`, `LOCKED`, `CLAIMED`, `FINISH WEEKLY CONTRACTS`) and is enabled only when ready.
+- A claim calls the core `CampaignProgress` claim (`ClaimLogin`, `ClaimStarChest`, `ClaimEventTier`, `ClaimWeeklyCompletionChest`), which pays through the wallet ledger with an idempotency key. The client then saves both slots and shows `CLAIMED +N ...` in the campaign title. The UI never changes a balance itself. Daily contracts still pay on completion, as in Flutter.
+- Verified on Windows with two `-GearboundAutoplay` runs on the existing autoplay save:
+  - The first run claimed three rewards: Supply Log day 1 (+3), Scrapstorm tier 3 (+5), and the weekly chest (+25 and one Vanguard Drop). Scrap went 42 → 75 and Vanguard 0 → 1. The star chest stayed locked at 3/6 stars. Screenshot: `autoplay-1-campaign-claims.png`.
+  - After a restart, nothing was claimable and the balance stayed 75. The save holds each key once: `supply_log:0`, `scrapstorm:2026-11-30:3`, `weekly_completion_chest:2026-11-30`.
+  - Both runs then won Copperwash 01. They deployed 2 and then 3 streak soldiers; the streak is capped at 3.
+- Not verified:
+  - Opening a star chest; the save has 3 of the 6 stars it needs.
+  - Taps on a device.
+  - Using the Vanguard Drop now owned, because this week's rule is `no_vanguard`.
+
+### 2026-12-03 session 141 (Unreal opening soldiers and Vanguard; 6.5 and 6.9 open)
+- Core: `OpeningSoldierLanes(streak, vanguard)` and `OpeningSoldier(index, lane)` in `GearboundCore/Progression.h` port Dart `openingSoldierLanes` and the soldier the workshop deploys. Streak soldiers come first, in lanes 1, 0, 2. A Vanguard Drop then adds one soldier per lane. Opening soldiers have Rivetguard Press stats and IDs from 90000.
+- Flutter now builds the soldier with `openingSoldier` in `rewards.dart` instead of inline values.
+- Shared `mission_checkpoint_cases.json` gains `openingSoldierLanes` (8 vectors) and `openingSoldier` (stats). Both engines check them: Dart in `mission_checkpoint_test.dart`; C++ in the `MissionCheckpoint` parity group, now 42 checks.
+- Unreal client:
+  - Wave 1 spends an equipped Vanguard Drop through the ledger (`ConsumeBooster`), unless the weekly rule bans it, and deploys the opening soldiers before the checkpoint is written.
+  - Checkpoints now carry `openingLanes` and `usedVanguard`. A wave-1 resume redeploys the same soldiers.
+  - `RecordVictory` receives whether a Vanguard was used, so the weekly no-Vanguard bonus is judged correctly. Before, it always passed false.
+  - Before wave 1 the battlefield's top-left shows a toggle such as `VANGUARD x1: OFF` with the streak line (`STREAK 1: +1 SOLDIER`). It reads `VANGUARD: WEEKLY LOCK` under the ban and is disabled without a booster.
+- Verified on Windows: the editor build passes. A `-GearboundAutoplay` run on the existing autoplay save (streak 1, no boosters) logged `wave 1 opening soldiers: 1 (streak 1, Vanguard not used)` and won with 3 stars (`autoplay-2-workshop.png` shows the toggle).
+- Checks: core parity passes in all groups, 16/16 `Gearbound.Core.*` automation tests pass, Flutter 205/205 with no analyzer issues, and the shared and runtime-data checks pass.
+- Not verified:
+  - The Vanguard path in the client. The current week's rule is `no_vanguard`, and the autoplay save owns no Vanguard Drop.
+  - The soldiers on screen in wave 1; the combat screenshot is taken in wave 2.
+  - A wave-1 resume with opening soldiers.
+
 ### 2026-12-03 session 131 (shared UI tokens; 5.8 closed)
 - Added `shared/art/ui_tokens.json` with a schema and validator checks. It holds the ART-B benchmark HUD, board and battle-bar colors, the production palette, the type scale, spacing, touch targets, provisional chamfers and button states.
 - Unreal loads the tokens through the new core `UiTokens` and `GearboundUi::Color`. The HUD and battlefield now take every color and type size from them.

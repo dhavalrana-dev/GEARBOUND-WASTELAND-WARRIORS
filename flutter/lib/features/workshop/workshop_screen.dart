@@ -381,22 +381,7 @@ class _WorkshopScreenState extends State<WorkshopScreen> {
 
   void _deployOpeningSoldiers(List<int> lanes) {
     for (var i = 0; i < lanes.length; i++) {
-      // Same stats as a Rivetguard Press soldier; IDs 90000+ are reserved for
-      // opening reinforcements so they never collide with outputs or enemies.
-      _session.combat.add(
-        Combatant(
-          id: 90000 + i,
-          faction: CombatFaction.friendly,
-          lane: lanes[i],
-          positionMm: 0,
-          health: 30,
-          armor: 1,
-          damage: 5,
-          attackRangeMm: 250,
-          movementMmPerTick: 40,
-          attackIntervalTicks: 24,
-        ),
-      );
+      _session.combat.add(openingSoldier(i, lanes[i]));
     }
     _openingLanes = List.unmodifiable(lanes);
     _openingSoldiers = lanes.length;

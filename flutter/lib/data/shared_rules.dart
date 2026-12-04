@@ -349,6 +349,14 @@ List<ScheduledSpawn> scheduleWave(AuthoredWave wave) {
   return [for (final e in entries) ScheduledSpawn(e.$1, e.$2, e.$5)];
 }
 
+/// The stable ID of wave [index] (0-based) of a campaign route node:
+/// `wave-<node>`, then `wave-<node>-2`, `wave-<node>-3`. Combat seeds its
+/// random rolls from wave IDs, so both engines must use exactly these
+/// (Unreal: `RouteWaveId` in GearboundCore/BattleSession.h; checked by
+/// shared/test-fixtures/mission_replay_cases.json).
+String routeWaveId(String nodeId, int index) =>
+    index == 0 ? 'wave-$nodeId' : 'wave-$nodeId-${index + 1}';
+
 WaveDefinition buildWave(AuthoredWave wave, List<EnemyDefinition> enemies) {
   final byId = {for (final e in enemies) e.id: e};
   return WaveDefinition(

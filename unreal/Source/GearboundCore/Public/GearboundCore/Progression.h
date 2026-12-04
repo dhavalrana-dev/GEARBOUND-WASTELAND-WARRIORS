@@ -10,6 +10,7 @@
 #include "GearboundCore/Export.h"
 
 #include "GearboundCore/CampaignSave.h"
+#include "GearboundCore/CombatSimulation.h"
 
 #include <cstdint>
 #include <optional>
@@ -98,6 +99,19 @@ namespace gearbound::core
 		/// "YYYY-MM-DD" of the given milliseconds (already shifted to local time if needed).
 		GEARBOUNDCORE_API std::string DateKey(int64_t ms);
 	}
+
+	/// The Vanguard Drop booster (vanguardBoosterId in rewards.dart).
+	inline constexpr const char* VanguardBoosterId = "booster.vanguard";
+	/// Overclock Streak soldiers enter lanes in this order (streakSoldierLaneOrder in rewards.dart).
+	inline constexpr int StreakSoldierLaneOrder[3] = { 1, 0, 2 };
+	/// IDs from 90000 are reserved for opening soldiers, so they never collide with gear outputs or enemies.
+	inline constexpr int OpeningSoldierFirstId = 90000;
+
+	/// Lanes that get a free soldier at wave 1, in spawn order: streak soldiers first, then one per lane for a
+	/// Vanguard Drop (Dart openingSoldierLanes). Checked against mission_checkpoint_cases.json.
+	GEARBOUNDCORE_API std::vector<int> OpeningSoldierLanes(int64_t streakLevel, bool vanguard);
+	/// The index-th opening soldier at the fortress in a lane, with a Rivetguard Press soldier's stats (Dart openingSoldier).
+	GEARBOUNDCORE_API Combatant OpeningSoldier(int index, int lane);
 
 	class GEARBOUNDCORE_API CampaignProgress
 	{
