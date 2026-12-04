@@ -71,6 +71,10 @@ namespace
 		TapPausePrimary,
 		/// Pause menu: ABANDON MISSION..., or KEEP PLAYING while confirming.
 		TapPauseSecondary,
+		/// Before wave 1: equip or unequip a Vanguard Drop.
+		TapVanguard,
+		/// Campaign rewards: Index is an FGearboundBattleState::EClaim.
+		TapClaim,
 	};
 
 	/// One line per ledger grant this mission paid, e.g. "+7 SCRAP · FIRST CLEAR"; never battle scrap.
@@ -224,6 +228,7 @@ void UGearboundHud::NativeOnInitialized()
 	UndoButton = MakeTapButton(TapUndo, 0, 10);
 	SellButton = MakeTapButton(TapSell, 0, 10);
 	StartButton = MakeTapButton(TapStart, 0, 10);
+	VanguardButton = MakeTapButton(TapVanguard, 0, 10);
 
 	// Mission result over the battlefield and hero strip.
 	ResultBackdrop = Add(MakePanel("hud.topBar"), 40);
@@ -245,6 +250,8 @@ void UGearboundHud::NativeOnInitialized()
 	AbandonButton = MakeTapButton(TapAbandon, 0, 32);
 	CampaignTitle->SetText(FText::FromString(TEXT("CAMPAIGN ROUTE")));
 	for (int32 Level = 0; Level < 12; ++Level) LevelButtons.Add(MakeTapButton(TapLevel, Level, 31));
+	RewardsTitle = Add(MakeText("label", "hud.textMuted"), 31);
+	for (int32 Claim = 0; Claim < FGearboundBattleState::ClaimCount; ++Claim) ClaimButtons.Add(MakeTapButton(TapClaim, Claim, 31));
 
 	// Taps on panels and the board reach NativeOnMouseButtonDown (Slate falls back to it for touches).
 	SetVisibility(ESlateVisibility::Visible);
@@ -266,6 +273,9 @@ void UGearboundHud::NativeOnInitialized()
 		};
 	}
 	bAutoplay = FParse::Param(FCommandLine::Get(), TEXT("GearboundAutoplay"));
+	// -GearboundAutoplayInterrupt[=wave1|intermission|wave2]: quit at that point, as when the OS closes the app.
+	if (!FParse::Value(FCommandLine::Get(), TEXT("GearboundAutoplayInterrupt="), AutoplayInterrupt) && FParse::Param(FCommandLine::Get(), TEXT("GearboundAutoplayInterrupt")))
+		AutoplayInterrupt = TEXT("wave2");
 }
 
 int32 UGearboundHud::MakeTapButton(int32 Action, int32 Index, int32 ZOrder, bool bIcon)
@@ -385,6 +395,8 @@ void UGearboundHud::Relayout(const FVector2D& Size)
 	Place(ScrapText, Box(C.Min.X + ColumnW * 0.45, (BarH - Line) * 0.5, ColumnW * 0.55 - Pad, Line));
 	Place(PhaseText, Box(F.Min.X + Pad, F.Max.Y - Line - 6, (F.Max.X - F.Min.X) * 0.7, Line));
 	Place(FortressText, Box(F.Max.X - ColumnW * 0.45, F.Min.Y + 6, ColumnW * 0.45 - Pad, Line));
+	// Before wave 1 the empty battlefield's top-left holds the opening-soldier toggle (Flutter _OpeningSoldiersRow).
+	PlaceTapButton(VanguardButton, Box(F.Min.X + Pad, F.Min.Y + Pad, ColumnW * 0.46, Line * 2.2));
 
 	// Hero strip: name and bars on the left, lane and special commands on the right.
 	const FBox2D& S = L.HeroStrip;
@@ -489,7 +501,8 @@ void UGearboundHud::Relayout(const FVector2D& Size)
 	// Campaign list.
 	const FBox2D CampaignBox(FVector2D(C.Min.X, L.TopBar.Max.Y), C.Max);
 	Place(CampaignBackdrop, CampaignBox);
-	Place(CampaignTitle, Box(C.Min.X + Pad, CampaignBox.Min.Y + Pad, ColumnW - Pad * 2, Line));
+	CampaignTitleWidth = ColumnW - Pad * 2;
+	Place(CampaignTitle, Box(C.Min.X + Pad, CampaignBox.Min.Y + Pad, CampaignTitleWidth, Line));
 	const double ListTop = CampaignBox.Min.Y + Pad * 2 + Line;
 	const double RowH = FMath::Min(Line * 2.0, (C.Max.Y - ListTop - Pad) / LevelButtons.Num());
 	for (int32 I = 0; I < LevelButtons.Num(); ++I)
@@ -500,6 +513,13 @@ void UGearboundHud::Relayout(const FVector2D& Size)
 	const double ResumeW = (ColumnW - Pad * 2 - Gap) * 0.68;
 	PlaceTapButton(ResumeButton, Box(C.Min.X + Pad, ResumeTop, ResumeW, ResumeH));
 	PlaceTapButton(AbandonButton, Box(C.Min.X + Pad + ResumeW + Gap, ResumeTop, ColumnW - Pad * 2 - Gap - ResumeW, ResumeH));
+	// Rewards to claim, under the resume row (the space stays reserved when no mission is waiting).
+	const double RewardsTop = ResumeTop + ResumeH + Pad;
+	Place(RewardsTitle, Box(C.Min.X + Pad, RewardsTop, ColumnW - Pad * 2, Line));
+	const double ClaimTop = RewardsTop + Line + Gap;
+	const double ClaimH = FMath::Min(RowH * 1.2, (C.Max.Y - ClaimTop - Pad) / FMath::Max(1, ClaimButtons.Num()));
+	for (int32 I = 0; I < ClaimButtons.Num(); ++I)
+		PlaceTapButton(ClaimButtons[I], Box(C.Min.X + Pad, ClaimTop + I * ClaimH, ColumnW - Pad * 2, ClaimH - Gap));
 }
 
 void UGearboundHud::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
@@ -527,6 +547,45 @@ void UGearboundHud::AutoplayClick(const FGeometry& Geometry, const FVector2D& Lo
 	Slate.ProcessMouseButtonUpEvent(Up);
 }
 
+void UGearboundHud::AutoplayDrag(const FGeometry& Geometry, const FVector2D& FromLocal, const FVector2D& ToLocal, const TCHAR* What)
+{
+	// The same Slate route a mouse or touch drag takes: press, moves with the button held, release elsewhere.
+	const FVector2D From = Geometry.LocalToAbsolute(FromLocal);
+	const FVector2D To = Geometry.LocalToAbsolute(ToLocal);
+	UE_LOG(LogGearboundHud, Display, TEXT("Autoplay drag: %s from (%.0f, %.0f) to (%.0f, %.0f)"), What, From.X, From.Y, To.X, To.Y);
+	FSlateApplication& Slate = FSlateApplication::Get();
+	const TSet<FKey> NoKeys;
+	const TSet<FKey> Held = { EKeys::LeftMouseButton };
+	FPointerEvent Down(0, From, From, NoKeys, EKeys::LeftMouseButton, 0, FModifierKeysState());
+	Slate.ProcessMouseButtonDownEvent(nullptr, Down);
+	FVector2D Last = From;
+	for (int32 Step = 1; Step <= 4; ++Step)
+	{
+		const FVector2D Point = FMath::Lerp(From, To, Step / 4.0);
+		FPointerEvent Move(0, Point, Last, Held, EKeys::Invalid, 0, FModifierKeysState());
+		Slate.ProcessMouseMoveEvent(Move);
+		Last = Point;
+	}
+	FPointerEvent Up(0, To, To, NoKeys, EKeys::LeftMouseButton, 0, FModifierKeysState());
+	Slate.ProcessMouseButtonUpEvent(Up);
+}
+
+/// Sorted "gear@x,y tN rN" entries, to compare a board before and after a drag.
+static FString BoardSignature(const GearBoard& Board)
+{
+	TArray<FString> Parts;
+	for (const GearNode& Node : Board.Nodes())
+		Parts.Add(FString::Printf(TEXT("%s@%d,%d t%d r%d"), UTF8_TO_TCHAR(Node.definitionId.c_str()), Node.x, Node.y, Node.tier, Node.rotationQuarterTurns));
+	Parts.Sort();
+	return FString::Join(Parts, TEXT("; "));
+}
+
+void UGearboundHud::AutoplayQuit()
+{
+	bAutoplay = false;
+	if (APlayerController* Controller = GetOwningPlayer()) UKismetSystemLibrary::QuitGame(this, Controller, EQuitPreference::Quit, false);
+}
+
 void UGearboundHud::AutoplayShot(const TCHAR* Name)
 {
 	const FString Path = FPaths::ProjectSavedDir() / TEXT("Screenshots") / (FString(Name) + TEXT(".png"));
@@ -545,6 +604,24 @@ void UGearboundHud::AutoplayTick(float DeltaTime, const FGeometry& Geometry)
 
 	if (AutoplayStep == 0)
 	{
+		// Claim every ready reward first (Supply Log, star chest, Scrapstorm, weekly chest), one per tick.
+		if (!State->Notice.IsEmpty() && AutoplayClaims > 0)
+			UE_LOG(LogGearboundHud, Display, TEXT("Autoplay claim result: %s (scrap %lld, Vanguard x%lld)"), *State->Notice,
+				static_cast<int64>(State->Progress ? State->Progress->Scrap() : 0), State->VanguardOwned());
+		for (const int32 Button : ClaimButtons)
+		{
+			if (AutoplayClaims >= 8 || !TapButtons[Button].bShown || !TapButtons[Button].bEnabled) continue;
+			++AutoplayClaims;
+			State->Notice.Reset();
+			AutoplayClick(Geometry, Center(Button), *TapButtons[Button].Label->GetText().ToString());
+			return;
+		}
+		if (AutoplayClaims > 0 && !bClaimShot)
+		{
+			bClaimShot = true;
+			AutoplayShot(TEXT("autoplay-1-campaign-claims"));
+			return;
+		}
 		UE_LOG(LogGearboundHud, Display, TEXT("Autoplay boot: save %s, sequence %lld, %lld stars, node 2 %s"), *State->SaveLoadNote, State->SaveSequence,
 			State->Progress ? State->Progress->TotalStars() : 0, State->IsUnlocked(1) ? TEXT("unlocked") : TEXT("locked"));
 		if (State->PendingCheckpoint())
@@ -614,9 +691,12 @@ void UGearboundHud::AutoplayTick(float DeltaTime, const FGeometry& Geometry)
 		// The pause menu: after a mid-wave resume (5-7) and from MENU in wave 1 (8). Each step checks that no tick ran.
 		if (AutoplayStep == 5)
 		{
-			UE_LOG(LogGearboundHud, Display, TEXT("Autoplay resumed: wave %d/%d in combat, fortress %d, %d gears, %d scrap, %s at tick %d"), Session.WaveIndex() + 1,
+			int OpeningAlive = 0;
+			for (const Combatant& Unit : Session.Combat().Combatants())
+				if (Unit.id >= OpeningSoldierFirstId && Unit.faction == CombatFaction::Friendly && Unit.state != CombatState::Dead) ++OpeningAlive;
+			UE_LOG(LogGearboundHud, Display, TEXT("Autoplay resumed: wave %d/%d in combat, fortress %d, %d gears, %d scrap, %s at tick %d, %d opening soldiers on the field"), Session.WaveIndex() + 1,
 				static_cast<int>(Session.Waves().size()), Session.Combat().FortressHealth(), static_cast<int>(Workshop.Board().Nodes().size()), Workshop.BattleScrapBalance(),
-				State->bPaused ? TEXT("paused") : TEXT("running"), Session.ElapsedTicks());
+				State->bPaused ? TEXT("paused") : TEXT("running"), Session.ElapsedTicks(), OpeningAlive);
 			AutoplayPausedTicks = Session.ElapsedTicks();
 			AutoplayShot(TEXT("autoplay-resumed-paused"));
 			AutoplayStep = 51;
@@ -650,20 +730,21 @@ void UGearboundHud::AutoplayTick(float DeltaTime, const FGeometry& Geometry)
 			AutoplayStep = 2;
 			return;
 		}
+		const bool bInterruptWave1 = AutoplayInterrupt == TEXT("wave1") && Session.WaveIndex() == 0 && Session.ElapsedTicks() > 0;
+		const bool bInterruptWave2 = AutoplayInterrupt == TEXT("wave2") && Session.WaveIndex() == 1 && Session.ElapsedTicks() > 0;
+		if (bInterruptWave1 || bInterruptWave2)
+		{
+			UE_LOG(LogGearboundHud, Display, TEXT("Autoplay interrupts wave %d with %d opening soldiers (checkpoint %s)"), Session.WaveIndex() + 1, State->OpeningSoldiers(),
+				State->PendingCheckpoint() ? TEXT("saved") : TEXT("missing"));
+			AutoplayQuit();
+			return;
+		}
 		if (AutoplayStep == 2 && !bMenuTested && Session.WaveIndex() == 0 && Session.ElapsedTicks() > 90)
 		{
 			bMenuTested = true;
 			AutoplayPausedTicks = Session.ElapsedTicks();
 			AutoplayClick(Geometry, Center(MapButton), TEXT("menu"));
 			AutoplayStep = 8;
-			return;
-		}
-		// -GearboundAutoplayInterrupt: quit during wave 2, as when the OS closes the app mid-wave.
-		if (Session.WaveIndex() == 1 && Session.ElapsedTicks() > 0 && FParse::Param(FCommandLine::Get(), TEXT("GearboundAutoplayInterrupt")))
-		{
-			UE_LOG(LogGearboundHud, Display, TEXT("Autoplay interrupts wave 2 (checkpoint %s)"), State->PendingCheckpoint() ? TEXT("saved") : TEXT("missing"));
-			bAutoplay = false;
-			if (APlayerController* Controller = GetOwningPlayer()) UKismetSystemLibrary::QuitGame(this, Controller, EQuitPreference::Quit, false);
 			return;
 		}
 		if (AutoplayStep == 2 && Session.ElapsedTicks() > 240 && !bCombatShot)
@@ -688,6 +769,21 @@ void UGearboundHud::AutoplayTick(float DeltaTime, const FGeometry& Geometry)
 		return;
 	}
 	if (!State->CanEdit()) return;
+	if (Phase == BattlePhase::Intermission && AutoplayStep == 5)
+	{
+		UE_LOG(LogGearboundHud, Display, TEXT("Autoplay resumed at intermission after wave %d: fortress %d, %d gears, %d scrap, can edit %s"), Session.WaveIndex() + 1,
+			Session.Combat().FortressHealth(), static_cast<int>(Workshop.Board().Nodes().size()), Workshop.BattleScrapBalance(), State->CanEdit() ? TEXT("yes") : TEXT("no"));
+		AutoplayShot(TEXT("autoplay-resumed-intermission"));
+		AutoplayStep = 52;
+		return;
+	}
+	if (Phase == BattlePhase::Intermission && AutoplayInterrupt == TEXT("intermission") && State->PendingCheckpoint() && State->PendingCheckpoint()->atIntermission)
+	{
+		UE_LOG(LogGearboundHud, Display, TEXT("Autoplay interrupts the intermission after wave %d: fortress %d, %d gears, %d scrap"), Session.WaveIndex() + 1,
+			Session.Combat().FortressHealth(), static_cast<int>(Workshop.Board().Nodes().size()), Workshop.BattleScrapBalance());
+		AutoplayQuit();
+		return;
+	}
 
 	// Building: place the gear in hand on an empty cell where it would be powered.
 	if (Workshop.Hand())
@@ -712,7 +808,43 @@ void UGearboundHud::AutoplayTick(float DeltaTime, const FGeometry& Geometry)
 		AutoplayClick(Geometry, Center(SellButton), TEXT("cancel buy (no powered cell)"));
 		return;
 	}
-	// Merge: select a gear that has an identical twin (same gear, same tier), then tap the twin.
+	// Once per run before wave 1, ahead of merging so nothing changes between the two drags: drag a gear to an empty cell, then drag it back, and check the board is as before.
+	if (Session.Phase() == BattlePhase::Preparation && DragTest < 2)
+	{
+		if (DragTest == 0)
+		{
+			for (const GearNode& Node : Workshop.Board().Nodes())
+			{
+				if (Node.kind == GearKind::Core) continue;
+				for (int Y = 0; Y < 5 && DragTest == 0; ++Y)
+					for (int X = 0; X < 5 && DragTest == 0; ++X)
+					{
+						if (Workshop.Board().At(X, Y) != nullptr) continue;
+						DragBefore = BoardSignature(Workshop.Board());
+						DragFrom = FIntPoint(Node.x, Node.y);
+						DragTo = FIntPoint(X, Y);
+						AutoplayDrag(Geometry, CellCenter(Node.x, Node.y), CellCenter(X, Y), TEXT("move gear"));
+						const GearNode* Moved = State->Workshop->Board().At(X, Y);
+						UE_LOG(LogGearboundHud, Display, TEXT("Autoplay drag-move (%d,%d) -> (%d,%d): %s, source cell %s"), DragFrom.X, DragFrom.Y, X, Y,
+							Moved != nullptr ? *FString(UTF8_TO_TCHAR(Moved->definitionId.c_str())) : TEXT("target empty"),
+							State->Workshop->Board().At(DragFrom.X, DragFrom.Y) == nullptr ? TEXT("empty") : TEXT("still filled"));
+						AutoplayShot(TEXT("autoplay-drag-moved"));
+						DragTest = 1;
+					}
+				if (DragTest == 1) return;
+			}
+			DragTest = 2;
+		}
+		else
+		{
+			AutoplayDrag(Geometry, CellCenter(DragTo.X, DragTo.Y), CellCenter(DragFrom.X, DragFrom.Y), TEXT("move gear back"));
+			const FString After = BoardSignature(State->Workshop->Board());
+			UE_LOG(LogGearboundHud, Display, TEXT("Autoplay drag-move back: board %s"), After == DragBefore ? TEXT("matches the board before the drag") : *(TEXT("differs: ") + After));
+			DragTest = 2;
+			return;
+		}
+	}
+	// Merge: drag a gear onto an identical twin (same gear, same tier).
 	const std::vector<GearNode>& Nodes = Workshop.Board().Nodes();
 	for (const GearNode& A : Nodes)
 		for (const GearNode& B : Nodes)
@@ -720,10 +852,18 @@ void UGearboundHud::AutoplayTick(float DeltaTime, const FGeometry& Geometry)
 			// Only twins that feed the same lane (rows 0,0,1,2,2 to lanes), so a merge never uncovers a lane.
 			auto LaneOf = [](int Row) { return Row <= 1 ? 0 : Row == 2 ? 1 : 2; };
 			if (&A == &B || A.definitionId != B.definitionId || A.tier != B.tier || A.tier >= 3 || LaneOf(A.y) != LaneOf(B.y)) continue;
-			const bool bSelectedA = Workshop.Selected() && Workshop.Selected()->first == A.x && Workshop.Selected()->second == A.y;
-			const GearNode& Target = bSelectedA ? B : A;
-			AutoplayClick(Geometry, BoardRect.Min + FVector2D((Target.x + 0.5) * CellSize, (Target.y + 0.5) * CellSize),
-				bSelectedA ? TEXT("merge into twin") : TEXT("select gear to merge"));
+			// Drag one twin onto the other (press, move, release), the drag-merge a player makes.
+			const int MergesBefore = Workshop.MergesThisMission();
+			const size_t GearsBefore = Nodes.size();
+			const FString Name = UTF8_TO_TCHAR(A.definitionId.c_str());
+			const int FromX = A.x, FromY = A.y, ToX = B.x, ToY = B.y, Tier = A.tier;
+			AutoplayDrag(Geometry, CellCenter(FromX, FromY), CellCenter(ToX, ToY), TEXT("merge twin"));
+			// The merged gear keeps the top-left of the two cells and stays selected.
+			const auto& Sel = State->Workshop->Selected();
+			const GearNode* Merged = Sel ? State->Workshop->Board().At(Sel->first, Sel->second) : nullptr;
+			UE_LOG(LogGearboundHud, Display, TEXT("Autoplay drag-merge %s t%d (%d,%d) onto (%d,%d): merges %d -> %d, gears %d -> %d, merged gear t%d at (%d,%d)"), *Name, Tier,
+				FromX, FromY, ToX, ToY, MergesBefore, State->Workshop->MergesThisMission(), static_cast<int>(GearsBefore),
+				static_cast<int>(State->Workshop->Board().Nodes().size()), Merged != nullptr ? Merged->tier : 0, Merged != nullptr ? Merged->x : -1, Merged != nullptr ? Merged->y : -1);
 			return;
 		}
 	// Cover all three lanes with rivetguard presses first (mission_balance_test.dart: covering both side lanes
@@ -743,9 +883,20 @@ void UGearboundHud::AutoplayTick(float DeltaTime, const FGeometry& Geometry)
 		AutoplayClick(Geometry, Center(RerollButton), TEXT("reroll for a press"));
 		return;
 	}
+	// Equip a Vanguard Drop when one is owned, so wave 1 shows its three soldiers.
+	const bool bFirstWave = Session.Phase() == BattlePhase::Preparation;
+	if (bFirstWave && !State->bUseVanguard && TapButtons[VanguardButton].bEnabled)
+	{
+		AutoplayClick(Geometry, Center(VanguardButton), TEXT("equip Vanguard"));
+		return;
+	}
 	UE_LOG(LogGearboundHud, Display, TEXT("Autoplay starts wave %d with %d gears and %d scrap"), Session.Phase() == BattlePhase::Intermission ? Session.WaveIndex() + 2 : 1,
 		static_cast<int>(Workshop.Board().Nodes().size()), Workshop.BattleScrapBalance());
+	const int64 VanguardBefore = State->VanguardOwned();
 	AutoplayClick(Geometry, Center(StartButton), TEXT("start wave"));
+	if (bFirstWave)
+		UE_LOG(LogGearboundHud, Display, TEXT("Autoplay wave 1 opening soldiers: %d (streak %lld, Vanguard %s, owned %lld -> %lld)"), State->OpeningSoldiers(),
+			State->WinStreak(), State->bUseVanguard ? TEXT("used") : TEXT("not used"), VanguardBefore, State->VanguardOwned());
 	AutoplayStep = 2;
 }
 
@@ -770,6 +921,8 @@ void UGearboundHud::Refresh()
 	for (const int32 Button : LevelButtons) ShowTapButton(Button, false);
 	ShowTapButton(ResumeButton, false);
 	ShowTapButton(AbandonButton, false);
+	for (const int32 Button : ClaimButtons) ShowTapButton(Button, false);
+	RewardsTitle->SetVisibility(ESlateVisibility::Hidden);
 
 	const BattleSession& Session = *State->Session;
 	const CombatSimulation& Combat = Session.Combat();
@@ -857,7 +1010,7 @@ void UGearboundHud::HideMission()
 {
 	for (const int32 Button : OfferButtons) ShowTapButton(Button, false);
 	for (const int32 Button : HoldButtons) ShowTapButton(Button, false);
-	for (const int32 Button : { RerollButton, MapButton, UndoButton, SellButton, StartButton, RetryButton, ContinueButton, PausePrimaryButton, PauseSecondaryButton })
+	for (const int32 Button : { RerollButton, MapButton, UndoButton, SellButton, StartButton, VanguardButton, RetryButton, ContinueButton, PausePrimaryButton, PauseSecondaryButton })
 		ShowTapButton(Button, false);
 	ResultBackdrop->SetVisibility(ESlateVisibility::Hidden);
 	ResultTitle->SetVisibility(ESlateVisibility::Hidden);
@@ -875,7 +1028,17 @@ void UGearboundHud::RefreshCampaign()
 	TitleText->SetText(FText::FromString(TEXT("GEARBOUND")));
 	const int64 TotalStars = State != nullptr && State->Progress ? State->Progress->TotalStars() : 0;
 	ScrapText->SetText(FText::FromString(FString::Printf(TEXT("%lld STARS"), TotalStars)));
-	CampaignTitle->SetText(FText::FromString(State != nullptr && !State->Notice.IsEmpty() ? State->Notice : FString(TEXT("CAMPAIGN ROUTE"))));
+	// A save from a newer game version is never overwritten; say so, since nothing this session will be kept.
+	const FString Title = State != nullptr && !State->Notice.IsEmpty() ? State->Notice
+		: State != nullptr && State->bSaveBlocked ? FString(TEXT("NEWER SAVE FOUND: PROGRESS NOT SAVED"))
+		: FString(TEXT("CAMPAIGN ROUTE"));
+	// Notices can be longer than the column: shrink to fit, never below the minimum type size.
+	if (!CampaignTitle->GetText().ToString().Equals(Title, ESearchCase::CaseSensitive) || CampaignTitleFitWidth != CampaignTitleWidth)
+	{
+		CampaignTitle->SetText(FText::FromString(Title));
+		FitText(CampaignTitle, CampaignTitleWidth);
+		CampaignTitleFitWidth = CampaignTitleWidth;
+	}
 	for (int32 I = 0; I < LevelButtons.Num(); ++I)
 	{
 		if (State == nullptr || I >= static_cast<int32>(State->Levels.size()))
@@ -900,6 +1063,22 @@ void UGearboundHud::RefreshCampaign()
 	{
 		ShowTapButton(ResumeButton, false);
 		ShowTapButton(AbandonButton, false);
+	}
+	// Rewards: the streak and boosters on the header, then one claim per row (Flutter _RewardsCard and _EventCard).
+	const bool bRewards = State != nullptr && State->Progress && !State->bDemo;
+	RewardsTitle->SetVisibility(bRewards ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
+	if (bRewards)
+		RewardsTitle->SetText(FText::FromString(FString::Printf(TEXT("REWARDS%sSTREAK %lld/%d%sVANGUARD x%lld"), Dot, State->WinStreak(),
+			CampaignSave::WinStreakMaxLevel, Dot, State->VanguardOwned())));
+	for (int32 I = 0; I < ClaimButtons.Num(); ++I)
+	{
+		if (!bRewards)
+		{
+			ShowTapButton(ClaimButtons[I], false);
+			continue;
+		}
+		const FGearboundBattleState::FClaimRow Row = State->ClaimRow(static_cast<FGearboundBattleState::EClaim>(I));
+		ShowTapButton(ClaimButtons[I], true, Row.bReady, Row.Label, Row.bReady ? "hud.buttonSelected" : "hud.buttonIdle");
 	}
 }
 
@@ -944,6 +1123,21 @@ void UGearboundHud::RefreshWorkshop()
 	const int NextWave = Session.Phase() == BattlePhase::Intermission ? Session.WaveIndex() + 2 : Session.WaveIndex() + 1;
 	ShowTapButton(StartButton, true, bEdit && !Workshop.Hand(), bEdit ? FString::Printf(TEXT("START WAVE %d"), NextWave) : FString(TEXT("WAVE RUNNING")),
 		bEdit && !Workshop.Hand() ? "hud.buttonSpecial" : "hud.buttonIdle");
+	// Opening soldiers: the streak's free soldiers and the Vanguard choice, shown only before wave 1.
+	if (Session.Phase() == BattlePhase::Preparation)
+	{
+		const int64 Streak = State->WinStreak();
+		const int64 Owned = State->VanguardOwned();
+		const bool bAllowed = State->VanguardAllowed();
+		const FString StreakLine = Streak > 0 ? FString::Printf(TEXT("STREAK %lld: +%lld SOLDIER%s"), Streak, Streak, Streak == 1 ? TEXT("") : TEXT("S"))
+			: FString(TEXT("NO STREAK SOLDIERS"));
+		const FString VanguardLine = !bAllowed ? FString(TEXT("VANGUARD: WEEKLY LOCK"))
+			: FString::Printf(TEXT("VANGUARD x%lld: %s"), Owned, State->bUseVanguard ? TEXT("ON") : TEXT("OFF"));
+		ShowTapButton(VanguardButton, true, bEdit && bAllowed && (Owned > 0 || State->bUseVanguard), VanguardLine + TEXT("\n") + StreakLine,
+			State->bUseVanguard ? "hud.buttonSelected" : "hud.buttonIdle");
+	}
+	else
+		ShowTapButton(VanguardButton, false);
 	BoardTitle->SetText(FText::FromString(!bEdit ? TEXT("WORKSHOP  ·  LOCKED") : Workshop.Hand()
 		? FString::Printf(TEXT("PLACE %s"), *GearName(Workshop.Definition(*Workshop.Hand())))
 		: FString(TEXT("WORKSHOP"))));
@@ -1060,6 +1254,8 @@ bool UGearboundHud::HandleTap(const FVector2D& Local)
 			else State->SellSelected();
 			break;
 		case TapStart: State->StartWave(); break;
+		case TapVanguard: State->ToggleVanguard(); break;
+		case TapClaim: State->ClaimReward(static_cast<FGearboundBattleState::EClaim>(Button.Index)); break;
 		case TapRetry: State->RetryMission(); break;
 		case TapContinue: State->ReturnToCampaign(); break;
 		case TapResume: State->ResumeMission(); break;

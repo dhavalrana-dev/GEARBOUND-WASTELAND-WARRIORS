@@ -400,6 +400,27 @@ namespace gearbound::core
 		return true;
 	}
 
+	std::vector<int> OpeningSoldierLanes(int64_t streakLevel, bool vanguard)
+	{
+		std::vector<int> lanes;
+		const int64_t streak = std::clamp<int64_t>(streakLevel, 0, CampaignSave::WinStreakMaxLevel);
+		for (int64_t i = 0; i < streak; ++i) lanes.push_back(StreakSoldierLaneOrder[i]);
+		if (vanguard) lanes.insert(lanes.end(), { 0, 1, 2 });
+		return lanes;
+	}
+
+	Combatant OpeningSoldier(int index, int lane)
+	{
+		CombatantStats stats;
+		stats.health = 30;
+		stats.armor = 1;
+		stats.damage = 5;
+		stats.attackRangeMm = 250;
+		stats.movementMmPerTick = 40;
+		stats.attackIntervalTicks = 24;
+		return Combatant(OpeningSoldierFirstId + index, CombatFaction::Friendly, lane, 0, stats);
+	}
+
 	bool CampaignProgress::ConsumeBooster(const std::string& id, const std::optional<std::string>& attemptKey, int64_t nowUtcMs)
 	{
 		const std::string key = "booster_use:" + (attemptKey.has_value() ? *attemptKey : "auto-" + std::to_string(save.wallet.Sequence())) + ":" + id;

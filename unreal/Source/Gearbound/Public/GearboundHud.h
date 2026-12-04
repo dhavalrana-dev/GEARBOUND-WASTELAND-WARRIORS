@@ -88,6 +88,9 @@ private:
 	void AutoplayTick(float DeltaTime, const FGeometry& Geometry);
 	void AutoplayClick(const FGeometry& Geometry, const FVector2D& Local, const TCHAR* What);
 	void AutoplayShot(const TCHAR* Name);
+	void AutoplayQuit();
+	void AutoplayDrag(const FGeometry& Geometry, const FVector2D& FromLocal, const FVector2D& ToLocal, const TCHAR* What);
+	FVector2D CellCenter(int32 X, int32 Y) const { return BoardRect.Min + FVector2D((X + 0.5) * CellSize, (Y + 0.5) * CellSize); }
 
 	int32 MakeTapButton(int32 Action, int32 Index, int32 ZOrder, bool bIcon = false);
 	void PlaceTapButton(int32 Button, const FBox2D& Rect);
@@ -177,6 +180,13 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UTextBlock> CampaignTitle;
 
+	/// Campaign rewards header: streak level and Vanguard Drops owned.
+	UPROPERTY(Transient)
+	TObjectPtr<UTextBlock> RewardsTitle;
+	/// The campaign title's width, and the width it was last fitted to.
+	double CampaignTitleWidth = 0;
+	double CampaignTitleFitWidth = -1;
+
 	UPROPERTY(Transient)
 	TObjectPtr<UTextBlock> NoticeText;
 
@@ -194,6 +204,7 @@ private:
 	TObjectPtr<UTextBlock> ResultRewards;
 
 	TArray<int32> LevelButtons;
+	TArray<int32> ClaimButtons;
 	TArray<int32> OfferButtons;
 	TArray<int32> HoldButtons;
 	int32 RerollButton = INDEX_NONE;
@@ -201,6 +212,7 @@ private:
 	int32 UndoButton = INDEX_NONE;
 	int32 SellButton = INDEX_NONE;
 	int32 StartButton = INDEX_NONE;
+	int32 VanguardButton = INDEX_NONE;
 	int32 RetryButton = INDEX_NONE;
 	int32 ContinueButton = INDEX_NONE;
 	int32 ResumeButton = INDEX_NONE;
@@ -215,6 +227,15 @@ private:
 	bool bCombatShot = false;
 	bool bMenuTested = false;
 	int32 AutoplayPausedTicks = 0;
+	int32 AutoplayClaims = 0;
+	/// Where -GearboundAutoplayInterrupt quits: wave1, intermission or wave2; empty for no interrupt.
+	FString AutoplayInterrupt;
+	/// Autoplay drag-move check before wave 1: 0 not done, 1 moved (move back next), 2 done.
+	int32 DragTest = 0;
+	FIntPoint DragFrom = FIntPoint(-1, -1);
+	FIntPoint DragTo = FIntPoint(-1, -1);
+	FString DragBefore;
+	bool bClaimShot = false;
 
 	FVector2D LastSize = FVector2D::ZeroVector;
 	FBox2D BoardRect;

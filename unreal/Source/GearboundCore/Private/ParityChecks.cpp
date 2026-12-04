@@ -12,6 +12,7 @@
 #include "GearboundCore/SharedJson.h"
 #include "GearboundCore/CampaignStore.h"
 #include "GearboundCore/MissionCheckpoint.h"
+#include "GearboundCore/MissionFlow.h"
 #include "GearboundCore/UiTokens.h"
 #include "GearboundCore/Wallet.h"
 #include "GearboundCore/Workshop.h"
@@ -1124,6 +1125,22 @@ namespace gearbound::core
 				std::string error;
 				report.Expect(ok && ParseJson(decoded.Encode(), reencoded, error) && JsonEquals(reencoded, *expected), id + ": re-encodes as expected");
 			}
+			for (const JsonValue& c : reader.Arr(fixture, "openingSoldierLanes"))
+			{
+				std::vector<int> expected;
+				for (const JsonValue& lane : reader.Arr(c, "lanes")) expected.push_back(static_cast<int>(lane.integer));
+				const int streak = reader.Int(c, "streak");
+				const bool vanguard = reader.Bool(c, "vanguard");
+				report.Expect(OpeningSoldierLanes(streak, vanguard) == expected,
+					"opening soldier lanes for streak " + std::to_string(streak) + (vanguard ? " with Vanguard" : ""));
+			}
+			const JsonValue& stats = reader.Obj(fixture, "openingSoldier", "mission_checkpoint_cases.json");
+			const Combatant soldier = OpeningSoldier(2, 1);
+			report.Expect(soldier.id == reader.Int(stats, "firstId") + 2 && soldier.faction == CombatFaction::Friendly && soldier.lane == 1 && soldier.positionMm == 0
+				&& soldier.health == reader.Int(stats, "health") && soldier.maxHealth == soldier.health && soldier.armor == reader.Int(stats, "armor")
+				&& soldier.damage == reader.Int(stats, "damage") && soldier.attackRangeMm == reader.Int(stats, "attackRangeMm")
+				&& soldier.movementMmPerTick == reader.Int(stats, "movementMmPerTick") && soldier.attackIntervalTicks == reader.Int(stats, "attackIntervalTicks"),
+				"opening soldier stats and IDs match the fixture");
 			report.Expect(reader.Ok(), "mission_checkpoint_cases.json shape: " + reader.Error());
 
 			MissionDefinition mission;
@@ -1164,6 +1181,169 @@ namespace gearbound::core
 			report.Expect(!refused.RestoreCheckpoint(0, false, 50, 0, heroMax + 1, 0, 0), "hero health above the maximum is refused");
 			refused.Start();
 			report.Expect(!refused.RestoreCheckpoint(0, false, 50, 0, 1, 0, 0), "a started session refuses a checkpoint");
+		}
+
+		const char* PhaseName(BattlePhase phase) { return mission_flow::PhaseName(phase); }
+
+		/// Whole missions from mission_replay_cases.json (GB-088): the same seed, data and commands as Dart, through the
+		/// mission_flow steps the Unreal client calls (FGearboundBattleState::StartWave and HandlePhaseChanges): hand the
+		/// workshop board over, opening soldiers before wave 1, start; at an intermission pay the wave reward once.
+		void CheckMissionReplay(const SharedFileReader& read, ParityReport& report)
+		{
+			WorkshopData data;
+			JsonValue fixture;
+			std::string rulesText, enemiesText, routeText, error;
+			if (!LoadWorkshopData(read, data, report) || !LoadFixture(read, "test-fixtures/mission_replay_cases.json", fixture, report)
+				|| !ReadShared(read, "configs/gear_rules.json", rulesText, report) || !ReadShared(read, "enemies/enemies.json", enemiesText, report)
+				|| !ReadShared(read, "missions/campaign_route.json", routeText, report))
+				return;
+			CombatRules combatRules;
+			std::vector<EnemyDefinition> enemies;
+			JsonValue route;
+			if (!LoadCombatRules(rulesText, combatRules, error) || !LoadEnemies(enemiesText, enemies, error) || !ParseJson(routeText, route, error))
+			{
+				report.Expect(false, "mission replay data loads: " + error);
+				return;
+			}
+			JsonReader reader;
+			auto WavesFor = [&](const std::string& nodeId, std::vector<WaveDefinition>& out) -> bool
+			{
+				for (const JsonValue& node : reader.Arr(route, "nodes"))
+				{
+					if (reader.Str(node, "id") != nodeId) continue;
+					std::string missionText;
+					MissionDefinition mission;
+					if (!ReadShared(read, reader.Str(node, "mission"), missionText, report) || !LoadMission(missionText, mission, error)) return false;
+					for (const JsonValue& waveId : reader.Arr(node, "waveIds"))
+					{
+						const AuthoredWave* authored = mission.FindWave(waveId.string);
+						WaveDefinition wave;
+						if (authored == nullptr || !BuildWave(*authored, enemies, wave, error)) return false;
+						wave.id = RouteWaveId(nodeId, static_cast<int>(out.size()));
+						out.push_back(std::move(wave));
+					}
+					return !out.empty();
+				}
+				return false;
+			};
+			auto ReplayCell = [&](const JsonValue& op, std::string_view key) -> Cell
+			{
+				const auto& xy = reader.Arr(op, key);
+				if (xy.size() != 2) return { -1, -1 };
+				return { static_cast<int>(xy[0].integer), static_cast<int>(xy[1].integer) };
+			};
+
+			const auto& cases = reader.Arr(fixture, "cases");
+			report.Expect(cases.size() >= 4, "mission_replay_cases.json has at least four cases");
+			for (const JsonValue& c : cases)
+			{
+				const std::string id = reader.Str(c, "id");
+				std::vector<WaveDefinition> waves;
+				if (!WavesFor(reader.Str(c, "node"), waves)) { report.Expect(false, id + ": route waves load: " + error); continue; }
+				std::vector<std::string> waveIds;
+				for (const JsonValue& v : reader.Arr(c, "waveIds")) waveIds.push_back(v.string);
+				report.Expect(waveIds.size() == waves.size() && std::equal(waveIds.begin(), waveIds.end(), waves.begin(), [](const std::string& a, const WaveDefinition& w) { return a == w.id; }),
+					id + ": route wave IDs match Dart");
+				WorkshopController w;
+				if (!WorkshopController::Create(data, static_cast<uint32_t>(reader.Long(c, "seed")), FixedClock, w, error)) { report.Expect(false, id + ": workshop starts: " + error); continue; }
+				BattleSessionOptions options;
+				options.combat = CombatSimulation(100, 10000, combatRules);
+				BattleSession session(w.Board(), RebuildNetwork(w.Board()), waves, std::move(options));
+				const int tickCap = 30 * 600 * static_cast<int>(waves.size());
+				int intermissionsHandled = 0;
+				bool ok = true;
+				int opIndex = 0;
+				for (const JsonValue& op : reader.Arr(c, "ops"))
+				{
+					const std::string name = reader.Str(op, "op");
+					const std::string where = id + " op " + std::to_string(opIndex++) + " (" + name + ")";
+					if (name != "wave")
+					{
+						WorkshopAction result = WorkshopAction::Ok;
+						if (name == "buy") result = w.Buy(reader.Int(op, "slot"));
+						else if (name == "tap") result = w.TapCell(reader.Int(op, "x"), reader.Int(op, "y"));
+						else if (name == "drop") result = w.Drop(ReplayCell(op, "from"), ReplayCell(op, "to"));
+						else if (name == "reroll") result = w.Reroll();
+						else if (name == "cancel") result = w.CancelHand();
+						else { report.Expect(false, where + ": unknown op"); ok = false; break; }
+						const std::string expected = reader.Str(op, "result");
+						if (std::string(WorkshopActionName(result)) != expected)
+						{
+							report.Expect(false, where + ": result " + std::string(WorkshopActionName(result)) + ", Dart " + expected);
+							ok = false;
+							break;
+						}
+						continue;
+					}
+					std::vector<int> opening;
+					for (const JsonValue& lane : reader.Arr(op, "opening")) opening.push_back(static_cast<int>(lane.integer));
+					if (!mission_flow::HandOverBoard(w, session)) { report.Expect(false, where + ": the board hand-over is refused"); ok = false; break; }
+					if (mission_flow::DeployOpeningSoldiers(session, opening).size() != opening.size()) { report.Expect(false, where + ": opening soldiers refused"); ok = false; break; }
+					const bool started = session.Start();
+					if (started != reader.Bool(op, "started")) { report.Expect(false, where + ": start result differs"); ok = false; break; }
+					const auto& commands = reader.Arr(op, "commands");
+					size_t next = 0;
+					while (session.Phase() == BattlePhase::Combat && session.ElapsedTicks() < tickCap)
+					{
+						for (; next < commands.size() && commands[next].Find("tick")->integer == session.ElapsedTicks(); ++next)
+						{
+							const JsonValue& command = commands[next];
+							const bool applied = command.Find("special") != nullptr ? session.UseHeroSpecial() : session.MoveHeroToLane(reader.Int(command, "lane"));
+							if (!applied) { report.Expect(false, where + ": command at tick " + std::to_string(session.ElapsedTicks()) + " refused"); ok = false; }
+						}
+						session.Tick();
+					}
+					if (next != commands.size()) { report.Expect(false, where + ": " + std::to_string(commands.size() - next) + " commands never reached their tick"); ok = false; }
+					mission_flow::BeginIntermission(w, session, intermissionsHandled);
+					const JsonValue state = mission_flow::WaveEndState(session, w);
+					const JsonValue* expected = op.Find("expect");
+					if (expected == nullptr || !JsonEquals(state, *expected))
+					{
+						report.Expect(false, where + ":\n      expected " + (expected ? WriteJson(*expected) : std::string("nothing")) + "\n      got      " + WriteJson(state));
+						ok = false;
+						break;
+					}
+				}
+				if (!ok) continue;
+				const JsonValue& result = reader.Obj(c, "result", "mission_replay_cases.json");
+				const int stars = mission_flow::Stars(session.Phase(), session.Combat().FortressHealth());
+				const std::vector<std::string> board = mission_flow::BoardRows(w.Board());
+				std::vector<std::string> expectedBoard;
+				for (const JsonValue& v : reader.Arr(result, "board")) expectedBoard.push_back(v.string);
+				report.Expect(reader.Str(result, "phase") == PhaseName(session.Phase()) && reader.Int(result, "stars") == stars && reader.Int(result, "merges") == w.MergesThisMission()
+					&& board == expectedBoard,
+					id + ": " + PhaseName(session.Phase()) + ", " + std::to_string(stars) + " stars, " + std::to_string(w.MergesThisMission()) + " merges and the final board match Dart");
+			}
+			report.Expect(reader.Ok(), "mission_replay_cases.json shape: " + reader.Error());
+
+			// The mission_flow rules themselves.
+			report.Expect(mission_flow::Stars(BattlePhase::Victory, 75) == 3 && mission_flow::Stars(BattlePhase::Victory, 74) == 2 && mission_flow::Stars(BattlePhase::Victory, 40) == 2
+				&& mission_flow::Stars(BattlePhase::Victory, 39) == 1 && mission_flow::Stars(BattlePhase::Defeat, 100) == 0, "stars: 75+ three, 40+ two, else one; none for a defeat");
+			std::vector<WaveDefinition> waves;
+			WorkshopController w;
+			if (!WavesFor("copperwash-01", waves) || !WorkshopController::Create(data, 7, FixedClock, w, error)) { report.Expect(false, "mission_flow setup: " + error); return; }
+			BattleSessionOptions options;
+			options.combat = CombatSimulation(100, 10000, combatRules);
+			BattleSession session(w.Board(), RebuildNetwork(w.Board()), waves, std::move(options));
+			int handled = 0;
+			report.Expect(!mission_flow::BeginIntermission(w, session, handled) && handled == 0, "no intermission is paid in preparation");
+			report.Expect(mission_flow::HandOverBoard(w, session) && w.IsLocked() && mission_flow::DeployOpeningSoldiers(session, { 1, 0 }).size() == 2, "wave 1: board handed over, workshop locked, two soldiers deployed");
+			report.Expect(session.Start() && mission_flow::DeployOpeningSoldiers(session, { 2 }).empty() && !mission_flow::HandOverBoard(w, session),
+				"in combat no soldier is deployed and the board is not handed over");
+			while (session.Phase() == BattlePhase::Combat && session.ElapsedTicks() < 30 * 600) session.Tick();
+			if (session.Phase() == BattlePhase::Intermission)
+			{
+				const int before = w.BattleScrapBalance();
+				report.Expect(mission_flow::BeginIntermission(w, session, handled) && handled == 1 && !w.IsLocked() && w.BattleScrapBalance() == before + session.LastWaveReward(),
+					"the first intermission pays the wave reward and reopens the workshop");
+				report.Expect(!mission_flow::BeginIntermission(w, session, handled) && w.BattleScrapBalance() == before + session.LastWaveReward(), "it is paid once");
+			}
+			else
+			{
+				const int before = w.BattleScrapBalance();
+				report.Expect(session.Phase() == BattlePhase::Defeat && !mission_flow::BeginIntermission(w, session, handled) && handled == 0 && w.IsLocked()
+					&& w.BattleScrapBalance() == before, "a lost wave pays nothing and the workshop stays locked (paid intermissions are covered by the replay cases)");
+			}
 		}
 
 		void CheckUiTokens(const SharedFileReader& read, ParityReport& report)
@@ -1207,6 +1387,7 @@ namespace gearbound::core
 			{ "UiTokens", &CheckUiTokens },
 			{ "CampaignStore", &CheckCampaignStore },
 			{ "MissionCheckpoint", &CheckMissionCheckpoint },
+			{ "MissionReplay", &CheckMissionReplay },
 		};
 		return checks;
 	}

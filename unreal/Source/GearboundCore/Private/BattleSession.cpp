@@ -52,6 +52,11 @@ namespace gearbound::core
 		return true;
 	}
 
+	std::string RouteWaveId(const std::string& nodeId, int index)
+	{
+		return index == 0 ? "wave-" + nodeId : "wave-" + nodeId + "-" + std::to_string(index + 1);
+	}
+
 	bool BuildWave(const AuthoredWave& wave, const std::vector<EnemyDefinition>& enemies, WaveDefinition& out, std::string& error)
 	{
 		std::vector<ScheduledSpawn> schedule;

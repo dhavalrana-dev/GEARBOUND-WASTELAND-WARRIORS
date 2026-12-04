@@ -64,6 +64,11 @@ namespace gearbound::core
 	/// Resolves archetype stats so the battle session receives a playable wave.
 	GEARBOUNDCORE_API bool BuildWave(const AuthoredWave& wave, const std::vector<EnemyDefinition>& enemies, WaveDefinition& out, std::string& error);
 
+	/// The stable ID of wave index (0-based) of a campaign route node: "wave-<node>", then "wave-<node>-2", ...
+	/// Combat seeds its random rolls from wave IDs, so a route mission must use these, as Flutter does
+	/// (routeWaveId in flutter/lib/data/shared_rules.dart). Checked by mission_replay_cases.json.
+	GEARBOUNDCORE_API std::string RouteWaveId(const std::string& nodeId, int index);
+
 	/// A hero's special ability, from shared/heroes/heroes.json.
 	struct GEARBOUNDCORE_API HeroSpecial
 	{

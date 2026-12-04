@@ -4,6 +4,8 @@ library;
 
 import 'dart:convert' show utf8;
 
+import '../combat/combat_simulation.dart';
+
 class BoosterDefinition {
   const BoosterDefinition({
     required this.id,
@@ -296,6 +298,27 @@ List<int> openingSoldierLanes({
   ...streakSoldierLaneOrder.take(streakLevel.clamp(0, winStreakMaxLevel)),
   if (vanguard) ...[0, 1, 2],
 ];
+
+/// IDs from 90000 are reserved for opening soldiers so they never collide with
+/// gear outputs or enemies.
+const openingSoldierFirstId = 90000;
+
+/// The [index]th opening soldier, standing at the fortress in [lane], with a
+/// Rivetguard Press soldier's stats. The Unreal core uses the same values
+/// (`OpeningSoldier` in GearboundCore/Progression.h), checked against
+/// shared/test-fixtures/mission_checkpoint_cases.json.
+Combatant openingSoldier(int index, int lane) => Combatant(
+  id: openingSoldierFirstId + index,
+  faction: CombatFaction.friendly,
+  lane: lane,
+  positionMm: 0,
+  health: 30,
+  armor: 1,
+  damage: 5,
+  attackRangeMm: 250,
+  movementMmPerTick: 40,
+  attackIntervalTicks: 24,
+);
 
 String describeReward(RewardBundle reward) {
   final parts = <String>[

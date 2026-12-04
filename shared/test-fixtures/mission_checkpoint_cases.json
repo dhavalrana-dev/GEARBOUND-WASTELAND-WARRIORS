@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "MissionSnapshot JSON cases (flutter/lib/features/workshop/mission_snapshot.dart). Each engine encodes input as JSON text (or uses inputText), decodes it, and compares its re-encoded checkpoint with expect; a null expect means the decode must fail.",
+  "description": "MissionSnapshot JSON cases (flutter/lib/features/workshop/mission_snapshot.dart). Each engine encodes input as JSON text (or uses inputText), decodes it, and compares its re-encoded checkpoint with expect; a null expect means the decode must fail. openingSoldierLanes gives the lanes of the free soldiers deployed at wave 1 (flutter/lib/progression/rewards.dart openingSoldierLanes): streak soldiers first, then one per lane for a Vanguard Drop; openingSoldier gives their stats.",
   "cases": [
     {
       "id": "intermission-round-trip",
@@ -2026,6 +2026,80 @@
       "id": "not-json",
       "inputText": "{\"schemaVersion\": 1,",
       "expect": null
+    }
+  ],
+  "openingSoldier": {
+    "health": 30,
+    "armor": 1,
+    "damage": 5,
+    "attackRangeMm": 250,
+    "movementMmPerTick": 40,
+    "attackIntervalTicks": 24,
+    "firstId": 90000
+  },
+  "openingSoldierLanes": [
+    {
+      "streak": 0,
+      "vanguard": false,
+      "lanes": []
+    },
+    {
+      "streak": 1,
+      "vanguard": false,
+      "lanes": [
+        1
+      ]
+    },
+    {
+      "streak": 2,
+      "vanguard": false,
+      "lanes": [
+        1,
+        0
+      ]
+    },
+    {
+      "streak": 3,
+      "vanguard": false,
+      "lanes": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "streak": 7,
+      "vanguard": false,
+      "lanes": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "streak": -2,
+      "vanguard": false,
+      "lanes": []
+    },
+    {
+      "streak": 0,
+      "vanguard": true,
+      "lanes": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "streak": 2,
+      "vanguard": true,
+      "lanes": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ]
     }
   ]
 }

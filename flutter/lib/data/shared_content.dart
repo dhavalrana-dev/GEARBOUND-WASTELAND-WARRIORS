@@ -88,7 +88,7 @@ class SharedContent {
         () {
           final built = buildWave(waves[i], enemies);
           return WaveDefinition(
-            id: i == 0 ? 'wave-$nodeId' : 'wave-$nodeId-${i + 1}',
+            id: routeWaveId(nodeId, i),
             spawns: built.spawns,
             rewardScrap: built.rewardScrap,
           );
