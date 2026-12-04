@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "missionId": "route.ironwood.01",
   "waves": [
-    {"id": "wave.1", "rewardScrap": 3, "groups": [{"enemyId": "ironwood.raider", "count": 4, "firstSpawnTick": 0, "intervalTicks": 45, "lanePattern": [0, 1, 2]}]}
+    {"id": "wave.1", "rewardScrap": 3, "groups": [{"enemyId": "ironwood.raider", "count": 4, "firstSpawnTick": 0, "intervalTicks": 45, "lanePattern": [0, 1, 2]}]},
+    {"id": "wave.2", "rewardScrap": 4, "groups": [{"enemyId": "ironwood.raider", "count": 9, "firstSpawnTick": 0, "intervalTicks": 34, "lanePattern": [0, 2, 1]}]},
+    {"id": "wave.3", "rewardScrap": 5, "groups": [{"enemyId": "ironwood.raider", "count": 10, "firstSpawnTick": 0, "intervalTicks": 28, "lanePattern": [2, 0, 1]}, {"enemyId": "raider.runner", "count": 5, "firstSpawnTick": 30, "intervalTicks": 24, "lanePattern": [0, 2]}]}
   ]
 }

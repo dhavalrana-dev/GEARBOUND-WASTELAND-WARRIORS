@@ -136,6 +136,56 @@ Updated: 2026-12-03 (Asia/Calcutta)
   - The workshop, progression, projection and ui_tokens case checks are up to date, and `baseline_check.dart` passes (58 checks).
 - `dart format --set-exit-if-changed lib test` still flags three committed files this session did not touch (`combat_simulation.dart`, `seeded_random.dart`, `combat_scenario.dart`); left as they were.
 
+### 2026-12-04 session 150 (route nodes 2-12 as three-wave missions with measured pressure; 7.4 closed)
+- New route pressure probe `flutter/tool/route_pressure.dart`. It plays every route node headless and writes [ROUTE_PRESSURE.md](ROUTE_PRESSURE.md); `--check` fails when the report is stale.
+  - Three reference builds on the starter board (wayfarer core and one middle press):
+    - starter: nothing bought.
+    - minimum: the 12 starting scrap buys presses on both side lanes.
+    - invested: the minimum build, then a third side press before wave 2 and a ratchet booster before wave 3. The probe checks these purchases are affordable from the scrap actually paid.
+  - Hero policy, as in the mission replay generator: follow the enemy nearest the fortress and use the special when ready.
+  - The first probe ran one hero timing, and outcomes jumped between 3 stars and defeat with small wave changes. Each build is now played with the hero deciding every 9, 15, 21 and 30 ticks, and judged by the (lower) median.
+- Nodes 2-12 each gained `wave.2` (reward 4 scrap) and `wave.3` (reward 5); `wave.1` is unchanged. `campaign_route.json` lists all three waves for every node.
+  - The waves were sized with a temporary search over one wave-size scalar per node (not committed). Its first pass built candidate waves with the authored ids, but combat randomness is seeded from the route wave id, so its results did not match the route. It was rerun with `routeWaveId(node, i)`, and the report now matches the search.
+- Measured medians (minimum to invested): copperwash-02 1 to 3 stars, 03 2 to 3, 04 2 to 3, 05 1 to 3; ironwood-01 1 to 3, 02 defeat to 3, 03 1 to 3, 04 1 to 3, 05 defeat to 3; sunken-01 and -02 defeat to 3. The starter board loses every node, including node 1.
+  - Pressure rises by region, not strictly per node: copperwash-03 and -04 are easier for the minimum build than copperwash-02.
+  - The minimum build's four runs often spread from defeat to 3 stars, so the hero's timing still swings close fights.
+  - This is a scripted probe, not playtesting. Distinct strategies per node (GB-015) are not designed yet; every node uses the same three builds.
+- New `test/progression/route_balance_test.dart` (6 tests) pins: three waves per node, the starter never wins, the invested build is affordable with median 2+ stars and no defeat, investing beats the minimum after node 1, the minimum loses the Sunken nodes, and the report is current.
+  - Mutation check: cutting sunken-02's waves 2-3 to single enemies failed 3 of its tests; the file was restored.
+- `mission_replay_cases.json` was regenerated: `copperwash-02-build` now plays three waves (victory, 3 stars).
+- Verified:
+  - Flutter: 214/214 tests; `dart analyze` no issues.
+  - Shared data validation, Flutter and Unreal runtime sync `--check`, reference rules, combat traces, and the workshop, progression, projection, ui_tokens, mission replay and route pressure checks are all up to date. `baseline_check.dart` passes.
+  - Unreal: standalone core parity passes, including MissionReplay with the new fixture. The editor build succeeded, and 21/21 `Gearbound` automation tests pass.
+- Not covered: no device play and no Unreal autoplay of the new waves.
+
+### 2026-12-04 session 149 (HUD resized to the 48 dp touch rule; layout test; 6.6 open)
+- The HUD's control rectangles moved out of `UGearboundHud::Relayout` into a pure `FGearboundHudLayout::Compute(size, nodes, claims)` (`unreal/Source/Gearbound/Public/GearboundHudLayout.h`). The HUD places its widgets from it.
+- New automation test `Gearbound.Client.Layout` measures it on eight screens: compact phone 360x800 dp, phone 411x914, Xiaomi 14 400x890, short 16:9 phone 360x640, small tablet 600x960, tablet 800x1280, the 540x1170 autoplay window and a 1600x900 desktop window.
+  - Units: the project keeps Unreal's default DPI curve (shortest side scaled to 1080 Slate units), so one Slate unit is shortestSideDp / 1080 dp. This is the stock curve, not a device measurement.
+  - Rules: the column is on screen, centred and no wider than 9:19.5, with the strips, board and action bar stacked inside it. Every tap target is inside the column, and no two targets on one screen overlap.
+  - Touch rule (`UI_UX_SPECIFICATION.md` §9, `ui_tokens.json`): 48 dp targets, 8 dp apart. It is required on phones and tablets and reported for the desktop windows.
+- First measurement, on the old layout, owner-approved resize ("Yes, resize it"):
+  - On a 411 dp phone: hold toggles 25 dp; route nodes 33; claims and the Vanguard toggle 40; lanes and special 45; action bar 46.
+  - Gaps were 3.8 dp (a fixed 10-unit gap).
+  - The 360 dp phone's smallest target was 22 dp.
+- The resize:
+  - Targets are at least 144 and gaps at least 24 of the 1080 reference units, which is 48 dp and 8 dp on a 360 dp column.
+  - `FGearboundLayout` gives the hero strip and action bar at least 184 units, and the shop strip at least 344, so each offer has a full-size hold toggle under it. The board takes the remaining height; cells are at least 48 dp on the 360 dp phone.
+  - Lane buttons are at least 144 units wide, and the special button takes the rest.
+  - The 12 route nodes sit in two columns, so the nodes, the resume row and the four claims fit at 48 dp. Button labels without a second line now shrink to their button.
+- After the resize, the smallest target is 48 dp on the 360 dp phone, 53 dp on the Xiaomi 14, 55 dp on the 411 dp phone, 59/79 dp on the tablets, and 72/55 dp in the two desktop windows. The test passes.
+- The 16:9 phone gets a 295 dp column (the column never exceeds 9:19.5), so its smallest target is 39 dp. It is reported, not required. Supporting 16:9 phones at 48 dp needs a different layout than the full-width battlefield.
+- Verified:
+  - 21/21 Gearbound automation tests pass.
+  - Four `-GearboundAutoplay` runs in the new layout: three cleared Copperwash 01 with 3 stars, including drag-move and drag-merge.
+  - One run, the first after the resize, stopped issuing autoplay steps after a shop-offer click and was stopped after 8 minutes. I could not reproduce it in the three runs that followed, and a debug line showed nothing unusual. Its cause is unknown.
+  - Screenshots `unreal/Saved/Screenshots/autoplay-*.png` (workshop, result, campaign grid) were reviewed.
+- Not covered:
+  - No device or real-touch check of the new sizes.
+  - Button labels sit above the vertical centre in the taller buttons (the existing label placement).
+  - The resize changes the strip proportions of the approved ART-B HUD. The board is smaller than in the benchmark.
+
 ### 2026-12-04 session 148 (star chest and Vanguard through the client; a stale-binary correction)
 - New automation tests in `unreal/Source/Gearbound/Private/Tests/GearboundClientCampaignTest.cpp`. Both drive `FGearboundBattleState` in an in-memory campaign.
 - `Gearbound.Client.CampaignClaims`:

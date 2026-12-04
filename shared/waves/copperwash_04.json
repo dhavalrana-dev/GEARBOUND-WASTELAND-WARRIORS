@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "missionId": "route.copperwash.04",
   "waves": [
-    {"id": "wave.1", "rewardScrap": 3, "groups": [{"enemyId": "raider.dasher", "count": 3, "firstSpawnTick": 0, "intervalTicks": 16, "lanePattern": [0, 1, 2]}, {"enemyId": "raider.dasher", "count": 3, "firstSpawnTick": 62, "intervalTicks": 16, "lanePattern": [2, 1, 0]}]}
+    {"id": "wave.1", "rewardScrap": 3, "groups": [{"enemyId": "raider.dasher", "count": 3, "firstSpawnTick": 0, "intervalTicks": 16, "lanePattern": [0, 1, 2]}, {"enemyId": "raider.dasher", "count": 3, "firstSpawnTick": 62, "intervalTicks": 16, "lanePattern": [2, 1, 0]}]},
+    {"id": "wave.2", "rewardScrap": 4, "groups": [{"enemyId": "raider.dasher", "count": 13, "firstSpawnTick": 0, "intervalTicks": 14, "lanePattern": [0, 2, 1]}, {"enemyId": "raider.dasher", "count": 7, "firstSpawnTick": 70, "intervalTicks": 14, "lanePattern": [2, 0]}]},
+    {"id": "wave.3", "rewardScrap": 5, "groups": [{"enemyId": "raider.dasher", "count": 14, "firstSpawnTick": 0, "intervalTicks": 12, "lanePattern": [0, 1, 2, 2, 0]}, {"enemyId": "raider.runner", "count": 7, "firstSpawnTick": 50, "intervalTicks": 18, "lanePattern": [2, 0]}]}
   ]
 }

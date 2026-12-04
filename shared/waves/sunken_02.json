@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "missionId": "route.sunken.02",
   "waves": [
-    {"id": "wave.1", "rewardScrap": 3, "groups": [{"enemyId": "sunken.tidebreaker", "count": 5, "firstSpawnTick": 0, "intervalTicks": 45, "lanePattern": [0, 1, 2]}]}
+    {"id": "wave.1", "rewardScrap": 3, "groups": [{"enemyId": "sunken.tidebreaker", "count": 5, "firstSpawnTick": 0, "intervalTicks": 45, "lanePattern": [0, 1, 2]}]},
+    {"id": "wave.2", "rewardScrap": 4, "groups": [{"enemyId": "sunken.tidebreaker", "count": 5, "firstSpawnTick": 0, "intervalTicks": 44, "lanePattern": [0, 2, 1]}]},
+    {"id": "wave.3", "rewardScrap": 5, "groups": [{"enemyId": "sunken.tidebreaker", "count": 6, "firstSpawnTick": 0, "intervalTicks": 38, "lanePattern": [2, 0, 1]}, {"enemyId": "sunken.reaver", "count": 2, "firstSpawnTick": 40, "intervalTicks": 40, "lanePattern": [0, 2]}]}
   ]
 }

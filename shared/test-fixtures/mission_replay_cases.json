@@ -515,7 +515,9 @@
       "node": "copperwash-02",
       "seed": 5,
       "waveIds": [
-        "wave-copperwash-02"
+        "wave-copperwash-02",
+        "wave-copperwash-02-2",
+        "wave-copperwash-02-3"
       ],
       "ops": [
         {
@@ -569,42 +571,202 @@
             }
           ],
           "expect": {
-            "phase": "victory",
+            "phase": "intermission",
             "waveIndex": 0,
             "ticks": 178,
             "fortress": 100,
             "heroSp": 60,
             "scrapReward": 3,
-            "battleScrap": 1,
+            "battleScrap": 4,
             "units": [
               [
                 1,
                 1,
-                3570,
-                90
-              ],
-              [
-                90000,
-                1,
-                4240,
-                24
-              ],
-              [
-                100000,
                 0,
-                3520,
-                30
-              ],
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "op": "buy",
+          "slot": 0,
+          "result": "ok"
+        },
+        {
+          "op": "tap",
+          "x": 1,
+          "y": 3,
+          "result": "ok"
+        },
+        {
+          "op": "wave",
+          "opening": [],
+          "started": true,
+          "commands": [
+            {
+              "tick": 180,
+              "lane": 0
+            },
+            {
+              "tick": 270,
+              "lane": 2
+            },
+            {
+              "tick": 300,
+              "lane": 1
+            },
+            {
+              "tick": 315,
+              "lane": 2
+            },
+            {
+              "tick": 315,
+              "special": true
+            },
+            {
+              "tick": 330,
+              "lane": 0
+            },
+            {
+              "tick": 495,
+              "special": true
+            },
+            {
+              "tick": 510,
+              "lane": 2
+            }
+          ],
+          "expect": {
+            "phase": "intermission",
+            "waveIndex": 1,
+            "ticks": 637,
+            "fortress": 100,
+            "heroSp": 80,
+            "scrapReward": 7,
+            "battleScrap": 4,
+            "units": [
               [
-                100001,
                 1,
-                3520,
+                2,
+                0,
+                36
+              ]
+            ]
+          }
+        },
+        {
+          "op": "buy",
+          "slot": 0,
+          "result": "ok"
+        },
+        {
+          "op": "tap",
+          "x": 1,
+          "y": 1,
+          "result": "ok"
+        },
+        {
+          "op": "wave",
+          "opening": [],
+          "started": true,
+          "commands": [
+            {
+              "tick": 735,
+              "lane": 0
+            },
+            {
+              "tick": 735,
+              "special": true
+            },
+            {
+              "tick": 780,
+              "lane": 1
+            },
+            {
+              "tick": 795,
+              "lane": 0
+            },
+            {
+              "tick": 915,
+              "lane": 2
+            },
+            {
+              "tick": 915,
+              "special": true
+            },
+            {
+              "tick": 930,
+              "lane": 0
+            }
+          ],
+          "expect": {
+            "phase": "victory",
+            "waveIndex": 2,
+            "ticks": 1067,
+            "fortress": 100,
+            "heroSp": 90,
+            "scrapReward": 12,
+            "battleScrap": 2,
+            "units": [
+              [
+                1,
+                0,
+                3080,
+                21
+              ],
+              [
+                100019,
+                1,
+                9120,
+                2
+              ],
+              [
+                100022,
+                1,
+                9120,
                 30
               ],
               [
-                100002,
+                100025,
+                1,
+                9120,
+                30
+              ],
+              [
+                100027,
                 2,
-                3520,
+                5040,
+                1
+              ],
+              [
+                100028,
+                1,
+                7320,
+                30
+              ],
+              [
+                100029,
+                0,
+                3040,
+                30
+              ],
+              [
+                100030,
+                2,
+                5040,
+                30
+              ],
+              [
+                100031,
+                0,
+                2720,
+                30
+              ],
+              [
+                100032,
+                2,
+                2720,
                 30
               ]
             ]
@@ -617,9 +779,11 @@
         "merges": 0,
         "board": [
           "unit.rivetguard@0,1 t1",
+          "drive.coupler@1,1 t1",
           "core.wayfarer@0,2 t1",
           "unit.rivetguard@1,2 t1",
-          "unit.rivetguard@0,3 t1"
+          "unit.rivetguard@0,3 t1",
+          "boost.ratchet@1,3 t1"
         ]
       }
     },

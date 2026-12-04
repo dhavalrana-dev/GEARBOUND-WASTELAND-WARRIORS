@@ -34,11 +34,14 @@ struct FGearboundLayout
 		L.TopBar = FBox2D(FVector2D(X, 0), FVector2D(X + W, Bar));
 		L.Battlefield = FBox2D(FVector2D(X, Bar), FVector2D(X + W, Bar + W * 9.0 / 16.0));
 		const double StripTop = L.Battlefield.Max.Y;
-		const double StripHeight = FMath::Max(64.0, H * 0.08);
+		// Strips keep room for 48 dp buttons: 144 of the 1080 reference units (48 dp on a 360 dp column).
+		const double Unit = W / 1080.0;
+		const double StripHeight = FMath::Max3(64.0, H * 0.08, 184 * Unit);
 		L.HeroStrip = FBox2D(FVector2D(X, StripTop), FVector2D(X + W, StripTop + StripHeight));
-		const double ShopHeight = FMath::Max(96.0, H * 0.105);
+		// Offers above their hold toggles, both 48 dp tall.
+		const double ShopHeight = FMath::Max3(96.0, H * 0.105, 344 * Unit);
 		L.ShopStrip = FBox2D(FVector2D(X, L.HeroStrip.Max.Y), FVector2D(X + W, L.HeroStrip.Max.Y + ShopHeight));
-		const double ActionHeight = FMath::Max(56.0, H * 0.065);
+		const double ActionHeight = FMath::Max3(56.0, H * 0.065, 184 * Unit);
 		L.ActionBar = FBox2D(FVector2D(X, H - ActionHeight), FVector2D(X + W, H));
 		const double Free = L.ActionBar.Min.Y - L.ShopStrip.Max.Y;
 		const double Side = FMath::Min(W * 0.92, Free * 0.96);

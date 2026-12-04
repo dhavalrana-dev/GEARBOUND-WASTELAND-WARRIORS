@@ -12,6 +12,7 @@
 #include "GearboundArt.h"
 #include "GearboundBattlefield.h"
 #include "GearboundBattleState.h"
+#include "GearboundHudLayout.h"
 #include "GearboundLayout.h"
 #include "GearboundUiTokens.h"
 #include "GearboundViewportClient.h"
@@ -363,6 +364,8 @@ void UGearboundHud::ShowTapButton(int32 Index, bool bShown, bool bEnabled, const
 	else
 	{
 		Button.Label->SetText(FText::FromString(Label));
+		// Route nodes and claims share a row with others: long labels shrink to the button.
+		FitText(Button.Label, Width);
 	}
 	FLinearColor Back = Color(ColorToken);
 	if (!bEnabled) Back.A *= Tokens().disabledOpacityPercent / 100.f;
@@ -372,9 +375,10 @@ void UGearboundHud::ShowTapButton(int32 Index, bool bShown, bool bEnabled, const
 
 void UGearboundHud::Relayout(const FVector2D& Size)
 {
-	const FGearboundLayout L = FGearboundLayout::Compute(Size);
+	const FGearboundHudLayout H = FGearboundHudLayout::Compute(Size, LevelButtons.Num(), ClaimButtons.Num(), Tokens().referenceColumnWidth);
+	const FGearboundLayout& L = H.Screen;
 	// Type sizes are authored for the tokens' reference column (1080 units: a phone at the default DPI curve).
-	FontScale = float((L.Column.Max.X - L.Column.Min.X) / FMath::Max(1, Tokens().referenceColumnWidth));
+	FontScale = float(H.FontScale);
 	for (int32 I = 0; I < ScaledTexts.Num(); ++I)
 	{
 		FSlateFontInfo Font = ScaledTexts[I]->GetFont();
@@ -383,143 +387,82 @@ void UGearboundHud::Relayout(const FVector2D& Size)
 	}
 	const FBox2D& F = L.Battlefield;
 	const FBox2D& C = L.Column;
-	const double ColumnW = C.Max.X - C.Min.X;
 	Place(Backdrops[0], L.TopBar);
 	Place(Backdrops[1], FBox2D(FVector2D(C.Min.X, F.Max.Y), C.Max));
 	Place(Backdrops[2], FBox2D(FVector2D::ZeroVector, FVector2D::ZeroVector));
 
-	const double Pad = 24 * FontScale;
-	const double BarH = L.TopBar.Max.Y;
-	const double Line = 48 * FontScale;
-	Place(TitleText, Box(C.Min.X + Pad, (BarH - Line) * 0.5, ColumnW * 0.5, Line));
-	Place(ScrapText, Box(C.Min.X + ColumnW * 0.45, (BarH - Line) * 0.5, ColumnW * 0.55 - Pad, Line));
-	Place(PhaseText, Box(F.Min.X + Pad, F.Max.Y - Line - 6, (F.Max.X - F.Min.X) * 0.7, Line));
-	Place(FortressText, Box(F.Max.X - ColumnW * 0.45, F.Min.Y + 6, ColumnW * 0.45 - Pad, Line));
+	Place(TitleText, H.Title);
+	Place(ScrapText, H.Scrap);
+	Place(PhaseText, H.Phase);
+	Place(FortressText, H.Fortress);
 	// Before wave 1 the empty battlefield's top-left holds the opening-soldier toggle (Flutter _OpeningSoldiersRow).
-	PlaceTapButton(VanguardButton, Box(F.Min.X + Pad, F.Min.Y + Pad, ColumnW * 0.46, Line * 2.2));
+	PlaceTapButton(VanguardButton, H.Vanguard);
+	Place(NoticeText, H.Notice);
 
 	// Hero strip: name and bars on the left, lane and special commands on the right.
-	const FBox2D& S = L.HeroStrip;
-	const double StripW = S.Max.X - S.Min.X;
-	const double StripH = S.Max.Y - S.Min.Y;
-	const double InfoW = StripW * 0.32;
-	Place(HeroText, Box(S.Min.X + Pad, S.Min.Y + StripH * 0.08, InfoW, Line));
-	Place(HeroHealth, Box(S.Min.X + Pad, S.Min.Y + StripH * 0.48, InfoW - Pad, StripH * 0.16));
-	Place(HeroSp, Box(S.Min.X + Pad, S.Min.Y + StripH * 0.72, InfoW - Pad, StripH * 0.12));
-	const double ButtonsLeft = S.Min.X + InfoW + Pad;
-	const double ButtonsW = S.Max.X - Pad - ButtonsLeft;
-	const double Gap = 10;
-	const double LaneW = (ButtonsW - Gap * 3) * 0.2;
-	const double ButtonH = StripH * 0.62;
-	const double ButtonTop = S.Min.Y + (StripH - ButtonH) * 0.5;
+	Place(HeroText, H.HeroText);
+	Place(HeroHealth, H.HeroHealth);
+	Place(HeroSp, H.HeroSp);
 	for (int32 Lane = 0; Lane < 3; ++Lane)
 	{
-		LaneRects[Lane] = Box(ButtonsLeft + Lane * (LaneW + Gap), ButtonTop, LaneW, ButtonH);
+		LaneRects[Lane] = H.Lanes[Lane];
 		Place(LaneButtons[Lane], LaneRects[Lane]);
-		FitText(LaneLabels[Lane], LaneW - 8);
+		FitText(LaneLabels[Lane], (H.Lanes[Lane].Max.X - H.Lanes[Lane].Min.X) - 8);
 	}
-	SpecialRect = Box(ButtonsLeft + 3 * (LaneW + Gap), ButtonTop, ButtonsW - 3 * (LaneW + Gap), ButtonH);
+	SpecialRect = H.Special;
 	Place(SpecialButton, SpecialRect);
 
 	// Board: a frame, then 5 x 5 cells with gear art and the network-state overlay on top.
-	const double Title = Line;
-	const FBox2D Inner(L.Board.Min + FVector2D(0, Title), L.Board.Max);
-	const double Side = FMath::Min(Inner.Max.X - Inner.Min.X, Inner.Max.Y - Inner.Min.Y);
-	const double Frame = Side * 0.04;
-	BoardRect = Box(Inner.Min.X + (Inner.Max.X - Inner.Min.X - Side) * 0.5 + Frame, Inner.Min.Y + Frame, Side - Frame * 2, Side - Frame * 2);
-	CellSize = (BoardRect.Max.X - BoardRect.Min.X) / BoardSide;
-	Place(BoardFrame, FBox2D(BoardRect.Min - FVector2D(Frame, Frame), BoardRect.Max + FVector2D(Frame, Frame)));
-	Place(BoardTitle, Box(BoardRect.Min.X - Frame, L.Board.Min.Y, ColumnW * 0.6, Title));
+	BoardRect = H.BoardRect;
+	CellSize = float(H.CellSize);
+	Place(BoardFrame, H.BoardFrame);
+	Place(BoardTitle, H.BoardTitle);
 	const double Inset = CellSize * 0.04;
 	for (int32 Y = 0; Y < BoardSide; ++Y)
 	{
 		for (int32 X = 0; X < BoardSide; ++X)
 		{
 			const int32 I = Y * BoardSide + X;
-			const FBox2D CellBox = Box(BoardRect.Min.X + X * CellSize, BoardRect.Min.Y + Y * CellSize, CellSize, CellSize);
+			const FBox2D CellBox = H.Cell(X, Y);
 			Place(Cells[I], FBox2D(CellBox.Min + FVector2D(Inset, Inset), CellBox.Max - FVector2D(Inset, Inset)));
 			Place(GearImages[I], CellBox);
 			Place(OverlayImages[I], CellBox);
 		}
 	}
 
-	// Battlefield notice line above the phase caption.
-	Place(NoticeText, Box(F.Min.X + Pad, F.Max.Y - Line * 2 - 6, (F.Max.X - F.Min.X) - Pad * 2, Line));
-
-	// Shop strip: three offers and the reroll button; each offer has a hold chip in its top-right corner.
-	const FBox2D& Shop = L.ShopStrip;
-	const double ShopH = Shop.Max.Y - Shop.Min.Y;
-	const double CardH = ShopH * 0.6;
-	const double CardTop = Shop.Min.Y + ShopH * 0.06;
-	const double ChipH = ShopH * 0.26;
-	const double ChipTop = CardTop + CardH + ShopH * 0.04;
-	const double RerollW = ColumnW * 0.17;
-	const double CardW = (ColumnW - Pad * 2 - Gap * ShopSlots - RerollW) / ShopSlots;
+	// Shop strip: each offer has its hold toggle in a row underneath, so it never covers the gear name or price.
 	for (int32 ShopSlot = 0; ShopSlot < ShopSlots; ++ShopSlot)
 	{
-		const double Left = C.Min.X + Pad + ShopSlot * (CardW + Gap);
-		PlaceTapButton(OfferButtons[ShopSlot], Box(Left, CardTop, CardW, CardH));
-		// The hold toggle sits in its own row under the card, so it never covers the gear name or price.
-		PlaceTapButton(HoldButtons[ShopSlot], Box(Left, ChipTop, CardW, ChipH));
+		PlaceTapButton(OfferButtons[ShopSlot], H.Offers[ShopSlot]);
+		PlaceTapButton(HoldButtons[ShopSlot], H.Holds[ShopSlot]);
 	}
-	PlaceTapButton(RerollButton, Box(C.Max.X - Pad - RerollW, CardTop, RerollW, ChipTop + ChipH - CardTop));
+	PlaceTapButton(RerollButton, H.Reroll);
 
 	// Action bar: map, undo, sell (or cancel the gear in hand), start wave.
-	const FBox2D& Act = L.ActionBar;
-	const double ActH = (Act.Max.Y - Act.Min.Y) * 0.78;
-	const double ActTop = Act.Min.Y + (Act.Max.Y - Act.Min.Y - ActH) * 0.4;
-	const double Usable = ColumnW - Pad * 2 - Gap * 3;
-	double ActionX = C.Min.X + Pad;
-	auto PutAction = [&](int32 Button, double Share)
-	{
-		PlaceTapButton(Button, Box(ActionX, ActTop, Usable * Share, ActH));
-		ActionX += Usable * Share + Gap;
-	};
-	PutAction(MapButton, 0.17);
-	PutAction(UndoButton, 0.19);
-	PutAction(SellButton, 0.27);
-	PutAction(StartButton, 0.37);
+	PlaceTapButton(MapButton, H.Map);
+	PlaceTapButton(UndoButton, H.Undo);
+	PlaceTapButton(SellButton, H.Sell);
+	PlaceTapButton(StartButton, H.Start);
 
-	// Result panel over the battlefield and hero strip.
-	const FBox2D ResultBox(FVector2D(C.Min.X, F.Min.Y), FVector2D(C.Max.X, S.Max.Y));
-	Place(ResultBackdrop, ResultBox);
-	const double ResultH = ResultBox.Max.Y - ResultBox.Min.Y;
-	Place(ResultTitle, Box(C.Min.X, ResultBox.Min.Y + ResultH * 0.14, ColumnW, Line * 1.2));
-	Place(ResultDetail, Box(C.Min.X, ResultBox.Min.Y + ResultH * 0.3, ColumnW, Line * 1.2));
-	// Up to four grant lines between the detail and the buttons.
-	Place(ResultRewards, Box(C.Min.X + Pad, ResultBox.Min.Y + ResultH * 0.41, ColumnW - Pad * 2, ResultH * 0.3));
-	const double ResultButtonW = ColumnW * 0.34;
-	const double ResultButtonH = ResultH * 0.18;
-	const double ResultButtonTop = ResultBox.Min.Y + ResultH * 0.74;
-	PlaceTapButton(RetryButton, Box(C.Min.X + ColumnW * 0.5 - ResultButtonW - Gap, ResultButtonTop, ResultButtonW, ResultButtonH));
-	PlaceTapButton(ContinueButton, Box(C.Min.X + ColumnW * 0.5 + Gap, ResultButtonTop, ResultButtonW, ResultButtonH));
-	// Pause menu: the same panel, with wider buttons for its longer labels.
-	const double PauseButtonW = ColumnW * 0.42;
-	PlaceTapButton(PausePrimaryButton, Box(C.Min.X + ColumnW * 0.5 - PauseButtonW - Gap, ResultButtonTop, PauseButtonW, ResultButtonH));
-	PlaceTapButton(PauseSecondaryButton, Box(C.Min.X + ColumnW * 0.5 + Gap, ResultButtonTop, PauseButtonW, ResultButtonH));
+	// Result panel over the battlefield and hero strip; the pause menu reuses it.
+	Place(ResultBackdrop, H.ResultBox);
+	Place(ResultTitle, H.ResultTitle);
+	Place(ResultDetail, H.ResultDetail);
+	Place(ResultRewards, H.ResultRewards);
+	PlaceTapButton(RetryButton, H.Retry);
+	PlaceTapButton(ContinueButton, H.Continue);
+	PlaceTapButton(PausePrimaryButton, H.PausePrimary);
+	PlaceTapButton(PauseSecondaryButton, H.PauseSecondary);
 
-	// Campaign list.
-	const FBox2D CampaignBox(FVector2D(C.Min.X, L.TopBar.Max.Y), C.Max);
-	Place(CampaignBackdrop, CampaignBox);
-	CampaignTitleWidth = ColumnW - Pad * 2;
-	Place(CampaignTitle, Box(C.Min.X + Pad, CampaignBox.Min.Y + Pad, CampaignTitleWidth, Line));
-	const double ListTop = CampaignBox.Min.Y + Pad * 2 + Line;
-	const double RowH = FMath::Min(Line * 2.0, (C.Max.Y - ListTop - Pad) / LevelButtons.Num());
-	for (int32 I = 0; I < LevelButtons.Num(); ++I)
-		PlaceTapButton(LevelButtons[I], Box(C.Min.X + Pad, ListTop + I * RowH, ColumnW - Pad * 2, RowH - Gap));
-	// An interrupted mission: resume or abandon it, under the route list.
-	const double ResumeTop = ListTop + LevelButtons.Num() * RowH + Pad;
-	const double ResumeH = RowH * 1.4;
-	const double ResumeW = (ColumnW - Pad * 2 - Gap) * 0.68;
-	PlaceTapButton(ResumeButton, Box(C.Min.X + Pad, ResumeTop, ResumeW, ResumeH));
-	PlaceTapButton(AbandonButton, Box(C.Min.X + Pad + ResumeW + Gap, ResumeTop, ColumnW - Pad * 2 - Gap - ResumeW, ResumeH));
-	// Rewards to claim, under the resume row (the space stays reserved when no mission is waiting).
-	const double RewardsTop = ResumeTop + ResumeH + Pad;
-	Place(RewardsTitle, Box(C.Min.X + Pad, RewardsTop, ColumnW - Pad * 2, Line));
-	const double ClaimTop = RewardsTop + Line + Gap;
-	const double ClaimH = FMath::Min(RowH * 1.2, (C.Max.Y - ClaimTop - Pad) / FMath::Max(1, ClaimButtons.Num()));
-	for (int32 I = 0; I < ClaimButtons.Num(); ++I)
-		PlaceTapButton(ClaimButtons[I], Box(C.Min.X + Pad, ClaimTop + I * ClaimH, ColumnW - Pad * 2, ClaimH - Gap));
+	// Campaign list, the resume row and the claims.
+	Place(CampaignBackdrop, H.CampaignBox);
+	CampaignTitleWidth = H.CampaignTitle.Max.X - H.CampaignTitle.Min.X;
+	Place(CampaignTitle, H.CampaignTitle);
+	for (int32 I = 0; I < LevelButtons.Num(); ++I) PlaceTapButton(LevelButtons[I], H.Levels[I]);
+	PlaceTapButton(ResumeButton, H.Resume);
+	PlaceTapButton(AbandonButton, H.Abandon);
+	Place(RewardsTitle, H.RewardsTitle);
+	for (int32 I = 0; I < ClaimButtons.Num(); ++I) PlaceTapButton(ClaimButtons[I], H.Claims[I]);
 }
 
 void UGearboundHud::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
