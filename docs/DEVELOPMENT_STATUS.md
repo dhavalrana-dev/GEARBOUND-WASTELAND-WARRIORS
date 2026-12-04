@@ -136,6 +136,30 @@ Updated: 2026-12-03 (Asia/Calcutta)
   - The workshop, progression, projection and ui_tokens case checks are up to date, and `baseline_check.dart` passes (58 checks).
 - `dart format --set-exit-if-changed lib test` still flags three committed files this session did not touch (`combat_simulation.dart`, `seeded_random.dart`, `combat_scenario.dart`); left as they were.
 
+### 2026-12-04 session 148 (star chest and Vanguard through the client; a stale-binary correction)
+- New automation tests in `unreal/Source/Gearbound/Private/Tests/GearboundClientCampaignTest.cpp`. Both drive `FGearboundBattleState` in an in-memory campaign.
+- `Gearbound.Client.CampaignClaims`:
+  - With 0 stars, the 6-star chest shows `0/6 ... LOCKED` and pays nothing.
+  - With 6 stars it shows `OPEN`. It opens once for +10 scrap and +1 Vanguard Drop, then the row moves to `6/12`, and a second tap pays nothing.
+  - The notice says `CLAIMED +10 SCRAP` and ends `NOT SAVED`, because the campaign is in memory.
+  - The Supply Log pays once a day.
+  - A ready chest cannot be opened during a mission, and opens back on the campaign screen.
+- `Gearbound.Client.Vanguard`:
+  - With no Drop owned, Vanguard cannot be equipped.
+  - Under the `no_vanguard` weekly rule it cannot be equipped either, and the wave starts with no Drop spent and no soldiers.
+  - When the rule allows it, it toggles on, off and on again. Wave 1 spends exactly one Drop and deploys one soldier per lane. It cannot be changed once the wave has started.
+- These close the Windows gaps noted under 6.5 and 6.9: a star chest opening and the Vanguard path.
+- Correction to session 147:
+  - The session 147 client mutation was undone with `Copy-Item`, which keeps the backup's old modification time. UnrealBuildTool then skipped recompiling `GearboundBattleState.cpp`, so the editor binaries kept the mutant (Vanguard ignored when choosing opening lanes).
+  - The committed source was always correct. The 18/18 automation result in session 147 was measured before the mutation, but the later autoplay run used the mutant binary. That run did not use Vanguard, so its result is unaffected.
+  - This session's first test run failed for that reason. After a rebuild that recompiled the file, everything passes.
+  - Restore mutated sources with a tool that updates the modification time (`cp`, an editor), or touch the file before building.
+- Verified, after that rebuild:
+  - 20/20 automation tests pass (17 `Gearbound.Core`, `Gearbound.Client.MissionReplay`, `CampaignClaims`, `Vanguard`).
+  - A `-GearboundAutoplay` run cleared Copperwash 01 with 3 stars and checked a drag-move and a drag-merge.
+  - No `Saved/SaveGames/Campaign` folder was created.
+- Still open for 6.5 and 6.9: real OS mouse and Android touch input, the Android background pause, and the Android restart check.
+
 ### 2026-12-04 session 147 (mission replay through the Unreal client class; 6.8 closed)
 - New automation test `Gearbound.Client.MissionReplay` (`unreal/Source/Gearbound/Private/Tests/GearboundClientReplayTest.cpp`) plays the four missions in `mission_replay_cases.json` through `FGearboundBattleState` itself:
   - Workshop commands go through the methods the HUD calls (`Buy`, `TapCell`, `DropCell`, `Reroll`, `CancelHand`). These now return their `WorkshopAction` so the result can be compared.
